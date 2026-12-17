@@ -1,0 +1,49 @@
+"""App settings, read from the single .env file at the repo root."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+ENV_FILE = REPO_ROOT / ".env"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ENV_FILE, env_file_encoding="utf-8", extra="ignore")
+
+    pg_host: str = "localhost"
+    pg_port: int = 5432
+
+    app_db_name: str
+    app_db_user: str
+    app_db_password: str
+    test_db_name: str = "shopdiscovery_test"
+
+    jwt_secret: str
+    jwt_algorithm: str = "HS256"
+    access_token_minutes: int = 15
+    refresh_token_days: int = 7
+
+    frontend_url: str = "http://localhost:3000"
+    cookie_secure: bool = False
+
+    def database_url(self, *, test: bool = False) -> URL:
+        # URL.create escapes special characters in the password safely.
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.app_db_user,
+            password=self.app_db_password,
+            host=self.pg_host,
+            port=self.pg_port,
+            database=self.test_db_name if test else self.app_db_name,
+        )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    settings = Settings()  # type: ignore[call-arg]
+    if settings.jwt_secret in {"", "change-me"}:
+        raise RuntimeError("JWT_SECRET in .env is still 'change-me'. Set a long random value.")
+    return settings

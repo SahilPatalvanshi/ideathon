@@ -1,0 +1,263 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ChartColumn,
+  Clapperboard,
+  Heart,
+  Home,
+  LayoutDashboard,
+  LogOut,
+  type LucideIcon,
+  Store,
+  TicketPercent,
+  UserRound,
+  Users,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Skeleton } from "@/components/ui/skeleton";
+import { UserProvider, useUser } from "@/components/user-provider";
+import { ROLE_HOME, ROLE_LABEL } from "@/lib/roles";
+import type { Role } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+interface NavItem {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  soon?: boolean;
+}
+
+const NAV: Record<Role, NavItem[]> = {
+  admin: [
+    { label: "Overview", href: "/admin", icon: LayoutDashboard },
+    { label: "Users", href: "/admin/users", icon: Users },
+    { label: "Profile", href: "/admin/profile", icon: UserRound },
+  ],
+  shopkeeper: [
+    { label: "Insights", href: "/shopkeeper", icon: ChartColumn },
+    { label: "My shop", href: "/shopkeeper/shop", icon: Store, soon: true },
+    { label: "Reels", href: "/shopkeeper/reels", icon: Clapperboard, soon: true },
+    { label: "Offers", href: "/shopkeeper/offers", icon: TicketPercent, soon: true },
+    { label: "Profile", href: "/shopkeeper/profile", icon: UserRound },
+  ],
+  customer: [
+    { label: "Home", href: "/customer", icon: Home },
+    { label: "Reels", href: "/customer/reels", icon: Clapperboard, soon: true },
+    { label: "Offers", href: "/customer/offers", icon: TicketPercent, soon: true },
+    { label: "Saved", href: "/customer/saved", icon: Heart, soon: true },
+    { label: "Profile", href: "/customer/profile", icon: UserRound },
+  ],
+};
+
+export function initials(name: string | undefined): string {
+  if (!name) return "?";
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]!.toUpperCase())
+    .join("");
+}
+
+function isActive(pathname: string, href: string, role: Role) {
+  return href === ROLE_HOME[role] ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function SidebarNav({ role }: { role: Role }) {
+  const pathname = usePathname();
+  return (
+    <nav aria-label="Main" className="flex flex-col gap-1">
+      {NAV[role].map((item) => {
+        const active = isActive(pathname, item.href, role);
+        const Icon = item.icon;
+        if (item.soon) {
+          return (
+            <span
+              key={item.href}
+              aria-disabled="true"
+              className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-muted-foreground/70"
+            >
+              <Icon className="size-5" aria-hidden="true" />
+              {item.label}
+              <Badge variant="outline" className="ml-auto text-[10px] font-semibold uppercase tracking-wide">
+                Soon
+              </Badge>
+            </span>
+          );
+        }
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
+              active
+                ? "bg-secondary text-secondary-foreground"
+                : "text-muted-foreground hover:bg-accent hover:text-foreground",
+            )}
+          >
+            <Icon className={cn("size-5", active && "text-brand")} aria-hidden="true" />
+            {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function BottomNav({ role }: { role: Role }) {
+  const pathname = usePathname();
+  const items = NAV[role];
+  return (
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+    >
+      <ul className="mx-auto grid max-w-lg" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
+        {items.map((item) => {
+          const Icon = item.icon;
+          const active = isActive(pathname, item.href, role);
+          const content = (
+            <>
+              <Icon className={cn("size-5", active && "text-brand")} aria-hidden="true" />
+              <span>{item.label}</span>
+            </>
+          );
+          return (
+            <li key={item.href}>
+              {item.soon ? (
+                <span
+                  aria-disabled="true"
+                  title="Coming soon"
+                  className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground/50"
+                >
+                  {content}
+                </span>
+              ) : (
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                    active ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {content}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+function UserMenu({ role }: { role: Role }) {
+  const { user, loading, logout, loggingOut } = useUser();
+  const router = useRouter();
+
+  if (loading && !user) return <Skeleton className="size-10 rounded-full" />;
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="ghost" className="h-11 gap-2.5 rounded-full pl-1.5 pr-3" aria-label="Open account menu" />
+        }
+      >
+        <Avatar className="size-8">
+          <AvatarFallback className="bg-secondary text-xs font-semibold text-secondary-foreground">
+            {initials(user?.full_name)}
+          </AvatarFallback>
+        </Avatar>
+        <span className="hidden max-w-36 truncate text-sm font-semibold sm:inline">{user?.full_name}</span>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="flex flex-col gap-0.5 py-2">
+            <span className="truncate text-sm font-semibold text-foreground">{user?.full_name}</span>
+            <span className="truncate text-xs font-normal">{user?.email}</span>
+            <Badge variant="secondary" className="mt-1.5 w-fit">
+              {ROLE_LABEL[role]}
+            </Badge>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="min-h-10" onClick={() => router.push(`${ROLE_HOME[role]}/profile`)}>
+          <UserRound aria-hidden="true" /> Profile
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" className="min-h-10" disabled={loggingOut} onClick={() => void logout()}>
+          <LogOut aria-hidden="true" /> {loggingOut ? "Logging out…" : "Log out"}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function LogoutButton() {
+  const { logout, loggingOut } = useUser();
+  return (
+    <Button variant="ghost" className="w-full justify-start gap-3 px-3 text-muted-foreground" disabled={loggingOut} onClick={() => void logout()}>
+      <LogOut className="size-5" aria-hidden="true" />
+      {loggingOut ? "Logging out…" : "Log out"}
+    </Button>
+  );
+}
+
+export function AppShell({ role, children }: { role: Role; children: ReactNode }) {
+  return (
+    <UserProvider>
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
+      <div className="flex min-h-dvh">
+        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar px-4 py-5 lg:flex">
+          <Brand href={ROLE_HOME[role]} className="px-2" />
+          <p className="mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {ROLE_LABEL[role]} space
+          </p>
+          <div className="mt-2 flex-1">
+            <SidebarNav role={role} />
+          </div>
+          <LogoutButton />
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur sm:px-6">
+            <Brand href={ROLE_HOME[role]} className="lg:hidden" />
+            <div className="ml-auto flex items-center gap-1">
+              <ThemeToggle />
+              <UserMenu role={role} />
+            </div>
+          </header>
+          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-10 lg:pt-8">
+            {children}
+          </main>
+        </div>
+      </div>
+      <BottomNav role={role} />
+    </UserProvider>
+  );
+}
