@@ -265,6 +265,7 @@ The database tables for all MVP features exist already. The next screens to buil
 4. Customer: reel feed, compare offers, shop page, Saved page.
 
 Offers of 16 types (create, edit, delete, preview, customer filters) are done: `specs/002-offer-types`.
+Offer view insights (admin **Offer insights** page, shopkeeper viewers, customer offer details) are done: `specs/003-offer-view-insights`. The seed adds demo views from customer1–6.
 The full roadmap is in `specs/README.md`.
 
 These are already shown as **Soon** in the navigation.

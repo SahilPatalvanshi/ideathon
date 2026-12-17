@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Clapperboard, Clock, Copy, Eye, Heart, MapPin, Store } from "lucide-react";
+import { ChevronDown, Clapperboard, Clock, Copy, Eye, Heart, MapPin, Store, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { daysLeft, endsLabel, formatDay } from "@/components/dashboard-bits";
@@ -51,10 +51,13 @@ export function OfferCard({
   offer,
   showShop = true,
   actions,
+  onOpen,
 }: {
   offer: Offer;
   showShop?: boolean;
   actions?: ReactNode;
+  /** Makes the whole card tappable (customers open the offer details). */
+  onOpen?: () => void;
 }) {
   const live = offer.status === "live";
   const urgent = live && daysLeft(offer.end_date) <= 3;
@@ -64,7 +67,22 @@ export function OfferCard({
   const showSummary = offer.summary && offer.summary.toLowerCase() !== offer.title.toLowerCase();
 
   return (
-    <Card className={cn("relative h-full gap-0 p-4", offer.status === "ended" && "opacity-70")}>
+    <Card
+      className={cn(
+        "relative h-full gap-0 p-4",
+        offer.status === "ended" && "opacity-70",
+        onOpen && "transition-colors hover:border-primary/40 hover:bg-accent/40",
+      )}
+    >
+      {onOpen && (
+        // Covers the card; buttons inside the card sit above it (relative z-10).
+        <button
+          type="button"
+          onClick={onOpen}
+          className="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          aria-label={`Open offer: ${offer.headline}, ${offer.title}${offer.shop_name ? ` at ${offer.shop_name}` : ""}`}
+        />
+      )}
       <div className="flex items-start justify-between gap-2">
         <span
           className={cn(
@@ -109,7 +127,26 @@ export function OfferCard({
         </p>
       )}
 
-      {coupon && live && <CouponCode code={coupon} />}
+      {coupon && live && (
+        <div className="relative z-10">
+          <CouponCode code={coupon} />
+        </div>
+      )}
+
+      {typeof offer.views === "number" && (
+        <p className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1">
+            <Eye className="size-3.5" aria-hidden="true" />
+            <span className="font-semibold text-foreground tabular-nums">{inr.format(offer.views)}</span>{" "}
+            {offer.views === 1 ? "view" : "views"}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Users className="size-3.5" aria-hidden="true" />
+            <span className="font-semibold text-foreground tabular-nums">{inr.format(offer.viewers ?? 0)}</span>{" "}
+            {offer.viewers === 1 ? "person" : "people"}
+          </span>
+        </p>
+      )}
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-3">
         <p
@@ -127,11 +164,11 @@ export function OfferCard({
           <Clock className="size-3.5" aria-hidden="true" />
           {offer.status === "scheduled" ? `Starts ${formatDay(offer.start_date)}` : endsLabel(offer.end_date)}
         </p>
-        {actions}
+        {actions && <div className="relative z-10">{actions}</div>}
       </div>
 
       {offer.terms && (
-        <details className="group mt-2 text-sm">
+        <details className="group relative z-10 mt-2 w-fit text-sm">
           <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
             <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
             Conditions

@@ -5,13 +5,13 @@ from datetime import date
 from sqlalchemy import func, select
 
 from app.db import SessionLocal
-from app.models import Offer, Reel, Save, Shop, User
+from app.models import Offer, OfferView, Reel, Save, Shop, User
 from app.offers.types import OfferType
 from scripts.seed import SHOPKEEPERS, seed
 
 
 def _counts(db) -> dict[str, int]:
-    return {m.__name__: db.scalar(select(func.count()).select_from(m)) for m in (User, Shop, Offer, Reel, Save)}
+    return {m.__name__: db.scalar(select(func.count()).select_from(m)) for m in (User, Shop, Offer, Reel, Save, OfferView)}
 
 
 def test_seed_has_a_live_offer_of_every_type_and_is_repeatable():
@@ -21,6 +21,8 @@ def test_seed_has_a_live_offer_of_every_type_and_is_repeatable():
         live = db.scalars(select(Offer).where(Offer.start_date <= today, Offer.end_date >= today)).all()
         assert {o.offer_type for o in live} == set(OfferType)
         first = _counts(db)
+        viewed_offers = db.scalar(select(func.count(func.distinct(OfferView.offer_id))))
+        assert viewed_offers >= 10  # spec SC-004
 
     with SessionLocal() as db:
         seed(db)

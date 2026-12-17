@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowRight, Bookmark, Clapperboard, Heart, MapPin, Store, TicketPercent } from "lucide-react";
 import {
   CategoryIcon,
@@ -11,6 +12,7 @@ import {
   StatGridSkeleton,
 } from "@/components/dashboard-bits";
 import { OfferCard, ReelCard } from "@/components/offer-reel-cards";
+import { OfferDetailSheet } from "@/components/offers/offer-detail-sheet";
 import { useUser } from "@/components/user-provider";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -21,6 +23,7 @@ import type { CustomerDashboard as Dashboard } from "@/lib/types";
 export function CustomerDashboard() {
   const { user } = useUser();
   const { data, error, loading, reload } = useApi<Dashboard>("/customer/dashboard");
+  const [openId, setOpenId] = useState<number | null>(null);
 
   return (
     <>
@@ -78,7 +81,7 @@ export function CustomerDashboard() {
             {data.featured_offers.length ? (
               <div className="grid gap-3 md:grid-cols-2">
                 {data.featured_offers.map((offer) => (
-                  <OfferCard key={offer.id} offer={offer} />
+                  <OfferCard key={offer.id} offer={offer} onOpen={() => setOpenId(offer.id)} />
                 ))}
               </div>
             ) : (
@@ -119,6 +122,7 @@ export function CustomerDashboard() {
           </section>
         </div>
       )}
+      <OfferDetailSheet offerId={openId} onClose={() => setOpenId(null)} />
     </>
   );
 }

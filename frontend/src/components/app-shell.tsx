@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ChartColumn,
+  Eye,
   Clapperboard,
   Heart,
   Home,
@@ -47,6 +48,7 @@ const NAV: Record<Role, NavItem[]> = {
   admin: [
     { label: "Overview", href: "/admin", icon: LayoutDashboard },
     { label: "Users", href: "/admin/users", icon: Users },
+    { label: "Offer insights", href: "/admin/offers", icon: Eye },
     { label: "Profile", href: "/admin/profile", icon: UserRound },
   ],
   shopkeeper: [

@@ -35,6 +35,16 @@ def offer_out(offer: Offer, today: date) -> OfferOut:
     )
 
 
+def with_counts(db, items: list[OfferOut]) -> list[OfferOut]:
+    """Fill `views` and `viewers` on offer responses (shopkeeper and admin only)."""
+    from app.offers.views import counts_for  # local import: views imports models
+
+    counts = counts_for(db, [o.id for o in items])
+    for item in items:
+        item.views, item.viewers = counts.get(item.id, (0, 0))
+    return items
+
+
 def _error(loc: tuple, msg: str, value: object = None) -> dict:
     return {"type": "value_error", "loc": ("body", *loc), "msg": msg, "input": value}
 

@@ -1,15 +1,28 @@
 """Admin-only endpoints: stats and user management."""
 
 from datetime import UTC, date, datetime, timedelta
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, status
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import distinct, func, or_, select, update
+from sqlalchemy.orm import joinedload
 
 from app.api.deps import AdminUser, DbSession
 from app.core.security import hash_password
-from app.models import Offer, Reel, RefreshToken, Role, Shop, User
-from app.schemas import AdminCreateIn, AdminStats, AdminUserUpdateIn, UserOut, UserPage
+from app.models import Offer, OfferView, Reel, RefreshToken, Role, Shop, User
+from app.offers.serialize import offer_out, with_counts
+from app.offers.views import totals as view_totals
+from app.offers.views import viewer_summaries
+from app.schemas import (
+    AdminCreateIn,
+    AdminOfferPage,
+    AdminStats,
+    AdminUserUpdateIn,
+    AdminViewerOut,
+    AdminViewerPage,
+    UserOut,
+    UserPage,
+)
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -24,6 +37,7 @@ def stats(_: AdminUser, db: DbSession) -> AdminStats:
     active_users = db.scalar(select(func.count()).where(User.is_active.is_(True))) or 0
     total_users = sum(by_role.values())
     week_ago = datetime.now(UTC) - timedelta(days=7)
+    views, viewers = view_totals(db)
 
     return AdminStats(
         users_by_role=by_role,
@@ -36,6 +50,8 @@ def stats(_: AdminUser, db: DbSession) -> AdminStats:
         ) or 0,
         expired_offers=db.scalar(select(func.count(Offer.id)).where(Offer.end_date < today)) or 0,
         signups_last_7_days=db.scalar(select(func.count(User.id)).where(User.created_at >= week_ago)) or 0,
+        offer_views=views,
+        offer_viewers=viewers,
         recent_users=[
             UserOut.model_validate(u)
             for u in db.scalars(select(User).order_by(User.created_at.desc(), User.id.desc()).limit(6))
@@ -112,3 +128,68 @@ def update_user(user_id: int, data: AdminUserUpdateIn, admin: AdminUser, db: DbS
     db.commit()
     db.refresh(user)
     return user
+
+
+# ---------- offer insights ----------
+
+OfferSort = Literal["views", "viewers", "end_date"]
+
+
+@router.get("/offers", response_model=AdminOfferPage)
+def offer_insights(
+    _: AdminUser,
+    db: DbSession,
+    q: Annotated[str | None, Query(max_length=100)] = None,
+    sort: OfferSort = "views",
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+) -> AdminOfferPage:
+    views_col = func.count(OfferView.id).label("views")
+    viewers_col = func.count(distinct(OfferView.user_id)).label("viewers")
+    query = (
+        select(Offer, views_col, viewers_col)
+        .join(Shop, Shop.id == Offer.shop_id)
+        .outerjoin(OfferView, OfferView.offer_id == Offer.id)
+        .group_by(Offer.id)
+        .options(joinedload(Offer.shop))
+    )
+    if q:
+        like = f"%{q.strip()}%"
+        query = query.where(or_(Offer.title.ilike(like), Shop.name.ilike(like)))
+    order = {
+        "views": (views_col.desc(), viewers_col.desc()),
+        "viewers": (viewers_col.desc(), views_col.desc()),
+        "end_date": (Offer.end_date.asc(),),
+    }[sort]
+    total = db.scalar(select(func.count()).select_from(query.with_only_columns(Offer.id).subquery())) or 0
+    rows = db.execute(query.order_by(*order, Offer.id).offset((page - 1) * page_size).limit(page_size)).unique().all()
+
+    today = date.today()
+    items = []
+    for offer, views, viewers in rows:
+        item = offer_out(offer, today)
+        item.views, item.viewers = views, viewers
+        items.append(item)
+    total_views, total_viewers = view_totals(db)
+    return AdminOfferPage(
+        items=items, total=total, page=page, page_size=page_size,
+        totals={"views": total_views, "viewers": total_viewers, "offers_viewed": db.scalar(
+            select(func.count(distinct(OfferView.offer_id)))) or 0},
+    )
+
+
+@router.get("/offers/{offer_id}/viewers", response_model=AdminViewerPage)
+def offer_viewers(offer_id: int, _: AdminUser, db: DbSession) -> AdminViewerPage:
+    offer = db.scalar(select(Offer).where(Offer.id == offer_id).options(joinedload(Offer.shop)))
+    if offer is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Offer not found")
+    [item] = with_counts(db, [offer_out(offer, date.today())])
+    viewers = [
+        AdminViewerOut(
+            user_id=v.user.id, full_name=v.user.full_name, email=v.user.email, phone=v.user.phone,
+            area=v.user.area, is_active=v.user.is_active, views=v.views,
+            first_viewed=v.first_viewed, last_viewed=v.last_viewed,
+        )
+        for v in viewer_summaries(db, offer.id)
+    ]
+    return AdminViewerPage(offer=item, views=item.views or 0, viewers=item.viewers or 0, items=viewers)

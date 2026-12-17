@@ -17,6 +17,7 @@ import {
   Store,
   TicketPercent,
   Upload,
+  Users,
 } from "lucide-react";
 import { CategoryIcon, EmptyState, ErrorState, PageHeader, SectionTitle, StatCard, StatGridSkeleton } from "@/components/dashboard-bits";
 import { OfferCard, ReelCard } from "@/components/offer-reel-cards";
@@ -150,6 +151,8 @@ export function ShopkeeperDashboard() {
               <StatCard label="Reel likes" value={data.totals.likes} icon={Heart} tone="pink" />
               <StatCard label="Reel saves" value={data.totals.reel_saves} icon={Bookmark} tone="purple" />
               <StatCard label="Saved your shop" value={data.totals.shop_saves} icon={Store} tone="orange" hint="Customers who saved your shop" />
+              <StatCard label="Offer views" value={data.totals.offer_views} icon={TicketPercent} tone="green" hint="Times customers opened your offers" />
+              <StatCard label="People who viewed offers" value={data.totals.offer_viewers} icon={Users} tone="stone" />
             </div>
           </section>
 

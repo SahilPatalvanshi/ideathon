@@ -78,6 +78,59 @@ export interface Offer {
   end_date: string;
   status: OfferStatus;
   is_active: boolean;
+  /** Only for shopkeepers (own offers) and admins. */
+  views?: number | null;
+  viewers?: number | null;
+}
+
+export interface OfferDetail extends Offer {
+  shop: {
+    name: string;
+    area: string | null;
+    address: string;
+    phone: string | null;
+    opening_hours: string | null;
+    instagram_handle: string | null;
+    google_maps_url: string | null;
+  };
+}
+
+/** What a shopkeeper may see about a viewer (no email or phone). */
+export interface ShopViewer {
+  full_name: string;
+  area: string | null;
+  views: number;
+  last_viewed: string;
+}
+
+export interface AdminViewer {
+  user_id: number;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  area: string | null;
+  is_active: boolean;
+  views: number;
+  first_viewed: string;
+  last_viewed: string;
+}
+
+export interface ViewerPage<V> {
+  views: number;
+  viewers: number;
+  items: V[];
+}
+
+export interface AdminViewerPage extends ViewerPage<AdminViewer> {
+  offer: Offer;
+}
+
+export interface AdminOfferPage {
+  items: Offer[];
+  total: number;
+  page: number;
+  page_size: number;
+  totals: { views: number; viewers: number; offers_viewed: number };
 }
 
 export type OfferFieldKind = "text" | "textarea" | "int" | "money" | "percent" | "date" | "choice" | "bool";
@@ -149,6 +202,8 @@ export interface AdminStats {
   active_offers: number;
   expired_offers: number;
   signups_last_7_days: number;
+  offer_views: number;
+  offer_viewers: number;
   recent_users: User[];
 }
 
@@ -162,7 +217,15 @@ export interface UserPage {
 export interface ShopkeeperDashboard {
   shop: Shop | null;
   totals: Record<
-    "reels" | "views" | "likes" | "reel_saves" | "shop_saves" | "active_offers" | "expired_offers",
+    | "reels"
+    | "views"
+    | "likes"
+    | "reel_saves"
+    | "shop_saves"
+    | "active_offers"
+    | "expired_offers"
+    | "offer_views"
+    | "offer_viewers",
     number
   >;
   reels: Reel[];

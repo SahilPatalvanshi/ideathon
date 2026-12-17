@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Loader2, Pencil, Plus, TicketPercent, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Plus, TicketPercent, Trash2, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState, ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
+import { ViewersDialog } from "@/components/offers/viewers-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -32,6 +33,7 @@ export function ShopkeeperOffers() {
   const { data, setData, error, loading, reload } = useApi<Offer[]>("/shopkeeper/offers");
   const [filter, setFilter] = useState<OfferStatus | "all">("all");
   const [toDelete, setToDelete] = useState<Offer | null>(null);
+  const [viewersOf, setViewersOf] = useState<Offer | null>(null);
   const [deleting, setDeleting] = useState(false);
 
   async function confirmDelete() {
@@ -120,6 +122,14 @@ export function ShopkeeperOffers() {
                         <Button
                           variant="ghost"
                           size="icon"
+                          onClick={() => setViewersOf(offer)}
+                          aria-label={`Who viewed ${offer.title}`}
+                        >
+                          <Users aria-hidden="true" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           render={<Link href={`/shopkeeper/offers/${offer.id}`} />}
                           nativeButton={false}
                           aria-label={`Edit ${offer.title}`}
@@ -144,6 +154,8 @@ export function ShopkeeperOffers() {
           )}
         </>
       )}
+
+      <ViewersDialog offer={viewersOf} onClose={() => setViewersOf(null)} />
 
       <Dialog open={toDelete !== null} onOpenChange={(open) => !open && !deleting && setToDelete(null)}>
         <DialogContent className="sm:max-w-md">
