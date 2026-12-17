@@ -52,7 +52,6 @@ orders or AI until the MVP works. Prefer plain, readable code over abstractions.
 | Frontend | Next.js 16 (App Router, `proxy.ts`), TypeScript, Tailwind CSS 4, shadcn/ui (Base UI) |
 | Config | One `.env` at the repo root, read by the scripts, the backend and the frontend. `.env.example` is committed with `change-me` placeholders |
 
-- Django and its admin panel are **not** used. The admin UI is built in Next.js.
 - The browser talks only to the Next.js origin; `/api/*` is rewritten to FastAPI.
 - Schema changes always go through an Alembic migration.
 
@@ -70,4 +69,4 @@ This constitution guides every spec, plan and review. Changing a principle needs
 the commit message explaining why, and a version bump below (MAJOR: a principle removed or
 reversed; MINOR: a principle added; PATCH: wording).
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
+**Version**: 1.0.1 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
