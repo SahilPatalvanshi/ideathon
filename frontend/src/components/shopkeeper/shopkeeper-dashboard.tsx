@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import { CategoryIcon, EmptyState, ErrorState, PageHeader, SectionTitle, StatCard, StatGridSkeleton } from "@/components/dashboard-bits";
 import { OfferCard, ReelCard } from "@/components/offer-reel-cards";
-import { OfferAudience } from "@/components/shopkeeper/offer-audience";
 import { useUser } from "@/components/user-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -157,7 +156,21 @@ export function ShopkeeperDashboard() {
             </div>
           </section>
 
-          <OfferAudience />
+          <Card className="flex-row flex-wrap items-center gap-4 p-5">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-brand">
+              <Eye className="size-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1 basis-56">
+              <p className="font-semibold">Who viewed your offers?</p>
+              <p className="text-sm text-muted-foreground">
+                {data.totals.offer_viewers} {data.totals.offer_viewers === 1 ? "person" : "people"} opened your offers{" "}
+                {data.totals.offer_views} times. See their names and areas.
+              </p>
+            </div>
+            <Button render={<Link href="/shopkeeper/offer-insights" />} nativeButton={false}>
+              Offer insights <ArrowRight aria-hidden="true" />
+            </Button>
+          </Card>
 
           <section>
             <SectionTitle

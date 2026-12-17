@@ -42,6 +42,8 @@ interface NavItem {
   href: string;
   icon: LucideIcon;
   soon?: boolean;
+  /** Shorter label for the mobile bottom bar. */
+  short?: string;
 }
 
 const NAV: Record<Role, NavItem[]> = {
@@ -53,6 +55,7 @@ const NAV: Record<Role, NavItem[]> = {
   ],
   shopkeeper: [
     { label: "Insights", href: "/shopkeeper", icon: ChartColumn },
+    { label: "Offer insights", short: "Viewers", href: "/shopkeeper/offer-insights", icon: Eye },
     { label: "My shop", href: "/shopkeeper/shop", icon: Store, soon: true },
     { label: "Reels", href: "/shopkeeper/reels", icon: Clapperboard, soon: true },
     { label: "Offers", href: "/shopkeeper/offers", icon: TicketPercent },
@@ -147,7 +150,7 @@ function BottomNavLinks({ role, pathname }: { role: Role; pathname: string }) {
           const content = (
             <>
               <Icon className={cn("size-5", active && "text-brand")} aria-hidden="true" />
-              <span>{item.label}</span>
+              <span>{item.short ?? item.label}</span>
             </>
           );
           return (
