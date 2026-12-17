@@ -10,9 +10,25 @@ from sqlalchemy.orm import joinedload
 
 from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
 from app.models import Offer, Reel, Shop, User
-from app.offers.serialize import clean_offer_input, offer_out, suggested_title
+from app.offers.serialize import clean_offer_input, offer_out, suggested_title, with_counts
+from app.offers.views import recent_viewers, record_view, viewer_summaries, viewers_by_area
+from app.offers.views import totals as view_totals
 from app.offers.types import OFFER_TYPES, OfferType, headline_for, summary_for
-from app.schemas import CustomerOfferPage, OfferIn, OfferOut, OfferPreview, OfferTypeOut
+from app.schemas import (
+    CustomerOfferPage,
+    OfferDetail,
+    OfferIn,
+    OfferOut,
+    OfferPreview,
+    OfferShopInfo,
+    AreaCount,
+    OfferTypeOut,
+    ShopAudience,
+    ShopRecentViewerOut,
+    ShopViewerOut,
+    ShopViewerPage,
+    ViewRecorded,
+)
 
 router = APIRouter(tags=["offers"])
 
@@ -67,7 +83,43 @@ def my_offers(user: ShopkeeperUser, db: DbSession) -> list[OfferOut]:
         select(Offer).join(Shop).where(Shop.owner_id == user.id).options(joinedload(Offer.shop))
     ).all()
     offers = sorted(offers, key=lambda o: (STATUS_ORDER[o.status_on(today)], o.end_date, o.id))
-    return [offer_out(o, today) for o in offers]
+    return with_counts(db, [offer_out(o, today) for o in offers])
+
+
+@router.get("/shopkeeper/offers/{offer_id}/viewers", response_model=ShopViewerPage)
+def my_offer_viewers(offer_id: int, user: ShopkeeperUser, db: DbSession) -> ShopViewerPage:
+    offer = _own_offer(db, user, offer_id)
+    [counted] = with_counts(db, [offer_out(offer, date.today())])
+    items = [
+        # Name and area only: shopkeepers never receive a customer's email or phone.
+        ShopViewerOut(full_name=v.user.full_name, area=v.user.area, views=v.views, last_viewed=v.last_viewed)
+        for v in viewer_summaries(db, offer.id)
+    ]
+    by_area = [AreaCount(area=a, views=v, viewers=p) for a, v, p in viewers_by_area(db, [offer.id])]
+    return ShopViewerPage(views=counted.views or 0, viewers=counted.viewers or 0, items=items, by_area=by_area)
+
+
+@router.get("/shopkeeper/offer-viewers", response_model=ShopAudience)
+def my_offer_audience(user: ShopkeeperUser, db: DbSession) -> ShopAudience:
+    """Who viewed this shop's offers and from which areas. Names and areas only, never contact details."""
+    shop = db.scalar(select(Shop).where(Shop.owner_id == user.id))
+    if shop is None:
+        return ShopAudience(views=0, viewers=0, by_area=[], recent=[])
+    offer_ids = list(db.scalars(select(Offer.id).where(Offer.shop_id == shop.id)))
+    views, viewers = view_totals(db, shop.id)
+    return ShopAudience(
+        views=views,
+        viewers=viewers,
+        by_area=[AreaCount(area=a, views=v, viewers=p) for a, v, p in viewers_by_area(db, offer_ids)],
+        recent=[
+            ShopRecentViewerOut(
+                full_name=r.user.full_name, area=r.user.area, offer_id=r.offer.id, offer_title=r.offer.title,
+                offer_headline=headline_for(r.offer.offer_type, r.offer.details, r.offer.badge_text),
+                views=r.views, last_viewed=r.last_viewed,
+            )
+            for r in recent_viewers(db, shop.id)
+        ],
+    )
 
 
 @router.post("/shopkeeper/offers/preview", response_model=OfferPreview)
@@ -131,6 +183,40 @@ def _parse_types(types: str | None) -> list[OfferType]:
         except ValueError:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"Unknown offer type '{key}'") from None
     return parsed
+
+
+def _live_offer(db: DbSession, offer_id: int) -> Offer:
+    today = date.today()
+    offer = db.scalar(
+        select(Offer)
+        .where(Offer.id == offer_id, Offer.start_date <= today, Offer.end_date >= today)
+        .options(joinedload(Offer.shop))
+    )
+    if offer is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "This offer has ended or doesn't exist")
+    return offer
+
+
+@router.get("/customer/offers/{offer_id}", response_model=OfferDetail)
+def customer_offer_detail(offer_id: int, _: CustomerUser, db: DbSession) -> OfferDetail:
+    offer = _live_offer(db, offer_id)
+    shop = offer.shop
+    return OfferDetail(
+        **offer_out(offer, date.today()).model_dump(),
+        shop=OfferShopInfo(
+            name=shop.name, area=shop.area, address=shop.address, phone=shop.phone,
+            opening_hours=shop.opening_hours, instagram_handle=shop.instagram_handle,
+            google_maps_url=shop.google_maps_url,
+        ),
+    )
+
+
+@router.post("/customer/offers/{offer_id}/views", response_model=ViewRecorded)
+def customer_view_offer(offer_id: int, user: CustomerUser, db: DbSession, response: Response) -> ViewRecorded:
+    offer = _live_offer(db, offer_id)
+    counted = record_view(db, offer.id, user.id)
+    response.status_code = status.HTTP_201_CREATED if counted else status.HTTP_200_OK
+    return ViewRecorded(counted=counted)
 
 
 @router.get("/customer/offers", response_model=CustomerOfferPage)

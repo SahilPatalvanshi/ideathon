@@ -17,6 +17,7 @@ import {
   Store,
   TicketPercent,
   Upload,
+  Users,
 } from "lucide-react";
 import { CategoryIcon, EmptyState, ErrorState, PageHeader, SectionTitle, StatCard, StatGridSkeleton } from "@/components/dashboard-bits";
 import { OfferCard, ReelCard } from "@/components/offer-reel-cards";
@@ -150,8 +151,26 @@ export function ShopkeeperDashboard() {
               <StatCard label="Reel likes" value={data.totals.likes} icon={Heart} tone="pink" />
               <StatCard label="Reel saves" value={data.totals.reel_saves} icon={Bookmark} tone="purple" />
               <StatCard label="Saved your shop" value={data.totals.shop_saves} icon={Store} tone="orange" hint="Customers who saved your shop" />
+              <StatCard label="Offer views" value={data.totals.offer_views} icon={TicketPercent} tone="green" hint="Times customers opened your offers" />
+              <StatCard label="People who viewed offers" value={data.totals.offer_viewers} icon={Users} tone="stone" />
             </div>
           </section>
+
+          <Card className="flex-row flex-wrap items-center gap-4 p-5">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-brand">
+              <Eye className="size-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1 basis-56">
+              <p className="font-semibold">Who viewed your offers?</p>
+              <p className="text-sm text-muted-foreground">
+                {data.totals.offer_viewers} {data.totals.offer_viewers === 1 ? "person" : "people"} opened your offers{" "}
+                {data.totals.offer_views} times. See their names and areas.
+              </p>
+            </div>
+            <Button render={<Link href="/shopkeeper/offer-insights" />} nativeButton={false}>
+              Offer insights <ArrowRight aria-hidden="true" />
+            </Button>
+          </Card>
 
           <section>
             <SectionTitle

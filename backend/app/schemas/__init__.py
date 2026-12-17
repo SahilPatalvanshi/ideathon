@@ -128,6 +128,95 @@ class OfferOut(BaseModel):
     end_date: date
     status: OfferStatus
     is_active: bool
+    # Filled only for shopkeepers (own offers) and admins.
+    views: int | None = None
+    viewers: int | None = None
+
+
+class OfferShopInfo(BaseModel):
+    name: str
+    area: str | None
+    address: str
+    phone: str | None
+    opening_hours: str | None
+    instagram_handle: str | None
+    google_maps_url: str | None
+
+
+class OfferDetail(OfferOut):
+    shop: OfferShopInfo
+
+
+class ViewRecorded(BaseModel):
+    counted: bool
+
+
+class ShopViewerOut(BaseModel):
+    """What a shopkeeper may know about a viewer: no email or phone (spec FR-007)."""
+
+    full_name: str
+    area: str | None
+    views: int
+    last_viewed: datetime
+
+
+class AdminViewerOut(BaseModel):
+    user_id: int
+    full_name: str
+    email: str
+    phone: str | None
+    area: str | None
+    is_active: bool
+    views: int
+    first_viewed: datetime
+    last_viewed: datetime
+
+
+class AreaCount(BaseModel):
+    area: str
+    views: int
+    viewers: int
+
+
+class ShopViewerPage(BaseModel):
+    views: int
+    viewers: int
+    items: list[ShopViewerOut]
+    by_area: list[AreaCount] = []
+
+
+class ShopRecentViewerOut(BaseModel):
+    """A recent viewer of one of the shop's offers. Name and area only (spec FR-007, FR-011)."""
+
+    full_name: str
+    area: str | None
+    offer_id: int
+    offer_title: str
+    offer_headline: str
+    views: int
+    last_viewed: datetime
+
+
+class ShopAudience(BaseModel):
+    views: int
+    viewers: int
+    by_area: list[AreaCount]
+    recent: list[ShopRecentViewerOut]
+
+
+class AdminViewerPage(BaseModel):
+    offer: OfferOut
+    views: int
+    viewers: int
+    items: list[AdminViewerOut]
+
+
+class AdminOfferPage(BaseModel):
+    items: list[OfferOut]
+    total: int
+    page: int
+    page_size: int
+    totals: dict[str, int]
 
 
 def _opt_text(max_len: int):
@@ -211,6 +300,8 @@ class AdminStats(BaseModel):
     active_offers: int
     expired_offers: int
     signups_last_7_days: int
+    offer_views: int = 0
+    offer_viewers: int = 0
     recent_users: list[UserOut]
 
 

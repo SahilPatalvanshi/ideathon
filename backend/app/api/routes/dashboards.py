@@ -9,6 +9,8 @@ from sqlalchemy.orm import joinedload, selectinload
 from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
 from app.models import Category, Offer, Reel, Save, Shop
 from app.offers.serialize import offer_out as _offer_out
+from app.offers.serialize import with_counts
+from app.offers.views import totals as view_totals
 from app.schemas import (
     CategoryOut,
     CategoryWithCount,
@@ -51,7 +53,9 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
     )
     if shop is None:
         zeros = dict.fromkeys(
-            ["reels", "views", "likes", "reel_saves", "shop_saves", "active_offers", "expired_offers"], 0
+            ["reels", "views", "likes", "reel_saves", "shop_saves", "active_offers", "expired_offers",
+             "offer_views", "offer_viewers"],
+            0,
         )
         return ShopkeeperDashboard(shop=None, totals=zeros, reels=[], offers=[])
 
@@ -62,6 +66,7 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
         ).all()
     ) if reel_ids else {}
 
+    offer_views, offer_viewers = view_totals(db, shop.id)
     reels = sorted(shop.reels, key=lambda r: r.created_at, reverse=True)
     status_order = {"live": 0, "scheduled": 1, "ended": 2}
     offers = sorted(shop.offers, key=lambda o: (status_order[o.status_on(today)], o.end_date))
@@ -77,9 +82,11 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
             "shop_saves": db.scalar(select(func.count(Save.id)).where(Save.shop_id == shop.id)) or 0,
             "active_offers": active,
             "expired_offers": sum(o.end_date < today for o in shop.offers),
+            "offer_views": offer_views,
+            "offer_viewers": offer_viewers,
         },
         reels=[_reel_out(r, today, reel_saves.get(r.id, 0)) for r in reels],
-        offers=[_offer_out(o, today) for o in offers],
+        offers=with_counts(db, [_offer_out(o, today) for o in offers]),
     )
 
 

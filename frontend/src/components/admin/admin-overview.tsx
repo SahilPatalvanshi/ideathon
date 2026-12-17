@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Eye,
   Clapperboard,
   ShieldCheck,
   ShoppingBag,
@@ -10,6 +11,7 @@ import {
   TicketPercent,
   TimerOff,
   UserPlus,
+  Users,
   UserX,
 } from "lucide-react";
 import { RoleBadge } from "@/components/admin/role-badge";
@@ -76,9 +78,14 @@ export function AdminOverview() {
         title={user ? `Hello, ${user.full_name.split(" ")[0]}` : "Overview"}
         description="How the platform is doing today."
         actions={
-          <Button render={<Link href="/admin/users" />} nativeButton={false}>
-            Manage users <ArrowRight aria-hidden="true" />
-          </Button>
+          <>
+            <Button variant="outline" render={<Link href="/admin/offers" />} nativeButton={false}>
+              <Eye aria-hidden="true" /> Offer insights
+            </Button>
+            <Button render={<Link href="/admin/users" />} nativeButton={false}>
+              Manage users <ArrowRight aria-hidden="true" />
+            </Button>
+          </>
         }
       />
 
@@ -103,6 +110,8 @@ export function AdminOverview() {
             <StatCard label="Reels" value={data.reels} icon={Clapperboard} tone="pink" />
             <StatCard label="Active offers" value={data.active_offers} icon={TicketPercent} tone="green" />
             <StatCard label="Expired offers" value={data.expired_offers} icon={TimerOff} tone="stone" hint="Hidden from customers" />
+            <StatCard label="Offer views" value={data.offer_views} icon={Eye} tone="blue" hint="Customers opening offers" />
+            <StatCard label="People who viewed offers" value={data.offer_viewers} icon={Users} tone="green" />
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">

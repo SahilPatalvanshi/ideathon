@@ -33,6 +33,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { useApi } from "@/hooks/use-api";
+import { useDebounced } from "@/hooks/use-debounced";
 import { ApiError, patch, post } from "@/lib/api";
 import { ROLE_LABEL } from "@/lib/roles";
 import type { Role, User, UserPage } from "@/lib/types";
@@ -46,15 +47,6 @@ const FILTERS: { value: Role | "all"; label: string }[] = [
 ];
 
 const PAGE_SIZE = 10;
-
-function useDebounced<T>(value: T, delay = 300): T {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const id = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(id);
-  }, [value, delay]);
-  return debounced;
-}
 
 function UserActions({ user, isSelf, onChange }: { user: User; isSelf: boolean; onChange: (u: User) => void }) {
   const [busy, setBusy] = useState(false);

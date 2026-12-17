@@ -4,6 +4,7 @@ import { TicketPercent, X } from "lucide-react";
 import { useState } from "react";
 import { EmptyState, ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
+import { OfferDetailSheet } from "@/components/offers/offer-detail-sheet";
 import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 export function CustomerOffers() {
   const [selected, setSelected] = useState<OfferTypeKey[]>([]);
+  const [openId, setOpenId] = useState<number | null>(null);
   const types = useApi<OfferType[]>("/offer-types");
   const query = selected.length ? `?types=${selected.join(",")}` : "";
   const { data, error, loading, reload } = useApi<CustomerOfferPage>(`/customer/offers${query}`);
@@ -104,11 +106,13 @@ export function CustomerOffers() {
         <ul className={cn("grid gap-4 md:grid-cols-2 xl:grid-cols-3 transition-opacity", loading && "opacity-60")} aria-busy={loading}>
           {data.items.map((offer) => (
             <li key={offer.id}>
-              <OfferCard offer={offer} />
+              <OfferCard offer={offer} onOpen={() => setOpenId(offer.id)} />
             </li>
           ))}
         </ul>
       )}
+
+      <OfferDetailSheet offerId={openId} onClose={() => setOpenId(null)} />
     </>
   );
 }

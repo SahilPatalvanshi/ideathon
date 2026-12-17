@@ -10,16 +10,16 @@ All shops, people and Instagram handles are invented (handles end in ".demo"). T
 Ahmedabad neighbourhoods so the demo feels local.
 """
 
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 from urllib.parse import quote_plus
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
 from app.db import SessionLocal
-from app.models import Category, Offer, Reel, Role, Save, Shop, User
+from app.models import Category, Offer, OfferView, Reel, Role, Save, Shop, User
 from app.offers.types import OfferType as T
 from app.offers.types import validate_details
 
@@ -345,6 +345,27 @@ def sync_offers(db: Session, shop: Shop, wanted: list[dict[str, Any]], today: da
     return result
 
 
+def seed_views(db: Session, customers: list[User], offers: list[Offer], today: date) -> int:
+    """Recreate demo offer views: about two thirds of live offers, 1-4 views per viewer, last 10 days.
+
+    Deterministic (no randomness) so the demo looks the same every time.
+    """
+    db.execute(delete(OfferView).where(OfferView.user_id.in_([c.id for c in customers])))
+    now = datetime.now(UTC)
+    live = [o for o in offers if o.is_active_on(today)]
+    added = 0
+    for i, offer in enumerate(live):
+        for j, customer in enumerate(customers):
+            if (i + 2 * j) % 3 == 0:  # this customer never opened this offer
+                continue
+            for k in range(1 + (i * 7 + j * 3) % 4):
+                hours_ago = (i * 5 + j * 11 + k * 29) % 240  # within the last 10 days
+                db.add(OfferView(offer_id=offer.id, user_id=customer.id,
+                                 viewed_at=now - timedelta(hours=hours_ago, minutes=15 * k)))
+                added += 1
+    return added
+
+
 def seed(db: Session) -> dict[str, int]:
     today = date.today()
 
@@ -414,6 +435,7 @@ def seed(db: Session) -> dict[str, int]:
         if not exists:
             db.add(save)
 
+    views = seed_views(db, customers, all_offers, today)
     db.commit()
     live_types = {o.offer_type for o in all_offers if o.is_active_on(today)}
     return {
@@ -425,6 +447,7 @@ def seed(db: Session) -> dict[str, int]:
         "offers": len(all_offers),
         "offer types live": len(live_types),
         "reels": len(all_reels),
+        "offer views": views,
     }
 
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ChartColumn,
+  Eye,
   Clapperboard,
   Heart,
   Home,
@@ -41,16 +42,20 @@ interface NavItem {
   href: string;
   icon: LucideIcon;
   soon?: boolean;
+  /** Shorter label for the mobile bottom bar. */
+  short?: string;
 }
 
 const NAV: Record<Role, NavItem[]> = {
   admin: [
     { label: "Overview", href: "/admin", icon: LayoutDashboard },
     { label: "Users", href: "/admin/users", icon: Users },
+    { label: "Offer insights", href: "/admin/offers", icon: Eye },
     { label: "Profile", href: "/admin/profile", icon: UserRound },
   ],
   shopkeeper: [
     { label: "Insights", href: "/shopkeeper", icon: ChartColumn },
+    { label: "Offer insights", short: "Viewers", href: "/shopkeeper/offer-insights", icon: Eye },
     { label: "My shop", href: "/shopkeeper/shop", icon: Store, soon: true },
     { label: "Reels", href: "/shopkeeper/reels", icon: Clapperboard, soon: true },
     { label: "Offers", href: "/shopkeeper/offers", icon: TicketPercent },
@@ -145,7 +150,7 @@ function BottomNavLinks({ role, pathname }: { role: Role; pathname: string }) {
           const content = (
             <>
               <Icon className={cn("size-5", active && "text-brand")} aria-hidden="true" />
-              <span>{item.label}</span>
+              <span>{item.short ?? item.label}</span>
             </>
           );
           return (
