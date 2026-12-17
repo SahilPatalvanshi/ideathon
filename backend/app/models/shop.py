@@ -1,9 +1,11 @@
 from datetime import date, datetime
+from typing import Any, Literal
 
 from sqlalchemy import (
     CheckConstraint,
     Date,
     DateTime,
+    Enum,
     ForeignKey,
     Integer,
     Numeric,
@@ -12,9 +14,13 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
+from app.offers.types import OfferType
+
+OfferStatus = Literal["scheduled", "live", "ended"]
 
 
 class Category(Base):
@@ -55,7 +61,6 @@ class Shop(Base):
 class Offer(Base):
     __tablename__ = "offers"
     __table_args__ = (
-        CheckConstraint("discount_percent BETWEEN 1 AND 100", name="discount_range"),
         CheckConstraint("end_date >= start_date", name="valid_dates"),
     )
 
@@ -63,7 +68,14 @@ class Offer(Base):
     shop_id: Mapped[int] = mapped_column(ForeignKey("shops.id", ondelete="CASCADE"), index=True)
     title: Mapped[str] = mapped_column(String(120))
     description: Mapped[str | None] = mapped_column(Text)
-    discount_percent: Mapped[int] = mapped_column(Integer)
+    offer_type: Mapped[OfferType] = mapped_column(
+        Enum(OfferType, name="offer_type", values_callable=lambda e: [m.value for m in e]),
+        index=True,
+    )
+    # Type-specific fields, validated by the registry in app/offers/types.py.
+    details: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default="{}")
+    terms: Mapped[str | None] = mapped_column(Text)
+    badge_text: Mapped[str | None] = mapped_column(String(24))  # only for the "custom" type
     start_date: Mapped[date] = mapped_column(Date)
     end_date: Mapped[date] = mapped_column(Date, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -72,6 +84,13 @@ class Offer(Base):
 
     def is_active_on(self, day: date) -> bool:
         return self.start_date <= day <= self.end_date
+
+    def status_on(self, day: date) -> OfferStatus:
+        if self.start_date > day:
+            return "scheduled"
+        if self.end_date < day:
+            return "ended"
+        return "live"
 
 
 class Reel(Base):

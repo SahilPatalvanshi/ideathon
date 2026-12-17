@@ -36,17 +36,94 @@ export interface Shop {
   category: Category | null;
 }
 
+export type OfferTypeKey =
+  | "percentage"
+  | "flat"
+  | "buy_x_get_y"
+  | "combo"
+  | "special_price"
+  | "free_gift"
+  | "free_delivery"
+  | "up_to"
+  | "festival"
+  | "quantity"
+  | "group"
+  | "food_experience"
+  | "voucher"
+  | "social"
+  | "lucky_draw"
+  | "custom";
+
+export type OfferStatus = "scheduled" | "live" | "ended";
+
+export type OfferDetails = Record<string, string | number | boolean>;
+
 export interface Offer {
   id: number;
-  title: string;
-  description: string | null;
-  discount_percent: number;
-  start_date: string;
-  end_date: string;
   shop_id: number;
   shop_name: string | null;
   shop_area: string | null;
+  offer_type: OfferTypeKey;
+  type_name: string;
+  type_icon: string;
+  title: string;
+  /** Short badge built by the server, e.g. "3 FOR ₹999". */
+  headline: string;
+  summary: string;
+  description: string | null;
+  terms: string | null;
+  details: OfferDetails;
+  badge_text: string | null;
+  start_date: string;
+  end_date: string;
+  status: OfferStatus;
   is_active: boolean;
+}
+
+export type OfferFieldKind = "text" | "textarea" | "int" | "money" | "percent" | "date" | "choice" | "bool";
+
+export interface OfferField {
+  name: string;
+  label: string;
+  kind: OfferFieldKind;
+  required: boolean;
+  help: string | null;
+  placeholder: string | null;
+  min: number | null;
+  max: number | null;
+  options: { value: string; label: string }[];
+  show_when: { field: string; equals: string } | null;
+}
+
+export interface OfferType {
+  key: OfferTypeKey;
+  name: string;
+  example: string;
+  icon: string;
+  fields: OfferField[];
+}
+
+export interface OfferInput {
+  offer_type: OfferTypeKey;
+  title: string;
+  description: string;
+  terms: string;
+  details: OfferDetails;
+  badge_text: string;
+  start_date: string;
+  end_date: string;
+}
+
+export interface OfferPreview {
+  headline: string;
+  summary: string;
+  title: string;
+}
+
+export interface CustomerOfferPage {
+  items: Offer[];
+  counts: Record<OfferTypeKey, number>;
+  total: number;
 }
 
 export interface Reel {

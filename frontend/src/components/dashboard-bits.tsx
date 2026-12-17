@@ -4,12 +4,15 @@ import {
   AlertTriangle,
   CookingPot,
   Footprints,
+  Gamepad2,
   type LucideIcon,
   RefreshCw,
+  Scissors,
   Shirt,
   Smartphone,
   Sparkles,
   Store,
+  Utensils,
   Watch,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -25,6 +28,9 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   watch: Watch,
   sparkles: Sparkles,
   "cooking-pot": CookingPot,
+  utensils: Utensils,
+  "gamepad-2": Gamepad2,
+  scissors: Scissors,
 };
 
 export function CategoryIcon({ name, className }: { name: string; className?: string }) {

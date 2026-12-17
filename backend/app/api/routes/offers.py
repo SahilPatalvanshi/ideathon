@@ -1,0 +1,154 @@
+"""Offer types (public), shopkeeper offer management and the customer offer list."""
+
+from dataclasses import asdict
+from datetime import date
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query, Response, status
+from sqlalchemy import func, select, update
+from sqlalchemy.orm import joinedload
+
+from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
+from app.models import Offer, Reel, Shop, User
+from app.offers.serialize import clean_offer_input, offer_out, suggested_title
+from app.offers.types import OFFER_TYPES, OfferType, headline_for, summary_for
+from app.schemas import CustomerOfferPage, OfferIn, OfferOut, OfferPreview, OfferTypeOut
+
+router = APIRouter(tags=["offers"])
+
+STATUS_ORDER = {"live": 0, "scheduled": 1, "ended": 2}
+
+
+@router.get("/offer-types", response_model=list[OfferTypeOut])
+def offer_types() -> list[OfferTypeOut]:
+    return [
+        OfferTypeOut(key=d.key, name=d.name, example=d.example, icon=d.icon, fields=[asdict(f) for f in d.fields])
+        for d in OFFER_TYPES.values()
+    ]
+
+
+# ---------- shopkeeper ----------
+
+def _own_shop(db: DbSession, user: User) -> Shop:
+    shop = db.scalar(select(Shop).where(Shop.owner_id == user.id))
+    if shop is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Set up your shop before adding offers")
+    return shop
+
+
+def _own_offer(db: DbSession, user: User, offer_id: int) -> Offer:
+    # Someone else's offer looks exactly like a missing one (404), so ids don't leak.
+    offer = db.scalar(
+        select(Offer)
+        .join(Shop)
+        .where(Offer.id == offer_id, Shop.owner_id == user.id)
+        .options(joinedload(Offer.shop))
+    )
+    if offer is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Offer not found")
+    return offer
+
+
+def _apply(offer: Offer, data: OfferIn) -> None:
+    offer.offer_type = data.offer_type
+    offer.title = data.title or suggested_title(data)
+    offer.description = data.description
+    offer.terms = data.terms
+    offer.details = data.details
+    offer.badge_text = data.badge_text
+    offer.start_date = data.start_date  # type: ignore[assignment]  (required by clean_offer_input)
+    offer.end_date = data.end_date  # type: ignore[assignment]
+
+
+@router.get("/shopkeeper/offers", response_model=list[OfferOut])
+def my_offers(user: ShopkeeperUser, db: DbSession) -> list[OfferOut]:
+    today = date.today()
+    offers = db.scalars(
+        select(Offer).join(Shop).where(Shop.owner_id == user.id).options(joinedload(Offer.shop))
+    ).all()
+    offers = sorted(offers, key=lambda o: (STATUS_ORDER[o.status_on(today)], o.end_date, o.id))
+    return [offer_out(o, today) for o in offers]
+
+
+@router.post("/shopkeeper/offers/preview", response_model=OfferPreview)
+def preview_offer(data: OfferIn, user: ShopkeeperUser) -> OfferPreview:
+    data = clean_offer_input(data, require_dates=False)
+    return OfferPreview(
+        headline=headline_for(data.offer_type, data.details, data.badge_text),
+        summary=summary_for(data.offer_type, data.details),
+        title=data.title or suggested_title(data),
+    )
+
+
+@router.post("/shopkeeper/offers", response_model=OfferOut, status_code=status.HTTP_201_CREATED)
+def create_offer(data: OfferIn, user: ShopkeeperUser, db: DbSession) -> OfferOut:
+    shop = _own_shop(db, user)
+    data = clean_offer_input(data, require_dates=True)
+    offer = Offer(shop_id=shop.id)
+    _apply(offer, data)
+    db.add(offer)
+    db.commit()
+    db.refresh(offer)
+    return offer_out(offer, date.today())
+
+
+@router.get("/shopkeeper/offers/{offer_id}", response_model=OfferOut)
+def get_offer(offer_id: int, user: ShopkeeperUser, db: DbSession) -> OfferOut:
+    return offer_out(_own_offer(db, user, offer_id), date.today())
+
+
+@router.patch("/shopkeeper/offers/{offer_id}", response_model=OfferOut)
+def update_offer(offer_id: int, data: OfferIn, user: ShopkeeperUser, db: DbSession) -> OfferOut:
+    offer = _own_offer(db, user, offer_id)
+    data = clean_offer_input(data, require_dates=True)
+    _apply(offer, data)  # full replace: details of a previous type are dropped
+    db.commit()
+    db.refresh(offer)
+    return offer_out(offer, date.today())
+
+
+@router.delete("/shopkeeper/offers/{offer_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_offer(offer_id: int, user: ShopkeeperUser, db: DbSession) -> Response:
+    offer = _own_offer(db, user, offer_id)
+    db.execute(update(Reel).where(Reel.offer_id == offer.id).values(offer_id=None))
+    db.delete(offer)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+# ---------- customer ----------
+
+def _parse_types(types: str | None) -> list[OfferType]:
+    if not types:
+        return []
+    parsed: list[OfferType] = []
+    for raw in types.split(","):
+        key = raw.strip()
+        if not key:
+            continue
+        try:
+            parsed.append(OfferType(key))
+        except ValueError:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"Unknown offer type '{key}'") from None
+    return parsed
+
+
+@router.get("/customer/offers", response_model=CustomerOfferPage)
+def customer_offers(
+    _: CustomerUser,
+    db: DbSession,
+    types: Annotated[str | None, Query(description="Comma-separated offer type keys", max_length=400)] = None,
+) -> CustomerOfferPage:
+    today = date.today()
+    live = (Offer.start_date <= today, Offer.end_date >= today)
+    wanted = _parse_types(types)
+
+    counts = dict.fromkeys((t.value for t in OfferType), 0)
+    for offer_type, n in db.execute(select(Offer.offer_type, func.count()).where(*live).group_by(Offer.offer_type)):
+        counts[offer_type.value] = n
+
+    query = select(Offer).where(*live).options(joinedload(Offer.shop)).order_by(Offer.end_date, Offer.id)
+    if wanted:
+        query = query.where(Offer.offer_type.in_(wanted))
+    items = [offer_out(o, today) for o in db.scalars(query)]
+    return CustomerOfferPage(items=items, counts=counts, total=sum(counts.values()))

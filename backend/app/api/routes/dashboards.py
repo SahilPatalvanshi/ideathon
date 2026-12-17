@@ -8,27 +8,17 @@ from sqlalchemy.orm import joinedload, selectinload
 
 from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
 from app.models import Category, Offer, Reel, Save, Shop
+from app.offers.serialize import offer_out as _offer_out
 from app.schemas import (
     CategoryOut,
     CategoryWithCount,
     CustomerDashboard,
-    OfferOut,
     ReelOut,
     ShopkeeperDashboard,
     ShopOut,
 )
 
 router = APIRouter(tags=["dashboards"])
-
-
-def _offer_out(offer: Offer, today: date) -> OfferOut:
-    return OfferOut.model_validate(offer).model_copy(
-        update={
-            "shop_name": offer.shop.name if offer.shop else None,
-            "shop_area": offer.shop.area if offer.shop else None,
-            "is_active": offer.is_active_on(today),
-        }
-    )
 
 
 def _reel_out(reel: Reel, today: date, saves: int = 0) -> ReelOut:
@@ -73,7 +63,8 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
     ) if reel_ids else {}
 
     reels = sorted(shop.reels, key=lambda r: r.created_at, reverse=True)
-    offers = sorted(shop.offers, key=lambda o: (not o.is_active_on(today), o.end_date))
+    status_order = {"live": 0, "scheduled": 1, "ended": 2}
+    offers = sorted(shop.offers, key=lambda o: (status_order[o.status_on(today)], o.end_date))
     active = sum(o.is_active_on(today) for o in shop.offers)
 
     return ShopkeeperDashboard(
@@ -107,7 +98,7 @@ def customer_dashboard(user: CustomerUser, db: DbSession) -> CustomerDashboard:
         select(Offer)
         .where(Offer.start_date <= today, Offer.end_date >= today)
         .options(joinedload(Offer.shop))
-        .order_by(Offer.discount_percent.desc(), Offer.end_date)
+        .order_by(Offer.end_date, Offer.id)
         .limit(6)
     ).all()
 

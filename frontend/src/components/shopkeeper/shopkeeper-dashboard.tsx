@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import {
+  ArrowRight,
   AtSign,
   Bookmark,
   Clapperboard,
@@ -117,7 +119,9 @@ export function ShopkeeperDashboard() {
         actions={
           <>
             <SoonButton icon={Upload} label="Upload reel" variant="default" />
-            <SoonButton icon={Plus} label="Add offer" />
+            <Button variant="outline" render={<Link href="/shopkeeper/offers/new" />} nativeButton={false}>
+              <Plus aria-hidden="true" /> Add offer
+            </Button>
           </>
         }
       />
@@ -182,9 +186,12 @@ export function ShopkeeperDashboard() {
             <SectionTitle
               title="Offers"
               action={
-                <span className="flex gap-2 text-sm">
+                <span className="flex items-center gap-2 text-sm">
                   <Badge className="bg-success-soft text-success">{data.totals.active_offers} live</Badge>
                   <Badge variant="outline">{data.totals.expired_offers} ended</Badge>
+                  <Button variant="ghost" size="sm" render={<Link href="/shopkeeper/offers" />} nativeButton={false}>
+                    Manage <ArrowRight aria-hidden="true" />
+                  </Button>
                 </span>
               }
             />
@@ -195,7 +202,16 @@ export function ShopkeeperDashboard() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={TicketPercent} title="No offers yet" description="Offers with an end date bring customers in." />
+              <EmptyState
+                icon={TicketPercent}
+                title="No offers yet"
+                description="Offers with an end date bring customers in."
+                action={
+                  <Button render={<Link href="/shopkeeper/offers/new" />} nativeButton={false}>
+                    <Plus aria-hidden="true" /> Add your first offer
+                  </Button>
+                }
+              />
             )}
           </section>
         </div>

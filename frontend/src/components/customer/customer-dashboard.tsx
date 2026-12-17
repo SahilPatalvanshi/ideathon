@@ -1,6 +1,7 @@
 "use client";
 
-import { Bookmark, Clapperboard, Heart, MapPin, Store, TicketPercent } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Bookmark, Clapperboard, Heart, MapPin, Store, TicketPercent } from "lucide-react";
 import {
   CategoryIcon,
   EmptyState,
@@ -11,6 +12,7 @@ import {
 } from "@/components/dashboard-bits";
 import { OfferCard, ReelCard } from "@/components/offer-reel-cards";
 import { useUser } from "@/components/user-provider";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
@@ -65,7 +67,14 @@ export function CustomerDashboard() {
           </section>
 
           <section>
-            <SectionTitle title="Live offers near you" />
+            <SectionTitle
+              title="Live offers near you"
+              action={
+                <Button variant="ghost" size="sm" render={<Link href="/customer/offers" />} nativeButton={false}>
+                  See all offers <ArrowRight aria-hidden="true" />
+                </Button>
+              }
+            />
             {data.featured_offers.length ? (
               <div className="grid gap-3 md:grid-cols-2">
                 {data.featured_offers.map((offer) => (
