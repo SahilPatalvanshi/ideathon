@@ -10,8 +10,8 @@ is in [`docs/idea.md`](../docs/idea.md).
 | # | Feature | Idea section | Status |
 |---|---|---|---|
 | [001](001-auth-role-access/spec.md) | Login, logout, signup and role-based access (admin, shopkeeper, customer); admin user management; role dashboards; full MVP database | Sign up / Login pages, Insights, Customer home and profile | ✅ Done |
-| 002 | Shop profile: shopkeeper creates and edits shop details | 1. Shop profile | Next |
-| 003 | Offers: add, edit, delete; auto-expiry | 1. Offers, 2. Offers | Planned |
+| [002](002-offer-types/spec.md) | Offer types: 16 kinds of offer (Buy X Get Y, 3 for ₹999, couple ₹999, vouchers, Instagram coupons, custom…), shopkeeper add/edit/delete with live preview, customer filter by type, 13 demo Ahmedabad shops | 1. Offers, 2. Offers | ✅ Done |
+| 003 | Shop profile: shopkeeper creates and edits shop details | 1. Shop profile | Next |
 | 004 | Reels: upload, caption, attach an offer, edit, delete | 1. Reels | Planned |
 | 005 | Shop page for customers: details, reels, offers, Google Maps, save | Customer shop page | Planned |
 | 006 | Reel feed with offer badges; tap to open the shop | 2. Reels section | Planned |

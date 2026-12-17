@@ -1,10 +1,14 @@
 "use client";
 
-import { Clapperboard, Clock, Eye, Heart, MapPin, Store } from "lucide-react";
+import { ChevronDown, Clapperboard, Clock, Copy, Eye, Heart, MapPin, Store } from "lucide-react";
+import type { ReactNode } from "react";
+import { toast } from "sonner";
+import { daysLeft, endsLabel, formatDay } from "@/components/dashboard-bits";
+import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { daysLeft, endsLabel } from "@/components/dashboard-bits";
-import type { Offer, Reel } from "@/lib/types";
+import type { Offer, OfferStatus, Reel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const REEL_GRADIENTS = [
@@ -15,50 +19,125 @@ const REEL_GRADIENTS = [
   "from-pink-500 via-rose-500 to-orange-400",
 ];
 
-export function OfferCard({ offer, showShop = true }: { offer: Offer; showShop?: boolean }) {
-  const urgent = offer.is_active && daysLeft(offer.end_date) <= 3;
+const inr = new Intl.NumberFormat("en-IN");
+
+function CouponCode({ code }: { code: string }) {
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      toast.success(`Copied ${code}`);
+    } catch {
+      toast.error("Couldn't copy. Long-press the code to copy it.");
+    }
+  }
   return (
-    <Card className={cn("relative gap-0 overflow-hidden p-0", !offer.is_active && "opacity-70")}>
-      <div className="flex items-stretch">
-        <div
+    <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-dashed border-primary/40 bg-accent px-3 py-1.5">
+      <span className="text-xs text-muted-foreground">
+        Code <span className="ml-1 select-all font-mono text-sm font-bold tracking-wider text-foreground">{code}</span>
+      </span>
+      <Button variant="ghost" size="sm" onClick={copy} aria-label={`Copy coupon code ${code}`}>
+        <Copy aria-hidden="true" /> Copy
+      </Button>
+    </div>
+  );
+}
+
+const STATUS_BADGE: Record<Exclude<OfferStatus, "live">, { label: string; className: string }> = {
+  scheduled: { label: "Scheduled", className: "border-map/30 text-map" },
+  ended: { label: "Ended", className: "" },
+};
+
+export function OfferCard({
+  offer,
+  showShop = true,
+  actions,
+}: {
+  offer: Offer;
+  showShop?: boolean;
+  actions?: ReactNode;
+}) {
+  const live = offer.status === "live";
+  const urgent = live && daysLeft(offer.end_date) <= 3;
+  const price = typeof offer.details.price === "number" ? offer.details.price : null;
+  const usual = typeof offer.details.usual_price === "number" ? offer.details.usual_price : null;
+  const coupon = typeof offer.details.coupon_code === "string" ? offer.details.coupon_code : null;
+  const showSummary = offer.summary && offer.summary.toLowerCase() !== offer.title.toLowerCase();
+
+  return (
+    <Card className={cn("relative h-full gap-0 p-4", offer.status === "ended" && "opacity-70")}>
+      <div className="flex items-start justify-between gap-2">
+        <span
           className={cn(
-            "flex w-24 shrink-0 flex-col items-center justify-center border-r border-dashed py-5",
-            offer.is_active ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground",
+            "inline-flex max-w-full items-center rounded-lg px-2.5 py-1 text-sm font-extrabold tracking-tight",
+            live ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
           )}
         >
-          <span className="text-3xl font-extrabold leading-none tabular-nums">{offer.discount_percent}%</span>
-          <span className="mt-1 text-xs font-bold uppercase tracking-wider">off</span>
-        </div>
-        <div className="min-w-0 flex-1 p-4">
-          <p className="line-clamp-2 font-semibold leading-snug">{offer.title}</p>
-          {showShop && offer.shop_name && (
-            <p className="mt-1.5 flex items-center gap-1.5 truncate text-sm text-muted-foreground">
-              <Store className="size-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">{offer.shop_name}</span>
-              {offer.shop_area && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{offer.shop_area}</span>
-                </>
-              )}
-            </p>
-          )}
-          <p
-            className={cn(
-              "mt-2 inline-flex items-center gap-1.5 text-xs font-medium",
-              !offer.is_active ? "text-muted-foreground" : urgent ? "text-warning" : "text-success",
-            )}
-          >
-            <Clock className="size-3.5" aria-hidden="true" />
-            {endsLabel(offer.end_date)}
-          </p>
-        </div>
+          <span className="truncate">{offer.headline}</span>
+        </span>
+        {offer.status !== "live" && (
+          <Badge variant="outline" className={cn("shrink-0", STATUS_BADGE[offer.status].className)}>
+            {STATUS_BADGE[offer.status].label}
+          </Badge>
+        )}
       </div>
-      {!offer.is_active && (
-        <Badge variant="outline" className="absolute right-3 top-3">
-          Expired
-        </Badge>
+
+      <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        <OfferTypeIcon name={offer.type_icon} className="size-3.5 text-brand" />
+        {offer.type_name}
+      </p>
+      <p className="mt-1 line-clamp-2 font-semibold leading-snug">{offer.title}</p>
+      {showSummary && <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{offer.summary}</p>}
+      {price !== null && usual !== null && (
+        <p className="mt-1 text-sm">
+          <span className="font-bold">₹{inr.format(price)}</span>{" "}
+          <span className="text-muted-foreground line-through">₹{inr.format(usual)}</span>
+          <span className="sr-only"> (usual price)</span>
+        </p>
+      )}
+
+      {showShop && offer.shop_name && (
+        <p className="mt-2 flex items-center gap-1.5 truncate text-sm text-muted-foreground">
+          <Store className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{offer.shop_name}</span>
+          {offer.shop_area && (
+            <>
+              <span aria-hidden="true">·</span>
+              <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{offer.shop_area}</span>
+            </>
+          )}
+        </p>
+      )}
+
+      {coupon && live && <CouponCode code={coupon} />}
+
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-3">
+        <p
+          className={cn(
+            "inline-flex items-center gap-1.5 text-xs font-medium",
+            offer.status === "scheduled"
+              ? "text-map"
+              : !live
+                ? "text-muted-foreground"
+                : urgent
+                  ? "text-warning"
+                  : "text-success",
+          )}
+        >
+          <Clock className="size-3.5" aria-hidden="true" />
+          {offer.status === "scheduled" ? `Starts ${formatDay(offer.start_date)}` : endsLabel(offer.end_date)}
+        </p>
+        {actions}
+      </div>
+
+      {offer.terms && (
+        <details className="group mt-2 text-sm">
+          <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+            <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
+            Conditions
+          </summary>
+          <p className="mt-1 whitespace-pre-line text-muted-foreground">{offer.terms}</p>
+        </details>
       )}
     </Card>
   );
@@ -78,9 +157,9 @@ export function ReelCard({ reel, index = 0, showShop = true }: { reel: Reel; ind
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden="true" />
       <Clapperboard className="absolute left-1/2 top-[38%] size-10 -translate-x-1/2 -translate-y-1/2 opacity-80" aria-hidden="true" />
 
-      {reel.offer?.is_active && (
-        <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-orange-700 shadow">
-          {reel.offer.discount_percent}% OFF
+      {reel.offer?.status === "live" && (
+        <span className="absolute left-3 right-3 top-3 w-fit max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white px-2.5 py-1 text-xs font-bold text-orange-700 shadow">
+          {reel.offer.headline}
         </span>
       )}
 

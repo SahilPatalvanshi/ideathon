@@ -15,7 +15,7 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -53,13 +53,13 @@ const NAV: Record<Role, NavItem[]> = {
     { label: "Insights", href: "/shopkeeper", icon: ChartColumn },
     { label: "My shop", href: "/shopkeeper/shop", icon: Store, soon: true },
     { label: "Reels", href: "/shopkeeper/reels", icon: Clapperboard, soon: true },
-    { label: "Offers", href: "/shopkeeper/offers", icon: TicketPercent, soon: true },
+    { label: "Offers", href: "/shopkeeper/offers", icon: TicketPercent },
     { label: "Profile", href: "/shopkeeper/profile", icon: UserRound },
   ],
   customer: [
     { label: "Home", href: "/customer", icon: Home },
     { label: "Reels", href: "/customer/reels", icon: Clapperboard, soon: true },
-    { label: "Offers", href: "/customer/offers", icon: TicketPercent, soon: true },
+    { label: "Offers", href: "/customer/offers", icon: TicketPercent },
     { label: "Saved", href: "/customer/saved", icon: Heart, soon: true },
     { label: "Profile", href: "/customer/profile", icon: UserRound },
   ],
@@ -79,8 +79,13 @@ function isActive(pathname: string, href: string, role: Role) {
   return href === ROLE_HOME[role] ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+// usePathname() is request data on dynamic routes, so each nav renders inside <Suspense>;
+// the fallback shows the same links without the "current page" highlight.
 function SidebarNav({ role }: { role: Role }) {
-  const pathname = usePathname();
+  return <SidebarNavLinks role={role} pathname={usePathname()} />;
+}
+
+function SidebarNavLinks({ role, pathname }: { role: Role; pathname: string }) {
   return (
     <nav aria-label="Main" className="flex flex-col gap-1">
       {NAV[role].map((item) => {
@@ -123,7 +128,10 @@ function SidebarNav({ role }: { role: Role }) {
 }
 
 function BottomNav({ role }: { role: Role }) {
-  const pathname = usePathname();
+  return <BottomNavLinks role={role} pathname={usePathname()} />;
+}
+
+function BottomNavLinks({ role, pathname }: { role: Role; pathname: string }) {
   const items = NAV[role];
   return (
     <nav
@@ -239,7 +247,9 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
             {ROLE_LABEL[role]} space
           </p>
           <div className="mt-2 flex-1">
-            <SidebarNav role={role} />
+            <Suspense fallback={<SidebarNavLinks role={role} pathname="" />}>
+              <SidebarNav role={role} />
+            </Suspense>
           </div>
           <LogoutButton />
         </aside>
@@ -257,7 +267,9 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
           </main>
         </div>
       </div>
-      <BottomNav role={role} />
+      <Suspense fallback={<BottomNavLinks role={role} pathname="" />}>
+        <BottomNav role={role} />
+      </Suspense>
     </UserProvider>
   );
 }

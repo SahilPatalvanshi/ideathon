@@ -1,9 +1,10 @@
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator
 
 from app.models.user import Role
+from app.offers.types import OfferType
 
 
 class ORMModel(BaseModel):
@@ -105,17 +106,84 @@ class ShopOut(ORMModel):
     category: CategoryOut | None
 
 
-class OfferOut(ORMModel):
+OfferStatus = Literal["scheduled", "live", "ended"]
+
+
+class OfferOut(BaseModel):
     id: int
-    title: str
-    description: str | None
-    discount_percent: int
-    start_date: date
-    end_date: date
     shop_id: int
     shop_name: str | None = None
     shop_area: str | None = None
-    is_active: bool = True
+    offer_type: OfferType
+    type_name: str
+    type_icon: str
+    title: str
+    headline: str
+    summary: str
+    description: str | None
+    terms: str | None
+    details: dict[str, Any]
+    badge_text: str | None
+    start_date: date
+    end_date: date
+    status: OfferStatus
+    is_active: bool
+
+
+def _opt_text(max_len: int):
+    return Annotated[str | None, StringConstraints(strip_whitespace=True, max_length=max_len)]
+
+
+class OfferIn(BaseModel):
+    """Create, replace or preview an offer.
+
+    `details` is checked against the model for `offer_type` by app.offers.serialize.clean_offer_input,
+    which reports errors at ("body", "details", <field>) so the form can show them next to each field.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    offer_type: OfferType
+    title: _opt_text(120) = None
+    description: _opt_text(1000) = None
+    terms: _opt_text(1000) = None
+    details: dict[str, Any] = Field(default_factory=dict)
+    badge_text: _opt_text(24) = None
+    start_date: date | None = None
+    end_date: date | None = None
+
+
+class OfferPreview(BaseModel):
+    headline: str
+    summary: str
+    title: str
+
+
+class OfferTypeField(BaseModel):
+    name: str
+    label: str
+    kind: str
+    required: bool
+    help: str | None = None
+    placeholder: str | None = None
+    min: int | None = None
+    max: int | None = None
+    options: list[dict[str, str]] = []
+    show_when: dict[str, str] | None = None
+
+
+class OfferTypeOut(BaseModel):
+    key: OfferType
+    name: str
+    example: str
+    icon: str
+    fields: list[OfferTypeField]
+
+
+class CustomerOfferPage(BaseModel):
+    items: list[OfferOut]
+    counts: dict[str, int]
+    total: int
 
 
 class ReelOut(ORMModel):

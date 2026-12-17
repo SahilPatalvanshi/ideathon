@@ -105,7 +105,7 @@ The frontend forwards every `/api/*` request to the backend (`BACKEND_URL` in `.
 | Role | Email | Password | Lands on |
 |---|---|---|---|
 | Admin | `admin@example.com` | `Admin@123` | `/admin` |
-| Shopkeeper | `shopkeeper1@example.com` … `shopkeeper4@example.com` | `Shop@123` | `/shopkeeper` |
+| Shopkeeper | `shopkeeper1@example.com` … `shopkeeper13@example.com` | `Shop@123` | `/shopkeeper` |
 | Customer | `customer1@example.com` … `customer6@example.com` | `Customer@123` | `/customer` |
 
 In development, the login page has **Admin / Shopkeeper / Customer** demo buttons that fill these in.
@@ -118,6 +118,18 @@ What each dummy shopkeeper owns:
 | shopkeeper2 | Threads & Co. | Clothes | Vastrapur |
 | shopkeeper3 | GadgetHub Electronics | Electronics | Navrangpura |
 | shopkeeper4 | Glam Corner | Accessories | Maninagar |
+| shopkeeper5 | Kapda Bazaar Menswear | Clothes | CG Road |
+| shopkeeper6 | Rang Kurti House | Clothes | Law Garden |
+| shopkeeper7 | Chai Adda Café | Food & Cafes | Prahlad Nagar |
+| shopkeeper8 | Slice Street Pizzeria | Food & Cafes | Bodakdev |
+| shopkeeper9 | Thali Ghar | Food & Cafes | Navrangpura |
+| shopkeeper10 | Level Up Gaming Zone | Gaming & Fun | SG Highway |
+| shopkeeper11 | Glow Studio Salon | Salon & Spa | Satellite |
+| shopkeeper12 | Rooftop Nine | Food & Cafes | SG Highway |
+| shopkeeper13 | Shopping Square Maninagar | Home & Kitchen | Maninagar |
+
+All shops, people and Instagram handles are invented (handles end in `.demo`); only the area names are real.
+Together they run a live offer of every one of the 16 offer types (see `specs/002-offer-types/spec.md`).
 
 > These passwords are for local development only. Never run the seed script against a real server.
 
@@ -249,8 +261,10 @@ The database tables for all MVP features exist already. The next screens to buil
 
 1. Shopkeeper: create and edit the shop profile.
 2. Shopkeeper: upload, edit and delete reels, and attach an offer.
-3. Shopkeeper: add, edit and delete offers.
-4. Customer: search by product, shop, category, area or offer.
-5. Customer: reel feed, compare offers, shop page, Saved page.
+3. Customer: search by product, shop, category, area or offer.
+4. Customer: reel feed, compare offers, shop page, Saved page.
+
+Offers of 16 types (create, edit, delete, preview, customer filters) are done: `specs/002-offer-types`.
+The full roadmap is in `specs/README.md`.
 
 These are already shown as **Soon** in the navigation.
