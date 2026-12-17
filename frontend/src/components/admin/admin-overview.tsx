@@ -37,7 +37,7 @@ function RoleSplit({ stats }: { stats: AdminStats }) {
   const share = (role: Role) => (total ? (stats.users_by_role[role] / total) * 100 : 0);
   const rows: { role: Role; color: string }[] = [
     { role: "customer", color: "bg-blue-600 dark:bg-blue-400" },
-    { role: "shopkeeper", color: "bg-orange-600 dark:bg-orange-400" },
+    { role: "shopkeeper", color: "bg-pink-600 dark:bg-pink-400" },
     { role: "admin", color: "bg-purple-600 dark:bg-purple-400" },
   ];
   return (

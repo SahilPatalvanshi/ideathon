@@ -82,11 +82,23 @@ class UserPage(BaseModel):
 
 # ---------- Shop data ----------
 
+class OfferIdeaOut(BaseModel):
+    title: str
+    offer_type: OfferType
+    details: dict[str, Any]
+
+
 class CategoryOut(ORMModel):
     id: int
     name: str
     slug: str
     icon: str
+    kind: Literal["product", "service"] = "product"
+    # Filled by GET /categories from app/catalog/categories.py; empty where a shop embeds its category.
+    tagline: str | None = None
+    examples: list[str] = Field(default_factory=list)
+    offer_ideas: list[OfferIdeaOut] = Field(default_factory=list)
+    row_suggestions: list[str] = Field(default_factory=list)
 
 
 class CategoryWithCount(CategoryOut):
@@ -104,6 +116,8 @@ class ShopOut(ORMModel):
     instagram_handle: str | None
     google_maps_url: str | None
     category: CategoryOut | None
+    logo_url: str | None = None
+    cover_url: str | None = None
 
 
 OfferStatus = Literal["scheduled", "live", "ended"]
@@ -128,6 +142,9 @@ class OfferOut(BaseModel):
     end_date: date
     status: OfferStatus
     is_active: bool
+    image_url: str | None = None
+    # Whole-number discount derived from the type's details; None when the type has no percentage.
+    discount_percent: int | None = None
     # Filled only for shopkeepers (own offers) and admins.
     views: int | None = None
     viewers: int | None = None
@@ -219,6 +236,15 @@ class AdminOfferPage(BaseModel):
     totals: dict[str, int]
 
 
+def check_web_url(value: str | None) -> str | None:
+    """Allow only http(s) links (or empty), so no javascript: or data: URLs reach the page."""
+    if not value:
+        return None
+    if not value.lower().startswith(("https://", "http://")) or any(c.isspace() for c in value):
+        raise ValueError("Enter a full web link starting with https://")
+    return value
+
+
 def _opt_text(max_len: int):
     return Annotated[str | None, StringConstraints(strip_whitespace=True, max_length=max_len)]
 
@@ -238,8 +264,14 @@ class OfferIn(BaseModel):
     terms: _opt_text(1000) = None
     details: dict[str, Any] = Field(default_factory=dict)
     badge_text: _opt_text(24) = None
+    image_url: _opt_text(500) = None
     start_date: date | None = None
     end_date: date | None = None
+
+    @field_validator("image_url")
+    @classmethod
+    def _web_url(cls, v: str | None) -> str | None:
+        return check_web_url(v)
 
 
 class OfferPreview(BaseModel):
@@ -317,3 +349,60 @@ class CustomerDashboard(BaseModel):
     featured_offers: list[OfferOut]
     recent_reels: list[ReelOut]
     saved_counts: dict[str, int]
+
+
+# ---------- Nearby shops and shop profile (spec 004) ----------
+
+class BestOffer(BaseModel):
+    id: int
+    title: str
+    headline: str
+    discount_percent: int | None
+    end_date: date
+
+
+class NearbyShop(BaseModel):
+    id: int
+    name: str
+    category: CategoryOut | None
+    address: str
+    area: str | None
+    latitude: float
+    longitude: float
+    distance_m: int | None
+    logo_url: str | None
+    active_offer_count: int
+    max_discount: int | None
+    best_offer: BestOffer | None
+
+
+class NearbyShopPage(BaseModel):
+    located: bool
+    radius: int | None
+    total: int
+    items: list[NearbyShop]
+
+
+class ShopProfile(ShopOut):
+    latitude: float | None
+    longitude: float | None
+    distance_m: int | None = None
+    active_offer_count: int
+    reel_count: int
+    is_saved: bool
+    directions_url: str | None
+    item_count: int = 0  # visible catalog items (spec 005)
+
+
+class SaveState(BaseModel):
+    saved: bool
+
+
+class PlaceOut(BaseModel):
+    """An area for the Nearby map, e.g. "Satellite, Ahmedabad"."""
+
+    label: str
+    area: str | None
+    city: str | None
+    latitude: float
+    longitude: float

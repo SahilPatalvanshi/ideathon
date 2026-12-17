@@ -7,9 +7,12 @@ are synced to the list below, offer dates move relative to today, and passwords 
 documented dev passwords. NEVER run this against production.
 
 All shops, people and Instagram handles are invented (handles end in ".demo"). The areas are real
-Ahmedabad neighbourhoods so the demo feels local.
+Ahmedabad neighbourhoods so the demo feels local. The hand-written shops below have reels and cover
+every offer type; scripts/seed_ahmedabad.py adds about 67 more across the city (spec 005), and every
+shop gets a catalog of products or services.
 """
 
+import random
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 from urllib.parse import quote_plus
@@ -17,26 +20,17 @@ from urllib.parse import quote_plus
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from app.catalog.categories import CATEGORIES
 from app.core.security import hash_password
 from app.db import SessionLocal
-from app.models import Category, Offer, OfferView, Reel, Role, Save, Shop, User
+from app.models import CatalogItem, Category, Offer, OfferView, Reel, Role, Save, Shop, User
 from app.offers.types import OfferType as T
 from app.offers.types import validate_details
+from scripts.seed_ahmedabad import HAND_WRITTEN_POOL, catalog_for, generated_shopkeepers
 
 DOMAIN = "example.com"  # reserved for examples; .local is rejected by email validation
 PASSWORDS = {Role.ADMIN: "Admin@123", Role.SHOPKEEPER: "Shop@123", Role.CUSTOMER: "Customer@123"}
 
-CATEGORIES = [
-    ("Shoes", "shoes", "footprints"),
-    ("Clothes", "clothes", "shirt"),
-    ("Electronics", "electronics", "smartphone"),
-    ("Accessories", "accessories", "watch"),
-    ("Beauty", "beauty", "sparkles"),
-    ("Home & Kitchen", "home-kitchen", "cooking-pot"),
-    ("Food & Cafes", "food-cafes", "utensils"),
-    ("Gaming & Fun", "gaming-fun", "gamepad-2"),
-    ("Salon & Spa", "salon-spa", "scissors"),
-]
 
 ADMINS = [("admin", "Aarav Mehta", "9800000001", "Navrangpura")]
 
@@ -64,7 +58,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper1", "name": "Rakesh Agarwal", "phone": "9820000001",
         "shop": {
-            "name": "StepUp Footwear", "category": "shoes", "area": "Satellite",
+            "name": "StepUp Footwear", "category": "fashion-footwear", "area": "Satellite",
             "address": "12, Shivalik Arcade, Satellite Road, Ahmedabad 380015",
             "lat": 23.0300, "lng": 72.5100, "hours": "10:00 AM - 9:30 PM, closed Tuesday",
             "instagram": "stepup.footwear.demo",
@@ -86,7 +80,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper2", "name": "Meera Iyer", "phone": "9820000002",
         "shop": {
-            "name": "Threads & Co.", "category": "clothes", "area": "Vastrapur",
+            "name": "Threads & Co.", "category": "fashion-footwear", "area": "Vastrapur",
             "address": "G-4, Lake View Plaza, Vastrapur, Ahmedabad 380054",
             "lat": 23.0395, "lng": 72.5290, "hours": "11:00 AM - 9:00 PM",
             "instagram": "threadsandco.demo",
@@ -106,25 +100,25 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper3", "name": "Imran Sheikh", "phone": "9820000003",
         "shop": {
-            "name": "GadgetHub Electronics", "category": "electronics", "area": "Navrangpura",
-            "address": "201, CG Square, C.G. Road, Navrangpura, Ahmedabad 380009",
-            "lat": 23.0330, "lng": 72.5600, "hours": "10:30 AM - 10:00 PM",
-            "instagram": "gadgethub.demo",
-            "description": "Phones, earbuds, smartwatches and accessories with on-the-spot setup help.",
+            "name": "Speedline Car Care", "category": "car-bike-service", "area": "Navrangpura",
+            "address": "Behind CG Square, Navrangpura, Ahmedabad 380009",
+            "lat": 23.0330, "lng": 72.5600, "hours": "9:00 AM - 8:00 PM, closed Sunday",
+            "instagram": "speedline.demo",
+            "description": "Multi-brand car servicing, AC repair and free pick-up within 8 km.",
         },
         "offers": [
-            offer(T.FLAT, {"amount": 500, "min_bill": 5000}, "₹500 off on earbuds and smartwatches", -1, 6),
-            offer(T.FREE_DELIVERY, {"min_order": 999, "coverage": "within 8 km"}, "Free home delivery", -10, 30),
+            offer(T.FLAT, {"amount": 500, "min_bill": 3000}, "₹500 off on car servicing", -1, 6),
+            offer(T.FREE_DELIVERY, {"min_order": 999, "coverage": "within 8 km"}, "Free pick-up and drop", -10, 30),
         ],
         "reels": [
-            ("Unboxing the budget earbuds everyone asks about", 3120, 402, 0),
-            ("Smartwatch vs fitness band: which one?", 1150, 97, None),
+            ("What happens in a 40-point car check", 3120, 402, 0),
+            ("Monsoon car care in 60 seconds", 1150, 97, None),
         ],
     },
     {
         "key": "shopkeeper4", "name": "Nisha Kapoor", "phone": "9820000004",
         "shop": {
-            "name": "Glam Corner", "category": "accessories", "area": "Maninagar",
+            "name": "Glam Corner", "category": "fashion-footwear", "area": "Maninagar",
             "address": "8, Kankaria Road, Maninagar, Ahmedabad 380008",
             "lat": 22.9960, "lng": 72.6030, "hours": "10:00 AM - 8:30 PM",
             "instagram": "glamcorner.demo",
@@ -143,7 +137,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper5", "name": "Harsh Thakkar", "phone": "9820000005",
         "shop": {
-            "name": "Kapda Bazaar Menswear", "category": "clothes", "area": "CG Road",
+            "name": "Kapda Bazaar Menswear", "category": "fashion-footwear", "area": "CG Road",
             "address": "14, Super Mall Lane, C.G. Road, Ahmedabad 380009",
             "lat": 23.0280, "lng": 72.5580, "hours": "10:30 AM - 9:30 PM",
             "instagram": "kapdabazaar.demo",
@@ -165,7 +159,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper6", "name": "Kavya Mehta", "phone": "9820000006",
         "shop": {
-            "name": "Rang Kurti House", "category": "clothes", "area": "Law Garden",
+            "name": "Rang Kurti House", "category": "fashion-footwear", "area": "Law Garden",
             "address": "Stall 22, Law Garden Night Market, Ellisbridge, Ahmedabad 380006",
             "lat": 23.0258, "lng": 72.5573, "hours": "4:00 PM - 11:00 PM",
             "instagram": "rangkurti.demo",
@@ -181,7 +175,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper7", "name": "Yash Pandya", "phone": "9820000007",
         "shop": {
-            "name": "Chai Adda Café", "category": "food-cafes", "area": "Prahlad Nagar",
+            "name": "Chai Adda Café", "category": "food-restaurants", "area": "Prahlad Nagar",
             "address": "3, Corporate Road, Prahlad Nagar, Ahmedabad 380015",
             "lat": 23.0120, "lng": 72.5100, "hours": "8:00 AM - 12:00 AM",
             "instagram": "chaiadda.demo",
@@ -198,7 +192,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper8", "name": "Aditya Rao", "phone": "9820000008",
         "shop": {
-            "name": "Slice Street Pizzeria", "category": "food-cafes", "area": "Bodakdev",
+            "name": "Slice Street Pizzeria", "category": "food-restaurants", "area": "Bodakdev",
             "address": "11, Judges Bungalow Road, Bodakdev, Ahmedabad 380054",
             "lat": 23.0390, "lng": 72.5070, "hours": "12:00 PM - 11:30 PM",
             "instagram": "slicestreet.demo",
@@ -216,7 +210,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper9", "name": "Bhavna Solanki", "phone": "9820000009",
         "shop": {
-            "name": "Thali Ghar", "category": "food-cafes", "area": "Navrangpura",
+            "name": "Thali Ghar", "category": "food-restaurants", "area": "Navrangpura",
             "address": "Near Stadium Cross Road, Navrangpura, Ahmedabad 380009",
             "lat": 23.0370, "lng": 72.5550, "hours": "11:30 AM - 3:30 PM, 7:00 PM - 11:00 PM",
             "instagram": "thalighar.demo",
@@ -233,26 +227,26 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper10", "name": "Rahul Chauhan", "phone": "9820000010",
         "shop": {
-            "name": "Level Up Gaming Zone", "category": "gaming-fun", "area": "SG Highway",
+            "name": "Level Up Fitness Club", "category": "health-fitness", "area": "SG Highway",
             "address": "2nd floor, Iscon Arcade, S.G. Highway, Ahmedabad 380054",
-            "lat": 23.0300, "lng": 72.5070, "hours": "11:00 AM - 11:00 PM",
-            "instagram": "levelupzone.demo",
-            "description": "VR, bowling, arcade games and PS5 lounges.",
+            "lat": 23.0300, "lng": 72.5070, "hours": "5:30 AM - 10:30 PM",
+            "instagram": "levelupfitness.demo",
+            "description": "Gym, CrossFit and Zumba batches with certified trainers.",
         },
         "offers": [
-            offer(T.GROUP, {"mode": "pay_for", "group_size": 3, "pay_for": 2}, "Come as 3, pay for 2", -1, 10,
-                  "Weekdays only. Valid on bowling and VR."),
-            offer(T.GROUP, {"mode": "package", "group_size": 2, "group_label": "Couple", "price": 999},
-                  "Couple entry ₹999", 0, 20, "Includes 2 games each and 2 cold drinks."),
-            offer(T.FOOD_EXPERIENCE, {"package": "Birthday party package", "price": 2999},
-                  "Birthday party package ₹2,999", -3, 30, "Up to 10 kids. Free decoration and cake cutting area."),
+            offer(T.GROUP, {"mode": "pay_for", "group_size": 3, "pay_for": 2}, "Join as 3, pay for 2", -1, 10,
+                  "On quarterly and annual memberships."),
+            offer(T.GROUP, {"mode": "package", "group_size": 2, "group_label": "Couple", "price": 2999},
+                  "Couple monthly membership ₹2,999", 0, 20, "Both members join on the same day."),
+            offer(T.FOOD_EXPERIENCE, {"package": "3-day free trial"},
+                  "3-day free trial", -3, 30, "New members only. Bring a photo ID."),
         ],
-        "reels": [("Bowling night with the squad", 3340, 420, 0), ("Couple date idea in Ahmedabad", 2210, 365, 1)],
+        "reels": [("Leg day with the squad", 3340, 420, 0), ("Couple workout ideas", 2210, 365, 1)],
     },
     {
         "key": "shopkeeper11", "name": "Tanvi Parikh", "phone": "9820000011",
         "shop": {
-            "name": "Glow Studio Salon", "category": "salon-spa", "area": "Satellite",
+            "name": "Glow Studio Salon", "category": "salon-beauty", "area": "Satellite",
             "address": "5, Ratnam Complex, Satellite, Ahmedabad 380015",
             "lat": 23.0270, "lng": 72.5150, "hours": "10:00 AM - 8:00 PM, closed Monday",
             "instagram": "glowstudio.demo",
@@ -269,7 +263,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper12", "name": "Neel Desai", "phone": "9820000012",
         "shop": {
-            "name": "Rooftop Nine", "category": "food-cafes", "area": "SG Highway",
+            "name": "Rooftop Nine", "category": "food-restaurants", "area": "SG Highway",
             "address": "Terrace, Titanium Square, Thaltej, S.G. Highway, Ahmedabad 380059",
             "lat": 23.0500, "lng": 72.5050, "hours": "6:00 PM - 12:30 AM",
             "instagram": "rooftopnine.demo",
@@ -287,21 +281,23 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     {
         "key": "shopkeeper13", "name": "Pooja Shah", "phone": "9820000013",
         "shop": {
-            "name": "Shopping Square Maninagar", "category": "home-kitchen", "area": "Maninagar",
+            "name": "Shopping Square Maninagar", "category": "fashion-footwear", "area": "Maninagar",
             "address": "Opp. Railway Station, Maninagar, Ahmedabad 380008",
             "lat": 22.9990, "lng": 72.6060, "hours": "9:30 AM - 10:00 PM",
             "instagram": "shoppingsquare.demo",
-            "description": "Family store for clothes, kitchenware and home needs.",
+            "description": "Family clothing store: men, women and kids under one roof.",
         },
         "offers": [
             offer(T.VOUCHER, {"mode": "spend_get", "spend": 2000, "voucher": 500},
                   "Spend ₹2,000, get a ₹500 voucher", -3, 11, "Voucher valid on your next bill above ₹1,000."),
-            offer(T.LUCKY_DRAW, {"prize": "Mixer grinder"}, "Weekly lucky draw", -2, 25),
+            offer(T.LUCKY_DRAW, {"prize": "Silk saree"}, "Weekly lucky draw", -2, 25),
             offer(T.FLAT, {"amount": 100, "min_bill": 999}, "₹100 off on ₹999+", -50, -30),
         ],
-        "reels": [("Kitchen sale haul", 1430, 160, 0)],
+        "reels": [("Family shopping haul", 1430, 160, 0)],
     },
 ]
+
+SHOPKEEPERS += generated_shopkeepers(first_number=len(SHOPKEEPERS) + 1)
 
 
 def maps_url(lat: float, lng: float) -> str:
@@ -345,6 +341,32 @@ def sync_offers(db: Session, shop: Shop, wanted: list[dict[str, Any]], today: da
     return result
 
 
+def sync_catalog(db: Session, shop: Shop, wanted: list[dict[str, Any]]) -> int:
+    """Make the shop's catalog match `wanted` (matched by name), in that order."""
+    existing = {i.name: i for i in db.scalars(select(CatalogItem).where(CatalogItem.shop_id == shop.id))}
+    for position, spec in enumerate(wanted, start=1):
+        item = existing.pop(spec["name"], None) or CatalogItem(shop_id=shop.id, name=spec["name"])
+        item.price_type = spec["price_type"]
+        item.price = spec["price"]
+        item.description = spec["description"]
+        item.details = spec["details"]
+        item.is_visible = True
+        item.position = position
+        db.add(item)
+    for stale in existing.values():
+        db.delete(stale)
+    return len(wanted)
+
+
+def remove_retired_shopkeepers(db: Session) -> None:
+    """Delete demo shopkeeper accounts (and their shops) this script no longer defines."""
+    keep = {f"{sk['key']}@{DOMAIN}" for sk in SHOPKEEPERS}
+    for user in db.scalars(select(User).where(User.email.like(f"shopkeeper%@{DOMAIN}"))):
+        if user.email not in keep:
+            db.delete(user)
+    db.flush()
+
+
 def seed_views(db: Session, customers: list[User], offers: list[Offer], today: date) -> int:
     """Recreate demo offer views: about two thirds of live offers, 1-4 views per viewer, last 10 days.
 
@@ -370,12 +392,15 @@ def seed(db: Session) -> dict[str, int]:
     today = date.today()
 
     categories: dict[str, Category] = {}
-    for name, slug, icon in CATEGORIES:
-        cat = db.scalar(select(Category).where(Category.slug == slug)) or Category(slug=slug)
-        cat.name, cat.icon = name, icon
+    for order, c in enumerate(CATEGORIES, start=1):
+        cat = db.scalar(select(Category).where(Category.slug == c.slug)) or Category(slug=c.slug)
+        cat.name, cat.icon, cat.kind, cat.sort_order = c.name, c.icon, c.kind, order
         db.add(cat)
-        categories[slug] = cat
+        categories[c.slug] = cat
     db.flush()
+    # Old categories from before spec 005: their demo shops are reassigned below.
+    db.execute(delete(Category).where(Category.slug.not_in(list(categories))))
+    remove_retired_shopkeepers(db)
 
     for key, name, phone, area in ADMINS:
         upsert_user(db, key, name, phone, area, Role.ADMIN)
@@ -384,6 +409,8 @@ def seed(db: Session) -> dict[str, int]:
     all_shops: list[Shop] = []
     all_reels: list[Reel] = []
     all_offers: list[Offer] = []
+    items = 0
+    catalog_rng = random.Random(5)
     for sk in SHOPKEEPERS:
         info = sk["shop"]
         owner = upsert_user(db, sk["key"], sk["name"], sk["phone"], info["area"], Role.SHOPKEEPER)
@@ -405,6 +432,8 @@ def seed(db: Session) -> dict[str, int]:
 
         offers = sync_offers(db, shop, sk["offers"], today)
         all_offers.extend(offers)
+        catalog = sk.get("catalog") or catalog_for(HAND_WRITTEN_POOL[info["name"]], catalog_rng)
+        items += sync_catalog(db, shop, catalog)
 
         for n, (caption, views, likes, offer_idx) in enumerate(sk["reels"], start=1):
             reel = db.scalar(select(Reel).where(Reel.shop_id == shop.id, Reel.caption == caption))
@@ -447,6 +476,7 @@ def seed(db: Session) -> dict[str, int]:
         "offers": len(all_offers),
         "offer types live": len(live_types),
         "reels": len(all_reels),
+        "catalog items": items,
         "offer views": views,
     }
 

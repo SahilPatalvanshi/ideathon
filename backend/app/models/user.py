@@ -30,4 +30,7 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
-    shop: Mapped["Shop | None"] = relationship(back_populates="owner", uselist=False)  # noqa: F821
+    # Deleting a user deletes their shop (the database FK cascades too).
+    shop: Mapped["Shop | None"] = relationship(  # noqa: F821
+        back_populates="owner", uselist=False, cascade="all, delete-orphan", passive_deletes=True
+    )

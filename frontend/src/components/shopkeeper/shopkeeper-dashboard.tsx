@@ -48,7 +48,7 @@ function ShopCard({ shop }: { shop: Shop }) {
     <Card className="relative gap-0 overflow-hidden p-0">
       <div className="bg-market-glow relative border-b p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-500 to-orange-700 text-white shadow-md shadow-orange-700/25">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#6d4aff] to-[#2d1287] text-white shadow-md shadow-indigo-900/25">
             {shop.category ? <CategoryIcon name={shop.category.icon} className="size-8" /> : <Store className="size-8" aria-hidden="true" />}
           </span>
           <div className="min-w-0 flex-1">
@@ -138,7 +138,8 @@ export function ShopkeeperDashboard() {
         <EmptyState
           icon={Store}
           title="Your shop isn't set up yet"
-          description="Add your shop name, category, address and Google Maps link so customers can find you. Shop setup arrives in the next update."
+          description="Add your shop name, category and location so customers can find you."
+          action={<Button render={<Link href="/shopkeeper/setup" />} nativeButton={false}>Set up your shop</Button>}
         />
       ) : (
         <div className="grid grid-cols-1 gap-8">

@@ -12,11 +12,25 @@ export interface User {
   last_login_at: string | null;
 }
 
+export type CategoryKind = "product" | "service";
+
+export interface OfferIdea {
+  title: string;
+  offer_type: OfferTypeKey;
+  details: OfferDetails;
+}
+
 export interface Category {
   id: number;
   name: string;
   slug: string;
   icon: string;
+  kind: CategoryKind;
+  /** Only filled by GET /categories (spec 005). */
+  tagline?: string | null;
+  examples?: string[];
+  offer_ideas?: OfferIdea[];
+  row_suggestions?: string[];
 }
 
 export interface CategoryWithCount extends Category {
@@ -34,6 +48,8 @@ export interface Shop {
   instagram_handle: string | null;
   google_maps_url: string | null;
   category: Category | null;
+  logo_url?: string | null;
+  cover_url?: string | null;
 }
 
 export type OfferTypeKey =
@@ -74,6 +90,9 @@ export interface Offer {
   terms: string | null;
   details: OfferDetails;
   badge_text: string | null;
+  image_url?: string | null;
+  /** Whole-number discount derived from the offer details; null when the type has no percentage. */
+  discount_percent?: number | null;
   start_date: string;
   end_date: string;
   status: OfferStatus;
@@ -186,6 +205,7 @@ export interface OfferInput {
   terms: string;
   details: OfferDetails;
   badge_text: string;
+  image_url: string;
   start_date: string;
   end_date: string;
 }
@@ -260,4 +280,117 @@ export interface CustomerDashboard {
   featured_offers: Offer[];
   recent_reels: Reel[];
   saved_counts: Record<"shops" | "reels" | "offers", number>;
+}
+
+// ---------- Nearby shops and shop profile (spec 004) ----------
+
+export interface BestOffer {
+  id: number;
+  title: string;
+  headline: string;
+  discount_percent: number | null;
+  end_date: string;
+}
+
+export interface NearbyShop {
+  id: number;
+  name: string;
+  category: Category | null;
+  address: string;
+  area: string | null;
+  latitude: number;
+  longitude: number;
+  /** Great-circle distance in metres; null when the customer's location is unknown. */
+  distance_m: number | null;
+  logo_url: string | null;
+  active_offer_count: number;
+  max_discount: number | null;
+  best_offer: BestOffer | null;
+}
+
+export interface NearbyShopPage {
+  located: boolean;
+  radius: number | null;
+  total: number;
+  items: NearbyShop[];
+}
+
+export interface ShopProfile extends Shop {
+  latitude: number | null;
+  longitude: number | null;
+  distance_m: number | null;
+  active_offer_count: number;
+  reel_count: number;
+  is_saved: boolean;
+  /** The shop's Google Maps link, or a free directions link built from its coordinates. */
+  directions_url: string | null;
+  /** Visible products or services (spec 005). */
+  item_count: number;
+}
+
+// ---------- Shopkeeper's own shop and catalog (spec 005) ----------
+
+export interface MyShop extends Shop {
+  latitude: number | null;
+  longitude: number | null;
+  item_count: number;
+}
+
+export interface ShopInput {
+  name: string;
+  category_id: number;
+  area: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  opening_hours: string | null;
+  phone: string | null;
+  description: string | null;
+  instagram_handle: string | null;
+}
+
+export type PriceType = "fixed" | "from" | "on_request";
+
+export interface DetailRow {
+  title: string;
+  details: string;
+}
+
+export interface CatalogItem {
+  id: number;
+  name: string;
+  price_type: PriceType;
+  price: number | null;
+  price_label: string;
+  description: string | null;
+  image_url: string | null;
+  details: DetailRow[];
+  is_visible: boolean;
+  position: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CatalogItemInput {
+  name: string;
+  price_type: PriceType;
+  price: number | null;
+  description: string | null;
+  image_url: string | null;
+  details: DetailRow[];
+  is_visible: boolean;
+}
+
+export interface CustomerCatalog {
+  kind: CategoryKind;
+  items: CatalogItem[];
+}
+
+/** An area for the Nearby map, e.g. "Satellite, Ahmedabad". */
+export interface Place {
+  label: string;
+  area: string | null;
+  city: string | null;
+  latitude: number;
+  longitude: number;
 }

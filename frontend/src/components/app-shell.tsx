@@ -10,6 +10,8 @@ import {
   Home,
   LayoutDashboard,
   LogOut,
+  MapPinned,
+  Package,
   type LucideIcon,
   Store,
   TicketPercent,
@@ -44,6 +46,8 @@ interface NavItem {
   soon?: boolean;
   /** Shorter label for the mobile bottom bar. */
   short?: string;
+  /** Left out of the mobile bottom bar (still in the account menu), to keep it to five items. */
+  desktopOnly?: boolean;
 }
 
 const NAV: Record<Role, NavItem[]> = {
@@ -56,13 +60,15 @@ const NAV: Record<Role, NavItem[]> = {
   shopkeeper: [
     { label: "Insights", href: "/shopkeeper", icon: ChartColumn },
     { label: "Offer insights", short: "Viewers", href: "/shopkeeper/offer-insights", icon: Eye },
-    { label: "My shop", href: "/shopkeeper/shop", icon: Store, soon: true },
+    { label: "My shop", href: "/shopkeeper/shop", icon: Store },
+    { label: "Catalog", href: "/shopkeeper/catalog", icon: Package },
     { label: "Reels", href: "/shopkeeper/reels", icon: Clapperboard, soon: true },
     { label: "Offers", href: "/shopkeeper/offers", icon: TicketPercent },
-    { label: "Profile", href: "/shopkeeper/profile", icon: UserRound },
+    { label: "Profile", href: "/shopkeeper/profile", icon: UserRound, desktopOnly: true },
   ],
   customer: [
     { label: "Home", href: "/customer", icon: Home },
+    { label: "Nearby", href: "/customer/nearby", icon: MapPinned },
     { label: "Reels", href: "/customer/reels", icon: Clapperboard, soon: true },
     { label: "Offers", href: "/customer/offers", icon: TicketPercent },
     { label: "Saved", href: "/customer/saved", icon: Heart, soon: true },
@@ -119,11 +125,11 @@ function SidebarNavLinks({ role, pathname }: { role: Role; pathname: string }) {
             className={cn(
               "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
               active
-                ? "bg-secondary text-secondary-foreground"
+                ? "bg-secondary font-semibold text-secondary-foreground"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
-            <Icon className={cn("size-5", active && "text-brand")} aria-hidden="true" />
+            <Icon className={cn("size-5", active && "text-primary")} aria-hidden="true" />
             {item.label}
           </Link>
         );
@@ -137,7 +143,8 @@ function BottomNav({ role }: { role: Role }) {
 }
 
 function BottomNavLinks({ role, pathname }: { role: Role; pathname: string }) {
-  const items = NAV[role];
+  // "Soon" items and desktop-only ones stay out of the phone bar so each tab is wide enough to tap.
+  const items = NAV[role].filter((item) => !item.soon && !item.desktopOnly);
   return (
     <nav
       aria-label="Main"
@@ -149,7 +156,7 @@ function BottomNavLinks({ role, pathname }: { role: Role; pathname: string }) {
           const active = isActive(pathname, item.href, role);
           const content = (
             <>
-              <Icon className={cn("size-5", active && "text-brand")} aria-hidden="true" />
+              <Icon className={cn("size-5", active && "text-primary")} aria-hidden="true" />
               <span>{item.short ?? item.label}</span>
             </>
           );
@@ -169,7 +176,7 @@ function BottomNavLinks({ role, pathname }: { role: Role; pathname: string }) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
-                    active ? "text-foreground" : "text-muted-foreground",
+                    active ? "font-semibold text-primary" : "text-muted-foreground",
                   )}
                 >
                   {content}
@@ -260,9 +267,10 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur sm:px-6">
-            <Brand href={ROLE_HOME[role]} className="lg:hidden" />
-            <div className="ml-auto flex items-center gap-1">
+          <header className="bg-band sticky top-0 z-30 flex h-16 items-center gap-3 px-4 shadow-sm shadow-indigo-950/20 sm:px-6">
+            <Brand href={ROLE_HOME[role]} className="lg:hidden" onBand />
+            <p className="hidden text-sm font-medium text-white/85 lg:block">{ROLE_LABEL[role]} space · Ahmedabad</p>
+            <div className="ml-auto flex items-center gap-1 text-white [&_button:hover]:bg-white/15 [&_button]:text-white">
               <ThemeToggle />
               <UserMenu role={role} />
             </div>

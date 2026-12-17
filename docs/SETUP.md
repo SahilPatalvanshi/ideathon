@@ -72,7 +72,7 @@ More detail: [`database/README.md`](../database/README.md).
 cd backend
 uv sync                                  # 4.1 install Python packages into backend/.venv
 uv run alembic upgrade head              # 4.2 create the tables
-uv run python -m scripts.seed            # 4.3 add dummy users, shops, offers and reels
+uv run python -m scripts.seed            # 4.3 add dummy users, 80 Ahmedabad shops, catalogs, offers and reels
 uv run uvicorn app.main:app --reload --port 8000   # 4.4 start the API
 ```
 
@@ -80,7 +80,7 @@ uv run uvicorn app.main:app --reload --port 8000   # 4.4 start the API
 - Interactive API docs: http://localhost:8000/api/docs
 - Health check: http://localhost:8000/api/health
 
-The seed script can be run again at any time. It resets the dummy accounts' passwords and moves the offer dates relative to today, so there are always live and expired offers to look at.
+The seed script can be run again at any time. It creates 80 invented demo shops (shopkeeper1 to shopkeeper80) over 40 Ahmedabad neighbourhoods, 16 in each of the five categories, each with 4 to 7 priced products or services. It resets the dummy accounts' passwords and moves the offer dates relative to today, so there are always live and expired offers to look at.
 
 ---
 
@@ -97,6 +97,29 @@ npm run dev
 Open http://localhost:3000.
 
 The frontend forwards every `/api/*` request to the backend (`BACKEND_URL` in `.env`), so the backend must be running.
+
+### Two ways to run the frontend
+
+| Run | Command | Who can open it |
+|---|---|---|
+| **Normal** | `npm run dev` | Only this computer: http://localhost:3000 |
+| **LAN (Wi-Fi)** | `npm run dev:lan` | This computer, plus phones and laptops on the same Wi-Fi/router (e.g. your Airtel router): `http://<this computer's IP>:3000` |
+
+Run only one of them at a time (both use port 3000). In the localhost app they are the services **Frontend (Next.js)** and **Frontend on Wi-Fi (LAN)**.
+
+For the LAN run:
+
+1. Find this computer's address: `ipconfig` → *Wireless LAN adapter Wi-Fi* → *IPv4 Address* (e.g. `192.168.1.21`). It can change when the router restarts.
+2. On the phone (same Wi-Fi), open `http://192.168.1.21:3000` and log in as usual.
+3. Windows Firewall must allow **Node.js JavaScript Runtime** on the Wi-Fi's network type (the "Allow access" prompt the first time Node runs). Check with: `Get-NetFirewallRule -DisplayName "Node.js JavaScript Runtime" | Select-Object Profile, Enabled, Action`.
+4. Only port 3000 is shared. The backend (8000) and PostgreSQL stay on this computer; the frontend forwards `/api/*` to them.
+
+Notes:
+- **Location (GPS) is off on the LAN address.** Browsers only share location on `https` pages or on `localhost`. On a phone, the Nearby page says so; use **Change** to pick your area instead. Everything else works.
+- Some routers have *AP / client isolation* or a guest network that stops devices from seeing each other. If the phone can't load the page, join the main (not guest) Wi-Fi or turn isolation off in the router.
+- Opening it from a hostname instead of the IP (e.g. `http://my-laptop:3000`)? Add it to `LAN_HOSTS` in `.env` (comma-separated), then restart. This computer's own IP addresses are allowed automatically.
+- For a faster demo on many phones, use a production build: `npm run build`, then `npm run start:lan`.
+- Use the LAN run only on a network you trust: anyone on that Wi-Fi can open the app.
 
 ---
 

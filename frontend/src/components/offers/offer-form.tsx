@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Eye, Loader2, Send } from "lucide-react";
+import { ArrowLeft, Check, Eye, Lightbulb, Loader2, Send } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Field, FormAlert } from "@/components/auth/form-bits";
 import { ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
 import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
+import { useMyShop } from "@/components/shopkeeper/my-shop-provider";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -17,9 +18,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { useApi } from "@/hooks/use-api";
 import { ApiError, patch, post } from "@/lib/api";
 import type {
+  Category,
   Offer,
   OfferDetails,
   OfferField,
+  OfferIdea,
   OfferInput,
   OfferPreview,
   OfferStatus,
@@ -222,6 +225,34 @@ function DetailField({
   );
 }
 
+/** One-tap starting points: the common offers for the shop's category. */
+function OfferIdeas({ onUse }: { onUse: (idea: OfferIdea) => void }) {
+  const { shop } = useMyShop();
+  const categories = useApi<Category[]>("/categories");
+  const category = categories.data?.find((c) => c.id === shop?.category?.id);
+  const ideas = category?.offer_ideas ?? [];
+  if (ideas.length === 0) return null;
+  return (
+    <Card className="gap-3 bg-secondary/50 p-5">
+      <div>
+        <h2 className="flex items-center gap-2 font-bold">
+          <Lightbulb className="size-4 text-brand" aria-hidden="true" /> Popular with {category!.name.toLowerCase()} shops
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">Tap one to fill in the form, then change it to suit you.</p>
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {ideas.map((idea) => (
+          <li key={idea.title}>
+            <Button type="button" variant="outline" className="min-h-11 rounded-full bg-card" onClick={() => onUse(idea)}>
+              {idea.title}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 interface FormState {
   offer_type: OfferTypeKey | null;
   values: DetailValues;
@@ -229,6 +260,7 @@ interface FormState {
   description: string;
   terms: string;
   badge_text: string;
+  image_url: string;
   start_date: string;
   end_date: string;
 }
@@ -244,6 +276,7 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
           description: existing.description ?? "",
           terms: existing.terms ?? "",
           badge_text: existing.badge_text ?? "",
+          image_url: existing.image_url ?? "",
           start_date: existing.start_date,
           end_date: existing.end_date,
         }
@@ -254,6 +287,7 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
           description: "",
           terms: "",
           badge_text: "",
+          image_url: "",
           start_date: localDate(),
           end_date: localDate(7),
         },
@@ -293,6 +327,14 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
   const setValue = (name: string, value: string) => setForm((f) => ({ ...f, values: { ...f.values, [name]: value } }));
 
+  /** Start from one of the category's common offers (spec 005 FR-019). */
+  function applyIdea(idea: OfferIdea) {
+    setForm((f) => ({ ...f, offer_type: idea.offer_type, values: fromDetails(idea.details), title: idea.title }));
+    setErrors({});
+    setPreview(null);
+    toast.success(`Filled in "${idea.title}". Change anything you like.`);
+  }
+
   function pickType(key: OfferTypeKey) {
     if (key === form.offer_type) return;
     // Fields of the old type don't apply to the new one.
@@ -317,6 +359,7 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
       description: form.description.trim(),
       terms: form.terms.trim(),
       badge_text: form.offer_type === "custom" ? form.badge_text.trim() : "",
+      image_url: form.image_url.trim(),
       start_date: form.start_date,
       end_date: form.end_date,
     };
@@ -351,6 +394,7 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
           terms: form.terms || null,
           details,
           badge_text: form.badge_text || null,
+          image_url: form.image_url.trim() || null,
           start_date: form.start_date,
           end_date: form.end_date,
           status: statusFor(form.start_date, form.end_date),
@@ -374,6 +418,8 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
       <form onSubmit={onSubmit} noValidate className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
         <div className="grid min-w-0 gap-6">
           {formError && <FormAlert ref={alertRef} message={formError} />}
+
+          {!existing && <OfferIdeas onUse={applyIdea} />}
 
           <Card className="gap-4 p-5">
             <h2 className="font-bold">1. What kind of offer?</h2>
@@ -460,6 +506,18 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
                   className="rounded-xl bg-card text-base sm:text-sm"
                 />
               </div>
+              <Field
+                label="Offer image link"
+                optional
+                type="url"
+                inputMode="url"
+                maxLength={500}
+                placeholder="https://…/photo.jpg"
+                value={form.image_url}
+                onChange={(e) => set("image_url", e.target.value)}
+                error={errors.image_url}
+                hint="A photo link shown on your shop page. Leave empty to show the offer icon."
+              />
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field
                   label="Starts on"

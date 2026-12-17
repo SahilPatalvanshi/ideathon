@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-poppins);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -40,6 +40,10 @@
   --color-card: var(--card);
   /* Brand extras */
   --color-brand: var(--brand);
+  --color-hot: var(--hot);
+  --color-hot-foreground: var(--hot-foreground);
+  --color-hot-soft: var(--hot-soft);
+  --color-band-accent: var(--band-accent);
   --color-map: var(--map);
   --color-map-foreground: var(--map-foreground);
   --color-success: var(--success);
@@ -56,90 +60,105 @@
 }
 
 /*
- * Palette: "market orange + map blue" (from the ui-ux-pro-max design system).
- * Buttons use orange-700 so white text meets WCAG AA (5.2:1).
+ * Palette (spec 005): indigo brand band + hot pink accent on a light lavender-grey page, the look
+ * of popular local-savings apps. Our own name and logo stay. Every text/background pair below was
+ * checked for WCAG AA (4.5:1): white on indigo 9.3:1, white on pink 5.1:1, pink text on page 4.7:1.
  */
 :root {
-  --background: #fffaf5;
-  --foreground: #1c1917;
+  --background: #f6f6fb;
+  --foreground: #16112b;
   --card: #ffffff;
-  --card-foreground: #1c1917;
+  --card-foreground: #16112b;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  --primary: #c2410c;
+  --popover-foreground: #16112b;
+  --primary: #431cc9;
   --primary-foreground: #ffffff;
-  --secondary: #ffedd5;
-  --secondary-foreground: #7c2d12;
-  --muted: #f6efe8;
-  --muted-foreground: #57534e;
-  --accent: #fff1e6;
-  --accent-foreground: #7c2d12;
+  --secondary: #ece8fd;
+  --secondary-foreground: #2d1287;
+  --muted: #efeef6;
+  --muted-foreground: #57536b;
+  --accent: #f3f0ff;
+  --accent-foreground: #2d1287;
   --destructive: #dc2626;
-  --border: #f0e2d4;
-  --input: #e6d5c5;
-  --ring: #ea580c;
-  --brand: #ea580c;
+  --border: #e5e3f0;
+  --input: #d9d6e8;
+  --ring: #6d4aff;
+  --brand: #d6145f;
+  --hot: #d6145f;
+  --hot-foreground: #ffffff;
+  --hot-soft: #fde7f0;
+  --band-from: #2d1287;
+  --band-to: #431cc9;
+  --band-foreground: #ffffff;
+  --band-accent: #ffb3d1;
   --map: #1d4ed8;
   --map-foreground: #ffffff;
   --success: #15803d;
   --success-soft: #dcfce7;
   --warning: #b45309;
   --warning-soft: #fef3c7;
-  --chart-1: #ea580c;
-  --chart-2: #2563eb;
+  --chart-1: #431cc9;
+  --chart-2: #d6145f;
   --chart-3: #16a34a;
-  --chart-4: #9333ea;
-  --chart-5: #db2777;
-  --radius: 0.75rem;
+  --chart-4: #2563eb;
+  --chart-5: #f59e0b;
+  --radius: 0.875rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #1c1917;
-  --sidebar-primary: #c2410c;
+  --sidebar-foreground: #16112b;
+  --sidebar-primary: #431cc9;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fff1e6;
-  --sidebar-accent-foreground: #7c2d12;
-  --sidebar-border: #f0e2d4;
-  --sidebar-ring: #ea580c;
+  --sidebar-accent: #f3f0ff;
+  --sidebar-accent-foreground: #2d1287;
+  --sidebar-border: #e5e3f0;
+  --sidebar-ring: #6d4aff;
 }
 
 .dark {
-  --background: #0c0a09;
-  --foreground: #fafaf9;
-  --card: #1c1917;
-  --card-foreground: #fafaf9;
-  --popover: #1c1917;
-  --popover-foreground: #fafaf9;
-  --primary: #f97316;
-  --primary-foreground: #1c0a00;
-  --secondary: #431407;
-  --secondary-foreground: #fed7aa;
-  --muted: #292524;
-  --muted-foreground: #a8a29e;
-  --accent: #2a1a10;
-  --accent-foreground: #fed7aa;
+  --background: #0f0b1f;
+  --foreground: #f4f2ff;
+  --card: #1a1433;
+  --card-foreground: #f4f2ff;
+  --popover: #1a1433;
+  --popover-foreground: #f4f2ff;
+  --primary: #a594ff;
+  --primary-foreground: #140b33;
+  --secondary: #2a1f55;
+  --secondary-foreground: #ded7ff;
+  --muted: #221a40;
+  --muted-foreground: #a9a3c4;
+  --accent: #261d4d;
+  --accent-foreground: #ded7ff;
   --destructive: #f87171;
   --border: rgb(255 255 255 / 0.1);
   --input: rgb(255 255 255 / 0.15);
-  --ring: #fb923c;
-  --brand: #fb923c;
+  --ring: #a594ff;
+  --brand: #ff5c9b;
+  --hot: #ff5c9b;
+  --hot-foreground: #1f0612;
+  --hot-soft: rgb(255 92 155 / 0.14);
+  --band-from: #1b0f4d;
+  --band-to: #2d1287;
+  --band-foreground: #ffffff;
+  --band-accent: #ffb3d1;
   --map: #60a5fa;
   --map-foreground: #0b1220;
   --success: #4ade80;
   --success-soft: rgb(74 222 128 / 0.12);
   --warning: #fbbf24;
   --warning-soft: rgb(251 191 36 / 0.12);
-  --chart-1: #fb923c;
-  --chart-2: #60a5fa;
+  --chart-1: #a594ff;
+  --chart-2: #ff5c9b;
   --chart-3: #4ade80;
-  --chart-4: #c084fc;
-  --chart-5: #f472b6;
-  --sidebar: #141110;
-  --sidebar-foreground: #fafaf9;
-  --sidebar-primary: #f97316;
-  --sidebar-primary-foreground: #1c0a00;
-  --sidebar-accent: #2a1a10;
-  --sidebar-accent-foreground: #fed7aa;
+  --chart-4: #60a5fa;
+  --chart-5: #fbbf24;
+  --sidebar: #130e28;
+  --sidebar-foreground: #f4f2ff;
+  --sidebar-primary: #a594ff;
+  --sidebar-primary-foreground: #140b33;
+  --sidebar-accent: #261d4d;
+  --sidebar-accent-foreground: #ded7ff;
   --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #fb923c;
+  --sidebar-ring: #a594ff;
 }
 
 @layer base {
@@ -158,6 +177,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    font-family: var(--font-poppins), var(--font-sans), sans-serif;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -167,16 +187,22 @@
 }
 
 @layer utilities {
-  /* Soft warm glow used behind hero and auth panels */
+  /* Soft glow used behind hero and auth panels */
   .bg-market-glow {
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, rgb(234 88 12 / 0.14), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(37 99 235 / 0.1), transparent 60%);
+      radial-gradient(60rem 30rem at 10% -10%, rgb(67 28 201 / 0.14), transparent 60%),
+      radial-gradient(40rem 24rem at 100% 0%, rgb(214 20 95 / 0.1), transparent 60%);
   }
   .dark .bg-market-glow {
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, rgb(249 115 22 / 0.16), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(96 165 250 / 0.1), transparent 60%);
+      radial-gradient(60rem 30rem at 10% -10%, rgb(165 148 255 / 0.16), transparent 60%),
+      radial-gradient(40rem 24rem at 100% 0%, rgb(255 92 155 / 0.1), transparent 60%);
+  }
+  /* The indigo brand band: app header and hero panels */
+  .bg-band {
+    background-color: var(--band-to);
+    background-image: linear-gradient(120deg, var(--band-from), var(--band-to));
+    color: var(--band-foreground);
   }
   .bg-dot-grid {
     background-image: radial-gradient(currentColor 1px, transparent 1px);
@@ -194,3 +220,191 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Nearby shops map (spec 004) ---------- */
+
+.shops-map {
+  font-family: inherit;
+  background: #f2efe9;
+}
+.shops-map .maplibregl-ctrl-group {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+.shops-map .maplibregl-ctrl-group button {
+  width: 36px;
+  height: 36px;
+}
+.shops-map .maplibregl-ctrl-attrib a {
+  color: #1d4ed8;
+}
+
+/* Pins are zero-size buttons placed on the point; the bubble is drawn above it. */
+.shop-pin-anchor {
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 1;
+}
+.shop-pin-anchor--selected {
+  z-index: 3;
+}
+.shop-pin-anchor--user {
+  z-index: 0;
+  pointer-events: none;
+}
+.shop-pin-anchor:focus-visible {
+  outline: none;
+}
+.shop-pin-anchor:focus-visible .shop-pin__body {
+  outline: 3px solid var(--map);
+  outline-offset: 2px;
+}
+
+/* A rounded bubble with a tip; the tip sits on the shop's coordinates. */
+.shop-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 7px));
+  transition: transform 160ms ease;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.25));
+}
+.shop-pin__body {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  justify-content: center;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #44403c;
+  border: 2px solid #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.shop-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 0 0 3px 0;
+  background: #ffffff;
+  z-index: -1;
+}
+.shop-pin--offer .shop-pin__body {
+  background: #d6145f;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+.shop-pin--offer::after {
+  background: #d6145f;
+}
+.shop-pin--selected::after {
+  background: #431cc9;
+}
+.shop-pin--selected {
+  transform: translate(-50%, calc(-100% - 7px)) scale(1.18);
+}
+.shop-pin--selected .shop-pin__body {
+  background: #431cc9;
+  color: #ffffff;
+}
+.shop-pin:hover {
+  transform: translate(-50%, calc(-100% - 7px)) scale(1.08);
+}
+.shop-pin--selected:hover {
+  transform: translate(-50%, calc(-100% - 7px)) scale(1.18);
+}
+
+/* "You are here": a blue dot with a soft pulsing halo. */
+.user-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+}
+.user-dot__core {
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.user-dot__halo {
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  background: rgb(37 99 235 / 0.25);
+  animation: user-dot-pulse 2s ease-out infinite;
+}
+@keyframes user-dot-pulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* "About 8 min walk", under each pin, like a street-level label. */
+.shop-pin__walk {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  pointer-events: none;
+}
+.shop-pin-anchor--near .shop-pin__walk,
+.shop-pin-anchor--selected .shop-pin__walk {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.shop-pin-anchor--selected .shop-pin__walk {
+  color: #ffffff;
+  border-color: #431cc9;
+  background: #431cc9;
+  font-size: 12px;
+  padding: 3px 9px;
+}
+
+/* ---------- Category tiles (spec 005): one soft colour per category, AA text ---------- */
+
+.cat-tile-food-restaurants { background: #fff1e6; color: #9a3412; }
+.cat-tile-fashion-footwear { background: #fde7f0; color: #9d174d; }
+.cat-tile-salon-beauty { background: #f3e8ff; color: #6b21a8; }
+.cat-tile-car-bike-service { background: #e0f2fe; color: #075985; }
+.cat-tile-health-fitness { background: #dcfce7; color: #166534; }
+.dark .cat-tile-food-restaurants { background: #3b1d0e; color: #fed7aa; }
+.dark .cat-tile-fashion-footwear { background: #3d1027; color: #fbcfe8; }
+.dark .cat-tile-salon-beauty { background: #2e1a47; color: #e9d5ff; }
+.dark .cat-tile-car-bike-service { background: #0c2a3d; color: #bae6fd; }
+.dark .cat-tile-health-fitness { background: #0f2e1c; color: #bbf7d0; }

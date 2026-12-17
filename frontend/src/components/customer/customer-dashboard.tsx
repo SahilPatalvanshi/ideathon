@@ -52,18 +52,23 @@ export function CustomerDashboard() {
         <div className="grid grid-cols-1 gap-10">
           <section>
             <SectionTitle title="Browse by category" />
-            <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {data.categories.map((c) => (
                 <li key={c.id}>
-                  <Card className="h-full items-center gap-2 p-4 text-center transition-colors hover:border-primary/40 hover:bg-accent">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-secondary text-secondary-foreground">
+                  <Link
+                    href={`/customer/nearby?category=${encodeURIComponent(c.slug)}`}
+                    className={`cat-tile cat-tile-${c.slug} flex h-full min-h-32 flex-col justify-between gap-3 rounded-2xl p-4 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+                  >
+                    <span className="grid size-11 place-items-center rounded-xl bg-white/70 dark:bg-black/20">
                       <CategoryIcon name={c.icon} className="size-6" />
                     </span>
-                    <span className="text-sm font-semibold leading-tight">{c.name}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {c.shop_count} {c.shop_count === 1 ? "shop" : "shops"}
+                    <span>
+                      <span className="block font-heading text-sm font-semibold leading-tight">{c.name}</span>
+                      <span className="mt-0.5 block text-xs opacity-80">
+                        {c.shop_count} {c.shop_count === 1 ? "shop" : "shops"} · {c.kind === "service" ? "Services" : "Products"}
+                      </span>
                     </span>
-                  </Card>
+                  </Link>
                 </li>
               ))}
             </ul>

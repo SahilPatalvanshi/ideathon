@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import admin, auth, dashboards, offers
+from app.api.routes import admin, auth, dashboards, my_shop, offers, places, shops
 from app.core.config import get_settings
 
 
@@ -25,7 +25,8 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type"],
     )
 
-    for router in (auth.router, admin.router, dashboards.router, offers.router):
+    for router in (auth.router, admin.router, dashboards.router, offers.router, shops.router, places.router,
+                   places.shopkeeper_router, my_shop.router):
         app.include_router(router, prefix="/api")
 
     @app.get("/api/health", tags=["health"])

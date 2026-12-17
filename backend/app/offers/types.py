@@ -503,3 +503,35 @@ def headline_for(offer_type: OfferType, details: dict[str, Any], badge_text: str
 
 def summary_for(offer_type: OfferType, details: dict[str, Any]) -> str:
     return OFFER_TYPES[offer_type].summary(validate_details(offer_type, details))
+
+
+def _int(details: dict[str, Any], key: str) -> int | None:
+    value = details.get(key)
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+
+
+def _saving(price: int | None, usual: int | None) -> int | None:
+    if price is None or usual is None or usual <= price:
+        return None
+    return (usual - price) * 100 // usual
+
+
+def discount_percent(offer_type: OfferType, details: dict[str, Any]) -> int | None:
+    """The discount of an offer as a whole percentage, or None when the type has no percentage.
+
+    Used to rank offers and to filter shops by "20% or more" (spec 004 FR-007).
+    """
+    match offer_type:
+        case OfferType.PERCENTAGE | OfferType.FESTIVAL:
+            return _int(details, "percent")
+        case OfferType.UP_TO:
+            return _int(details, "max_percent")
+        case OfferType.SPECIAL_PRICE | OfferType.COMBO:
+            return _saving(_int(details, "price"), _int(details, "usual_price"))
+        case OfferType.BUY_X_GET_Y:
+            buy, get = _int(details, "buy_qty"), _int(details, "get_qty")
+            return get * 100 // (buy + get) if buy and get else None
+        case OfferType.VOUCHER:
+            return _int(details, "next_visit_percent") if details.get("mode") == "next_visit" else None
+        case _:
+            return None

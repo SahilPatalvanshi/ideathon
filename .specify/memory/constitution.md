@@ -36,8 +36,8 @@ A reel's attached offer is hidden from customers once the offer ends.
 Customers mostly use phones. Pages are designed at 375px first, with a bottom navigation bar on
 mobile. Text contrast meets WCAG AA (4.5:1), touch targets are at least 44px, every input has a
 visible label, errors appear next to the field, and `prefers-reduced-motion` is respected. Light
-and dark mode are both supported. Visual direction comes from the `ui-ux-pro-max` skill
-(market orange + map blue, Plus Jakarta Sans).
+and dark mode are both supported. Visual direction: indigo brand band + hot pink accent on a
+light lavender-grey page, white rounded cards, Poppins headings and Inter body (spec 005).
 
 ### VI. Simple and local first
 Build the MVP in [`docs/idea.md`](../../docs/idea.md) and nothing more: no payments, chat, reviews,
@@ -69,4 +69,4 @@ This constitution guides every spec, plan and review. Changing a principle needs
 the commit message explaining why, and a version bump below (MAJOR: a principle removed or
 reversed; MINOR: a principle added; PATCH: wording).
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
+**Version**: 1.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17 (visual direction changed to indigo + pink for spec 005)

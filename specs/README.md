@@ -12,14 +12,13 @@ is in [`docs/idea.md`](../docs/idea.md).
 | [001](001-auth-role-access/spec.md) | Login, logout, signup and role-based access (admin, shopkeeper, customer); admin user management; role dashboards; full MVP database | Sign up / Login pages, Insights, Customer home and profile | ✅ Done |
 | [002](002-offer-types/spec.md) | Offer types: 16 kinds of offer (Buy X Get Y, 3 for ₹999, couple ₹999, vouchers, Instagram coupons, custom…), shopkeeper add/edit/delete with live preview, customer filter by type, 13 demo Ahmedabad shops | 1. Offers, 2. Offers | ✅ Done |
 | [003](003-offer-view-insights/spec.md) | Offer view insights: customers open offers (details, map); admin sees views, people and full viewer details; shopkeepers see views and viewers' names and areas | Insights | ✅ Done |
-| 011 | Shop profile: shopkeeper creates and edits shop details | 1. Shop profile | Next |
-| 004 | Reels: upload, caption, attach an offer, edit, delete | 1. Reels | Planned |
-| 005 | Shop page for customers: details, reels, offers, Google Maps, save | Customer shop page | Planned |
+| [004](004-nearby-shops-map/spec.md) | Nearby shops map (OpenStreetMap): customer location, shop pins by real distance, category / distance / discount filters, shop preview card; customer shop page with live offers, reels, save and a free Open in Google Maps link | Customer shop page, 2. Location | ✅ Done |
+| 011 | Shop profile: shopkeeper creates and edits shop details (logo and cover images) | 1. Shop profile | Next |
+| 012 | Reels: upload, caption, attach an offer, edit, delete | 1. Reels | Planned |
 | 006 | Reel feed with offer badges; tap to open the shop | 2. Reels section | Planned |
 | 007 | Search by product, shop, category, area or offer; browse by category | 2. Search bar, Categories | Planned |
 | 008 | Compare offers side by side (discount, end date, shop, distance) | 2. Compare offers | Planned |
 | 009 | Saved page: shops, reels and offers | 2. Save button | Planned |
-| 010 | Location: nearby shops and distance | 2. Location | Planned |
 
 Not in the MVP (from the idea): reviews and ratings, chat, online orders and payments, AI
 recommendations, product catalogue with stock.

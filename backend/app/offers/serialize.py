@@ -6,7 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 
 from app.models import Offer
-from app.offers.types import OFFER_TYPES, OfferType, headline_for, summary_for, validate_details
+from app.offers.types import OFFER_TYPES, OfferType, discount_percent, headline_for, summary_for, validate_details
 from app.schemas import OfferIn, OfferOut
 
 
@@ -28,6 +28,8 @@ def offer_out(offer: Offer, today: date) -> OfferOut:
         terms=offer.terms,
         details=offer.details,
         badge_text=offer.badge_text,
+        image_url=offer.image_url,
+        discount_percent=discount_percent(offer.offer_type, offer.details),
         start_date=offer.start_date,
         end_date=offer.end_date,
         status=status,

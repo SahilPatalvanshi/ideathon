@@ -2,6 +2,7 @@ from datetime import date, datetime
 from typing import Any, Literal
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -21,6 +22,8 @@ from app.db import Base
 from app.offers.types import OfferType
 
 OfferStatus = Literal["scheduled", "live", "ended"]
+CategoryKind = Literal["product", "service"]
+PriceType = Literal["fixed", "from", "on_request"]
 
 
 class Category(Base):
@@ -30,6 +33,11 @@ class Category(Base):
     name: Mapped[str] = mapped_column(String(60), unique=True)
     slug: Mapped[str] = mapped_column(String(60), unique=True, index=True)
     icon: Mapped[str] = mapped_column(String(40), default="store")  # lucide icon name
+    # Products (food, fashion) or services (salon, garage, fitness); see app/catalog/categories.py.
+    kind: Mapped[CategoryKind] = mapped_column(
+        Enum("product", "service", name="category_kind"), default="product", server_default="product"
+    )
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
     shops: Mapped[list["Shop"]] = relationship(back_populates="category")
 
@@ -50,12 +58,17 @@ class Shop(Base):
     phone: Mapped[str | None] = mapped_column(String(20))
     instagram_handle: Mapped[str | None] = mapped_column(String(60))
     google_maps_url: Mapped[str | None] = mapped_column(String(500))
+    logo_url: Mapped[str | None] = mapped_column(String(500))
+    cover_url: Mapped[str | None] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     owner: Mapped["User"] = relationship(back_populates="shop")  # noqa: F821
     category: Mapped[Category | None] = relationship(back_populates="shops")
     offers: Mapped[list["Offer"]] = relationship(back_populates="shop", cascade="all, delete-orphan")
     reels: Mapped[list["Reel"]] = relationship(back_populates="shop", cascade="all, delete-orphan")
+    catalog_items: Mapped[list["CatalogItem"]] = relationship(
+        back_populates="shop", cascade="all, delete-orphan", order_by="CatalogItem.position"
+    )
 
 
 class Offer(Base):
@@ -76,6 +89,7 @@ class Offer(Base):
     details: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default="{}")
     terms: Mapped[str | None] = mapped_column(Text)
     badge_text: Mapped[str | None] = mapped_column(String(24))  # only for the "custom" type
+    image_url: Mapped[str | None] = mapped_column(String(500))
     start_date: Mapped[date] = mapped_column(Date)
     end_date: Mapped[date] = mapped_column(Date, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -129,3 +143,33 @@ class Save(Base):
     reel_id: Mapped[int | None] = mapped_column(ForeignKey("reels.id", ondelete="CASCADE"), index=True)
     offer_id: Mapped[int | None] = mapped_column(ForeignKey("offers.id", ondelete="CASCADE"), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class CatalogItem(Base):
+    """A product or service a shop lists with its price and free-form detail rows (spec 005)."""
+
+    __tablename__ = "catalog_items"
+    __table_args__ = (
+        CheckConstraint("price_type = 'on_request' OR price IS NOT NULL", name="price_needed"),
+        CheckConstraint("price IS NULL OR price >= 0", name="price_not_negative"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    shop_id: Mapped[int] = mapped_column(ForeignKey("shops.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    price_type: Mapped[PriceType] = mapped_column(
+        Enum("fixed", "from", "on_request", name="price_type"), default="fixed", server_default="fixed"
+    )
+    price: Mapped[float | None] = mapped_column(Numeric(10, 2, asdecimal=False))
+    description: Mapped[str | None] = mapped_column(Text)
+    image_url: Mapped[str | None] = mapped_column(String(500))
+    # Ordered list of {"title": ..., "details": ...}, e.g. Size → "7, 8, 9".
+    details: Mapped[list[dict[str, str]]] = mapped_column(JSONB, default=list, server_default="[]")
+    is_visible: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    shop: Mapped[Shop] = relationship(back_populates="catalog_items")

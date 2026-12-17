@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:3000"
     cookie_secure: bool = False
 
+    # Place names for the Nearby map: OpenStreetMap's free Nominatim service (no key).
+    geocoder_url: str = "https://nominatim.openstreetmap.org"
+    geocoder_countries: str = "in"  # comma-separated ISO codes that search is limited to
+
     def database_url(self, *, test: bool = False) -> URL:
         # URL.create escapes special characters in the password safely.
         return URL.create(

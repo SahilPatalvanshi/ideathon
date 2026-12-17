@@ -10,12 +10,14 @@ export class ApiError extends Error {
     public status: number,
     message: string,
     public fieldErrors: Record<string, string> = {},
+    /** Every validation error with its full location, e.g. ["body", "details", 2]. */
+    public issues: FastApiValidationItem[] = [],
   ) {
     super(message);
   }
 }
 
-interface FastApiValidationItem {
+export interface FastApiValidationItem {
   loc: (string | number)[];
   msg: string;
 }
@@ -23,11 +25,13 @@ interface FastApiValidationItem {
 async function toApiError(res: Response): Promise<ApiError> {
   let message = "Something went wrong. Please try again.";
   const fieldErrors: Record<string, string> = {};
+  let issues: FastApiValidationItem[] = [];
   try {
     const body = await res.json();
     if (typeof body.detail === "string") {
       message = body.detail;
     } else if (Array.isArray(body.detail)) {
+      issues = (body.detail as FastApiValidationItem[]).map((i) => ({ ...i, msg: i.msg.replace(/^Value error, /, "") }));
       for (const item of body.detail as FastApiValidationItem[]) {
         const field = String(item.loc[item.loc.length - 1]);
         fieldErrors[field] = item.msg.replace(/^Value error, /, "");
@@ -37,7 +41,7 @@ async function toApiError(res: Response): Promise<ApiError> {
   } catch {
     if (res.status >= 500) message = "The server is not responding. Is the backend running?";
   }
-  return new ApiError(res.status, message, fieldErrors);
+  return new ApiError(res.status, message, fieldErrors, issues);
 }
 
 let refreshing: Promise<boolean> | null = null;
@@ -77,6 +81,8 @@ export async function api<T>(path: string, init: RequestInit = {}, retry = true)
 
 export const post = <T>(path: string, body?: unknown) =>
   api<T>(path, { method: "POST", body: body === undefined ? undefined : JSON.stringify(body) });
+
+export const del = <T = void>(path: string) => api<T>(path, { method: "DELETE" });
 
 export const patch = <T>(path: string, body: unknown) =>
   api<T>(path, { method: "PATCH", body: JSON.stringify(body) });
