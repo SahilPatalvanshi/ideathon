@@ -162,3 +162,54 @@ def test_deleting_an_offer_deletes_its_views(world):
     assert world["owner"].delete(f"/api/shopkeeper/offers/{world['offer']}").status_code == 204
     with SessionLocal() as db:
         assert db.query(OfferView).count() == 0
+
+
+# ---------- US5: shop owner sees viewers by name and area ----------
+
+def test_shop_audience_lists_names_and_areas_only(world, make_user, login):
+    # A second customer from another area, and one with no area.
+    second = TestClient(world["customer"].app)
+    make_user(Role.CUSTOMER, "rohan@example.com")
+    with SessionLocal() as db:
+        from app.models import User
+        u = db.query(User).filter_by(email="rohan@example.com").one()
+        u.full_name, u.area, u.phone = "Rohan Patel", "Vastrapur", "9822222222"
+        db.commit()
+    login(second, "rohan@example.com")
+    third = TestClient(world["customer"].app)
+    make_user(Role.CUSTOMER, "noarea@example.com")
+    login(third, "noarea@example.com")
+
+    world["customer"].post(f"/api/customer/offers/{world['offer']}/views")
+    second.post(f"/api/customer/offers/{world['offer']}/views")
+    third.post(f"/api/customer/offers/{world['offer']}/views")
+    second.post(f"/api/customer/offers/{world['other_offer']}/views")  # other shop: must not appear
+    with SessionLocal() as db:  # an older extra view from Satellite
+        db.add(OfferView(offer_id=world["offer"], user_id=world["customer_id"],
+                         viewed_at=datetime.now(UTC) - timedelta(days=1)))
+        db.commit()
+
+    res = world["owner"].get("/api/shopkeeper/offer-viewers")
+    assert res.status_code == 200
+    data = res.json()
+    assert (data["views"], data["viewers"]) == (4, 3)
+    assert data["by_area"] == [
+        {"area": "Satellite", "views": 2, "viewers": 1},
+        {"area": "Area not given", "views": 1, "viewers": 1},
+        {"area": "Vastrapur", "views": 1, "viewers": 1},
+    ]
+    assert {r["full_name"] for r in data["recent"]} == {"Priya Shah", "Rohan Patel", "Test Customer"}
+    assert all(r["offer_id"] == world["offer"] for r in data["recent"])
+    assert set(data["recent"][0]) == {"full_name", "area", "offer_id", "offer_title", "offer_headline", "views", "last_viewed"}
+    for secret in ("@example.com", "9811111111", "9822222222"):
+        assert secret not in res.text
+
+    per_offer = world["owner"].get(f"/api/shopkeeper/offers/{world['offer']}/viewers").json()
+    assert per_offer["by_area"][0] == {"area": "Satellite", "views": 2, "viewers": 1}
+
+
+def test_shop_audience_is_empty_without_shop_and_refused_for_customers(world, client, make_user, login):
+    make_user(Role.SHOPKEEPER, "noshop@example.com")
+    login(client, "noshop@example.com")
+    assert client.get("/api/shopkeeper/offer-viewers").json() == {"views": 0, "viewers": 0, "by_area": [], "recent": []}
+    assert world["customer"].get("/api/shopkeeper/offer-viewers").status_code == 403

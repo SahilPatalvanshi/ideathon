@@ -172,10 +172,36 @@ class AdminViewerOut(BaseModel):
     last_viewed: datetime
 
 
+class AreaCount(BaseModel):
+    area: str
+    views: int
+    viewers: int
+
+
 class ShopViewerPage(BaseModel):
     views: int
     viewers: int
     items: list[ShopViewerOut]
+    by_area: list[AreaCount] = []
+
+
+class ShopRecentViewerOut(BaseModel):
+    """A recent viewer of one of the shop's offers. Name and area only (spec FR-007, FR-011)."""
+
+    full_name: str
+    area: str | None
+    offer_id: int
+    offer_title: str
+    offer_headline: str
+    views: int
+    last_viewed: datetime
+
+
+class ShopAudience(BaseModel):
+    views: int
+    viewers: int
+    by_area: list[AreaCount]
+    recent: list[ShopRecentViewerOut]
 
 
 class AdminViewerPage(BaseModel):

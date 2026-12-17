@@ -75,6 +75,28 @@ areas appear, emails and phone numbers don't.
 
 ---
 
+### User Story 5 - Shop owner sees who viewed their offers, and from which area (Priority: P2)
+
+*Added after review:* "The shop owner should also see who viewed their offers: names only, no
+phone or email, and which area they viewed from."
+
+On the shopkeeper **Insights** page, a "Who viewed your offers" section lists the most recent
+viewers across all of the shop's offers (name, area, which offer, number of views, when), and a
+"Views by area" breakdown shows how many views and people came from each area. The per-offer
+viewers list also shows the area breakdown.
+
+**Independent Test**: As `shopkeeper5`, open Insights; viewers appear with name and area, areas are
+ranked by views, and no email or phone number appears anywhere in the page's data.
+
+**Acceptance Scenarios**:
+
+1. **Given** customers viewed the shop's offers, **Then** Insights lists the 20 most recent viewers with name, area, offer and last viewed time.
+2. **Given** viewers from several areas, **Then** "Views by area" lists each area with views and people, highest first; customers without an area are grouped as "Area not given".
+3. **Given** any of these lists, **Then** no customer email or phone number is sent to the shopkeeper.
+4. **Given** another shop's views, **Then** they never appear in this shop's lists.
+
+---
+
 ### User Story 4 - Totals on the dashboards (Priority: P3)
 
 The admin overview shows total offer views and unique viewers across the platform; the
@@ -102,6 +124,7 @@ shopkeeper Insights shows the same for their shop.
 - **FR-008**: The admin overview and the shopkeeper Insights MUST show total offer views and unique viewers.
 - **FR-009**: The offer details MUST tell customers that the shop and the platform can see that they viewed the offer.
 - **FR-010**: Demo data MUST include views from the dummy customers spread over several days.
+- **FR-011**: The shopkeeper Insights MUST show the most recent viewers across all their offers (name, area, offer, views, last viewed) and a views-by-area breakdown (views and people per area), without email or phone.
 
 ### Key Entities
 

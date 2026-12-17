@@ -3,6 +3,7 @@
 import { Eye, MapPin, Users } from "lucide-react";
 import { initials } from "@/components/app-shell";
 import { EmptyState, ErrorState } from "@/components/dashboard-bits";
+import { AreaBars } from "@/components/shopkeeper/offer-audience";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -49,6 +50,12 @@ export function ViewersDialog({ offer, onClose }: { offer: Offer | null; onClose
                 <p className="text-2xl font-bold tabular-nums">{data.viewers}</p>
               </div>
             </div>
+            {data.by_area && data.by_area.length > 0 && (
+              <div className="rounded-xl border p-3">
+                <p className="mb-2 text-sm font-semibold">Viewed from</p>
+                <AreaBars areas={data.by_area} total={data.views} />
+              </div>
+            )}
             {data.items.length === 0 ? (
               <EmptyState icon={Eye} title="No views yet" description="When customers open this offer, they'll appear here." />
             ) : (

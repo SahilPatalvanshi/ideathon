@@ -73,3 +73,45 @@ def viewer_summaries(db: Session, offer_id: int, limit: int = VIEWER_LIST_LIMIT)
         .limit(limit)
     ).all()
     return [ViewerSummary(user, views, first, last_seen) for user, views, first, last_seen in rows]
+
+
+NO_AREA = "Area not given"
+
+
+def viewers_by_area(db: Session, offer_ids: list[int]) -> list[tuple[str, int, int]]:
+    """(area, views, unique viewers) for the given offers, most views first."""
+    if not offer_ids:
+        return []
+    area = func.coalesce(func.nullif(func.trim(User.area), ""), NO_AREA)
+    views = func.count(OfferView.id)
+    rows = db.execute(
+        select(area, views, func.count(distinct(OfferView.user_id)))
+        .join(User, User.id == OfferView.user_id)
+        .where(OfferView.offer_id.in_(offer_ids))
+        .group_by(area)
+        .order_by(views.desc(), area)
+    ).all()
+    return [(a, v, p) for a, v, p in rows]
+
+
+@dataclass
+class RecentViewer:
+    user: User
+    offer: Offer
+    views: int
+    last_viewed: datetime
+
+
+def recent_viewers(db: Session, shop_id: int, limit: int = 20) -> list[RecentViewer]:
+    """Latest (customer, offer) pairs across one shop's offers, most recent first."""
+    last = func.max(OfferView.viewed_at)
+    rows = db.execute(
+        select(User, Offer, func.count(OfferView.id), last)
+        .join(OfferView, OfferView.user_id == User.id)
+        .join(Offer, Offer.id == OfferView.offer_id)
+        .where(Offer.shop_id == shop_id)
+        .group_by(User.id, Offer.id)
+        .order_by(last.desc())
+        .limit(limit)
+    ).all()
+    return [RecentViewer(user, offer, views, last_seen) for user, offer, views, last_seen in rows]

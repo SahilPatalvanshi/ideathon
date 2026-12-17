@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { CategoryIcon, EmptyState, ErrorState, PageHeader, SectionTitle, StatCard, StatGridSkeleton } from "@/components/dashboard-bits";
 import { OfferCard, ReelCard } from "@/components/offer-reel-cards";
+import { OfferAudience } from "@/components/shopkeeper/offer-audience";
 import { useUser } from "@/components/user-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -155,6 +156,8 @@ export function ShopkeeperDashboard() {
               <StatCard label="People who viewed offers" value={data.totals.offer_viewers} icon={Users} tone="stone" />
             </div>
           </section>
+
+          <OfferAudience />
 
           <section>
             <SectionTitle

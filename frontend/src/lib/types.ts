@@ -115,10 +115,33 @@ export interface AdminViewer {
   last_viewed: string;
 }
 
+export interface AreaCount {
+  area: string;
+  views: number;
+  viewers: number;
+}
+
 export interface ViewerPage<V> {
   views: number;
   viewers: number;
   items: V[];
+  by_area?: AreaCount[];
+}
+
+/** Who viewed a shop's offers: names and areas only. */
+export interface ShopAudience {
+  views: number;
+  viewers: number;
+  by_area: AreaCount[];
+  recent: {
+    full_name: string;
+    area: string | null;
+    offer_id: number;
+    offer_title: string;
+    offer_headline: string;
+    views: number;
+    last_viewed: string;
+  }[];
 }
 
 export interface AdminViewerPage extends ViewerPage<AdminViewer> {

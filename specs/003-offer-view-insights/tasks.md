@@ -47,6 +47,14 @@ US1 customer opens an offer · US2 admin insights · US3 shopkeeper views · US4
 - [X] T018 [P] Update `docs/SETUP.md` and `specs/README.md`
 - [X] T019 Quality gates and quickstart checks ([quickstart.md](./quickstart.md))
 
+## Phase 7: US5 - Shop owner sees viewers by name and area (P2, added after review)
+
+- [X] T020 [US5] `viewers_by_area(offer_ids)` and `recent_viewers(shop_id, limit=20)` in `backend/app/offers/views.py`
+- [X] T021 [US5] `GET /api/shopkeeper/offer-viewers` (`by_area`, `recent`) and `by_area` on `GET /api/shopkeeper/offers/{id}/viewers`, in `backend/app/api/routes/offers.py` and schemas in `backend/app/schemas/__init__.py`
+- [X] T022 [P] [US5] Tests: area grouping and order, recent list scoped to own shop, no email or phone in the response, in `backend/tests/test_offer_views.py`
+- [X] T023 [US5] "Who viewed your offers" and "Views by area" on the shopkeeper Insights in `frontend/src/components/shopkeeper/offer-audience.tsx` and `frontend/src/components/shopkeeper/shopkeeper-dashboard.tsx`; area chips in `frontend/src/components/offers/viewers-dialog.tsx`
+- [X] T024 Quality gates and commit
+
 ## Dependencies
 
 Phase 1 blocks everything. US1 records the data the others show, but US2–US4 can be built and
