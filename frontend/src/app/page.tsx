@@ -13,6 +13,7 @@ import {
   TimerOff,
 } from "lucide-react";
 import { Brand } from "@/components/brand";
+import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 
@@ -75,6 +76,7 @@ export default function HomePage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
           <Brand onBand />
           <div className="ml-auto flex items-center gap-1 sm:gap-2 [&_button:hover]:bg-white/15 [&_button]:text-white">
+            <InstallAppButton />
             <ThemeToggle />
             <Button variant="ghost" className="text-white hover:bg-white/15 hover:text-white" render={<Link href="/login" />} nativeButton={false}>
               Log in

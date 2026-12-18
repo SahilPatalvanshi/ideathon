@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Suspense, type ReactNode } from "react";
 import { Brand } from "@/components/brand";
+import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -271,6 +272,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
             <Brand href={ROLE_HOME[role]} className="lg:hidden" onBand />
             <p className="hidden text-sm font-medium text-white/85 lg:block">{ROLE_LABEL[role]} space · Ahmedabad</p>
             <div className="ml-auto flex items-center gap-1 text-white [&_button:hover]:bg-white/15 [&_button]:text-white">
+              <InstallAppButton />
               <ThemeToggle />
               <UserMenu role={role} />
             </div>

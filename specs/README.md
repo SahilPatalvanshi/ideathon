@@ -13,6 +13,7 @@ is in [`docs/idea.md`](../docs/idea.md).
 | [002](002-offer-types/spec.md) | Offer types: 16 kinds of offer (Buy X Get Y, 3 for ₹999, couple ₹999, vouchers, Instagram coupons, custom…), shopkeeper add/edit/delete with live preview, customer filter by type, 13 demo Ahmedabad shops | 1. Offers, 2. Offers | ✅ Done |
 | [003](003-offer-view-insights/spec.md) | Offer view insights: customers open offers (details, map); admin sees views, people and full viewer details; shopkeepers see views and viewers' names and areas | Insights | ✅ Done |
 | [004](004-nearby-shops-map/spec.md) | Nearby shops map (OpenStreetMap): customer location, shop pins by real distance, category / distance / discount filters, shop preview card; customer shop page with live offers, reels, save and a free Open in Google Maps link | Customer shop page, 2. Location | ✅ Done |
+| [013](013-installable-pwa/spec.md) | Installable app (PWA): manifest and brand icons, Install app button (Android / desktop prompt, iOS Add to Home Screen steps), service worker with a branded offline page and offline banner; no personal data or offers cached | — | 🟡 Built, phone install check left |
 | 011 | Shop profile: shopkeeper creates and edits shop details (logo and cover images) | 1. Shop profile | Next |
 | 012 | Reels: upload, caption, attach an offer, edit, delete | 1. Reels | Planned |
 | 006 | Reel feed with offer badges; tap to open the shop | 2. Reels section | Planned |
