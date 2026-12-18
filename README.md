@@ -41,7 +41,7 @@ npm install; npm run dev          # only this computer
 
 Open http://localhost:3000 and log in as `admin@example.com` / `Admin@123`, `shopkeeper1@example.com` / `Shop@123` or `customer1@example.com` / `Customer@123`.
 
-**Full step-by-step guide:** [`docs/SETUP.md`](docs/SETUP.md)
+**Full step-by-step guide:** [`docs/SETUP.md`](docs/SETUP.md). New computer with nothing installed? Start with [`docs/NEW-DEVICE-SETUP.md`](docs/NEW-DEVICE-SETUP.md) (installs PostgreSQL, Node and uv from the command line).
 
 ## Specs (Spec Kit)
 
