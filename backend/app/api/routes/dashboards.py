@@ -6,6 +6,7 @@ from fastapi import APIRouter
 from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload, selectinload
 
+from app.catalog.categories import BY_SLUG as CATEGORY_INFO
 from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
 from app.models import Category, Offer, Reel, Save, Shop
 from app.offers.serialize import offer_out as _offer_out
@@ -13,6 +14,7 @@ from app.offers.serialize import with_counts
 from app.offers.views import totals as view_totals
 from app.schemas import (
     CategoryOut,
+    OfferIdeaOut,
     CategoryWithCount,
     CustomerDashboard,
     ReelOut,
@@ -24,18 +26,39 @@ router = APIRouter(tags=["dashboards"])
 
 
 def _reel_out(reel: Reel, today: date, saves: int = 0) -> ReelOut:
-    return ReelOut.model_validate(reel).model_copy(
-        update={
-            "shop_name": reel.shop.name if reel.shop else None,
-            "saves": saves,
-            "offer": _offer_out(reel.offer, today) if reel.offer else None,
-        }
+    # Built field by field: validating the ORM row directly would try to read reel.offer (an Offer
+    # row) as an OfferOut and fail whenever a reel has an offer attached.
+    return ReelOut(
+        id=reel.id,
+        caption=reel.caption,
+        video_url=reel.video_url,
+        thumbnail_url=reel.thumbnail_url,
+        views=reel.views,
+        likes=reel.likes,
+        saves=saves,
+        created_at=reel.created_at,
+        shop_id=reel.shop_id,
+        shop_name=reel.shop.name if reel.shop else None,
+        offer=_offer_out(reel.offer, today) if reel.offer else None,
     )
 
 
 @router.get("/categories", response_model=list[CategoryOut])
-def categories(db: DbSession) -> list[Category]:
-    return list(db.scalars(select(Category).order_by(Category.name)))
+def categories(db: DbSession) -> list[CategoryOut]:
+    """The five categories with their kind, examples, offer ideas and suggested row titles (spec 005)."""
+    out = []
+    for category in db.scalars(select(Category).order_by(Category.sort_order, Category.name)):
+        item = CategoryOut.model_validate(category)
+        info = CATEGORY_INFO.get(category.slug)
+        if info:
+            item.tagline = info.tagline
+            item.examples = list(info.examples)
+            item.offer_ideas = [
+                OfferIdeaOut(title=i.title, offer_type=i.offer_type, details=dict(i.details)) for i in info.offer_ideas
+            ]
+            item.row_suggestions = list(info.row_suggestions)
+        out.append(item)
+    return out
 
 
 @router.get("/shopkeeper/dashboard", response_model=ShopkeeperDashboard)
@@ -98,7 +121,7 @@ def customer_dashboard(user: CustomerUser, db: DbSession) -> CustomerDashboard:
         select(Category, func.count(Shop.id))
         .outerjoin(Shop, Shop.category_id == Category.id)
         .group_by(Category.id)
-        .order_by(Category.name)
+        .order_by(Category.sort_order, Category.name)
     ).all()
 
     offers = db.scalars(

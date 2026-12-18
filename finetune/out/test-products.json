@@ -1,0 +1,422 @@
+[
+    {
+        "id":  "ball-02",
+        "name":  "જાંબલી દડો",
+        "category":  "Sports",
+        "hinglish":  "gend",
+        "gujlish":  "dado"
+    },
+    {
+        "id":  "dhoti-01",
+        "name":  "Yellow dhoti",
+        "category":  "Clothing",
+        "hinglish":  "dhoti",
+        "gujlish":  "dhotiyu"
+    },
+    {
+        "id":  "perfume-09",
+        "name":  "Deodorant spray",
+        "category":  "Cosmetics",
+        "hinglish":  "perfume",
+        "gujlish":  "perfume"
+    },
+    {
+        "id":  "belt-06",
+        "name":  "જેન્ટ્સ કાળો બેલ્ટ",
+        "category":  "Accessories",
+        "hinglish":  "belt",
+        "gujlish":  "belt"
+    },
+    {
+        "id":  "gas_lighter-09",
+        "name":  "White steel kitchen lighter",
+        "category":  "Kitchen",
+        "hinglish":  "gas\\ lighter",
+        "gujlish":  "gas\\ lighter"
+    },
+    {
+        "id":  "curtain-06",
+        "name":  "Blue silk window curtain",
+        "category":  "Home",
+        "hinglish":  "parda",
+        "gujlish":  "padado"
+    },
+    {
+        "id":  "diya-01",
+        "name":  "દીવો",
+        "category":  "Pooja",
+        "hinglish":  "diya",
+        "gujlish":  "divo"
+    },
+    {
+        "id":  "sports_shoes-10",
+        "name":  "Men\u0027s multicolour sports shoes",
+        "category":  "Footwear",
+        "hinglish":  "sports\\ joote",
+        "gujlish":  "sports\\ shoes"
+    },
+    {
+        "id":  "sofa-09",
+        "name":  "Black sofa set",
+        "category":  "Furniture",
+        "hinglish":  "sofa",
+        "gujlish":  "sofo"
+    },
+    {
+        "id":  "dhoti-03",
+        "name":  "gents kali dhoti",
+        "category":  "Clothing",
+        "hinglish":  "dhoti",
+        "gujlish":  "dhotiyu"
+    },
+    {
+        "id":  "knife-04",
+        "name":  "Steel kitchen knife",
+        "category":  "Kitchen",
+        "hinglish":  "chaku",
+        "gujlish":  "chappu"
+    },
+    {
+        "id":  "torch-10",
+        "name":  "Maroon LED torch",
+        "category":  "Electronics",
+        "hinglish":  "torch",
+        "gujlish":  "battery"
+    },
+    {
+        "id":  "charger-10",
+        "name":  "ગુલાબી ચાર્જર",
+        "category":  "Electronics",
+        "hinglish":  "charger",
+        "gujlish":  "charger"
+    },
+    {
+        "id":  "earphones-10",
+        "name":  "Golden bluetooth earbuds",
+        "category":  "Electronics",
+        "hinglish":  "earphone",
+        "gujlish":  "earphone"
+    },
+    {
+        "id":  "geyser-01",
+        "name":  "Geyser",
+        "category":  "Electronics",
+        "hinglish":  "geyser",
+        "gujlish":  "geyser"
+    },
+    {
+        "id":  "cloth_bag-09",
+        "name":  "भूरा थैला",
+        "category":  "Accessories",
+        "hinglish":  "thaila",
+        "gujlish":  "theli"
+    },
+    {
+        "id":  "extension_board-02",
+        "name":  "Power strip",
+        "category":  "Electronics",
+        "hinglish":  "extension\\ board",
+        "gujlish":  "extension\\ board"
+    },
+    {
+        "id":  "kediyu-08",
+        "name":  "Multicolour silk kediya top",
+        "category":  "Clothing",
+        "hinglish":  "kediya",
+        "gujlish":  "kediyu"
+    },
+    {
+        "id":  "besan-02",
+        "name":  "chana no lot",
+        "category":  "Grocery",
+        "hinglish":  "besan",
+        "gujlish":  "chana\\ no\\ lot"
+    },
+    {
+        "id":  "bindi-07",
+        "name":  "Cream bindi",
+        "category":  "Cosmetics",
+        "hinglish":  "bindi",
+        "gujlish":  "chandlo"
+    },
+    {
+        "id":  "curtain-08",
+        "name":  "Purple silk window curtain",
+        "category":  "Home",
+        "hinglish":  "parda",
+        "gujlish":  "padado"
+    },
+    {
+        "id":  "blouse-03",
+        "name":  "लेडीज़ सुनहरा रेशमी ब्लाउज़",
+        "category":  "Clothing",
+        "hinglish":  "blouse",
+        "gujlish":  "blouse"
+    },
+    {
+        "id":  "bangles-05",
+        "name":  "Women\u0027s silver bangle set",
+        "category":  "Accessories",
+        "hinglish":  "chudiyan",
+        "gujlish":  "bangdi"
+    },
+    {
+        "id":  "gas_stove-02",
+        "name":  "Gas stove",
+        "category":  "Kitchen",
+        "hinglish":  "gas\\ chulha",
+        "gujlish":  "gas\\ no\\ chulo"
+    },
+    {
+        "id":  "cloth_bag-04",
+        "name":  "cream suti thaila",
+        "category":  "Accessories",
+        "hinglish":  "thaila",
+        "gujlish":  "theli"
+    },
+    {
+        "id":  "tablet-03",
+        "name":  "Blue tablet",
+        "category":  "Mobiles",
+        "hinglish":  "tablet",
+        "gujlish":  "tablet"
+    },
+    {
+        "id":  "tshirt-10",
+        "name":  "Kids\u0027 cream round neck t-shirt",
+        "category":  "Clothing",
+        "hinglish":  "t-shirt",
+        "gujlish":  "t-shirt"
+    },
+    {
+        "id":  "ring-04",
+        "name":  "बैंगनी अंगूठी",
+        "category":  "Accessories",
+        "hinglish":  "angoothi",
+        "gujlish":  "vinti"
+    },
+    {
+        "id":  "kediyu-02",
+        "name":  "Yellow silk kediya top",
+        "category":  "Clothing",
+        "hinglish":  "kediya",
+        "gujlish":  "kediyu"
+    },
+    {
+        "id":  "oil-02",
+        "name":  "Cooking oil 15 kg tin",
+        "category":  "Grocery",
+        "hinglish":  "tel",
+        "gujlish":  "tel"
+    },
+    {
+        "id":  "toy_car-07",
+        "name":  "પીળી પ્લાસ્ટિકની રમકડાની ગાડી",
+        "category":  "Toys",
+        "hinglish":  "khilona\\ gadi",
+        "gujlish":  "ramakda\\ ni\\ gadi"
+    },
+    {
+        "id":  "tablet-09",
+        "name":  "Brown tablet",
+        "category":  "Mobiles",
+        "hinglish":  "tablet",
+        "gujlish":  "tablet"
+    },
+    {
+        "id":  "sunglasses-03",
+        "name":  "Multicolour sunglasses",
+        "category":  "Accessories",
+        "hinglish":  "chashma",
+        "gujlish":  "chashma"
+    },
+    {
+        "id":  "toy_car-08",
+        "name":  "लड़कों की सुनहरी प्लास्टिक की खिलौना गाड़ी",
+        "category":  "Toys",
+        "hinglish":  "khilona\\ gadi",
+        "gujlish":  "ramakda\\ ni\\ gadi"
+    },
+    {
+        "id":  "atta-02",
+        "name":  "Chakki atta 5 kg",
+        "category":  "Grocery",
+        "hinglish":  "atta",
+        "gujlish":  "lot"
+    },
+    {
+        "id":  "kurta-05",
+        "name":  "Cotton kurta",
+        "category":  "Clothing",
+        "hinglish":  "kurta",
+        "gujlish":  "zabhbho"
+    },
+    {
+        "id":  "pen-04",
+        "name":  "grey pen",
+        "category":  "Stationery",
+        "hinglish":  "pen",
+        "gujlish":  "pen"
+    },
+    {
+        "id":  "matka-06",
+        "name":  "Clay matka",
+        "category":  "Kitchen",
+        "hinglish":  "matka",
+        "gujlish":  "matlu"
+    },
+    {
+        "id":  "sherwani-04",
+        "name":  "Boys\u0027 silver sherwani",
+        "category":  "Clothing",
+        "hinglish":  "sherwani",
+        "gujlish":  "sherwani"
+    },
+    {
+        "id":  "pen-02",
+        "name":  "લીલી પેન",
+        "category":  "Stationery",
+        "hinglish":  "pen",
+        "gujlish":  "pen"
+    },
+    {
+        "id":  "grater-06",
+        "name":  "Steel grater",
+        "category":  "Kitchen",
+        "hinglish":  "kaddukas",
+        "gujlish":  "khamni"
+    },
+    {
+        "id":  "jug-10",
+        "name":  "Glass water jug",
+        "category":  "Kitchen",
+        "hinglish":  "jug",
+        "gujlish":  "jug"
+    },
+    {
+        "id":  "handbag-01",
+        "name":  "hara chamde ka purse",
+        "category":  "Accessories",
+        "hinglish":  "purse",
+        "gujlish":  "purse"
+    },
+    {
+        "id":  "sunglasses-01",
+        "name":  "Men\u0027s yellow goggles",
+        "category":  "Accessories",
+        "hinglish":  "chashma",
+        "gujlish":  "chashma"
+    },
+    {
+        "id":  "school_bag-05",
+        "name":  "Kids\u0027 maroon backpack",
+        "category":  "Accessories",
+        "hinglish":  "school\\ bag",
+        "gujlish":  "school\\ bag"
+    },
+    {
+        "id":  "track_pant-06",
+        "name":  "gents kesari sutrau track pent",
+        "category":  "Clothing",
+        "hinglish":  "track\\ pant",
+        "gujlish":  "track\\ pent"
+    },
+    {
+        "id":  "shorts-09",
+        "name":  "Kids\u0027 cotton shorts",
+        "category":  "Clothing",
+        "hinglish":  "nikkar",
+        "gujlish":  "chaddi"
+    },
+    {
+        "id":  "doll-06",
+        "name":  "Kids\u0027 doll",
+        "category":  "Toys",
+        "hinglish":  "gudiya",
+        "gujlish":  "dhingli"
+    },
+    {
+        "id":  "dhoti-10",
+        "name":  "gents reshmi dhotiyu",
+        "category":  "Clothing",
+        "hinglish":  "dhoti",
+        "gujlish":  "dhotiyu"
+    },
+    {
+        "id":  "comb-03",
+        "name":  "Plastic wide tooth comb",
+        "category":  "Cosmetics",
+        "hinglish":  "kanghi",
+        "gujlish":  "kansko"
+    },
+    {
+        "id":  "sports_shoes-02",
+        "name":  "Men\u0027s silver running shoes",
+        "category":  "Footwear",
+        "hinglish":  "sports\\ joote",
+        "gujlish":  "sports\\ shoes"
+    },
+    {
+        "id":  "vest-07",
+        "name":  "gents peeli suti baniyan",
+        "category":  "Clothing",
+        "hinglish":  "baniyan",
+        "gujlish":  "ganji"
+    },
+    {
+        "id":  "jug-01",
+        "name":  "Jug",
+        "category":  "Kitchen",
+        "hinglish":  "jug",
+        "gujlish":  "jug"
+    },
+    {
+        "id":  "cooker-09",
+        "name":  "5 litre pressure cooker",
+        "category":  "Kitchen",
+        "hinglish":  "pressure\\ cooker",
+        "gujlish":  "pressure\\ kukar"
+    },
+    {
+        "id":  "necklace-03",
+        "name":  "ladies vadli haar",
+        "category":  "Accessories",
+        "hinglish":  "haar",
+        "gujlish":  "haar"
+    },
+    {
+        "id":  "travel_bag-09",
+        "name":  "Yellow plastic duffel bag",
+        "category":  "Accessories",
+        "hinglish":  "travel\\ bag",
+        "gujlish":  "travel\\ bag"
+    },
+    {
+        "id":  "notebook-03",
+        "name":  "Ruled notebook",
+        "category":  "Stationery",
+        "hinglish":  "copy",
+        "gujlish":  "chopdo"
+    },
+    {
+        "id":  "sports_shoes-03",
+        "name":  "bachchon ke baingani sports joote",
+        "category":  "Footwear",
+        "hinglish":  "sports\\ joote",
+        "gujlish":  "sports\\ shoes"
+    },
+    {
+        "id":  "screen_guard-02",
+        "name":  "Screen guard",
+        "category":  "Mobiles",
+        "hinglish":  "screen\\ guard",
+        "gujlish":  "screen\\ guard"
+    },
+    {
+        "id":  "dupatta-03",
+        "name":  "Women\u0027s orange cotton stole",
+        "category":  "Clothing",
+        "hinglish":  "dupatta",
+        "gujlish":  "dupatto"
+    }
+]

@@ -1,0 +1,308 @@
+[
+    {
+        "model":  "gemma3:4b",
+        "product":  "shoes",
+        "seconds":  38.8,
+        "load_seconds":  4.8,
+        "tokens_per_s":  5.5,
+        "valid_json":  true,
+        "all_5_keys":  true,
+        "hi_devanagari":  true,
+        "gu_gujarati":  true,
+        "roman_ascii":  true,
+        "hinglish_hit":  true,
+        "gujlish_hit":  false,
+        "output":  "{\"en\":[\"shoes\",\"formal shoes\",\"leather shoes\"],\"hi\":[\"जूते\",\"फॉर्मल जूते\",\"चमड़े के जूते\"],\"hinglish\":[\"jute\",\"formal jute\",\"chamde ke jute\"],\"gu\":[\"ચોક\",\"ફોર્મલ શૂઝ\",\"ચમડીની શૂઝ\"],\"gujlish\":[\"chok\",\"formal shoes\",\"chamdi ni shoes\"]}",
+        "merged":  {
+                       "en":  [
+                                  "shoes",
+                                  "formal shoes",
+                                  "leather shoes",
+                                  "footwear"
+                              ],
+                       "hi":  [
+                                  "जूते",
+                                  "फॉर्मल जूते",
+                                  "चमड़े के जूते",
+                                  "जूता"
+                              ],
+                       "hinglish":  [
+                                        "jute",
+                                        "formal jute",
+                                        "chamde ke jute",
+                                        "joote",
+                                        "juta",
+                                        "joota"
+                                    ],
+                       "gu":  [
+                                  "ચોક",
+                                  "ફોર્મલ શૂઝ",
+                                  "ચમડીની શૂઝ",
+                                  "જૂતા",
+                                  "બૂટ",
+                                  "જોડા"
+                              ],
+                       "gujlish":  [
+                                       "chok",
+                                       "formal shoes",
+                                       "chamdi ni shoes",
+                                       "joota",
+                                       "boot",
+                                       "joda"
+                                   ]
+                   },
+        "error":  null
+    },
+    {
+        "model":  "gemma3:4b",
+        "product":  "slippers",
+        "seconds":  32.6,
+        "load_seconds":  0,
+        "tokens_per_s":  5,
+        "valid_json":  true,
+        "all_5_keys":  true,
+        "hi_devanagari":  true,
+        "gu_gujarati":  true,
+        "roman_ascii":  true,
+        "hinglish_hit":  true,
+        "gujlish_hit":  true,
+        "output":  "{\"en\":[\"slippers\",\"shoe\",\"rubber shoe\"],\"hi\":[\"ચप्पल\",\"जूते\",\"રબરી ચप्पल\"],\"hinglish\":[\"chhappal\",\"chappal\",\"jute\",\"rubber chappal\"],\"gu\":[\"ચપ્પલ\",\"જૂતા\",\"રબર ચપ્પલ\"],\"gujlish\":[\"chhappal\",\"chappal\",\"juta\",\"rubber chappal\"]}",
+        "merged":  {
+                       "en":  [
+                                  "slippers",
+                                  "shoe",
+                                  "rubber shoe",
+                                  "chappal",
+                                  "sandals"
+                              ],
+                       "hi":  [
+                                  "जूते",
+                                  "चप्पल",
+                                  "सैंडल"
+                              ],
+                       "hinglish":  [
+                                        "chhappal",
+                                        "chappal",
+                                        "jute",
+                                        "rubber chappal",
+                                        "chapal",
+                                        "sandal"
+                                    ],
+                       "gu":  [
+                                  "ચપ્પલ",
+                                  "જૂતા",
+                                  "રબર ચપ્પલ",
+                                  "ચંપલ",
+                                  "સ્લીપર"
+                              ],
+                       "gujlish":  [
+                                       "chhappal",
+                                       "chappal",
+                                       "juta",
+                                       "rubber chappal",
+                                       "champal",
+                                       "slipper"
+                                   ]
+                   },
+        "error":  null
+    },
+    {
+        "model":  "gemma3:4b",
+        "product":  "mobile",
+        "seconds":  24.8,
+        "load_seconds":  0,
+        "tokens_per_s":  5.6,
+        "valid_json":  true,
+        "all_5_keys":  true,
+        "hi_devanagari":  true,
+        "gu_gujarati":  true,
+        "roman_ascii":  true,
+        "hinglish_hit":  true,
+        "gujlish_hit":  true,
+        "output":  "{\"en\":[\"smartphone\",\"mobile\",\"phone\"],\"hi\":[\"स्मार्टफोन\",\"मोबाइल\",\"फोन\"],\"hinglish\":[\"smartphone\",\"mobile\",\"phon\"],\"gu\":[\"સ્માર્ટફોન\",\"મોબાઇલ\",\"ફોન\"],\"gujlish\":[\"smartphon\",\"mobile\",\"phon\"]}",
+        "merged":  {
+                       "en":  [
+                                  "smartphone",
+                                  "mobile",
+                                  "phone"
+                              ],
+                       "hi":  [
+                                  "स्मार्टफोन",
+                                  "मोबाइल",
+                                  "फोन",
+                                  "फ़ोन"
+                              ],
+                       "hinglish":  [
+                                        "smartphone",
+                                        "mobile",
+                                        "phon",
+                                        "phone",
+                                        "fone"
+                                    ],
+                       "gu":  [
+                                  "સ્માર્ટફોન",
+                                  "મોબાઇલ",
+                                  "ફોન"
+                              ],
+                       "gujlish":  [
+                                       "smartphon",
+                                       "mobile",
+                                       "phon",
+                                       "fone"
+                                   ]
+                   },
+        "error":  null
+    },
+    {
+        "model":  "gemma3:4b",
+        "product":  "kurti",
+        "seconds":  30.3,
+        "load_seconds":  0,
+        "tokens_per_s":  5.6,
+        "valid_json":  true,
+        "all_5_keys":  true,
+        "hi_devanagari":  true,
+        "gu_gujarati":  true,
+        "roman_ascii":  true,
+        "hinglish_hit":  true,
+        "gujlish_hit":  true,
+        "output":  "{\"en\":[\"kurti\",\"women kurti\",\"printed kurti\"],\"hi\":[\"कुर्ती\",\"महिलाओं की कुर्ती\",\"मुद्रित कुर्ती\"],\"hinglish\":[\"kurti\",\"kurti\",\"printed kurti\",\"kurti\"],\"gu\":[\"કુર્તી\",\"સ્ત્રીઓનું કુર્તી\",\"છાપેલું કુર્તી\"],\"gujlish\":[\"kurti\",\"kurti\",\"chhapelanu kurti\",\"kurti\"]}",
+        "merged":  {
+                       "en":  [
+                                  "kurti",
+                                  "women kurti",
+                                  "printed kurti",
+                                  "clothes"
+                              ],
+                       "hi":  [
+                                  "कुर्ती",
+                                  "महिलाओं की कुर्ती",
+                                  "मुद्रित कुर्ती",
+                                  "कपड़े"
+                              ],
+                       "hinglish":  [
+                                        "kurti",
+                                        "printed kurti",
+                                        "kurtee",
+                                        "kapde",
+                                        "kapda"
+                                    ],
+                       "gu":  [
+                                  "કુર્તી",
+                                  "સ્ત્રીઓનું કુર્તી",
+                                  "છાપેલું કુર્તી",
+                                  "કપડાં"
+                              ],
+                       "gujlish":  [
+                                       "kurti",
+                                       "chhapelanu kurti",
+                                       "kurtee",
+                                       "kapda",
+                                       "kapdaa"
+                                   ]
+                   },
+        "error":  null
+    },
+    {
+        "model":  "gemma3:4b",
+        "product":  "saree",
+        "seconds":  28.9,
+        "load_seconds":  0,
+        "tokens_per_s":  5.6,
+        "valid_json":  true,
+        "all_5_keys":  true,
+        "hi_devanagari":  true,
+        "gu_gujarati":  true,
+        "roman_ascii":  true,
+        "hinglish_hit":  true,
+        "gujlish_hit":  true,
+        "output":  "{\"en\":[\"saree\",\"silk saree\",\"banarasi saree\"],\"hi\":[\"साड़ी\",\"बनारसी साड़ी\",\"शिल्क की साड़ी\"],\"hinglish\":[\"saree\",\"banarasi saree\",\"shilk ki saree\"],\"gu\":[\"સાડી\",\"બનારસિ સાડી\",\"શિલ્ક સાડી\"],\"gujlish\":[\"sadi\",\"banaras sadi\",\"shilk sadi\"]}",
+        "merged":  {
+                       "en":  [
+                                  "saree",
+                                  "silk saree",
+                                  "banarasi saree",
+                                  "clothes"
+                              ],
+                       "hi":  [
+                                  "साड़ी",
+                                  "बनारसी साड़ी",
+                                  "शिल्क की साड़ी",
+                                  "कपड़े"
+                              ],
+                       "hinglish":  [
+                                        "saree",
+                                        "banarasi saree",
+                                        "shilk ki saree",
+                                        "sari",
+                                        "sadi",
+                                        "kapde",
+                                        "kapda"
+                                    ],
+                       "gu":  [
+                                  "સાડી",
+                                  "બનારસિ સાડી",
+                                  "શિલ્ક સાડી",
+                                  "કપડાં"
+                              ],
+                       "gujlish":  [
+                                       "sadi",
+                                       "banaras sadi",
+                                       "shilk sadi",
+                                       "sari",
+                                       "saadi",
+                                       "kapda",
+                                       "kapdaa"
+                                   ]
+                   },
+        "error":  null
+    },
+    {
+        "model":  "gemma3:4b",
+        "product":  "earphones",
+        "seconds":  29.9,
+        "load_seconds":  0,
+        "tokens_per_s":  5.6,
+        "valid_json":  true,
+        "all_5_keys":  true,
+        "hi_devanagari":  true,
+        "gu_gujarati":  true,
+        "roman_ascii":  true,
+        "hinglish_hit":  true,
+        "gujlish_hit":  true,
+        "output":  "{\"en\":[\"earphones\",\"bluetooth earphones\",\"wireless earphones\"],\"hi\":[\"ब्लूटूथ हेडफोन\",\"ईयरफोन\",\"वायरलेस ईयरफोन\"],\"hinglish\":[\"bluetooth headphone\",\"earphone\",\"wireless earphone\"],\"gu\":[\"ઇયરફોન\",\"બ્લૂટૂથ ઇયરફોન\",\"વ્યયરલેસ ઇયરફોન\"],\"gujlish\":[\"earphone\",\"bluetooth earphone\",\"wireless earphone\"]}",
+        "merged":  {
+                       "en":  [
+                                  "earphones",
+                                  "bluetooth earphones",
+                                  "wireless earphones",
+                                  "headphones"
+                              ],
+                       "hi":  [
+                                  "ब्लूटूथ हेडफोन",
+                                  "ईयरफोन",
+                                  "वायरलेस ईयरफोन",
+                                  "हेडफोन"
+                              ],
+                       "hinglish":  [
+                                        "bluetooth headphone",
+                                        "earphone",
+                                        "wireless earphone",
+                                        "headphone"
+                                    ],
+                       "gu":  [
+                                  "ઇયરફોન",
+                                  "બ્લૂટૂથ ઇયરફોન",
+                                  "વ્યયરલેસ ઇયરફોન",
+                                  "હેડફોન"
+                              ],
+                       "gujlish":  [
+                                       "earphone",
+                                       "bluetooth earphone",
+                                       "wireless earphone",
+                                       "headphone"
+                                   ]
+                   },
+        "error":  null
+    }
+]

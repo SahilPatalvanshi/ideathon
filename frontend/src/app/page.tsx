@@ -37,12 +37,12 @@ const SHOPKEEPER_FEATURES = [
 function PhoneMock() {
   return (
     <div className="relative mx-auto w-full max-w-[300px]" aria-hidden="true">
-      <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-orange-500/30 to-blue-600/25 blur-3xl" />
+      <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-[#6d4aff]/30 to-[#ef1c74]/25 blur-3xl" />
       <div className="relative rounded-[2.5rem] border-8 border-stone-900 bg-stone-900 shadow-2xl dark:border-stone-800">
-        <div className="relative aspect-[9/17] overflow-hidden rounded-[1.9rem] bg-gradient-to-br from-orange-500 via-rose-500 to-fuchsia-600">
+        <div className="relative aspect-[9/17] overflow-hidden rounded-[1.9rem] bg-gradient-to-br from-[#431cc9] via-[#7b2ff7] to-[#ef1c74]">
           <div className="absolute inset-0 bg-dot-grid text-white/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-          <span className="absolute left-4 top-5 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-orange-700 shadow">
+          <span className="absolute left-4 top-5 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#d6145f] shadow">
             20% OFF
           </span>
           <Clapperboard className="absolute left-1/2 top-[38%] size-12 -translate-x-1/2 text-white/85" />
@@ -71,15 +71,15 @@ function PhoneMock() {
 export default function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-transparent bg-background/80 backdrop-blur">
+      <header className="bg-band sticky top-0 z-30">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
-          <Brand />
-          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Brand onBand />
+          <div className="ml-auto flex items-center gap-1 sm:gap-2 [&_button:hover]:bg-white/15 [&_button]:text-white">
             <ThemeToggle />
-            <Button variant="ghost" render={<Link href="/login" />} nativeButton={false}>
+            <Button variant="ghost" className="text-white hover:bg-white/15 hover:text-white" render={<Link href="/login" />} nativeButton={false}>
               Log in
             </Button>
-            <Button render={<Link href="/signup" />} nativeButton={false} className="hidden sm:inline-flex">
+            <Button render={<Link href="/signup" />} nativeButton={false} className="hidden bg-hot text-hot-foreground hover:bg-hot/90 sm:inline-flex">
               Get started
             </Button>
           </div>
@@ -87,28 +87,29 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1">
-        <section className="bg-market-glow">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:py-24">
+        <section className="bg-band relative overflow-hidden">
+          <div className="absolute inset-0 bg-dot-grid text-white/[0.07]" aria-hidden="true" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:py-24">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-sm font-semibold text-muted-foreground shadow-sm">
-                <MapPin className="size-4 text-brand" aria-hidden="true" /> Local shops, one app
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-sm font-semibold text-white">
+                <MapPin className="size-4 text-band-accent" aria-hidden="true" /> Local shops of Ahmedabad, one app
               </p>
-              <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                The right product, at the <span className="text-brand">right nearby shop</span>, with the right offer.
+              <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                The right product, at the <span className="text-band-accent">right nearby shop</span>, with the right offer.
               </h1>
-              <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+              <p className="mt-5 max-w-xl text-lg text-white/85">
                 Stop jumping between Google, Instagram and shop to shop. See what nearby shops sell, watch their reels and grab
                 offers that are actually still live.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" render={<Link href="/signup?role=customer" />} nativeButton={false}>
+                <Button size="lg" className="bg-hot text-hot-foreground hover:bg-hot/90" render={<Link href="/signup?role=customer" />} nativeButton={false}>
                   I&apos;m shopping <ArrowRight aria-hidden="true" />
                 </Button>
-                <Button size="lg" variant="outline" render={<Link href="/signup?role=shopkeeper" />} nativeButton={false}>
+                <Button size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white" render={<Link href="/signup?role=shopkeeper" />} nativeButton={false}>
                   <Store aria-hidden="true" /> I own a shop
                 </Button>
               </div>
-              <p className="mt-4 text-sm text-muted-foreground">Free for shoppers and shopkeepers.</p>
+              <p className="mt-4 text-sm text-white/80">Free for shoppers and shopkeepers.</p>
             </div>
             <PhoneMock />
           </div>

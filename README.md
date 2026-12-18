@@ -10,6 +10,8 @@ The product idea and MVP scope are in [`docs/idea.md`](docs/idea.md).
   - **Admin:** platform stats; user management (search, filter, activate/deactivate, change role, create admins).
   - **Shopkeeper:** shop profile card, reel and offer insights (views, likes, saves, live and ended offers).
   - **Customer:** categories, live offers, latest reels, saved counts, profile.
+  - **Shop setup and catalog (spec 005):** after signup a shopkeeper sets up their shop (one of five categories, pin on the map, Ahmedabad only for now), then lists products or services with prices and any number of detail rows (Size → 7, 8, 9). Customers see them on the shop page. The seed fills Ahmedabad with 80 invented demo shops across 40 neighbourhoods.
+  - **Nearby map:** a clean street map (MapLibre + free OpenFreeMap tiles, no key) of nearby shops by real distance, with category, distance and discount filters, a shop preview card, and a shop page with live offers, reels, Save and a free Open in Google Maps link.
 - **Database** for the whole MVP: users, categories, shops, offers, reels, saves. Created by a PowerShell script and filled with dummy data.
 - **UI:** mobile-first, light and dark mode, accessible forms, built with Tailwind CSS and shadcn/ui.
 
@@ -33,7 +35,8 @@ uv run uvicorn app.main:app --reload --port 8000
 
 # second terminal
 cd frontend
-npm install; npm run dev
+npm install; npm run dev          # only this computer
+# or: npm run dev:lan              # also phones/laptops on the same Wi-Fi, at http://<this PC's IP>:3000
 ```
 
 Open http://localhost:3000 and log in as `admin@example.com` / `Admin@123`, `shopkeeper1@example.com` / `Shop@123` or `customer1@example.com` / `Customer@123`.

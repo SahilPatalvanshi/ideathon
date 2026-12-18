@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const STYLES: Record<Role, string> = {
   admin: "bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-300",
-  shopkeeper: "bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300",
+  shopkeeper: "bg-pink-100 text-pink-800 dark:bg-pink-500/15 dark:text-pink-300",
   customer: "bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
 };
 

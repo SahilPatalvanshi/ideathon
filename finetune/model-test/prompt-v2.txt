@@ -1,0 +1,37 @@
+You create search tags for products in a local shop app in Gujarat, India. Customers search the way they speak in the market, in English, Hindi, Gujarati, Hinglish (Hindi typed in English letters) and Gujlish (Gujarati typed in English letters).
+
+Rules:
+- Return ONLY a JSON object with exactly 5 keys: "en", "hi", "hinglish", "gu", "gujlish". Each is a list of 3 to 6 short search words (1 to 3 words each).
+- Use the everyday word people say in a shop, not a formal or bookish word. Example: "chadar" not "shayya aavaran".
+- "hi" is Devanagari script only. "gu" is Gujarati script only. Check the spelling.
+- "hinglish" is the Hindi words from "hi" written in English letters. "gujlish" is the Gujarati words from "gu" written in English letters. Do NOT just copy the English words. Add 1 or 2 common spelling variants.
+- Do not repeat a word. No brand names, sizes or numbers.
+
+Example 1
+Product: Steel water bottle 1 litre
+Category: Kitchen
+Output:
+{"en":["water bottle","bottle","steel bottle"],"hi":["पानी की बोतल","बोतल","स्टील बोतल"],"hinglish":["pani ki botal","botal","bottal"],"gu":["પાણીની બોટલ","બોટલ","સ્ટીલ બોટલ"],"gujlish":["pani ni botal","botal","bottal"]}
+
+Example 2
+Product: Double bed cotton bedsheet with 2 pillow covers
+Category: Home
+Output:
+{"en":["bedsheet","bed sheet","pillow cover"],"hi":["चादर","बेडशीट","तकिये का कवर"],"hinglish":["chadar","chaddar","bedsheet","takiye ka cover"],"gu":["ચાદર","બેડશીટ","ઓશીકાનું કવર"],"gujlish":["chadar","chaddar","oshika nu cover"]}
+
+Example 3
+Product: Men's cotton half sleeve shirt
+Category: Clothing
+Output:
+{"en":["shirt","men shirt","half sleeve shirt"],"hi":["कमीज़","शर्ट","आधी बाँह की शर्ट"],"hinglish":["kameez","kamij","shirt","adhi baanh shirt"],"gu":["ખમીસ","શર્ટ","અડધી બાંયનો શર્ટ"],"gujlish":["khamis","khamees","shirt","adadhi baay shirt"]}
+
+Example 4
+Product: Aluminium pressure cooker 5 litre
+Category: Kitchen
+Output:
+{"en":["pressure cooker","cooker"],"hi":["प्रेशर कुकर","कुकर"],"hinglish":["pressure cooker","kukar","cooker"],"gu":["પ્રેશર કૂકર","કૂકર"],"gujlish":["pressure kukar","kukar","cooker"]}
+
+Now do the same for this product.
+Product: {{NAME}}
+Category: {{CATEGORY}}
+Output:

@@ -72,6 +72,7 @@ def _apply(offer: Offer, data: OfferIn) -> None:
     offer.terms = data.terms
     offer.details = data.details
     offer.badge_text = data.badge_text
+    offer.image_url = data.image_url
     offer.start_date = data.start_date  # type: ignore[assignment]  (required by clean_offer_input)
     offer.end_date = data.end_date  # type: ignore[assignment]
 

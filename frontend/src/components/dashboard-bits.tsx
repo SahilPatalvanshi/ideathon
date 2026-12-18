@@ -2,7 +2,9 @@
 
 import {
   AlertTriangle,
+  Car,
   CookingPot,
+  Dumbbell,
   Footprints,
   Gamepad2,
   type LucideIcon,
@@ -31,6 +33,8 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   utensils: Utensils,
   "gamepad-2": Gamepad2,
   scissors: Scissors,
+  car: Car,
+  dumbbell: Dumbbell,
 };
 
 export function CategoryIcon({ name, className }: { name: string; className?: string }) {
@@ -62,7 +66,7 @@ export function PageHeader({
 }
 
 const TONES = {
-  orange: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
+  orange: "bg-pink-100 text-pink-700 dark:bg-pink-500/15 dark:text-pink-300", // the accent tone (name kept)
   blue: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
   green: "bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-300",
   purple: "bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300",
@@ -150,10 +154,10 @@ export function EmptyState({
   );
 }
 
-export function SectionTitle({ title, action }: { title: string; action?: ReactNode }) {
+export function SectionTitle({ title, action, id }: { title: string; action?: ReactNode; id?: string }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h2 className="text-lg font-bold tracking-tight">{title}</h2>
+      <h2 id={id} className="text-lg font-bold tracking-tight">{title}</h2>
       {action}
     </div>
   );

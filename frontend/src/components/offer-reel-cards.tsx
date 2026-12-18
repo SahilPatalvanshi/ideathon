@@ -12,11 +12,11 @@ import type { Offer, OfferStatus, Reel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const REEL_GRADIENTS = [
-  "from-orange-500 via-rose-500 to-fuchsia-600",
+  "from-[#431cc9] via-[#7b2ff7] to-[#ef1c74]",
   "from-blue-600 via-indigo-500 to-violet-600",
-  "from-amber-500 via-orange-500 to-red-500",
+  "from-[#2d1287] via-[#6d4aff] to-[#a594ff]",
   "from-emerald-500 via-teal-500 to-cyan-600",
-  "from-pink-500 via-rose-500 to-orange-400",
+  "from-[#ef1c74] via-[#c026d3] to-[#431cc9]",
 ];
 
 const inr = new Intl.NumberFormat("en-IN");
@@ -195,7 +195,7 @@ export function ReelCard({ reel, index = 0, showShop = true }: { reel: Reel; ind
       <Clapperboard className="absolute left-1/2 top-[38%] size-10 -translate-x-1/2 -translate-y-1/2 opacity-80" aria-hidden="true" />
 
       {reel.offer?.status === "live" && (
-        <span className="absolute left-3 right-3 top-3 w-fit max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white px-2.5 py-1 text-xs font-bold text-orange-700 shadow">
+        <span className="absolute left-3 right-3 top-3 w-fit max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#d6145f] shadow">
           {reel.offer.headline}
         </span>
       )}

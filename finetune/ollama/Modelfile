@@ -1,0 +1,24 @@
+# Ollama Modelfile for the fine-tuned tag model.
+# 1. Put the GGUF file from Colab in this folder.
+# 2. Change the FROM line below if your file has a different name.
+# 3. Run in this folder:  ollama create shop-tags -f Modelfile
+# Chat template copied from gemma3:4b (ollama show gemma3:4b --modelfile).
+# Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
+
+FROM ./gemma-3-4b-it.Q4_K_M.gguf
+
+TEMPLATE """{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if or (eq .Role "user") (eq .Role "system") }}<start_of_turn>user
+{{ .Content }}<end_of_turn>
+{{ if $last }}<start_of_turn>model
+{{ end }}
+{{- else if eq .Role "assistant" }}<start_of_turn>model
+{{ .Content }}{{ if not $last }}<end_of_turn>
+{{ end }}
+{{- end }}
+{{- end }}"""
+
+PARAMETER stop <end_of_turn>
+PARAMETER temperature 0
+PARAMETER num_ctx 1024

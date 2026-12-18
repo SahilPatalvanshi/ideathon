@@ -1,0 +1,8 @@
+[
+  {"id": "shoes",     "name": "Men's black leather formal shoes", "category": "Footwear",    "hinglish": "joot|jut|juta|jootha",  "gujlish": "joot|joda|jod|boot|joota"},
+  {"id": "slippers",  "name": "Women's rubber slippers",          "category": "Footwear",    "hinglish": "chappal|chapal",        "gujlish": "champal|chappal|chapal"},
+  {"id": "mobile",    "name": "Samsung budget smartphone 128GB",  "category": "Mobiles",     "hinglish": "mobile|phone|fone",     "gujlish": "mobile|phone|fone"},
+  {"id": "kurti",     "name": "Cotton printed kurti for women",   "category": "Clothing",    "hinglish": "kurti|kurta",           "gujlish": "kurti|kurta"},
+  {"id": "saree",     "name": "Banarasi silk saree",              "category": "Clothing",    "hinglish": "saree|sari|saadi",      "gujlish": "saree|sari|sadi|saadi"},
+  {"id": "earphones", "name": "Wireless bluetooth earphones",     "category": "Accessories", "hinglish": "earphone|headphone|kaan", "gujlish": "earphone|headphone|kaan"}
+]

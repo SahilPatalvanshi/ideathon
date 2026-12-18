@@ -12,18 +12,18 @@ const POINTS = [
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-stone-950 p-10 text-stone-100 lg:flex lg:flex-col">
+      <aside className="relative hidden overflow-hidden bg-[#1b0f4d] p-10 text-white lg:flex lg:flex-col">
         <div
           className="absolute inset-0 opacity-90"
           style={{
             backgroundImage:
-              "radial-gradient(40rem 28rem at 0% 0%, rgb(234 88 12 / 0.45), transparent 60%), radial-gradient(36rem 26rem at 100% 100%, rgb(37 99 235 / 0.35), transparent 60%)",
+              "radial-gradient(40rem 28rem at 0% 0%, rgb(109 74 255 / 0.55), transparent 60%), radial-gradient(36rem 26rem at 100% 100%, rgb(239 28 116 / 0.35), transparent 60%)",
           }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-dot-grid text-white/[0.06]" aria-hidden="true" />
         <div className="relative">
-          <Brand className="text-white [&_span.text-brand]:text-orange-400" />
+          <Brand onBand />
         </div>
         <div className="relative mt-auto max-w-lg">
           <h2 className="text-4xl font-extrabold leading-tight tracking-tight">
@@ -33,11 +33,11 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
             {POINTS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
-                  <Icon className="size-5 text-orange-300" aria-hidden="true" />
+                  <Icon className="size-5 text-pink-300" aria-hidden="true" />
                 </span>
                 <div>
                   <p className="font-semibold">{title}</p>
-                  <p className="text-sm text-stone-300">{text}</p>
+                  <p className="text-sm text-white/80">{text}</p>
                 </div>
               </li>
             ))}

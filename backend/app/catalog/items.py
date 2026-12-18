@@ -1,0 +1,21 @@
+"""Turning catalog rows into API output (shared by the shopkeeper and customer routes)."""
+
+from app.models import CatalogItem
+from app.schemas.catalog import CatalogItemOut, DetailRow, price_label
+
+
+def item_out(item: CatalogItem) -> CatalogItemOut:
+    return CatalogItemOut(
+        id=item.id,
+        name=item.name,
+        price_type=item.price_type,
+        price=item.price,
+        price_label=price_label(item.price_type, item.price),
+        description=item.description,
+        image_url=item.image_url,
+        details=[DetailRow.model_validate(row) for row in item.details or []],
+        is_visible=item.is_visible,
+        position=item.position,
+        created_at=item.created_at,
+        updated_at=item.updated_at,
+    )

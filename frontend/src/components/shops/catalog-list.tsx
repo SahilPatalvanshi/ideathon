@@ -1,0 +1,66 @@
+"use client";
+
+import { ImageOff, Package } from "lucide-react";
+import { EmptyState, ErrorState, SectionTitle } from "@/components/dashboard-bits";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useApi } from "@/hooks/use-api";
+import { safeImage } from "@/lib/geo";
+import type { CatalogItem, CategoryKind, CustomerCatalog } from "@/lib/types";
+
+function CatalogCard({ item }: { item: CatalogItem }) {
+  const img = safeImage(item.image_url);
+  return (
+    <article className="flex h-full gap-3 rounded-2xl border bg-card p-4">
+      {img ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={img} alt="" className="size-20 shrink-0 rounded-xl object-cover" loading="lazy" />
+      ) : (
+        <span className="grid size-20 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground" aria-hidden="true">
+          <ImageOff className="size-5" />
+        </span>
+      )}
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h3 className="font-semibold leading-snug">{item.name}</h3>
+          <p className="font-heading font-bold text-primary">{item.price_label}</p>
+        </div>
+        {item.description && <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>}
+        {item.details.length > 0 && (
+          <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
+            {item.details.map((r, i) => (
+              <div key={i} className="contents">
+                <dt className="text-muted-foreground">{r.title}</dt>
+                <dd className="break-words font-medium">{r.details}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </article>
+  );
+}
+
+/** The shop's products or services, on its profile page (spec 005 US3). */
+export function CatalogList({ shopId, kind }: { shopId: number | string; kind: CategoryKind }) {
+  const catalog = useApi<CustomerCatalog>(`/customer/shops/${shopId}/catalog`);
+  const title = (catalog.data?.kind ?? kind) === "service" ? "Services" : "Products";
+
+  return (
+    <section aria-labelledby="catalog-title">
+      <SectionTitle id="catalog-title" title={title} />
+      {catalog.error ? (
+        <ErrorState message={catalog.error.message} onRetry={catalog.reload} />
+      ) : !catalog.data ? (
+        <Skeleton className="h-40 rounded-2xl" />
+      ) : catalog.data.items.length === 0 ? (
+        <EmptyState icon={Package} title={`No ${title.toLowerCase()} listed yet`} description="This shop hasn't listed anything yet. Visit or call to ask." />
+      ) : (
+        <ul className="grid gap-3 md:grid-cols-2">
+          {catalog.data.items.map((item) => (
+            <li key={item.id}><CatalogCard item={item} /></li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
