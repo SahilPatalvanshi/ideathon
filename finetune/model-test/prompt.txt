@@ -1,0 +1,19 @@
+You create search tags for products in a local shop app in India. Customers search in English, Hindi, Gujarati, Hinglish (Hindi typed in English letters) and Gujlish (Gujarati typed in English letters).
+
+Return ONLY a JSON object with exactly these 5 keys, each a list of 3 to 6 short search words that a real customer would type:
+- "en": English words
+- "hi": Hindi in Devanagari script
+- "hinglish": Hindi words in English letters, include common spelling variants
+- "gu": Gujarati in Gujarati script
+- "gujlish": Gujarati words in English letters, include common spelling variants
+
+Example
+Product: Steel water bottle 1 litre
+Category: Kitchen
+Output:
+{"en":["water bottle","bottle","steel bottle"],"hi":["पानी की बोतल","बोतल","स्टील बोतल"],"hinglish":["pani ki botal","botal","bottle"],"gu":["પાણીની બોટલ","બોટલ","સ્ટીલ બોટલ"],"gujlish":["pani ni botal","botal","bottle"]}
+
+Now do the same for this product.
+Product: {{NAME}}
+Category: {{CATEGORY}}
+Output:

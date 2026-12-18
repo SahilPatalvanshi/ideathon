@@ -1,0 +1,23 @@
+[
+  {"group": "shoes", "match": "shoe|sneaker|boot",
+   "en": ["shoes", "footwear"], "hi": ["जूते", "जूता"], "hinglish": ["joote", "jute", "juta", "joota"],
+   "gu": ["જૂતા", "બૂટ", "જોડા"], "gujlish": ["joota", "boot", "joda"]},
+  {"group": "slippers", "match": "slipper|chappal|flip.?flop|sandal",
+   "en": ["slippers", "chappal", "sandals"], "hi": ["चप्पल", "सैंडल"], "hinglish": ["chappal", "chapal", "sandal"],
+   "gu": ["ચંપલ", "સ્લીપર"], "gujlish": ["champal", "chappal", "slipper"]},
+  {"group": "mobile", "match": "\\b(smart)?phone|mobile",
+   "en": ["mobile", "phone"], "hi": ["मोबाइल", "फ़ोन"], "hinglish": ["mobile", "phone", "fone"],
+   "gu": ["મોબાઇલ", "ફોન"], "gujlish": ["mobile", "fone"]},
+  {"group": "kurti", "match": "kurti|kurta",
+   "en": ["kurti"], "hi": ["कुर्ती"], "hinglish": ["kurti", "kurtee"],
+   "gu": ["કુર્તી"], "gujlish": ["kurti", "kurtee"]},
+  {"group": "saree", "match": "saree|sari",
+   "en": ["saree"], "hi": ["साड़ी"], "hinglish": ["saree", "sari", "sadi"],
+   "gu": ["સાડી"], "gujlish": ["sari", "sadi", "saadi"]},
+  {"group": "earphones", "match": "earphone|headphone|earbud",
+   "en": ["earphones", "headphones"], "hi": ["ईयरफोन", "हेडफोन"], "hinglish": ["earphone", "headphone"],
+   "gu": ["ઇયરફોન", "હેડફોન"], "gujlish": ["earphone", "headphone"]},
+  {"group": "clothes", "match": "shirt|dress|kurti|kurta|saree|sari|jeans|clothing",
+   "en": ["clothes"], "hi": ["कपड़े"], "hinglish": ["kapde", "kapda"],
+   "gu": ["કપડાં"], "gujlish": ["kapda", "kapdaa"]}
+]

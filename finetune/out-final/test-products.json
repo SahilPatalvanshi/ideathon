@@ -1,0 +1,422 @@
+[
+    {
+        "id":  "kurta-07",
+        "name":  "bachchon ka bhura suti kurta",
+        "category":  "Clothing",
+        "hinglish":  "kurta",
+        "gujlish":  "zabhbho"
+    },
+    {
+        "id":  "kolhapuri-04",
+        "name":  "Grey kolhapuri sandals",
+        "category":  "Footwear",
+        "hinglish":  "kolhapuri\\ chappal",
+        "gujlish":  "kolhapuri\\ champal"
+    },
+    {
+        "id":  "jeans-01",
+        "name":  "Kids\u0027 purple denim jeans",
+        "category":  "Clothing",
+        "hinglish":  "jeans",
+        "gujlish":  "jeans"
+    },
+    {
+        "id":  "raincoat-10",
+        "name":  "rangberangi raincoat",
+        "category":  "Clothing",
+        "hinglish":  "raincoat",
+        "gujlish":  "raincoat"
+    },
+    {
+        "id":  "tawa-01",
+        "name":  "Non-stick tawa",
+        "category":  "Kitchen",
+        "hinglish":  "tawa",
+        "gujlish":  "tavo"
+    },
+    {
+        "id":  "kediyu-08",
+        "name":  "Multicolour silk kediya top",
+        "category":  "Clothing",
+        "hinglish":  "kediya",
+        "gujlish":  "kediyu"
+    },
+    {
+        "id":  "pillow-09",
+        "name":  "hara suti takiya",
+        "category":  "Home",
+        "hinglish":  "takiya",
+        "gujlish":  "oshiku"
+    },
+    {
+        "id":  "curtain-02",
+        "name":  "Orange silk door curtain",
+        "category":  "Home",
+        "hinglish":  "parda",
+        "gujlish":  "padado"
+    },
+    {
+        "id":  "thali-03",
+        "name":  "Steel dinner plate set",
+        "category":  "Kitchen",
+        "hinglish":  "thali",
+        "gujlish":  "thali"
+    },
+    {
+        "id":  "strainer-04",
+        "name":  "छलनी",
+        "category":  "Kitchen",
+        "hinglish":  "chalni",
+        "gujlish":  "garni"
+    },
+    {
+        "id":  "notebook-06",
+        "name":  "Kids\u0027 ruled notebook",
+        "category":  "Stationery",
+        "hinglish":  "copy",
+        "gujlish":  "chopdo"
+    },
+    {
+        "id":  "chakla_belan-01",
+        "name":  "Rolling pin and board",
+        "category":  "Kitchen",
+        "hinglish":  "chakla\\ belan",
+        "gujlish":  "patli\\ velan"
+    },
+    {
+        "id":  "sports_shoes-01",
+        "name":  "ગુલાબી સ્પોર્ટ્સ શૂઝ",
+        "category":  "Footwear",
+        "hinglish":  "sports\\ joote",
+        "gujlish":  "sports\\ shoes"
+    },
+    {
+        "id":  "hair_dryer-06",
+        "name":  "Women\u0027s red hair dryer",
+        "category":  "Electronics",
+        "hinglish":  "hair\\ dryer",
+        "gujlish":  "hair\\ dryer"
+    },
+    {
+        "id":  "toy_car-03",
+        "name":  "Kids\u0027 red remote control car",
+        "category":  "Toys",
+        "hinglish":  "khilona\\ gadi",
+        "gujlish":  "ramakda\\ ni\\ gadi"
+    },
+    {
+        "id":  "extension_board-02",
+        "name":  "એક્સ્ટેન્શન બોર્ડ",
+        "category":  "Electronics",
+        "hinglish":  "extension\\ board",
+        "gujlish":  "extension\\ board"
+    },
+    {
+        "id":  "container-06",
+        "name":  "Green storage container set",
+        "category":  "Kitchen",
+        "hinglish":  "dibba",
+        "gujlish":  "dabbo"
+    },
+    {
+        "id":  "leggings-05",
+        "name":  "Maroon leggings",
+        "category":  "Clothing",
+        "hinglish":  "legging",
+        "gujlish":  "leggings"
+    },
+    {
+        "id":  "school_uniform-03",
+        "name":  "बच्चों की सिल्वर स्कूल यूनिफॉर्म",
+        "category":  "Clothing",
+        "hinglish":  "school\\ uniform",
+        "gujlish":  "school\\ uniform"
+    },
+    {
+        "id":  "kediyu-06",
+        "name":  "Boys\u0027 brown cotton kediya top",
+        "category":  "Clothing",
+        "hinglish":  "kediya",
+        "gujlish":  "kediyu"
+    },
+    {
+        "id":  "pillow-05",
+        "name":  "Golden cotton pillow",
+        "category":  "Home",
+        "hinglish":  "takiya",
+        "gujlish":  "oshiku"
+    },
+    {
+        "id":  "casserole-07",
+        "name":  "gulabi steel nu casserole",
+        "category":  "Kitchen",
+        "hinglish":  "casserole",
+        "gujlish":  "casserole"
+    },
+    {
+        "id":  "toy_car-06",
+        "name":  "Boys\u0027 pink remote control car",
+        "category":  "Toys",
+        "hinglish":  "khilona\\ gadi",
+        "gujlish":  "ramakda\\ ni\\ gadi"
+    },
+    {
+        "id":  "register-02",
+        "name":  "Long register 200 pages",
+        "category":  "Stationery",
+        "hinglish":  "register",
+        "gujlish":  "register"
+    },
+    {
+        "id":  "necklace-05",
+        "name":  "silver haar",
+        "category":  "Accessories",
+        "hinglish":  "haar",
+        "gujlish":  "haar"
+    },
+    {
+        "id":  "bowl-05",
+        "name":  "Bowl set",
+        "category":  "Kitchen",
+        "hinglish":  "katori",
+        "gujlish":  "vatki"
+    },
+    {
+        "id":  "kurta-01",
+        "name":  "Pink cotton kurta",
+        "category":  "Clothing",
+        "hinglish":  "kurta",
+        "gujlish":  "zabhbho"
+    },
+    {
+        "id":  "table-08",
+        "name":  "steel ki mez",
+        "category":  "Furniture",
+        "hinglish":  "mez",
+        "gujlish":  "table"
+    },
+    {
+        "id":  "jeans-10",
+        "name":  "Men\u0027s purple denim jeans",
+        "category":  "Clothing",
+        "hinglish":  "jeans",
+        "gujlish":  "jeans"
+    },
+    {
+        "id":  "school_uniform-01",
+        "name":  "Girls\u0027 purple cotton school uniform",
+        "category":  "Clothing",
+        "hinglish":  "school\\ uniform",
+        "gujlish":  "school\\ uniform"
+    },
+    {
+        "id":  "agarbatti-02",
+        "name":  "agarbatti",
+        "category":  "Pooja",
+        "hinglish":  "agarbatti",
+        "gujlish":  "agarbatti"
+    },
+    {
+        "id":  "blouse-02",
+        "name":  "Cream cotton readymade blouse",
+        "category":  "Clothing",
+        "hinglish":  "blouse",
+        "gujlish":  "blouse"
+    },
+    {
+        "id":  "nail_polish-05",
+        "name":  "Women\u0027s blue nail polish",
+        "category":  "Cosmetics",
+        "hinglish":  "nail\\ polish",
+        "gujlish":  "nail\\ polish"
+    },
+    {
+        "id":  "laptop-01",
+        "name":  "cream laptop",
+        "category":  "Electronics",
+        "hinglish":  "laptop",
+        "gujlish":  "laptop"
+    },
+    {
+        "id":  "shirt-05",
+        "name":  "Green cotton casual shirt",
+        "category":  "Clothing",
+        "hinglish":  "shirt",
+        "gujlish":  "shirt"
+    },
+    {
+        "id":  "cup-07",
+        "name":  "Black clay coffee mug",
+        "category":  "Kitchen",
+        "hinglish":  "cup",
+        "gujlish":  "kap"
+    },
+    {
+        "id":  "wallet-01",
+        "name":  "જેન્ટ્સ રંગબેરંગી ચામડાનું પાકીટ",
+        "category":  "Accessories",
+        "hinglish":  "batua",
+        "gujlish":  "pakit"
+    },
+    {
+        "id":  "pen-05",
+        "name":  "Maroon gel pen set",
+        "category":  "Stationery",
+        "hinglish":  "pen",
+        "gujlish":  "pen"
+    },
+    {
+        "id":  "almirah-07",
+        "name":  "Cream wooden cupboard",
+        "category":  "Furniture",
+        "hinglish":  "almari",
+        "gujlish":  "kabat"
+    },
+    {
+        "id":  "sports_shoes-09",
+        "name":  "gents peele sports joote",
+        "category":  "Footwear",
+        "hinglish":  "sports\\ joote",
+        "gujlish":  "sports\\ shoes"
+    },
+    {
+        "id":  "ring-10",
+        "name":  "Men\u0027s golden gold plated finger ring",
+        "category":  "Accessories",
+        "hinglish":  "angoothi",
+        "gujlish":  "vinti"
+    },
+    {
+        "id":  "sunglasses-08",
+        "name":  "Women\u0027s purple goggles",
+        "category":  "Accessories",
+        "hinglish":  "chashma",
+        "gujlish":  "chashma"
+    },
+    {
+        "id":  "shorts-07",
+        "name":  "gents peeli nikkar",
+        "category":  "Clothing",
+        "hinglish":  "nikkar",
+        "gujlish":  "chaddi"
+    },
+    {
+        "id":  "tawa-05",
+        "name":  "Roti tawa",
+        "category":  "Kitchen",
+        "hinglish":  "tawa",
+        "gujlish":  "tavo"
+    },
+    {
+        "id":  "dupatta-07",
+        "name":  "Blue silk dupatta",
+        "category":  "Clothing",
+        "hinglish":  "dupatta",
+        "gujlish":  "dupatto"
+    },
+    {
+        "id":  "chaniya_choli-03",
+        "name":  "लेडीज़ नीला रेशमी लहंगा चोली",
+        "category":  "Clothing",
+        "hinglish":  "lehenga\\ choli",
+        "gujlish":  "chaniya\\ choli"
+    },
+    {
+        "id":  "almirah-01",
+        "name":  "Purple steel almirah",
+        "category":  "Furniture",
+        "hinglish":  "almari",
+        "gujlish":  "kabat"
+    },
+    {
+        "id":  "strainer-03",
+        "name":  "Steel tea strainer",
+        "category":  "Kitchen",
+        "hinglish":  "chalni",
+        "gujlish":  "garni"
+    },
+    {
+        "id":  "bellies-10",
+        "name":  "લીલાં ચામડાનાં બેલીઝ",
+        "category":  "Footwear",
+        "hinglish":  "bellies",
+        "gujlish":  "bellies"
+    },
+    {
+        "id":  "ring-06",
+        "name":  "Women\u0027s adjustable ring",
+        "category":  "Accessories",
+        "hinglish":  "angoothi",
+        "gujlish":  "vinti"
+    },
+    {
+        "id":  "pant-04",
+        "name":  "Women\u0027s grey cotton formal pants",
+        "category":  "Clothing",
+        "hinglish":  "pant",
+        "gujlish":  "pent"
+    },
+    {
+        "id":  "palazzo-03",
+        "name":  "lal palazzo",
+        "category":  "Clothing",
+        "hinglish":  "palazzo",
+        "gujlish":  "palazzo"
+    },
+    {
+        "id":  "chakla_belan-02",
+        "name":  "Chakla belan set",
+        "category":  "Kitchen",
+        "hinglish":  "chakla\\ belan",
+        "gujlish":  "patli\\ velan"
+    },
+    {
+        "id":  "sherwani-10",
+        "name":  "Men\u0027s multicolour velvet wedding sherwani",
+        "category":  "Clothing",
+        "hinglish":  "sherwani",
+        "gujlish":  "sherwani"
+    },
+    {
+        "id":  "cup-02",
+        "name":  "jambli kach no kap",
+        "category":  "Kitchen",
+        "hinglish":  "cup",
+        "gujlish":  "kap"
+    },
+    {
+        "id":  "vest-06",
+        "name":  "Men\u0027s golden banyan",
+        "category":  "Clothing",
+        "hinglish":  "baniyan",
+        "gujlish":  "ganji"
+    },
+    {
+        "id":  "school_shoes-04",
+        "name":  "Red leather school shoes",
+        "category":  "Footwear",
+        "hinglish":  "school\\ ke\\ joote",
+        "gujlish":  "school\\ na\\ boot"
+    },
+    {
+        "id":  "jacket-04",
+        "name":  "gents silver chamde ki jacket",
+        "category":  "Clothing",
+        "hinglish":  "jacket",
+        "gujlish":  "jacket"
+    },
+    {
+        "id":  "chair-07",
+        "name":  "Yellow plastic office chair",
+        "category":  "Home",
+        "hinglish":  "kursi",
+        "gujlish":  "khurshi"
+    },
+    {
+        "id":  "pen-06",
+        "name":  "Pink ball pen",
+        "category":  "Stationery",
+        "hinglish":  "pen",
+        "gujlish":  "pen"
+    }
+]
