@@ -446,6 +446,7 @@ export interface CatalogItem {
   details: DetailRow[];
   is_visible: boolean;
   position: number;
+  tags: TagSet;
   created_at: string;
   updated_at: string;
 }
@@ -458,6 +459,35 @@ export interface CatalogItemInput {
   image_url: string | null;
   details: DetailRow[];
   is_visible: boolean;
+  tags: TagSet;
+}
+
+/** Search tags by language (spec 014). hi = Devanagari, gu = Gujarati, the rest in English letters. */
+export type TagLang = "en" | "hi" | "gu" | "hinglish" | "gujlish";
+export type TagSet = Record<TagLang, string[]>;
+
+export interface GeneratedTags {
+  tags: TagSet;
+  model: string;
+}
+
+/** One product or service found by customer search (spec 014). */
+export interface ItemSearchResult {
+  id: number;
+  name: string;
+  price_label: string;
+  description: string | null;
+  image_url: string | null;
+  kind: CategoryKind;
+  shop: { id: number; name: string; area: string | null };
+  distance_m: number | null;
+}
+
+export interface ItemSearchPage {
+  query: string;
+  located: boolean;
+  total: number;
+  items: ItemSearchResult[];
 }
 
 export interface CustomerCatalog {

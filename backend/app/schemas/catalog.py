@@ -4,8 +4,9 @@ import re
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
+from app.catalog.tags import MAX_PER_LANG, normalize, tag_problem
 from app.offers.money import rupees
 from app.schemas import ORMModel, ShopOut, check_web_url
 
@@ -26,6 +27,51 @@ def _opt(max_len: int):
 
 def _blank_to_none(v: str | None) -> str | None:
     return v or None
+
+
+# ---------- Search tags (spec 014) ----------
+
+def _tag(lang: str):
+    def check(value: str) -> str:
+        tag = normalize(value)
+        problem = tag_problem(lang, tag)
+        if problem:
+            raise ValueError(problem)
+        return tag
+
+    return Annotated[str, AfterValidator(check)]
+
+
+def _unique(values: list[str]) -> list[str]:
+    return list(dict.fromkeys(values))
+
+
+def _tag_list(lang: str):
+    return Annotated[list[_tag(lang)], Field(max_length=MAX_PER_LANG), AfterValidator(_unique)]
+
+
+class TagSet(BaseModel):
+    """Search words by language. hi = Devanagari, gu = Gujarati, the rest in English letters."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    en: _tag_list("en") = Field(default_factory=list)
+    hi: _tag_list("hi") = Field(default_factory=list)
+    gu: _tag_list("gu") = Field(default_factory=list)
+    hinglish: _tag_list("hinglish") = Field(default_factory=list)
+    gujlish: _tag_list("gujlish") = Field(default_factory=list)
+
+
+class GenerateTagsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: _text(2, 120)
+    description: _opt(500) = None
+
+
+class GenerateTagsOut(BaseModel):
+    tags: TagSet
+    model: str
 
 
 # ---------- Shop ----------
@@ -131,6 +177,7 @@ class CatalogItemIn(BaseModel):
     image_url: _opt(500) = None
     details: Annotated[list[DetailRow], Field(max_length=MAX_ROWS)] = Field(default_factory=list)
     is_visible: bool = True
+    tags: TagSet = Field(default_factory=TagSet)
 
     @field_validator("description")
     @classmethod
@@ -163,6 +210,7 @@ class CatalogItemUpdateIn(BaseModel):
     image_url: _opt(500) = None
     details: Annotated[list[DetailRow], Field(max_length=MAX_ROWS)] | None = None
     is_visible: bool | None = None
+    tags: TagSet | None = None
 
     @field_validator("image_url")
     @classmethod
@@ -181,6 +229,7 @@ class CatalogItemOut(ORMModel):
     details: list[DetailRow]
     is_visible: bool
     position: int
+    tags: TagSet
     created_at: datetime
     updated_at: datetime
 
@@ -188,6 +237,32 @@ class CatalogItemOut(ORMModel):
 class CustomerCatalog(BaseModel):
     kind: Literal["product", "service"]
     items: list[CatalogItemOut]
+
+
+# ---------- Item search (spec 014) ----------
+
+class SearchShop(BaseModel):
+    id: int
+    name: str
+    area: str | None
+
+
+class ItemSearchResult(BaseModel):
+    id: int
+    name: str
+    price_label: str
+    description: str | None
+    image_url: str | None
+    kind: Literal["product", "service"]
+    shop: SearchShop
+    distance_m: int | None
+
+
+class ItemSearchPage(BaseModel):
+    query: str
+    located: bool
+    total: int
+    items: list[ItemSearchResult]
 
 
 def price_label(price_type: str, price: float | None) -> str:

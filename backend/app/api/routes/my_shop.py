@@ -4,12 +4,18 @@ Everything here works only on the signed-in shopkeeper's shop. Another shopkeepe
 exactly like a missing one (404), so ids don't leak.
 """
 
-from fastapi import APIRouter, HTTPException, Response, status
+import logging
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload
 
 from app.api.deps import DbSession, ShopkeeperUser
 from app.catalog.items import item_out
+from app.catalog.search import match
+from app.catalog.tags import TagGeneratorError, generate_tags
+from app.core.config import get_settings
 from app.catalog.service_area import SERVICE_AREA_MESSAGE, in_service_area
 from app.models import CatalogItem, Category, Shop, User
 from app.schemas import ShopOut
@@ -17,12 +23,15 @@ from app.schemas.catalog import (
     CatalogItemIn,
     CatalogItemOut,
     CatalogItemUpdateIn,
+    GenerateTagsIn,
+    GenerateTagsOut,
     MyShop,
     ShopIn,
     ShopUpdateIn,
 )
 
 router = APIRouter(prefix="/shopkeeper", tags=["my shop"])
+log = logging.getLogger(__name__)
 
 _no_shop = HTTPException(status.HTTP_404_NOT_FOUND, "You haven't set up your shop yet")
 
@@ -124,12 +133,37 @@ def _item_or_404(db: DbSession, user: User, item_id: int) -> CatalogItem:
 
 
 @router.get("/catalog", response_model=list[CatalogItemOut])
-def list_my_catalog(user: ShopkeeperUser, db: DbSession) -> list[CatalogItemOut]:
+def list_my_catalog(
+    user: ShopkeeperUser,
+    db: DbSession,
+    q: Annotated[str | None, Query(min_length=2, max_length=60, description="Search by name, description or tags")] = None,
+) -> list[CatalogItemOut]:
     shop_id = _shop_id_or_404(db, user)
-    items = db.scalars(
-        select(CatalogItem).where(CatalogItem.shop_id == shop_id).order_by(CatalogItem.position, CatalogItem.id)
-    )
-    return [item_out(i) for i in items]
+    query = select(CatalogItem).where(CatalogItem.shop_id == shop_id)
+    if q and q.strip():
+        where, score = match(q)
+        query = query.where(where).order_by(score.desc(), CatalogItem.position, CatalogItem.id)
+    else:
+        query = query.order_by(CatalogItem.position, CatalogItem.id)
+    return [item_out(i) for i in db.scalars(query)]
+
+
+@router.post("/catalog/generate-tags", response_model=GenerateTagsOut)
+def generate_item_tags(body: GenerateTagsIn, user: ShopkeeperUser, db: DbSession) -> GenerateTagsOut:
+    """Suggest search tags in five languages from the local tag model (spec 014). Saves nothing."""
+    shop = _my_shop(db, user)
+    if shop is None:
+        raise _no_shop
+    category = shop.category.name if shop.category else "General"
+    try:
+        tags = generate_tags(body.name, category, body.description)
+    except TagGeneratorError as exc:
+        log.warning("Tag generation failed for %r: %s", body.name, exc)
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Couldn't make tags right now. Try again in a minute, or type your own tags below.",
+        ) from exc
+    return GenerateTagsOut(tags=tags, model=get_settings().tag_model)  # type: ignore[arg-type]
 
 
 @router.post("/catalog", response_model=CatalogItemOut, status_code=status.HTTP_201_CREATED)
@@ -164,6 +198,8 @@ def update_catalog_item(
         changes.pop("details", None)
     if "is_visible" in changes and changes["is_visible"] is None:
         changes.pop("is_visible")
+    if "tags" in changes and changes["tags"] is None:
+        changes.pop("tags")
 
     for key, value in changes.items():
         setattr(item, key, value)

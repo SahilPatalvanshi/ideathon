@@ -38,6 +38,12 @@ class Settings(BaseSettings):
     # Relative paths are relative to the backend folder.
     media_dir: Path = Path("media")
 
+    # Search tags (spec 014): the fine-tuned model in a local Ollama. Only the Generate tags button
+    # uses it; search never waits for it. The Next.js /api proxy gives up after 120 s.
+    ollama_url: str = "http://localhost:11434"
+    tag_model: str = "shop-tags-v2"
+    tag_timeout_seconds: float = 90
+
     def media_root(self) -> Path:
         root = self.media_dir if self.media_dir.is_absolute() else BACKEND_ROOT / self.media_dir
         return root.resolve()

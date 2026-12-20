@@ -12,9 +12,11 @@ every offer type; scripts/seed_ahmedabad.py adds about 67 more across the city (
 shop gets a catalog of products or services.
 """
 
+import json
 import random
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
+from pathlib import Path
 from urllib.parse import quote_plus
 
 from sqlalchemy import delete, select
@@ -364,6 +366,13 @@ def sync_offers(db: Session, shop: Shop, wanted: list[dict[str, Any]], today: da
     return result
 
 
+# Search tags for demo items, made once by scripts/generate_demo_tags.py with the tag model (spec 014).
+_DEMO_TAGS_FILE = Path(__file__).with_name("demo_tags.json")
+DEMO_TAGS: dict[str, dict[str, list[str]]] = (
+    json.loads(_DEMO_TAGS_FILE.read_text(encoding="utf-8")) if _DEMO_TAGS_FILE.exists() else {}
+)
+
+
 def sync_catalog(db: Session, shop: Shop, wanted: list[dict[str, Any]]) -> int:
     """Make the shop's catalog match `wanted` (matched by name), in that order."""
     existing = {i.name: i for i in db.scalars(select(CatalogItem).where(CatalogItem.shop_id == shop.id))}
@@ -375,6 +384,7 @@ def sync_catalog(db: Session, shop: Shop, wanted: list[dict[str, Any]]) -> int:
         item.details = spec["details"]
         item.is_visible = True
         item.position = position
+        item.tags = DEMO_TAGS.get(spec["name"], {})
         db.add(item)
     for stale in existing.values():
         db.delete(stale)

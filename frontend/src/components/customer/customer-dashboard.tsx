@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Bookmark, Clapperboard, Heart, MapPin, Store, TicketPercent } from "lucide-react";
+import { ArrowRight, Bookmark, Clapperboard, Heart, MapPin, Search, Store, TicketPercent } from "lucide-react";
 import {
   CategoryIcon,
   EmptyState,
@@ -40,6 +40,14 @@ export function CustomerDashboard() {
           )
         }
       />
+
+      <Link
+        href="/customer/search"
+        className="mb-8 flex min-h-12 max-w-2xl items-center gap-3 rounded-2xl border bg-card px-4 text-muted-foreground shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <Search className="size-5" aria-hidden="true" />
+        <span className="text-base">Search products and services: kurti, joota, बाल कटवाना…</span>
+      </Link>
 
       {error ? (
         <ErrorState message={error.message} onRetry={reload} />

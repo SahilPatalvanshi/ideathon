@@ -87,6 +87,8 @@ The seed script can be run again at any time. It creates 80 invented demo shops 
 
 **Reel videos (spec 012):** the seed also makes about 34 short demo videos with ffmpeg, which comes inside the `imageio-ffmpeg` Python package (nothing extra to install). They and every uploaded reel are stored in `backend/media/` (git-ignored); set `MEDIA_DIR` in `.env` to keep them elsewhere. The first seed takes about a minute longer for this; later runs skip videos that already exist.
 
+**Search tags (spec 014, optional):** the **Generate tags** button in the product form uses our fine-tuned tag model in [Ollama](https://ollama.com) on this computer. Install Ollama, put the GGUF file from Colab in `finetune/ollama/` and run `ollama create shop-tags-v2 -f Modelfile` in that folder (see [`finetune/RETRAIN-GUIDE.md`](../finetune/RETRAIN-GUIDE.md)). Change `OLLAMA_URL` / `TAG_MODEL` in `.env` only if yours differ. Without Ollama everything else works: shopkeepers type tags by hand, search works, and the seed uses the ready-made tags in `backend/scripts/demo_tags.json`.
+
 ## 5. Run the frontend (Next.js)
 
 In a second terminal:
@@ -247,6 +249,9 @@ docs/
 | GET | `/api/shopkeeper/dashboard` | shopkeeper |
 | GET | `/api/customer/dashboard` | customer |
 | GET | `/api/categories` | public |
+| POST | `/api/shopkeeper/catalog/generate-tags` | shopkeeper |
+| GET | `/api/shopkeeper/catalog?q=` (search own items) | shopkeeper |
+| GET | `/api/customer/search/items?q=` | customer |
 
 ---
 
@@ -261,6 +266,7 @@ docs/
 | Port 5432 / 8000 / 3000 already in use | Stop the other program, or change `PG_PORT` / `BACKEND_URL` / the `--port` flags. |
 | Login page says "The server is not responding" | The backend isn't running (step 4.4). |
 | Logged in, but every page sends you back to `/login` | `JWT_SECRET` must be identical for backend and frontend. Both read it from the root `.env`, so restart both after changing it. |
+| Generate tags says "Couldn't make tags right now" | Ollama isn't running or the model is missing: `ollama list` should show `shop-tags-v2`. The first call after a restart loads the model and can take a minute. |
 | Want a clean database | `.\database\reset-database.ps1`, then `uv run alembic upgrade head` and `uv run python -m scripts.seed`. |
 
 ---

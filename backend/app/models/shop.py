@@ -8,16 +8,19 @@ from sqlalchemy import (
     DateTime,
     Enum,
     ForeignKey,
+    Index,
     Integer,
     Numeric,
     String,
     Text,
     UniqueConstraint,
+    event,
     func,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.catalog.tags import build_search_text
 from app.db import Base
 from app.offers.types import OfferType
 
@@ -135,6 +138,10 @@ class CatalogItem(Base):
     __table_args__ = (
         CheckConstraint("price_type = 'on_request' OR price IS NOT NULL", name="price_needed"),
         CheckConstraint("price IS NULL OR price >= 0", name="price_not_negative"),
+        Index(
+            "ix_catalog_items_search_trgm", "search_text",
+            postgresql_using="gin", postgresql_ops={"search_text": "gin_trgm_ops"},
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -150,9 +157,19 @@ class CatalogItem(Base):
     details: Mapped[list[dict[str, str]]] = mapped_column(JSONB, default=list, server_default="[]")
     is_visible: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # Search tags by language: {"en": [...], "hi": [...], "gu": [...], "hinglish": [...], "gujlish": [...]}
+    # (spec 014). search_text = lower(name + description + tags), rebuilt on every save, trigram-indexed.
+    tags: Mapped[dict[str, list[str]]] = mapped_column(JSONB, default=dict, server_default="{}")
+    search_text: Mapped[str] = mapped_column(Text, default="", server_default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
     shop: Mapped[Shop] = relationship(back_populates="catalog_items")
+
+
+@event.listens_for(CatalogItem, "before_insert")
+@event.listens_for(CatalogItem, "before_update")
+def _refresh_search_text(_mapper: Any, _conn: Any, item: CatalogItem) -> None:
+    item.search_text = build_search_text(item.name, item.description, item.tags)

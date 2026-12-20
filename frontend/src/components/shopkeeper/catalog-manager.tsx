@@ -1,11 +1,12 @@
 "use client";
 
-import { EyeOff, ImageOff, Loader2, Package, Pencil, Plus, Trash2 } from "lucide-react";
+import { EyeOff, ImageOff, Loader2, Package, Pencil, Plus, Search, Tags, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState, ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { useMyShop } from "@/components/shopkeeper/my-shop-provider";
 import { CatalogItemForm } from "@/components/shopkeeper/catalog-item-form";
+import { tagCount } from "@/components/shopkeeper/tag-editor";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,8 +18,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useApi } from "@/hooks/use-api";
+import { useDebounced } from "@/hooks/use-debounced";
 import { del, patch } from "@/lib/api";
 import { safeImage } from "@/lib/geo";
 import type { CatalogItem, Category } from "@/lib/types";
@@ -52,11 +55,22 @@ function ItemCard({
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-snug">{item.name}</h3>
           <p className="mt-0.5 font-heading text-lg font-bold text-primary">{item.price_label}</p>
-          {!item.is_visible && (
-            <Badge variant="outline" className="mt-1 gap-1">
-              <EyeOff className="size-3" aria-hidden="true" /> Hidden from customers
-            </Badge>
-          )}
+          <div className="mt-1 flex flex-wrap gap-1">
+            {!item.is_visible && (
+              <Badge variant="outline" className="gap-1">
+                <EyeOff className="size-3" aria-hidden="true" /> Hidden from customers
+              </Badge>
+            )}
+            {tagCount(item.tags) > 0 ? (
+              <Badge variant="secondary" className="gap-1">
+                <Tags className="size-3" aria-hidden="true" /> {tagCount(item.tags)} search tags
+              </Badge>
+            ) : (
+              <Badge variant="outline" className="gap-1 text-muted-foreground">
+                <Tags className="size-3" aria-hidden="true" /> No search tags
+              </Badge>
+            )}
+          </div>
         </div>
       </div>
       {item.description && <p className="line-clamp-2 px-4 text-sm text-muted-foreground">{item.description}</p>}
@@ -95,6 +109,10 @@ export function CatalogManager() {
   const [toDelete, setToDelete] = useState<CatalogItem | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [busyId, setBusyId] = useState<number | null>(null);
+  const [query, setQuery] = useState("");
+  const q = useDebounced(query.trim(), 300);
+  const searching = q.length >= 2;
+  const found = useApi<CatalogItem[]>(shop && searching ? `/shopkeeper/catalog?q=${encodeURIComponent(q)}` : null);
 
   if (!shop) return <Skeleton className="h-96 rounded-2xl" />;
   const kind = shop.category?.kind ?? "product";
@@ -111,6 +129,7 @@ export function CatalogManager() {
     });
     toast.success(isNew ? `${item.name} added` : `${item.name} saved`);
     setEditing(null);
+    if (searching) found.reload();
   }
 
   async function toggle(item: CatalogItem, visible: boolean) {
@@ -143,6 +162,11 @@ export function CatalogManager() {
 
   const list = items.data ?? [];
   const hidden = list.filter((i) => !i.is_visible).length;
+  // Search results in match order, shown with the latest copy of each item (after edits or deletes).
+  const byId = new Map(list.map((i) => [i.id, i]));
+  const shown = searching
+    ? (found.data ?? []).map((r) => byId.get(r.id)).filter((i): i is CatalogItem => i !== undefined)
+    : list;
 
   return (
     <div>
@@ -172,12 +196,51 @@ export function CatalogManager() {
         />
       ) : (
         <>
-          <p className="mb-4 text-sm text-muted-foreground" aria-live="polite">
-            {list.length} {list.length === 1 ? noun : nouns}
-            {hidden > 0 && ` · ${hidden} hidden`}
-          </p>
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:max-w-sm">
+              <label htmlFor="catalog-search" className="sr-only">Search your {nouns}</label>
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+              <Input
+                id="catalog-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search in any language: joota, kurtee, कुर्ती…"
+                className="h-11 rounded-xl bg-card pl-10 pr-11 [&::-webkit-search-cancel-button]:hidden"
+              />
+              {query && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-0 top-0 size-11"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                >
+                  <X aria-hidden="true" />
+                </Button>
+              )}
+            </div>
+            <p className="text-sm text-muted-foreground" aria-live="polite">
+              {searching
+                ? found.loading
+                  ? "Searching…"
+                  : `${shown.length} of ${list.length} match`
+                : <>{list.length} {list.length === 1 ? noun : nouns}{hidden > 0 && ` · ${hidden} hidden`}</>}
+            </p>
+          </div>
+          {searching && found.error ? (
+            <ErrorState message={found.error.message} onRetry={found.reload} />
+          ) : searching && !found.loading && shown.length === 0 ? (
+            <EmptyState
+              icon={Search}
+              title="No items match"
+              description={`Nothing matches "${q}". Try another word, or add search tags to your ${nouns}.`}
+              action={<Button variant="outline" onClick={() => setQuery("")}>Clear search</Button>}
+            />
+          ) : (
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {list.map((item) => (
+            {shown.map((item) => (
               <li key={item.id}>
                 <ItemCard
                   item={item}
@@ -189,6 +252,7 @@ export function CatalogManager() {
               </li>
             ))}
           </ul>
+          )}
         </>
       )}
 

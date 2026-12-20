@@ -8,8 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { emptyTags, TagEditor, withPending } from "@/components/shopkeeper/tag-editor";
 import { ApiError, patch, post } from "@/lib/api";
-import type { CatalogItem, CatalogItemInput, CategoryKind, PriceType } from "@/lib/types";
+import type { CatalogItem, CatalogItemInput, CategoryKind, PriceType, TagLang, TagSet } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export const MAX_ROWS = 20;
@@ -41,6 +42,15 @@ function rowErrorsFrom(err: ApiError): RowErrors {
   return out;
 }
 
+/** Map FastAPI errors at ["body", "tags", lang, i] to that language group. */
+function tagErrorsFrom(err: ApiError): Partial<Record<TagLang, string>> {
+  const out: Partial<Record<TagLang, string>> = {};
+  for (const issue of err.issues) {
+    if (issue.loc[1] === "tags" && typeof issue.loc[2] === "string") out[issue.loc[2] as TagLang] = issue.msg;
+  }
+  return out;
+}
+
 /**
  * Add or edit one product or service: name, price, description, photo link and any number of
  * free-form detail rows such as Size → "7, 8, 9" (spec 005 US2, FR-010 to FR-014).
@@ -66,6 +76,9 @@ export function CatalogItemForm({
   const [imageUrl, setImageUrl] = useState(item?.image_url ?? "");
   const [visible, setVisible] = useState(item?.is_visible ?? true);
   const [rows, setRows] = useState<EditRow[]>(() => (item?.details ?? []).map((r) => newRow(r.title, r.details)));
+  const [tags, setTags] = useState<TagSet>(() => ({ ...emptyTags(), ...item?.tags }));
+  const [pendingTags, setPendingTags] = useState<Partial<Record<TagLang, string>>>({});
+  const [tagErrors, setTagErrors] = useState<Partial<Record<TagLang, string>>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [rowErrors, setRowErrors] = useState<RowErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -156,9 +169,11 @@ export function CatalogItemForm({
       image_url: imageUrl.trim() || null,
       details: rows.map((r) => ({ title: r.title.trim(), details: r.details.trim() })),
       is_visible: visible,
+      tags: withPending(tags, pendingTags),
     };
     setSaving(true);
     setFormError(null);
+    setTagErrors({});
     try {
       const saved = item
         ? await patch<CatalogItem>(`/shopkeeper/catalog/${item.id}`, body)
@@ -168,6 +183,7 @@ export function CatalogItemForm({
       if (err instanceof ApiError) {
         setErrors(err.fieldErrors);
         setRowErrors(rowErrorsFrom(err));
+        setTagErrors(tagErrorsFrom(err));
         setFormError(err.message);
       } else {
         setFormError("Couldn't save. Check your connection and try again.");
@@ -189,6 +205,16 @@ export function CatalogItemForm({
         error={errors.name}
         maxLength={120}
         placeholder={kind === "service" ? "Haircut, full bike service, monthly membership…" : "Running shoes, kaju katli, cotton kurti…"}
+      />
+
+      <TagEditor
+        name={name}
+        description={description}
+        tags={tags}
+        onChange={setTags}
+        pending={pendingTags}
+        onPendingChange={setPendingTags}
+        errors={tagErrors}
       />
 
       <fieldset className="grid gap-3">

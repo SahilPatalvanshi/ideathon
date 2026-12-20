@@ -13,6 +13,7 @@ import {
   LogOut,
   MapPinned,
   Package,
+  Search,
   type LucideIcon,
   Store,
   TicketPercent,
@@ -71,11 +72,12 @@ const NAV: Record<Role, NavItem[]> = {
   ],
   customer: [
     { label: "Home", href: "/customer", icon: Home },
+    { label: "Search", href: "/customer/search", icon: Search },
     { label: "Nearby", href: "/customer/nearby", icon: MapPinned },
     { label: "Reels", href: "/customer/reels", icon: Clapperboard },
     { label: "Offers", href: "/customer/offers", icon: TicketPercent },
     { label: "Saved", href: "/customer/saved", icon: Heart, soon: true },
-    { label: "Profile", href: "/customer/profile", icon: UserRound },
+    { label: "Profile", href: "/customer/profile", icon: UserRound, desktopOnly: true },
   ],
 };
 

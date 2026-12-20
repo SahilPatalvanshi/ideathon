@@ -1,7 +1,8 @@
 """Turning catalog rows into API output (shared by the shopkeeper and customer routes)."""
 
+from app.catalog.tags import full_tags
 from app.models import CatalogItem
-from app.schemas.catalog import CatalogItemOut, DetailRow, price_label
+from app.schemas.catalog import CatalogItemOut, DetailRow, TagSet, price_label
 
 
 def item_out(item: CatalogItem) -> CatalogItemOut:
@@ -16,6 +17,7 @@ def item_out(item: CatalogItem) -> CatalogItemOut:
         details=[DetailRow.model_validate(row) for row in item.details or []],
         is_visible=item.is_visible,
         position=item.position,
+        tags=TagSet.model_construct(**full_tags(item.tags)),
         created_at=item.created_at,
         updated_at=item.updated_at,
     )
