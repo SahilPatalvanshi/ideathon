@@ -6,6 +6,7 @@ export interface User {
   full_name: string;
   phone: string | null;
   area: string | null;
+  city: string | null;
   role: Role;
   is_active: boolean;
   created_at: string;

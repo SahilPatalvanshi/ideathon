@@ -12,12 +12,11 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import maplibregl, { type LngLatBoundsLike, type Map as MlMap, type Marker } from "maplibre-gl";
+import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import type { LatLng } from "@/lib/geo";
-import { MAP_STYLE_URL } from "@/lib/map-style";
+import { mapStyleUrl } from "@/lib/map-style";
 import type { NearbyShop } from "@/lib/types";
-
-const STYLE_URL = MAP_STYLE_URL;
 
 /** Whole-country view, used only before we know where to look. */
 const FALLBACK_VIEW = { center: [79.0, 22.5] as [number, number], zoom: 4 };
@@ -149,6 +148,11 @@ export default function ShopsMap({
   const [map, setMap] = useState<MlMap | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Bumped each time a style finishes loading, so map data is put back after a day/night swap.
+  const [styleTick, setStyleTick] = useState(0);
+  const dark = useTheme().resolvedTheme === "dark";
+  const darkRef = useRef(dark);
+  const shownDark = useRef(dark);
 
   // Latest callbacks for listeners that live as long as the map.
   const handlers = useRef({ onSelect, onMapClick });
@@ -168,7 +172,7 @@ export default function ShopsMap({
     try {
       instance = new maplibregl.Map({
         container,
-        style: STYLE_URL,
+        style: mapStyleUrl(darkRef.current),
         center: start.current ? [start.current.longitude, start.current.latitude] : FALLBACK_VIEW.center,
         zoom: start.current ? 11 : FALLBACK_VIEW.zoom,
         pitch: 0,
@@ -184,6 +188,7 @@ export default function ShopsMap({
     instance.on("style.load", () => {
       addRadiusLayers(instance);
       setReady(true);
+      setStyleTick((t) => t + 1);
     });
     instance.on("click", (e) => {
       if ((e.originalEvent.target as Element | null)?.closest?.(".shop-pin-anchor")) return;
@@ -202,7 +207,15 @@ export default function ShopsMap({
     if (!map || !ready) return;
     const source = map.getSource("radius") as maplibregl.GeoJSONSource | undefined;
     source?.setData(point ? circlePolygon(point, radius) : EMPTY);
-  }, [map, ready, point, radius]);
+  }, [map, ready, point, radius, styleTick]);
+
+  // Day and night: swap the street style live. Pins are DOM markers and stay put.
+  useEffect(() => {
+    darkRef.current = dark;
+    if (!map || shownDark.current === dark) return;
+    shownDark.current = dark;
+    map.setStyle(mapStyleUrl(dark), { diff: false });
+  }, [map, dark]);
 
   // "You are here".
   useEffect(() => {

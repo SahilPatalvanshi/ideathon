@@ -1,11 +1,12 @@
 "use client";
 
 import { EyeOff, ImageOff, Loader2, Package, Pencil, Plus, Search, Tags, Trash2, X } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState, ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { useMyShop } from "@/components/shopkeeper/my-shop-provider";
-import { CatalogItemForm } from "@/components/shopkeeper/catalog-item-form";
 import { tagCount } from "@/components/shopkeeper/tag-editor";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ import { useApi } from "@/hooks/use-api";
 import { useDebounced } from "@/hooks/use-debounced";
 import { del, patch } from "@/lib/api";
 import { safeImage } from "@/lib/geo";
-import type { CatalogItem, Category } from "@/lib/types";
+import type { CatalogItem } from "@/lib/types";
 
 /** One item as the shopkeeper sees it: price, rows, and quick hide/edit/delete. */
 function ItemCard({
@@ -104,8 +105,7 @@ function ItemCard({
 export function CatalogManager() {
   const { shop } = useMyShop();
   const items = useApi<CatalogItem[]>(shop ? "/shopkeeper/catalog" : null);
-  const categories = useApi<Category[]>("/categories");
-  const [editing, setEditing] = useState<CatalogItem | "new" | null>(null);
+  const router = useRouter();
   const [toDelete, setToDelete] = useState<CatalogItem | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [busyId, setBusyId] = useState<number | null>(null);
@@ -118,19 +118,6 @@ export function CatalogManager() {
   const kind = shop.category?.kind ?? "product";
   const noun = kind === "service" ? "service" : "product";
   const nouns = kind === "service" ? "services" : "products";
-  const category = categories.data?.find((c) => c.id === shop.category?.id);
-  const suggestions = category?.row_suggestions ?? [];
-
-  function saved(item: CatalogItem) {
-    const isNew = editing === "new";
-    items.setData((list) => {
-      const rest = (list ?? []).filter((i) => i.id !== item.id);
-      return isNew ? [...rest, item] : (list ?? []).map((i) => (i.id === item.id ? item : i));
-    });
-    toast.success(isNew ? `${item.name} added` : `${item.name} saved`);
-    setEditing(null);
-    if (searching) found.reload();
-  }
 
   async function toggle(item: CatalogItem, visible: boolean) {
     setBusyId(item.id);
@@ -175,7 +162,7 @@ export function CatalogManager() {
         title={kind === "service" ? "My services" : "My products"}
         description={`Add what you ${kind === "service" ? "offer" : "sell"} with prices and details. Customers see these on your shop page.`}
         actions={
-          <Button size="lg" onClick={() => setEditing("new")}>
+          <Button size="lg" className="rounded-full" render={<Link href="/shopkeeper/catalog/new" />} nativeButton={false}>
             <Plus aria-hidden="true" /> Add {noun}
           </Button>
         }
@@ -192,7 +179,11 @@ export function CatalogManager() {
           icon={Package}
           title={`No ${nouns} yet`}
           description={`Add your first ${noun} so customers know what you have and what it costs.`}
-          action={<Button onClick={() => setEditing("new")}><Plus aria-hidden="true" /> Add {noun}</Button>}
+          action={
+            <Button render={<Link href="/shopkeeper/catalog/new" />} nativeButton={false}>
+              <Plus aria-hidden="true" /> Add {noun}
+            </Button>
+          }
         />
       ) : (
         <>
@@ -245,7 +236,7 @@ export function CatalogManager() {
                 <ItemCard
                   item={item}
                   busy={busyId === item.id}
-                  onEdit={() => setEditing(item)}
+                  onEdit={() => router.push(`/shopkeeper/catalog/${item.id}`)}
                   onToggle={(v) => void toggle(item, v)}
                   onDelete={() => setToDelete(item)}
                 />
@@ -256,24 +247,6 @@ export function CatalogManager() {
         </>
       )}
 
-      <Dialog open={editing !== null} onOpenChange={(open) => !open && setEditing(null)}>
-        <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>{editing === "new" ? `Add a ${noun}` : `Edit ${editing?.name ?? noun}`}</DialogTitle>
-            <DialogDescription>Fields marked optional can be left empty.</DialogDescription>
-          </DialogHeader>
-          {editing !== null && (
-            <CatalogItemForm
-              key={editing === "new" ? "new" : editing.id}
-              item={editing === "new" ? null : editing}
-              kind={kind}
-              suggestions={suggestions}
-              onSaved={saved}
-              onCancel={() => setEditing(null)}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
 
       <Dialog open={toDelete !== null} onOpenChange={(open) => !open && !deleting && setToDelete(null)}>
         <DialogContent className="sm:max-w-md">

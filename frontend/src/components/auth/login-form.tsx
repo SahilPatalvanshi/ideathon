@@ -2,21 +2,13 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, CheckCircle2, Loader2, ShieldCheck, Store, UserRound } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { Field, FormAlert, PasswordField } from "@/components/auth/form-bits";
 import { Button } from "@/components/ui/button";
 import { ApiError, post } from "@/lib/api";
 import { ROLE_HOME, roleForPath, safeNextPath } from "@/lib/roles";
 import type { User } from "@/lib/types";
-
-const DEMO_ACCOUNTS = [
-  { label: "Admin", email: "admin@example.com", password: "Admin@123", icon: ShieldCheck },
-  { label: "Shopkeeper", email: "shopkeeper1@example.com", password: "Shop@123", icon: Store },
-  { label: "Customer", email: "customer1@example.com", password: "Customer@123", icon: UserRound },
-];
-
-const showDemo = process.env.NODE_ENV !== "production";
 
 export function LoginForm() {
   const params = useSearchParams();
@@ -112,33 +104,6 @@ export function LoginForm() {
         </Link>
       </p>
 
-      {showDemo && (
-        <section aria-labelledby="demo-title" className="mt-10 rounded-2xl border border-dashed bg-card/60 p-4">
-          <h2 id="demo-title" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Demo accounts (development only)
-          </h2>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {DEMO_ACCOUNTS.map(({ label, email: demoEmail, password: demoPassword, icon: Icon }) => (
-              <Button
-                key={label}
-                type="button"
-                variant="outline"
-                className="h-auto flex-col gap-1 rounded-xl py-3"
-                onClick={() => {
-                  setEmail(demoEmail);
-                  setPassword(demoPassword);
-                  setFieldErrors({});
-                  setFormError(null);
-                }}
-              >
-                <Icon className="size-5 text-brand" aria-hidden="true" />
-                <span className="text-xs font-semibold">{label}</span>
-              </Button>
-            ))}
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">Fills in the form. Press Log in to continue.</p>
-        </section>
-      )}
     </div>
   );
 }

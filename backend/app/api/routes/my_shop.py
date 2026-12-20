@@ -178,6 +178,12 @@ def create_catalog_item(body: CatalogItemIn, user: ShopkeeperUser, db: DbSession
     return item_out(item)
 
 
+@router.get("/catalog/{item_id}", response_model=CatalogItemOut)
+def get_catalog_item(item_id: int, user: ShopkeeperUser, db: DbSession) -> CatalogItemOut:
+    """One of my items, for the edit page (spec 015 US9)."""
+    return item_out(_item_or_404(db, user, item_id))
+
+
 @router.patch("/catalog/{item_id}", response_model=CatalogItemOut)
 def update_catalog_item(
     item_id: int, body: CatalogItemUpdateIn, user: ShopkeeperUser, db: DbSession

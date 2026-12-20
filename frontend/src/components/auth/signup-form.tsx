@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Check, Loader2, ShoppingBag, Store } from "lucide-react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import { Field, FormAlert, PasswordField } from "@/components/auth/form-bits";
+import { Field, FormAlert, PasswordField, SelectField } from "@/components/auth/form-bits";
 import { Button } from "@/components/ui/button";
 import { ApiError, post } from "@/lib/api";
+import { CITIES } from "@/lib/cities";
 import { ROLE_HOME } from "@/lib/roles";
 import type { User } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -22,11 +23,12 @@ interface FormState {
   full_name: string;
   email: string;
   phone: string;
+  city: string;
   area: string;
   password: string;
 }
 
-const EMPTY: FormState = { full_name: "", email: "", phone: "", area: "", password: "" };
+const EMPTY: FormState = { full_name: "", email: "", phone: "", city: "", area: "", password: "" };
 
 function passwordChecks(password: string) {
   return [
@@ -49,13 +51,14 @@ export function SignupForm() {
     if (formError) alertRef.current?.focus();
   }, [formError]);
 
-  const update = (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement>) =>
+  const update = (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
   function validate(): Record<string, string> {
     const errors: Record<string, string> = {};
     if (form.full_name.trim().length < 2) errors.full_name = "Enter your full name";
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) errors.email = "Enter a valid email, like name@example.com";
+    if (!form.city) errors.city = "Choose your city";
     if (form.phone && !/^[+\d][\d\s-]{6,19}$/.test(form.phone.trim())) errors.phone = "Enter a valid phone number";
     if (!passwordChecks(form.password).every((c) => c.ok)) errors.password = "Use at least 8 characters with a letter and a number";
     return errors;
@@ -75,6 +78,7 @@ export function SignupForm() {
         full_name: form.full_name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim() || null,
+        city: form.city,
         area: form.area.trim() || null,
         password: form.password,
       });
@@ -160,22 +164,33 @@ export function SignupForm() {
           error={fieldErrors.email}
           required
         />
+        <Field
+          label="Phone"
+          type="tel"
+          name="phone"
+          autoComplete="tel"
+          inputMode="tel"
+          optional
+          value={form.phone}
+          onChange={update("phone")}
+          error={fieldErrors.phone}
+        />
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field
-            label="Phone"
-            type="tel"
-            name="phone"
-            autoComplete="tel"
-            inputMode="tel"
-            optional
-            value={form.phone}
-            onChange={update("phone")}
-            error={fieldErrors.phone}
+          <SelectField
+            label="City"
+            name="city"
+            autoComplete="address-level2"
+            placeholder="Choose your city"
+            options={CITIES}
+            value={form.city}
+            onChange={update("city")}
+            error={fieldErrors.city}
+            required
           />
           <Field
             label="Area"
             name="area"
-            autoComplete="address-level2"
+            autoComplete="address-level3"
             placeholder="e.g. Satellite"
             optional
             value={form.area}

@@ -73,12 +73,12 @@ function Nav() {
       className="absolute inset-x-3 top-3 z-20 mx-auto flex h-15 max-w-6xl items-center gap-2 rounded-full bg-white/95 pl-4 pr-2 shadow-[0_0.6rem_2rem_rgba(180,80,30,0.14)] backdrop-blur sm:inset-x-6 sm:top-5 sm:h-18 sm:pl-6 sm:pr-3 dark:bg-[rgba(44,24,84,0.94)] dark:shadow-[0_0.6rem_2rem_rgba(0,0,0,0.4)]"
     >
       <Brand />
-      <div className="mx-auto hidden items-center gap-8 text-[0.95rem] font-semibold text-[#3b1f73] md:flex dark:text-[#ffb27a]">
+      <div className="mx-auto hidden items-center gap-8 whitespace-nowrap text-[0.95rem] font-semibold text-[#3b1f73] lg:flex dark:text-[#ffb27a]">
         <a href="#how" className="rounded hover:text-[#c8420c] dark:hover:text-[#ffd1a8]">How it works</a>
         <a href="#numbers" className="rounded hover:text-[#c8420c] dark:hover:text-[#ffd1a8]">In numbers</a>
         <Link href="/signup?role=shopkeeper" className="rounded hover:text-[#c8420c] dark:hover:text-[#ffd1a8]">List your shop</Link>
       </div>
-      <div className="ml-auto flex items-center gap-1.5 md:ml-0 [&_button]:rounded-full [&_button]:text-[#3b1f73] dark:[&_button]:text-[#ffb27a]">
+      <div className="ml-auto flex items-center gap-1.5 lg:ml-0 [&_button]:rounded-full [&_button]:text-[#3b1f73] dark:[&_button]:text-[#ffb27a]">
         <InstallAppButton />
         <ThemeToggle />
         <Button

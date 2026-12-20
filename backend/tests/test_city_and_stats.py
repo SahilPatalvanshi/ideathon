@@ -80,3 +80,16 @@ def test_stats_need_no_login_and_count_only_active_shops(client, make_user, logi
         db.commit()
 
     assert client.get("/api/public/stats").json() == {"shops": 2, "items": 2, "live_offers": 1, "areas": 1}
+
+
+# ---------- one catalog item (edit page) ----------
+
+def test_get_one_catalog_item_only_for_its_owner(make_user, login, cats):  # noqa: F811
+    owner, other = _client(), _client()
+    for c, email in ((owner, "own@example.com"), (other, "oth@example.com")):
+        make_user(Role.SHOPKEEPER, email)
+        login(c, email)
+        assert c.post("/api/shopkeeper/shop", json=_shop_body(cats, name=email)).status_code == 201
+    item = owner.post("/api/shopkeeper/catalog", json={"name": "Kurti", "price": 499}).json()
+    assert owner.get(f"/api/shopkeeper/catalog/{item['id']}").json()["name"] == "Kurti"
+    assert other.get(f"/api/shopkeeper/catalog/{item['id']}").status_code == 404

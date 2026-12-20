@@ -13,6 +13,8 @@ import {
   LogOut,
   MapPinned,
   Package,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   type LucideIcon,
   Store,
@@ -20,8 +22,8 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import { Suspense, type ReactNode } from "react";
-import { Brand } from "@/components/brand";
+import { Suspense, useSyncExternalStore, type ReactNode } from "react";
+import { Brand, BrandMark } from "@/components/brand";
 import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -37,6 +39,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { UserProvider, useUser } from "@/components/user-provider";
 import { ROLE_HOME, ROLE_LABEL } from "@/lib/roles";
 import type { Role } from "@/lib/types";
@@ -95,13 +98,56 @@ function isActive(pathname: string, href: string, role: Role) {
   return href === ROLE_HOME[role] ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-// usePathname() is request data on dynamic routes, so each nav renders inside <Suspense>;
-// the fallback shows the same links without the "current page" highlight.
-function SidebarNav({ role }: { role: Role }) {
-  return <SidebarNavLinks role={role} pathname={usePathname()} />;
+// ----- Collapsible sidebar (spec 015 US4): remembered per device in localStorage -----
+
+const SIDEBAR_KEY = "aaspass-sidebar";
+const sidebarListeners = new Set<() => void>();
+
+function readCollapsed(): boolean {
+  try {
+    return localStorage.getItem(SIDEBAR_KEY) === "collapsed";
+  } catch {
+    return false;
+  }
 }
 
-function SidebarNavLinks({ role, pathname }: { role: Role; pathname: string }) {
+function subscribeSidebar(listener: () => void) {
+  sidebarListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    sidebarListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function setCollapsed(collapsed: boolean) {
+  try {
+    localStorage.setItem(SIDEBAR_KEY, collapsed ? "collapsed" : "open");
+  } catch {
+    // Private mode: the choice just isn't remembered.
+  }
+  sidebarListeners.forEach((l) => l());
+}
+
+/** The server always renders the open sidebar; the saved choice applies right after hydration. */
+function useSidebarCollapsed(): boolean {
+  return useSyncExternalStore(subscribeSidebar, readCollapsed, () => false);
+}
+
+function PageTitle({ role }: { role: Role }) {
+  const pathname = usePathname();
+  const item = NAV[role].find((i) => isActive(pathname, i.href, role));
+  if (!item) return null;
+  return <p className="truncate font-heading text-lg font-bold text-white">{item.label}</p>;
+}
+
+// usePathname() is request data on dynamic routes, so each nav renders inside <Suspense>;
+// the fallback shows the same links without the "current page" highlight.
+function SidebarNav({ role, collapsed }: { role: Role; collapsed: boolean }) {
+  return <SidebarNavLinks role={role} pathname={usePathname()} collapsed={collapsed} />;
+}
+
+function SidebarNavLinks({ role, pathname, collapsed = false }: { role: Role; pathname: string; collapsed?: boolean }) {
   return (
     <nav aria-label="Main" className="flex flex-col gap-1">
       {NAV[role].map((item) => {
@@ -112,31 +158,45 @@ function SidebarNavLinks({ role, pathname }: { role: Role; pathname: string }) {
             <span
               key={item.href}
               aria-disabled="true"
-              className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-muted-foreground/70"
+              title={collapsed ? `${item.label} (coming soon)` : undefined}
+              className={cn(
+                "flex min-h-11 items-center gap-3 rounded-xl text-sm font-medium text-muted-foreground/70",
+                collapsed ? "justify-center px-0" : "px-3",
+              )}
             >
-              <Icon className="size-5" aria-hidden="true" />
-              {item.label}
-              <Badge variant="outline" className="ml-auto text-[10px] font-semibold uppercase tracking-wide">
-                Soon
-              </Badge>
+              <Icon className="size-5 shrink-0" aria-hidden="true" />
+              <span className={cn(collapsed && "sr-only")}>{item.label}</span>
+              {!collapsed && (
+                <Badge variant="outline" className="ml-auto text-[10px] font-semibold uppercase tracking-wide">
+                  Soon
+                </Badge>
+              )}
             </span>
           );
         }
-        return (
+        const link = (
           <Link
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
+              "flex min-h-11 items-center gap-3 rounded-xl text-sm font-medium transition-colors",
+              collapsed ? "justify-center px-0" : "px-3",
               active
                 ? "bg-secondary font-semibold text-secondary-foreground"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
-            <Icon className={cn("size-5", active && "text-primary")} aria-hidden="true" />
-            {item.label}
+            <Icon className={cn("size-5 shrink-0", active && "text-primary")} aria-hidden="true" />
+            <span className={cn(collapsed && "sr-only")}>{item.label}</span>
           </Link>
+        );
+        if (!collapsed) return link;
+        return (
+          <Tooltip key={item.href}>
+            <TooltipTrigger render={link} />
+            <TooltipContent side="right">{item.label}</TooltipContent>
+          </Tooltip>
         );
       })}
     </nav>
@@ -238,13 +298,60 @@ function UserMenu({ role }: { role: Role }) {
   );
 }
 
-function LogoutButton() {
+function LogoutButton({ collapsed }: { collapsed: boolean }) {
   const { logout, loggingOut } = useUser();
   return (
-    <Button variant="ghost" className="w-full justify-start gap-3 px-3 text-muted-foreground" disabled={loggingOut} onClick={() => void logout()}>
+    <Button
+      variant="ghost"
+      className={cn("h-11 w-full gap-3 text-muted-foreground", collapsed ? "justify-center px-0" : "justify-start px-3")}
+      disabled={loggingOut}
+      onClick={() => void logout()}
+      aria-label={collapsed ? "Log out" : undefined}
+      title={collapsed ? "Log out" : undefined}
+    >
       <LogOut className="size-5" aria-hidden="true" />
-      {loggingOut ? "Logging out…" : "Log out"}
+      {!collapsed && (loggingOut ? "Logging out…" : "Log out")}
     </Button>
+  );
+}
+
+function Sidebar({ role }: { role: Role }) {
+  const collapsed = useSidebarCollapsed();
+  return (
+    <aside
+      className={cn(
+        "sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar py-5 transition-[width] duration-200 lg:flex",
+        collapsed ? "w-[4.75rem] px-2.5" : "w-64 px-4",
+      )}
+      aria-label="Sidebar"
+    >
+      <div className={cn("flex items-center gap-2", collapsed ? "flex-col" : "justify-between pl-2")}>
+        {collapsed ? (
+          <Link href={ROLE_HOME[role]} aria-label="AasPass home" className="rounded-xl focus-visible:outline-2">
+            <BrandMark />
+          </Link>
+        ) : (
+          <Brand href={ROLE_HOME[role]} />
+        )}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-10 text-muted-foreground"
+          onClick={() => setCollapsed(!collapsed)}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!collapsed}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          {collapsed ? <PanelLeftOpen className="size-5" aria-hidden="true" /> : <PanelLeftClose className="size-5" aria-hidden="true" />}
+        </Button>
+      </div>
+      <div className="mt-6 flex-1 overflow-y-auto">
+        <Suspense fallback={<SidebarNavLinks role={role} pathname="" collapsed={collapsed} />}>
+          <SidebarNav role={role} collapsed={collapsed} />
+        </Suspense>
+      </div>
+      <LogoutButton collapsed={collapsed} />
+    </aside>
   );
 }
 
@@ -258,23 +365,16 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
         Skip to content
       </a>
       <div className="flex min-h-dvh">
-        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar px-4 py-5 lg:flex">
-          <Brand href={ROLE_HOME[role]} className="px-2" />
-          <p className="mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {ROLE_LABEL[role]} space
-          </p>
-          <div className="mt-2 flex-1">
-            <Suspense fallback={<SidebarNavLinks role={role} pathname="" />}>
-              <SidebarNav role={role} />
-            </Suspense>
-          </div>
-          <LogoutButton />
-        </aside>
+        <Sidebar role={role} />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="bg-band sticky top-0 z-30 flex h-16 items-center gap-3 px-4 shadow-sm shadow-indigo-950/20 sm:px-6">
             <Brand href={ROLE_HOME[role]} className="lg:hidden" onBand />
-            <p className="hidden text-sm font-medium text-white/85 lg:block">{ROLE_LABEL[role]} space · Ahmedabad</p>
+            <div className="hidden min-w-0 lg:block">
+              <Suspense fallback={null}>
+                <PageTitle role={role} />
+              </Suspense>
+            </div>
             <div className="ml-auto flex items-center gap-1 text-white [&_button:hover]:bg-white/15 [&_button]:text-white">
               <InstallAppButton />
               <ThemeToggle />

@@ -1,54 +1,59 @@
-import { BadgePercent, Clapperboard, MapPin, Store } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { Brand } from "@/components/brand";
+import { HeroScene } from "@/components/landing/hero-scene";
+import { IllDeal, IllReels, IllSearch, IllWalk } from "@/components/landing/illustrations";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const POINTS = [
-  { icon: Store, title: "Every nearby shop in one place", text: "Address, hours, phone and Instagram, without jumping between apps." },
-  { icon: Clapperboard, title: "Fresh product reels", text: "Short videos straight from shopkeepers, not old posts." },
-  { icon: BadgePercent, title: "Only live offers", text: "Offers disappear automatically after their end date." },
-  { icon: MapPin, title: "One tap to directions", text: "Open any shop in Google Maps right away." },
+  { Ill: IllSearch, title: "Search in your language", text: "English, Hindi, Gujarati, Hinglish or Gujlish, typos welcome." },
+  { Ill: IllDeal, title: "Only live offers", text: "Every offer shows its end date and disappears after it." },
+  { Ill: IllReels, title: "Reels from local shops", text: "Short videos straight from shopkeepers near you." },
+  { Ill: IllWalk, title: "Nearest first", text: "Walking time to every shop, directions in one tap." },
 ];
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-[#1b0f4d] p-10 text-white lg:flex lg:flex-col">
+      <aside className="aas-hero relative hidden overflow-hidden bg-[var(--bg)] text-[var(--ink)] lg:flex lg:flex-col">
+        <div className="absolute inset-0 opacity-70">
+          <HeroScene fit="slice" />
+        </div>
         <div
-          className="absolute inset-0 opacity-90"
-          style={{
-            backgroundImage:
-              "radial-gradient(40rem 28rem at 0% 0%, rgb(109 74 255 / 0.55), transparent 60%), radial-gradient(36rem 26rem at 100% 100%, rgb(239 28 116 / 0.35), transparent 60%)",
-          }}
+          className="absolute inset-0 bg-gradient-to-t from-[rgba(var(--veil),0.98)] via-[rgba(var(--veil),0.75)] to-[rgba(var(--veil),0.1)]"
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-dot-grid text-white/[0.06]" aria-hidden="true" />
-        <div className="relative">
-          <Brand onBand />
+        <div className="relative p-10">
+          <Brand />
         </div>
-        <div className="relative mt-auto max-w-lg">
-          <h2 className="text-4xl font-extrabold leading-tight tracking-tight">
-            The right product, at the right nearby shop, with the right offer.
-          </h2>
-          <ul className="mt-10 grid gap-6">
-            {POINTS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
-                  <Icon className="size-5 text-pink-300" aria-hidden="true" />
-                </span>
+        <div className="relative mt-auto max-w-lg p-10 pt-0">
+          <h2 className="font-heading text-5xl font-extrabold leading-[1] tracking-[-0.03em]">Know before you go</h2>
+          <p className="mt-3 text-lg font-medium text-[var(--aas-muted)]">
+            Offers, details and locations of shops near you, in one app.
+          </p>
+          <ul className="mt-8 grid gap-4">
+            {POINTS.map(({ Ill, title, text }) => (
+              <li key={title} className="flex items-center gap-4">
+                <Ill className="size-11 shrink-0" />
                 <div>
-                  <p className="font-semibold">{title}</p>
-                  <p className="text-sm text-white/80">{text}</p>
+                  <p className="font-bold">{title}</p>
+                  <p className="text-sm text-[var(--aas-muted)]">{text}</p>
                 </div>
               </li>
             ))}
           </ul>
         </div>
-        <p className="relative mt-12 text-xs text-stone-400">Made for local shops and the people who love them.</p>
       </aside>
 
       <div className="bg-market-glow flex flex-col">
-        <header className="flex h-16 items-center justify-between px-5 sm:px-8">
-          <Brand className="lg:invisible" />
+        <header className="flex h-16 items-center justify-between gap-3 px-5 sm:px-8">
+          <Brand className="lg:hidden" />
+          <Link
+            href="/"
+            className="hidden items-center gap-1.5 rounded-lg text-sm font-semibold text-muted-foreground hover:text-foreground lg:inline-flex"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" /> Back to home
+          </Link>
           <ThemeToggle />
         </header>
         <main className="flex flex-1 items-center justify-center px-5 pb-12 pt-4 sm:px-8">

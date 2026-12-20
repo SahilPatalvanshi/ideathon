@@ -7,16 +7,20 @@ import { HERO_SCENE_MARKUP } from "@/components/landing/hero-scene-markup";
  * The animated shop scene. On wide screens it is drawn whole from the top-left ("meet"); on phones
  * it fills the screen and is cropped around the shop ("slice"), as in the reference page.
  */
-export function HeroScene() {
+export function HeroScene({ fit = "auto" }: { fit?: "auto" | "slice" }) {
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const narrow = window.matchMedia("(max-width: 820px)");
-    const apply = () => ref.current?.setAttribute("preserveAspectRatio", narrow.matches ? "xMidYMin slice" : "xMinYMin meet");
+    const apply = () =>
+      ref.current?.setAttribute(
+        "preserveAspectRatio",
+        fit === "slice" ? "xMidYMid slice" : narrow.matches ? "xMidYMin slice" : "xMinYMin meet",
+      );
     apply();
     narrow.addEventListener("change", apply);
     return () => narrow.removeEventListener("change", apply);
-  }, []);
+  }, [fit]);
 
   return (
     <svg

@@ -1,4 +1,4 @@
-# ShopNear: setup guide
+# AasPass: setup guide
 
 Every step to run the project on a Windows machine, from a fresh clone to logging in as each role.
 Starting on a brand-new computer with nothing installed (PostgreSQL, Node, Python)? Follow [NEW-DEVICE-SETUP.md](NEW-DEVICE-SETUP.md) first.

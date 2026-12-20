@@ -1,6 +1,6 @@
-# ShopNear: local shop discovery (Ideathon)
+# AasPass: know before you go (Ideathon)
 
-Find the right product, at the right nearby shop, with the right offer, all in one place.
+Offers, details and locations of shops near you. Check the deal and find the shop before you step out.
 The product idea and MVP scope are in [`docs/idea.md`](docs/idea.md).
 
 ## What's built so far
@@ -14,6 +14,7 @@ The product idea and MVP scope are in [`docs/idea.md`](docs/idea.md).
   - **Reels (spec 012):** shopkeepers upload short videos (stored and compressed on our own server, no cloud), attach a live offer and products, reply to comments; customers swipe a full-screen feed (nearest shops first) and like, save, share, comment and report; admins review reports. The seed generates demo reel videos locally.
   - **Nearby map:** a clean street map (MapLibre + free OpenFreeMap tiles, no key) of nearby shops by real distance, with category, distance and discount filters, a shop preview card, and a shop page with live offers, reels, Save and a free Open in Google Maps link.
 - **Multilingual search (spec 014):** while adding a product or service, the shopkeeper taps **Generate tags** and our own fine-tuned model (Gemma 3 4B in local Ollama, see `finetune/`) suggests search words in English, Hindi, Gujarati, Hinglish and Gujlish with common misspellings; the shopkeeper edits them before saving. Customers search nearby products and services in any of these languages, with spelling mistakes (PostgreSQL `pg_trgm`), and shopkeepers search their own catalog the same way.
+- **AasPass redesign (spec 015):** landing page with the animated shop scene and live platform numbers, the AasPass palette and fonts in light and dark, a collapsible sidebar, city at signup (area optional), maps that follow day and night, a My shop details view with Edit, and a full-page add-product form with a live customer preview. Every page is checked from 360 px phones to desktops.
 - **Database** for the whole MVP: users, categories, shops, offers, reels, saves. Created by a PowerShell script and filled with dummy data.
 - **UI:** mobile-first, light and dark mode, accessible forms, built with Tailwind CSS and shadcn/ui.
 

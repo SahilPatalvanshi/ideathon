@@ -2,9 +2,10 @@
 
 import { Store } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/dashboard-bits";
 import { useMyShop } from "@/components/shopkeeper/my-shop-provider";
+import { ShopDetails } from "@/components/shopkeeper/shop-details";
 import { ShopForm } from "@/components/shopkeeper/shop-form";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -39,22 +40,37 @@ export function ShopSetupPage() {
   );
 }
 
-/** Edit the shop's details later (spec 005 FR-007). */
+/** My shop (spec 015 US8): details first; the form only after Edit (spec 005 FR-007). */
 export function MyShopPage() {
   const { shop, setShop } = useMyShop();
+  const [editing, setEditing] = useState(false);
   if (!shop) return <Skeleton className="h-96 rounded-2xl" />;
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-5xl">
       <PageHeader
-        eyebrow={shop.category?.name ?? "Your shop"}
-        title="My shop"
+        eyebrow={editing ? "Editing" : "Your shop"}
+        title={editing ? "Edit shop details" : "My shop"}
         description={
           <span className="inline-flex items-center gap-1.5">
-            <Store className="size-4" aria-hidden="true" /> Changes show to customers straight away.
+            <Store className="size-4" aria-hidden="true" />
+            {editing ? "Changes show to customers as soon as you save." : "This is how customers find you."}
           </span>
         }
       />
-      <ShopForm key={shop.id} shop={shop} onSaved={setShop} />
+      {editing ? (
+        <ShopForm
+          key={shop.id}
+          shop={shop}
+          onSaved={(saved) => {
+            setShop(saved);
+            setEditing(false);
+            window.scrollTo({ top: 0 });
+          }}
+          onCancel={() => setEditing(false)}
+        />
+      ) : (
+        <ShopDetails shop={shop} onEdit={() => setEditing(true)} />
+      )}
     </div>
   );
 }

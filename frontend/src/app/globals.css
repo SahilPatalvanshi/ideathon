@@ -228,6 +228,9 @@
   font-family: inherit;
   background: #f2efe9;
 }
+.dark .shops-map {
+  background: #1d1b22;
+}
 .shops-map .maplibregl-ctrl-group {
   border-radius: 10px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);

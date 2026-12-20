@@ -3,7 +3,7 @@
 import { CalendarDays, Loader2, Mail, Save, ShieldCheck } from "lucide-react";
 import { useState, type SubmitEvent } from "react";
 import { toast } from "sonner";
-import { Field } from "@/components/auth/form-bits";
+import { Field, SelectField } from "@/components/auth/form-bits";
 import { formatDate, PageHeader } from "@/components/dashboard-bits";
 import { initials } from "@/components/app-shell";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -13,6 +13,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUser } from "@/components/user-provider";
 import { ApiError, patch } from "@/lib/api";
+import { CITIES, DEFAULT_CITY } from "@/lib/cities";
 import { ROLE_LABEL } from "@/lib/roles";
 import type { User } from "@/lib/types";
 
@@ -31,7 +32,12 @@ export function ProfileForm() {
 }
 
 function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => void }) {
-  const [form, setForm] = useState({ full_name: user.full_name, phone: user.phone ?? "", area: user.area ?? "" });
+  const [form, setForm] = useState({
+    full_name: user.full_name,
+    phone: user.phone ?? "",
+    city: user.city ?? DEFAULT_CITY,
+    area: user.area ?? "",
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
 
@@ -47,6 +53,7 @@ function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => vo
       const updated = await patch<User>("/auth/me", {
         full_name: form.full_name.trim(),
         phone: form.phone.trim() || null,
+        city: form.city,
         area: form.area.trim() || null,
       });
       setUser(updated);
@@ -62,7 +69,10 @@ function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => vo
   }
 
   const dirty =
-    form.full_name !== user.full_name || form.phone !== (user.phone ?? "") || form.area !== (user.area ?? "");
+    form.full_name !== user.full_name ||
+    form.phone !== (user.phone ?? "") ||
+    form.city !== (user.city ?? DEFAULT_CITY) ||
+    form.area !== (user.area ?? "");
 
   return (
     <>
@@ -105,20 +115,29 @@ function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => vo
               required
             />
             <Field label="Email" value={user.email} disabled hint="Email can't be changed yet." />
+            <Field
+              label="Phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              optional
+              value={form.phone}
+              onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+              error={errors.phone}
+            />
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field
-                label="Phone"
-                type="tel"
-                autoComplete="tel"
-                inputMode="tel"
-                optional
-                value={form.phone}
-                onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                error={errors.phone}
+              <SelectField
+                label="City"
+                autoComplete="address-level2"
+                options={CITIES}
+                value={form.city}
+                onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}
+                error={errors.city}
+                required
               />
               <Field
                 label="Area"
-                autoComplete="address-level2"
+                autoComplete="address-level3"
                 optional
                 placeholder="e.g. Satellite"
                 value={form.area}

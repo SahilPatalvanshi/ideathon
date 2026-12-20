@@ -88,7 +88,16 @@ function blank(v: string): string | null {
   return t ? t : null;
 }
 
-export function ShopForm({ shop, onSaved }: { shop: MyShop | null; onSaved: (shop: MyShop) => void }) {
+export function ShopForm({
+  shop,
+  onSaved,
+  onCancel,
+}: {
+  shop: MyShop | null;
+  onSaved: (shop: MyShop) => void;
+  /** Shown as a Cancel button next to Save (My shop edit mode). */
+  onCancel?: () => void;
+}) {
   const categories = useApi<Category[]>("/categories");
   const [name, setName] = useState(shop?.name ?? "");
   const [categoryId, setCategoryId] = useState<number | null>(shop?.category?.id ?? null);
@@ -290,7 +299,12 @@ export function ShopForm({ shop, onSaved }: { shop: MyShop | null; onSaved: (sho
         </div>
       </section>
 
-      <div className="flex justify-end">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        {onCancel && (
+          <Button type="button" variant="ghost" size="lg" onClick={onCancel} disabled={saving}>
+            Cancel
+          </Button>
+        )}
         <Button type="submit" size="lg" disabled={saving} className="min-w-40">
           {saving && <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}
           {shop ? "Save changes" : "Create my shop"}
