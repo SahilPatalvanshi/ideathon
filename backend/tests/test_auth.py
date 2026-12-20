@@ -16,6 +16,7 @@ def _signup(client, **overrides):
         "password": "Secret123",
         "full_name": "New Customer",
         "role": "customer",
+        "city": "Ahmedabad",
     }
     body.update(overrides)
     return client.post("/api/auth/register", json=body)

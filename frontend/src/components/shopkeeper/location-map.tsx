@@ -51,7 +51,7 @@ export default function LocationMap({
       return;
     }
     instance.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
-    const pin = new maplibregl.Marker({ color: "#d6145f", draggable: true });
+    const pin = new maplibregl.Marker({ color: "#c8420c", draggable: true });
     pin.on("dragend", () => {
       const { lat, lng } = pin.getLngLat();
       moveRef.current({ latitude: lat, longitude: lng });

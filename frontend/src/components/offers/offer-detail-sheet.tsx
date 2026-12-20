@@ -96,7 +96,7 @@ export function OfferDetailSheet({ offerId, onClose }: { offerId: number | null;
 
               <p className="flex gap-2 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
                 <Info className="mt-px size-3.5 shrink-0" aria-hidden="true" />
-                When you open an offer, the shop can see your name and area, and ShopNear can see your account details.
+                When you open an offer, the shop can see your name and area, and AasPass can see your account details.
               </p>
             </>
           )}

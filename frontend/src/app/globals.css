@@ -60,105 +60,106 @@
 }
 
 /*
- * Palette (spec 005): indigo brand band + hot pink accent on a light lavender-grey page, the look
- * of popular local-savings apps. Our own name and logo stay. Every text/background pair below was
- * checked for WCAG AA (4.5:1): white on indigo 9.3:1, white on pink 5.1:1, pink text on page 4.7:1.
+ * Palette (spec 015): the AasPass reference design. Warm peach page, deep purple ink and an orange
+ * accent by day; deep purple night with orange and peach text. Checked for WCAG AA (4.5:1):
+ * white on primary #c8420c 4.9:1, ink #2a1456 on page 15:1, muted #6b5a8c on page 5.8:1;
+ * dark: page text #fbeee4 on #1a0d2e 16:1, #2a1250 on primary #ff8a3d 7.6:1, muted #c9b2d9 9:1.
  */
 :root {
-  --background: #f6f6fb;
-  --foreground: #16112b;
+  --background: #fff6ef;
+  --foreground: #2a1456;
   --card: #ffffff;
-  --card-foreground: #16112b;
+  --card-foreground: #2a1456;
   --popover: #ffffff;
-  --popover-foreground: #16112b;
-  --primary: #431cc9;
+  --popover-foreground: #2a1456;
+  --primary: #c8420c;
   --primary-foreground: #ffffff;
-  --secondary: #ece8fd;
-  --secondary-foreground: #2d1287;
-  --muted: #efeef6;
-  --muted-foreground: #57536b;
-  --accent: #f3f0ff;
-  --accent-foreground: #2d1287;
+  --secondary: #f4eefb;
+  --secondary-foreground: #3b1f73;
+  --muted: #f8ece3;
+  --muted-foreground: #6b5a8c;
+  --accent: #fdeee3;
+  --accent-foreground: #3b1f73;
   --destructive: #dc2626;
-  --border: #e5e3f0;
-  --input: #d9d6e8;
-  --ring: #6d4aff;
-  --brand: #d6145f;
-  --hot: #d6145f;
+  --border: #f0dfd2;
+  --input: #e8d4c5;
+  --ring: #e2561a;
+  --brand: #c8420c;
+  --hot: #c8420c;
   --hot-foreground: #ffffff;
-  --hot-soft: #fde7f0;
-  --band-from: #2d1287;
-  --band-to: #431cc9;
+  --hot-soft: #ffe7d8;
+  --band-from: #3b1f73;
+  --band-to: #5a2aa0;
   --band-foreground: #ffffff;
-  --band-accent: #ffb3d1;
+  --band-accent: #ffb27a;
   --map: #1d4ed8;
   --map-foreground: #ffffff;
   --success: #15803d;
   --success-soft: #dcfce7;
   --warning: #b45309;
   --warning-soft: #fef3c7;
-  --chart-1: #431cc9;
-  --chart-2: #d6145f;
-  --chart-3: #16a34a;
-  --chart-4: #2563eb;
-  --chart-5: #f59e0b;
+  --chart-1: #e2561a;
+  --chart-2: #7c3aed;
+  --chart-3: #0f9d94;
+  --chart-4: #e08a0f;
+  --chart-5: #d63a78;
   --radius: 0.875rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #16112b;
-  --sidebar-primary: #431cc9;
+  --sidebar-foreground: #2a1456;
+  --sidebar-primary: #c8420c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f3f0ff;
-  --sidebar-accent-foreground: #2d1287;
-  --sidebar-border: #e5e3f0;
-  --sidebar-ring: #6d4aff;
+  --sidebar-accent: #fdeee3;
+  --sidebar-accent-foreground: #3b1f73;
+  --sidebar-border: #f0dfd2;
+  --sidebar-ring: #e2561a;
 }
 
 .dark {
-  --background: #0f0b1f;
-  --foreground: #f4f2ff;
-  --card: #1a1433;
-  --card-foreground: #f4f2ff;
-  --popover: #1a1433;
-  --popover-foreground: #f4f2ff;
-  --primary: #a594ff;
-  --primary-foreground: #140b33;
-  --secondary: #2a1f55;
-  --secondary-foreground: #ded7ff;
-  --muted: #221a40;
-  --muted-foreground: #a9a3c4;
-  --accent: #261d4d;
-  --accent-foreground: #ded7ff;
+  --background: #1a0d2e;
+  --foreground: #fbeee4;
+  --card: #261446;
+  --card-foreground: #fbeee4;
+  --popover: #2c1858;
+  --popover-foreground: #fbeee4;
+  --primary: #ff8a3d;
+  --primary-foreground: #2a1250;
+  --secondary: #3a2170;
+  --secondary-foreground: #ffd9bf;
+  --muted: #241240;
+  --muted-foreground: #c9b2d9;
+  --accent: #33205f;
+  --accent-foreground: #ffd9bf;
   --destructive: #f87171;
   --border: rgb(255 255 255 / 0.1);
-  --input: rgb(255 255 255 / 0.15);
-  --ring: #a594ff;
-  --brand: #ff5c9b;
-  --hot: #ff5c9b;
-  --hot-foreground: #1f0612;
-  --hot-soft: rgb(255 92 155 / 0.14);
-  --band-from: #1b0f4d;
-  --band-to: #2d1287;
+  --input: rgb(255 255 255 / 0.16);
+  --ring: #ff9a5c;
+  --brand: #ff9a5c;
+  --hot: #ff8a3d;
+  --hot-foreground: #2a1250;
+  --hot-soft: rgb(255 138 61 / 0.15);
+  --band-from: #2c1858;
+  --band-to: #3d2470;
   --band-foreground: #ffffff;
-  --band-accent: #ffb3d1;
+  --band-accent: #ffb27a;
   --map: #60a5fa;
   --map-foreground: #0b1220;
   --success: #4ade80;
   --success-soft: rgb(74 222 128 / 0.12);
   --warning: #fbbf24;
   --warning-soft: rgb(251 191 36 / 0.12);
-  --chart-1: #a594ff;
-  --chart-2: #ff5c9b;
-  --chart-3: #4ade80;
-  --chart-4: #60a5fa;
-  --chart-5: #fbbf24;
-  --sidebar: #130e28;
-  --sidebar-foreground: #f4f2ff;
-  --sidebar-primary: #a594ff;
-  --sidebar-primary-foreground: #140b33;
-  --sidebar-accent: #261d4d;
-  --sidebar-accent-foreground: #ded7ff;
+  --chart-1: #ff8a3d;
+  --chart-2: #b290ff;
+  --chart-3: #2dd4bf;
+  --chart-4: #fbbf24;
+  --chart-5: #f472b6;
+  --sidebar: #170b29;
+  --sidebar-foreground: #fbeee4;
+  --sidebar-primary: #ff8a3d;
+  --sidebar-primary-foreground: #2a1250;
+  --sidebar-accent: #33205f;
+  --sidebar-accent-foreground: #ffd9bf;
   --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #a594ff;
+  --sidebar-ring: #ff9a5c;
 }
 
 @layer base {
@@ -190,15 +191,15 @@
   /* Soft glow used behind hero and auth panels */
   .bg-market-glow {
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, rgb(67 28 201 / 0.14), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(214 20 95 / 0.1), transparent 60%);
+      radial-gradient(60rem 30rem at 10% -10%, rgb(239 210 189 / 0.7), transparent 60%),
+      radial-gradient(40rem 24rem at 100% 0%, rgb(124 58 237 / 0.1), transparent 60%);
   }
   .dark .bg-market-glow {
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, rgb(165 148 255 / 0.16), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(255 92 155 / 0.1), transparent 60%);
+      radial-gradient(60rem 30rem at 10% -10%, rgb(124 74 232 / 0.22), transparent 60%),
+      radial-gradient(40rem 24rem at 100% 0%, rgb(255 138 61 / 0.12), transparent 60%);
   }
-  /* The indigo brand band: app header and hero panels */
+  /* The deep purple brand band: app header and hero panels */
   .bg-band {
     background-color: var(--band-to);
     background-image: linear-gradient(120deg, var(--band-from), var(--band-to));
@@ -303,21 +304,21 @@
   z-index: -1;
 }
 .shop-pin--offer .shop-pin__body {
-  background: #d6145f;
+  background: #c8420c;
   color: #ffffff;
   border-color: #ffffff;
 }
 .shop-pin--offer::after {
-  background: #d6145f;
+  background: #c8420c;
 }
 .shop-pin--selected::after {
-  background: #431cc9;
+  background: #3b1f73;
 }
 .shop-pin--selected {
   transform: translate(-50%, calc(-100% - 7px)) scale(1.18);
 }
 .shop-pin--selected .shop-pin__body {
-  background: #431cc9;
+  background: #3b1f73;
   color: #ffffff;
 }
 .shop-pin:hover {
@@ -390,8 +391,8 @@
 }
 .shop-pin-anchor--selected .shop-pin__walk {
   color: #ffffff;
-  border-color: #431cc9;
-  background: #431cc9;
+  border-color: #3b1f73;
+  background: #3b1f73;
   font-size: 12px;
   padding: 3px 9px;
 }
@@ -408,3 +409,98 @@
 .dark .cat-tile-salon-beauty { background: #2e1a47; color: #e9d5ff; }
 .dark .cat-tile-car-bike-service { background: #0c2a3d; color: #bae6fd; }
 .dark .cat-tile-health-fitness { background: #0f2e1c; color: #bbf7d0; }
+
+/* ---------- AasPass landing hero scene (spec 015 US1), from the reference design ---------- */
+.aas-hero{--bg:#efd2bd;--ink:#3b1f73;--aas-muted:#6b5a8c;--accent-hover:#c8420c;--veil:255,246,239;
+--nav-bg:rgba(255,255,255,.96);--nav-shadow:rgba(180,80,30,.14);
+--btn-bg:#f4eefb;--btn-ink:#3b1f73;--btn2-bg:#3b1f73;--btn2-ink:#fff;
+--search-bg:#fff;--search-line:#e6dcf0;--search-shadow:rgba(180,80,30,.2);--go-bg:#e2561a;--go-ink:#fff;
+--logo-t:#e2561a;--logo-p:#fff;--logo-d:#c8420c;--logo-b:#e2561a;
+--tile-a:#fffbf7;--tile-b:#fbe6d6;--tile-line:#fff;--glow:#fff;--shadow:#8f2f06;
+--belt-a:#f9dcc8;--belt-b:#eebb9b;--belt-side:#d9966b;--belt-edge:#e4a982;--belt-dash:#fff3ea;
+--wall-l:#fff1e6;--wall-r:#ffd5b8;--wall-t:#ffe3cf;--roof:#fff;--roof-in:#ffe9da;--corner:#fff;
+--sign-a:#ff9a5c;--sign-b:#e2561a;--sign-sh:#b83a0a;--sign-text:#fff;
+--win-a:#ff9ab0;--win-b:#e0457b;--frame:#fff;--door-in:#8a2f5c;--door-glow:#ffd1a8;
+--awn-w:#fff;--awn-o:#ff6a2b;--awn-s:#f2a27a;--bench:#fff;--bench-line:#efc9ae}
+ .dark .aas-hero{
+--bg:#1a0d2e;--ink:#ff9a5c;--aas-muted:#f2b890;--accent-hover:#ffd1a8;--veil:26,13,46;
+--nav-bg:rgba(44,24,84,.94);--nav-shadow:rgba(0,0,0,.4);
+--btn-bg:rgba(255,154,92,.15);--btn-ink:#ffb27a;--btn2-bg:#ff7a2b;--btn2-ink:#2a1250;
+--search-bg:#2c1858;--search-line:#4d3685;--search-shadow:rgba(0,0,0,.45);--go-bg:#7c3aed;--go-ink:#ffb27a;
+--logo-t:#7c4ae8;--logo-p:#fff;--logo-d:#2a1250;--logo-b:#b79cff;
+--tile-a:#3d2470;--tile-b:#2b1652;--tile-line:#7a58c8;--glow:#a98bff;--shadow:#05000f;
+--belt-a:#5b36a2;--belt-b:#3c2172;--belt-side:#25134a;--belt-edge:#6f4dba;--belt-dash:#9a78e0;
+--wall-l:#6b44c2;--wall-r:#4f3099;--wall-t:#7e59d8;--roof:#9677e8;--roof-in:#7e59d8;--corner:#c9b4ff;
+--sign-a:#b290ff;--sign-b:#6d3bdc;--sign-sh:#3b1a8c;--sign-text:#ffb27a;
+--win-a:#ffd09a;--win-b:#ff7a2b;--frame:#f3e8ff;--door-in:#ffb35c;--door-glow:#fff1d0;
+--awn-w:#e6d9ff;--awn-o:#ff7a2b;--awn-s:#c9702f;--bench:#7a58c8;--bench-line:#5a3aa8}
+
+.aas-hero .scene text{font-family:var(--font-sans),system-ui,sans-serif}
+.aas-hero .scene .fh{font-family:var(--font-poppins),var(--font-sans),sans-serif}
+.aas-hero .scene{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.aas-hero .c-bg{fill:var(--bg)}
+.aas-hero .tiles{stroke:var(--tile-line)}
+.aas-hero .glow{fill:var(--glow)}
+.dark .aas-hero .glow{opacity:.14}
+.aas-hero .shd{fill:var(--shadow)}
+.aas-hero .belt-side{fill:var(--belt-side)}
+.aas-hero .belt-edge{stroke:var(--belt-edge)}
+.aas-hero .roll{stroke:var(--belt-dash)}
+.aas-hero .wall-l{fill:var(--wall-l);stroke:var(--wall-l)}
+.aas-hero .wall-r{fill:var(--wall-r);stroke:var(--wall-r)}
+.aas-hero .wall-t{fill:var(--wall-t);stroke:var(--wall-t)}
+.aas-hero .roof{fill:var(--roof);stroke:var(--roof)}
+.aas-hero .roof-in{fill:var(--roof-in)}
+.aas-hero .corner{stroke:var(--corner)}
+.aas-hero .sign-sh{fill:var(--sign-sh)}
+.aas-hero .sign-text{fill:var(--sign-text)}
+.aas-hero .frame{stroke:var(--frame)}
+.aas-hero .sill{fill:var(--frame)}
+.aas-hero .door-in{fill:var(--door-in)}
+.aas-hero .door-glow{fill:var(--door-glow)}
+.aas-hero .awn-w{fill:var(--awn-w);stroke:var(--awn-s)}
+.aas-hero .awn-o{fill:var(--awn-o);stroke:var(--awn-s)}
+.aas-hero .bench{fill:var(--bench);stroke:var(--bench-line)}
+.aas-hero .lg-t{fill:var(--logo-t)}
+.aas-hero .lg-p{fill:var(--logo-p)}
+.aas-hero .lg-d{fill:var(--logo-d)}
+.aas-hero .gb{animation:aas-gb 1.3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.aas-hero .rise{animation:aas-rise .9s ease-out both}
+.aas-hero .slide{animation:aas-slide 15s linear infinite;animation-delay:var(--d);opacity:0}
+.aas-hero .lid{animation:aas-lid 15s linear infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}
+.aas-hero .tag{animation:aas-tag 15s linear infinite;animation-delay:var(--d);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.aas-hero .sp{animation:aas-sp 15s linear infinite;animation-delay:var(--d);opacity:0;transform-box:fill-box;transform-origin:center}
+.aas-hero .leg{animation:aas-walk .5s ease-in-out infinite alternate}
+.aas-hero .leg.b{animation-direction:alternate-reverse}
+.aas-hero .body{animation:aas-hop .25s ease-in-out infinite alternate}
+.aas-hero .arm{animation:aas-wave .5s ease-in-out infinite alternate}
+.aas-hero .roll{animation:aas-roll .5s linear infinite}
+.aas-hero .cn{opacity:0;animation:aas-cn 3s ease-in-out infinite}
+.aas-hero .cf{animation:aas-flipc .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.aas-hero .bob{animation:aas-bob 3s ease-in-out infinite alternate}
+.aas-hero .bobc{animation:aas-bob 3s ease-in-out infinite alternate}
+.aas-hero .flip{animation:aas-flip 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.aas-hero .ripple ellipse{transform-box:fill-box;transform-origin:center;animation:aas-rip 2.4s ease-out infinite}
+@keyframes aas-gb{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-4px) rotate(1.2deg)}}
+@keyframes aas-slide{0%{transform:translate(0,0);opacity:0}3%{opacity:1}60%{opacity:1}66%{transform:translate(800px,462px);opacity:1}67%,100%{transform:translate(800px,462px);opacity:0}}
+@keyframes aas-lid{0%,41%{transform:none}44%{transform:translate(2px,-34px) rotate(-10deg)}47%,100%{transform:translate(0,-28px) rotate(-7deg)}}
+@keyframes aas-tag{0%,44%{opacity:0;transform:scale(.2)}47%{opacity:1;transform:scale(1.12)}50%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(1)}58%,100%{opacity:0;transform:scale(.9)}}
+@keyframes aas-sp{0%,41%{opacity:0;transform:scale(0)}44%{opacity:1;transform:scale(1.2)}52%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes aas-walk{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes aas-hop{to{transform:translateY(-4px)}}
+@keyframes aas-wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes aas-roll{to{stroke-dashoffset:-40}}
+@keyframes aas-cn{0%,4%{transform:translate(0,0) scale(.2);opacity:0}12%{transform:translate(calc(var(--dx)*.2px),-70px) scale(1);opacity:1}38%{transform:translate(calc(var(--dx)*.6px),215px) scale(1);opacity:1}46%{transform:translate(calc(var(--dx)*.72px),172px)}54%{transform:translate(calc(var(--dx)*.82px),218px)}85%{transform:translate(calc(var(--dx)*1px),218px);opacity:1}95%,100%{transform:translate(calc(var(--dx)*1px),218px);opacity:0}}
+@keyframes aas-flipc{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+@keyframes aas-bob{to{transform:translateY(-12px)}}
+@keyframes aas-flip{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.4)}}
+@keyframes aas-rip{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes aas-rise{from{opacity:0;transform:translateY(26px)}}
+@media (prefers-reduced-motion:reduce){.aas-hero .gb,.aas-hero .slide,.aas-hero .lid,.aas-hero .tag,.aas-hero .sp,.aas-hero .leg,.aas-hero .body,.aas-hero .arm,.aas-hero .bob,.aas-hero .bobc,.aas-hero .flip,.aas-hero .rise,.aas-hero .roll,.aas-hero .cf,.aas-hero .ripple ellipse{animation:none}
+.aas-hero .it{display:none}
+.aas-hero .cn{animation:none;opacity:0}
+.aas-hero .it1{display:inline}
+.aas-hero .it1 .slide{opacity:1;transform:translate(544px,314px)}
+.aas-hero .it1 .tag{opacity:1}
+.aas-hero .it1 .lid{transform:translate(0,-28px) rotate(-7deg)}
+.aas-hero .go{transition:none}}

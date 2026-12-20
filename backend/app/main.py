@@ -11,6 +11,7 @@ from app.api.routes import (
     my_shop,
     offers,
     places,
+    public,
     reels_admin,
     reels_customer,
     reels_media,
@@ -51,7 +52,7 @@ def create_app() -> FastAPI:
 
     for router in (auth.router, admin.router, dashboards.router, offers.router, shops.router, places.router,
                    places.shopkeeper_router, my_shop.router, reels_shopkeeper.router, reels_customer.router,
-                   reels_admin.router, reels_media.router, search.router):
+                   reels_admin.router, reels_media.router, search.router, public.router):
         app.include_router(router, prefix="/api")
 
     @app.get("/api/health", tags=["health"])

@@ -27,14 +27,14 @@ function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) 
       onClick={onOpen}
       className="flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
-      <span className="relative grid aspect-[16/9] w-full place-items-center bg-gradient-to-br from-[#431cc9] via-[#7b2ff7] to-[#ef1c74] text-white">
+      <span className="relative grid aspect-[16/9] w-full place-items-center bg-gradient-to-br from-[#5a2aa0] via-[#7c3aed] to-[#e2561a] text-white">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
         ) : (
           <OfferTypeIcon name={offer.type_icon} className="size-10 opacity-80" />
         )}
-        <span className="absolute left-3 top-3 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-[#d6145f] shadow">
+        <span className="absolute left-3 top-3 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-[#c8420c] shadow">
           {offer.discount_percent ? `${offer.discount_percent}% OFF` : offer.headline}
         </span>
         <Badge className="absolute right-3 top-3 bg-green-600 text-white">Active offer</Badge>
@@ -103,7 +103,7 @@ export function ShopProfilePage() {
         <Button variant="ghost" size="sm" className="mb-3" render={<Link href="/customer/nearby" />} nativeButton={false}>
           <ArrowLeft aria-hidden="true" /> Nearby
         </Button>
-        <div className="relative h-40 overflow-hidden rounded-2xl bg-gradient-to-br from-[#2d1287] via-[#431cc9] to-[#ef1c74] sm:h-56">
+        <div className="relative h-40 overflow-hidden rounded-2xl bg-gradient-to-br from-[#3b1f73] via-[#5a2aa0] to-[#e2561a] sm:h-56">
           {cover && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={cover} alt="" className="size-full object-cover" />

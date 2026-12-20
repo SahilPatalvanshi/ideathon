@@ -9,16 +9,16 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "ShopNear: local shops, reels and offers",
-    short_name: "ShopNear",
+    name: "AasPass: know before you go",
+    short_name: "AasPass",
     description:
-      "Find the right product at the right nearby shop with the right offer. Shop details, reels and live offers in one place.",
+      "Offers, details and locations of shops near you. Check the deal and find the shop before you step out.",
     start_url: "/login",
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#f6f6fb",
-    theme_color: "#2d1287",
+    background_color: "#fff6ef",
+    theme_color: "#3b1f73",
     lang: "en",
     dir: "ltr",
     categories: ["shopping", "lifestyle"],

@@ -97,7 +97,7 @@ export function InstallAppButton() {
         <Dialog open={iosHelpOpen} onOpenChange={setIosHelpOpen}>
           <DialogContent className="sm:max-w-sm">
             <DialogHeader>
-              <DialogTitle>Add ShopNear to your Home Screen</DialogTitle>
+              <DialogTitle>Add AasPass to your Home Screen</DialogTitle>
               <DialogDescription>Open it like an app, full screen, with one tap.</DialogDescription>
             </DialogHeader>
             <ol className="grid gap-3 text-sm">

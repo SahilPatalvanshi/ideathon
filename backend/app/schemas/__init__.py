@@ -3,6 +3,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator
 
+from app.core.cities import check_city
 from app.models.user import Role
 from app.offers.types import OfferType
 
@@ -25,6 +26,7 @@ class RegisterIn(BaseModel):
     full_name: str = Field(min_length=2, max_length=120)
     phone: str | None = Field(default=None, max_length=20)
     area: str | None = Field(default=None, max_length=120)
+    city: str = Field(max_length=60)
     # Admin can never be chosen at signup.
     role: Literal["customer", "shopkeeper"]
 
@@ -34,6 +36,8 @@ class RegisterIn(BaseModel):
     @classmethod
     def strip_name(cls, v: str) -> str:
         return v.strip()
+
+    _city = field_validator("city")(check_city)
 
 
 class LoginIn(BaseModel):
@@ -47,6 +51,7 @@ class UserOut(ORMModel):
     full_name: str
     phone: str | None
     area: str | None
+    city: str | None = None
     role: Role
     is_active: bool
     created_at: datetime
@@ -57,6 +62,8 @@ class ProfileUpdateIn(BaseModel):
     full_name: str | None = Field(default=None, min_length=2, max_length=120)
     phone: str | None = Field(default=None, max_length=20)
     area: str | None = Field(default=None, max_length=120)
+    city: str | None = Field(default=None, max_length=60)
+    _city = field_validator("city")(check_city)
 
 
 class AdminCreateIn(BaseModel):

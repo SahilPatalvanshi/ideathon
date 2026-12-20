@@ -23,7 +23,7 @@ export function ShopSetupPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader
-        eyebrow="Welcome to ShopNear"
+        eyebrow="Welcome to AasPass"
         title="Set up your shop"
         description="Tell customers what you sell and where to find you. You can change any of this later."
       />

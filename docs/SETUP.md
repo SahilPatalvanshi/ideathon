@@ -132,9 +132,9 @@ Notes:
 
 | Role | Email | Password | Lands on |
 |---|---|---|---|
-| Admin | `admin@example.com` | `Admin@123` | `/admin` |
-| Shopkeeper | `shopkeeper1@example.com` … `shopkeeper80@example.com` | `Shop@123` | `/shopkeeper` |
-| Customer | `customer1@example.com` … `customer6@example.com` | `Customer@123` | `/customer` |
+| Admin | `admin@example.com` | `Test@1234` | `/admin` |
+| Shopkeeper | `shopkeeper1@example.com` … `shopkeeper80@example.com` | `Test@1234` | `/shopkeeper` |
+| Customer | `customer1@example.com` … `customer6@example.com` | `Test@1234` | `/customer` |
 
 In development, the login page has **Admin / Shopkeeper / Customer** demo buttons that fill these in.
 

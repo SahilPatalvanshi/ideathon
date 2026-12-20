@@ -3,7 +3,7 @@
 # Gota / Chandkheda (north) to Vatva / Narol (south), Bopal / Shela (west) to Naroda / Vastral (east).
 AHMEDABAD = {"min_lat": 22.90, "max_lat": 23.17, "min_lng": 72.45, "max_lng": 72.72}
 
-SERVICE_AREA_MESSAGE = "ShopNear is open only in Ahmedabad for now. Put the pin on your shop in Ahmedabad."
+SERVICE_AREA_MESSAGE = "AasPass is open only in Ahmedabad for now. Put the pin on your shop in Ahmedabad."
 
 
 def in_service_area(latitude: float, longitude: float) -> bool:

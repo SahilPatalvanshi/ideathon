@@ -16,7 +16,7 @@ export default function ForbiddenPage() {
       <p className="mt-6 text-sm font-semibold text-brand">Error 403</p>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight">This page isn&apos;t for your account</h1>
       <p className="mt-3 max-w-md text-muted-foreground">
-        Each part of ShopNear belongs to one role: admin, shopkeeper or customer. Go back to your own dashboard, or log in
+        Each part of AasPass belongs to one role: admin, shopkeeper or customer. Go back to your own dashboard, or log in
         with a different account.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">

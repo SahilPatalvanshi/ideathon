@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 from app.core.config import get_settings
 
-USER_AGENT = "ShopNear/0.1 (local shop discovery web app)"
+USER_AGENT = "AasPass/0.1 (local shop discovery web app)"
 TIMEOUT_S = 6
 MIN_INTERVAL_S = 1.0
 CACHE_SIZE = 512

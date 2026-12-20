@@ -50,7 +50,7 @@ function ShopCard({ shop }: { shop: Shop }) {
     <Card className="relative gap-0 overflow-hidden p-0">
       <div className="bg-market-glow relative border-b p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#6d4aff] to-[#2d1287] text-white shadow-md shadow-indigo-900/25">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#7c4ae8] to-[#3b1f73] text-white shadow-md shadow-indigo-900/25">
             {shop.category ? <CategoryIcon name={shop.category.icon} className="size-8" /> : <Store className="size-8" aria-hidden="true" />}
           </span>
           <div className="min-w-0 flex-1">

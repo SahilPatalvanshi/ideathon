@@ -23,6 +23,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.catalog.categories import CATEGORIES
+from app.core.cities import DEFAULT_CITY
 from app.core.security import hash_password
 from app.db import SessionLocal
 from app.models import CatalogItem, Category, Offer, OfferView, Reel, ReelComment, ReelProduct, Role, Save, Shop, User
@@ -32,7 +33,9 @@ from scripts.seed_ahmedabad import HAND_WRITTEN_POOL, catalog_for, generated_sho
 
 DEMO_SECONDS = 12.0  # length of each generated demo clip (scripts/demo_videos.py)
 DOMAIN = "example.com"  # reserved for examples; .local is rejected by email validation
-PASSWORDS = {Role.ADMIN: "Admin@123", Role.SHOPKEEPER: "Shop@123", Role.CUSTOMER: "Customer@123"}
+# One password for every demo account (spec 015 FR-009).
+DEMO_PASSWORD = "Test@1234"
+PASSWORDS = {Role.ADMIN: DEMO_PASSWORD, Role.SHOPKEEPER: DEMO_PASSWORD, Role.CUSTOMER: DEMO_PASSWORD}
 
 
 ADMINS = [("admin", "Aarav Mehta", "9800000001", "Navrangpura")]
@@ -338,6 +341,7 @@ def upsert_user(db: Session, key: str, name: str, phone: str, area: str | None, 
     user.full_name = name
     user.phone = phone
     user.area = area
+    user.city = DEFAULT_CITY
     user.role = role
     user.is_active = True
     user.password_hash = hash_password(PASSWORDS[role])

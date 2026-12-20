@@ -25,7 +25,7 @@ const LocationMap = dynamic(() => import("@/components/shopkeeper/location-map")
   loading: () => <Skeleton className="size-full rounded-none" />,
 });
 
-const OUTSIDE = "ShopNear is open only in Ahmedabad for now. Put the pin on your shop in Ahmedabad.";
+const OUTSIDE = "AasPass is open only in Ahmedabad for now. Put the pin on your shop in Ahmedabad.";
 
 /** The five categories as big radio cards, each saying what it sells and giving examples (spec 005 US5). */
 export function CategoryPicker({
@@ -187,7 +187,7 @@ export function ShopForm({ shop, onSaved }: { shop: MyShop | null; onSaved: (sho
     setFormError(null);
     try {
       const saved = shop ? await patch<MyShop>("/shopkeeper/shop", body) : await post<MyShop>("/shopkeeper/shop", body);
-      toast.success(shop ? "Shop details saved" : "Your shop is live on ShopNear");
+      toast.success(shop ? "Shop details saved" : "Your shop is live on AasPass");
       onSaved(saved);
     } catch (err) {
       if (err instanceof ApiError) {

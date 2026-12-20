@@ -45,6 +45,7 @@ def register(data: RegisterIn, response: Response, db: DbSession) -> User:
         full_name=data.full_name,
         phone=data.phone,
         area=data.area,
+        city=data.city,
         role=Role(data.role),
         last_login_at=datetime.now(UTC),
     )
@@ -139,7 +140,7 @@ def me(user: CurrentUser) -> User:
 @router.patch("/me", response_model=UserOut)
 def update_me(data: ProfileUpdateIn, user: CurrentUser, db: DbSession) -> User:
     for field, value in data.model_dump(exclude_unset=True).items():
-        if field == "full_name" and value is None:
+        if field in ("full_name", "city") and value is None:
             continue
         setattr(user, field, value.strip() if isinstance(value, str) else value)
     db.commit()
