@@ -11,7 +11,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import joinedload
 
 from app.api.deps import CustomerUser, DbSession
-from app.api.routes.dashboards import _reel_out
+from app.reels.serialize import customer_reels_out, reel_load_options, visible_to_customers
 from app.geo import bounding_box, haversine_m
 from app.models import CatalogItem, Category, Offer, Reel, Save, Shop, User
 from app.offers.serialize import offer_out
@@ -176,7 +176,9 @@ def shop_profile(
         active_offer_count=db.scalar(
             select(func.count(Offer.id)).where(Offer.shop_id == shop.id, *_live(today))
         ) or 0,
-        reel_count=db.scalar(select(func.count(Reel.id)).where(Reel.shop_id == shop.id)) or 0,
+        reel_count=db.scalar(
+            select(func.count(Reel.id)).where(Reel.shop_id == shop.id, Reel.status == "live")
+        ) or 0,
         is_saved=db.scalar(select(Save.id).where(Save.user_id == user.id, Save.shop_id == shop.id)) is not None,
         directions_url=directions_url(shop),
         item_count=db.scalar(
@@ -209,23 +211,16 @@ def shop_offers(shop_id: int, _: CustomerUser, db: DbSession) -> list[OfferOut]:
 
 
 @router.get("/{shop_id}/reels", response_model=list[ReelOut])
-def shop_reels(shop_id: int, _: CustomerUser, db: DbSession) -> list[ReelOut]:
+def shop_reels(shop_id: int, user: CustomerUser, db: DbSession) -> list[ReelOut]:
+    """The shop's live reels, newest first; ended offers are dropped (spec 012, constitution III)."""
     shop = _shop_or_404(db, shop_id)
-    today = date.today()
     reels = db.scalars(
-        select(Reel)
+        visible_to_customers()
         .where(Reel.shop_id == shop.id)
-        .options(joinedload(Reel.shop), joinedload(Reel.offer).joinedload(Offer.shop))
+        .options(*reel_load_options())
         .order_by(Reel.created_at.desc(), Reel.id.desc())
-    ).all()
-    out = []
-    for reel in reels:
-        item = _reel_out(reel, today)
-        # Customers never see an offer that isn't running today (constitution III).
-        if item.offer is not None and not item.offer.is_active:
-            item = item.model_copy(update={"offer": None})
-        out.append(item)
-    return out
+    ).unique().all()
+    return customer_reels_out(db, user.id, reels, date.today())
 
 
 @router.post("/{shop_id}/save", response_model=SaveState)

@@ -17,6 +17,9 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
+# Reel videos and covers (spec 012), stored on our own server
+backend/media/
+
 # Misc
 *.log
 .DS_Store

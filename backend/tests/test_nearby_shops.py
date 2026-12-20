@@ -58,9 +58,9 @@ def world(make_user, login, client):
         _offer(db, f, T.PERCENTAGE, {"percent": 90}, "Hidden 90")
         db.flush()
         db.add_all([
-            Reel(shop_id=a.id, offer_id=a_live.id, video_url="/v/1.mp4", caption="live reel"),
-            Reel(shop_id=a.id, offer_id=a_ended.id, video_url="/v/2.mp4", caption="ended reel"),
-            Reel(shop_id=a.id, video_url="/v/3.mp4", caption="plain reel"),
+            Reel(shop_id=a.id, offer_id=a_live.id, status="live", video_file="v1.mp4", caption="live reel"),
+            Reel(shop_id=a.id, offer_id=a_ended.id, status="live", video_file="v2.mp4", caption="ended reel"),
+            Reel(shop_id=a.id, status="live", video_file="v3.mp4", caption="plain reel"),
         ])
         db.commit()
         ids = {k: s.id for k, s in zip("abcdef", (a, b, c, d, e, f))}

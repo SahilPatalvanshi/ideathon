@@ -13,7 +13,6 @@ import { OfferDetailSheet } from "@/components/offers/offer-detail-sheet";
 import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { api, post } from "@/lib/api";
@@ -54,35 +53,6 @@ function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) 
   );
 }
 
-function ReelPlayer({ reel, onClose }: { reel: Reel | null; onClose: () => void }) {
-  const [failedId, setFailedId] = useState<number | null>(null);
-  return (
-    <Dialog open={reel !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-sm">
-        <DialogTitle>{reel?.caption ?? "Reel"}</DialogTitle>
-        <DialogDescription>{reel?.offer ? `${reel.offer.headline} · ${endsLabel(reel.offer.end_date)}` : reel?.shop_name}</DialogDescription>
-        {reel &&
-          (failedId === reel.id ? (
-            <p className="grid aspect-[9/14] place-items-center rounded-xl bg-muted p-6 text-center text-sm text-muted-foreground">
-              Video not available yet.
-            </p>
-          ) : (
-            <video
-              key={reel.id}
-              src={reel.video_url}
-              poster={safeImage(reel.thumbnail_url) ?? undefined}
-              controls
-              autoPlay
-              playsInline
-              onError={() => setFailedId(reel.id)}
-              className="aspect-[9/14] w-full rounded-xl bg-black object-contain"
-            />
-          ))}
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 export function ShopProfilePage() {
   const { id } = useParams<{ id: string }>();
   const here = useMemo(() => (typeof window === "undefined" ? null : lastLocation()), []);
@@ -91,7 +61,6 @@ export function ShopProfilePage() {
   const offers = useApi<Offer[]>(`/customer/shops/${id}/offers`);
   const reels = useApi<Reel[]>(`/customer/shops/${id}/reels`);
   const [openOffer, setOpenOffer] = useState<number | null>(null);
-  const [openReel, setOpenReel] = useState<Reel | null>(null);
   const [saving, setSaving] = useState(false);
 
   if (profile.error) {
@@ -209,9 +178,13 @@ export function ShopProfilePage() {
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {reels.data.map((r, i) => (
               <li key={r.id}>
-                <button type="button" className="block w-full rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" onClick={() => setOpenReel(r)} aria-label={`Play reel: ${r.caption ?? "reel"}`}>
+                <Link
+                  href={`/customer/reels?shop=${id}&reel=${r.id}`}
+                  className="block w-full rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  aria-label={`Play reel: ${r.caption ?? "reel"}`}
+                >
                   <ReelCard reel={r} index={i} showShop={false} />
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -219,7 +192,6 @@ export function ShopProfilePage() {
       </section>
 
       <OfferDetailSheet offerId={openOffer} onClose={() => setOpenOffer(null)} />
-      <ReelPlayer reel={openReel} onClose={() => setOpenReel(null)} />
     </div>
   );
 }

@@ -9,6 +9,8 @@ import {
   Clock,
   Eye,
   Heart,
+  MessageCircle,
+  Send,
   MapPin,
   Navigation,
   Pencil,
@@ -119,7 +121,9 @@ export function ShopkeeperDashboard() {
         description="Views, likes and saves for your reels, and the status of every offer."
         actions={
           <>
-            <SoonButton icon={Upload} label="Upload reel" variant="default" />
+            <Button render={<Link href="/shopkeeper/reels/new" />} nativeButton={false}>
+              <Upload aria-hidden="true" /> Upload reel
+            </Button>
             <Button variant="outline" render={<Link href="/shopkeeper/offers/new" />} nativeButton={false}>
               <Plus aria-hidden="true" /> Add offer
             </Button>
@@ -151,6 +155,8 @@ export function ShopkeeperDashboard() {
               <StatCard label="Reel views" value={data.totals.views} icon={Eye} tone="blue" />
               <StatCard label="Reel likes" value={data.totals.likes} icon={Heart} tone="pink" />
               <StatCard label="Reel saves" value={data.totals.reel_saves} icon={Bookmark} tone="purple" />
+              <StatCard label="Reel comments" value={data.totals.reel_comments} icon={MessageCircle} tone="green" />
+              <StatCard label="Reel shares" value={data.totals.reel_shares} icon={Send} tone="blue" />
               <StatCard label="Saved your shop" value={data.totals.shop_saves} icon={Store} tone="orange" hint="Customers who saved your shop" />
               <StatCard label="Offer views" value={data.totals.offer_views} icon={TicketPercent} tone="green" hint="Times customers opened your offers" />
               <StatCard label="People who viewed offers" value={data.totals.offer_viewers} icon={Users} tone="stone" />
@@ -176,13 +182,15 @@ export function ShopkeeperDashboard() {
           <section>
             <SectionTitle
               title="Your reels"
-              action={<span className="text-sm text-muted-foreground">{data.totals.reels} total</span>}
+              action={<Link href="/shopkeeper/reels" className="text-sm font-semibold text-primary hover:underline">Manage {data.totals.reels} reels</Link>}
             />
             {data.reels.length ? (
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                 {data.reels.map((reel, i) => (
                   <div key={reel.id} className="grid gap-2">
-                    <ReelCard reel={reel} index={i} showShop={false} />
+                    <Link href={`/shopkeeper/reels/${reel.id}`} aria-label={`Manage reel: ${reel.caption ?? "reel"}`} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                      <ReelCard reel={reel} index={i} showShop={false} />
+                    </Link>
                     <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Bookmark className="size-3.5" aria-hidden="true" /> {reel.saves} {reel.saves === 1 ? "save" : "saves"}
                       {reel.offer && (

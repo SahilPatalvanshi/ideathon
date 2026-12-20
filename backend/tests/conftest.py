@@ -1,11 +1,14 @@
 """Test setup: every test runs against TEST_DB_NAME with fresh, empty tables."""
 
 import os
+import tempfile
 
 from app.core.config import Settings, get_settings
 
 # Point the app at the test database BEFORE app.db creates its engine.
 os.environ["APP_DB_NAME"] = Settings().test_db_name  # type: ignore[call-arg]
+# Reel videos made by tests go to a throwaway folder, never the real backend/media.
+os.environ["MEDIA_DIR"] = tempfile.mkdtemp(prefix="shopnear-media-")
 get_settings.cache_clear()
 
 import pytest  # noqa: E402

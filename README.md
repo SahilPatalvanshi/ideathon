@@ -11,6 +11,7 @@ The product idea and MVP scope are in [`docs/idea.md`](docs/idea.md).
   - **Shopkeeper:** shop profile card, reel and offer insights (views, likes, saves, live and ended offers).
   - **Customer:** categories, live offers, latest reels, saved counts, profile.
   - **Shop setup and catalog (spec 005):** after signup a shopkeeper sets up their shop (one of five categories, pin on the map, Ahmedabad only for now), then lists products or services with prices and any number of detail rows (Size → 7, 8, 9). Customers see them on the shop page. The seed fills Ahmedabad with 80 invented demo shops across 40 neighbourhoods.
+  - **Reels (spec 012):** shopkeepers upload short videos (stored and compressed on our own server, no cloud), attach a live offer and products, reply to comments; customers swipe a full-screen feed (nearest shops first) and like, save, share, comment and report; admins review reports. The seed generates demo reel videos locally.
   - **Nearby map:** a clean street map (MapLibre + free OpenFreeMap tiles, no key) of nearby shops by real distance, with category, distance and discount filters, a shop preview card, and a shop page with live offers, reels, Save and a free Open in Google Maps link.
 - **Database** for the whole MVP: users, categories, shops, offers, reels, saves. Created by a PowerShell script and filled with dummy data.
 - **UI:** mobile-first, light and dark mode, accessible forms, built with Tailwind CSS and shadcn/ui.

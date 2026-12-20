@@ -1,0 +1,422 @@
+[
+    {
+        "id":  "chair-10",
+        "name":  "cream steel ki kursi",
+        "category":  "Home",
+        "hinglish":  "kursi",
+        "gujlish":  "khurshi"
+    },
+    {
+        "id":  "necklace-05",
+        "name":  "Silver artificial necklace set",
+        "category":  "Accessories",
+        "hinglish":  "haar",
+        "gujlish":  "haar"
+    },
+    {
+        "id":  "nose_pin-08",
+        "name":  "Women\u0027s purple nose pin",
+        "category":  "Accessories",
+        "hinglish":  "nose\\ pin",
+        "gujlish":  "nose\\ pin"
+    },
+    {
+        "id":  "body_massage_service-03",
+        "name":  "gents body massage",
+        "category":  "Salon",
+        "hinglish":  "body\\ massage",
+        "gujlish":  "body\\ massage"
+    },
+    {
+        "id":  "necklace-06",
+        "name":  "Women\u0027s green necklace",
+        "category":  "Accessories",
+        "hinglish":  "haar",
+        "gujlish":  "haar"
+    },
+    {
+        "id":  "frock-08",
+        "name":  "Baby red cotton party frock",
+        "category":  "Clothing",
+        "hinglish":  "frock",
+        "gujlish":  "frock"
+    },
+    {
+        "id":  "perfume-07",
+        "name":  "gents perfume",
+        "category":  "Cosmetics",
+        "hinglish":  "perfume",
+        "gujlish":  "perfume"
+    },
+    {
+        "id":  "handbag-07",
+        "name":  "Women\u0027s golden handbag",
+        "category":  "Accessories",
+        "hinglish":  "purse",
+        "gujlish":  "purse"
+    },
+    {
+        "id":  "school_uniform-07",
+        "name":  "Kids\u0027 maroon school dress",
+        "category":  "Clothing",
+        "hinglish":  "school\\ uniform",
+        "gujlish":  "school\\ uniform"
+    },
+    {
+        "id":  "bindi-07",
+        "name":  "maroon bindi",
+        "category":  "Cosmetics",
+        "hinglish":  "bindi",
+        "gujlish":  "chandlo"
+    },
+    {
+        "id":  "car_polish-01",
+        "name":  "Car polish",
+        "category":  "Vehicle Service",
+        "hinglish":  "car\\ polish",
+        "gujlish":  "car\\ polish"
+    },
+    {
+        "id":  "iron-02",
+        "name":  "Electric iron",
+        "category":  "Electronics",
+        "hinglish":  "istri",
+        "gujlish":  "istri"
+    },
+    {
+        "id":  "gym_personal_training-05",
+        "name":  "ladies personal training",
+        "category":  "Fitness",
+        "hinglish":  "personal\\ training",
+        "gujlish":  "personal\\ training"
+    },
+    {
+        "id":  "frock-10",
+        "name":  "Baby silver party frock",
+        "category":  "Clothing",
+        "hinglish":  "frock",
+        "gujlish":  "frock"
+    },
+    {
+        "id":  "nutrition_consultation-06",
+        "name":  "Diet consultation",
+        "category":  "Fitness",
+        "hinglish":  "nutrition\\ consultation",
+        "gujlish":  "nutrition\\ consultation"
+    },
+    {
+        "id":  "paint-09",
+        "name":  "safed paint",
+        "category":  "Hardware",
+        "hinglish":  "paint",
+        "gujlish":  "kalar"
+    },
+    {
+        "id":  "brake_repair-02",
+        "name":  "Brake repair",
+        "category":  "Vehicle Service",
+        "hinglish":  "brake\\ repair",
+        "gujlish":  "brake\\ repair"
+    },
+    {
+        "id":  "car_dry_cleaning-02",
+        "name":  "Car interior cleaning",
+        "category":  "Vehicle Service",
+        "hinglish":  "car\\ dry\\ cleaning",
+        "gujlish":  "car\\ dry\\ cleaning"
+    },
+    {
+        "id":  "boys_party_wear-08",
+        "name":  "બાળકો માટે મરૂન રેશમી બોયઝ પાર્ટી વેર",
+        "category":  "Clothing",
+        "hinglish":  "boys\\ party\\ wear",
+        "gujlish":  "boys\\ party\\ wear"
+    },
+    {
+        "id":  "curtain-03",
+        "name":  "Golden silk door curtain",
+        "category":  "Home",
+        "hinglish":  "parda",
+        "gujlish":  "padado"
+    },
+    {
+        "id":  "protein_powder-01",
+        "name":  "Men\u0027s whey protein",
+        "category":  "Fitness",
+        "hinglish":  "protein\\ powder",
+        "gujlish":  "protein\\ powder"
+    },
+    {
+        "id":  "dumbbells-04",
+        "name":  "લેડીઝ લાલ ડમ્બેલ",
+        "category":  "Fitness",
+        "hinglish":  "dumbbells",
+        "gujlish":  "dumbbells"
+    },
+    {
+        "id":  "party_makeup-03",
+        "name":  "Women\u0027s party makeup",
+        "category":  "Salon",
+        "hinglish":  "party\\ makeup",
+        "gujlish":  "party\\ makeup"
+    },
+    {
+        "id":  "cold_coffee-02",
+        "name":  "Cold coffee",
+        "category":  "Food",
+        "hinglish":  "cold\\ coffee",
+        "gujlish":  "cold\\ coffee"
+    },
+    {
+        "id":  "tiffin-08",
+        "name":  "सुनहरा टिफ़िन",
+        "category":  "Kitchen",
+        "hinglish":  "tiffin",
+        "gujlish":  "tiffin"
+    },
+    {
+        "id":  "nail_art-02",
+        "name":  "Women\u0027s nail extension",
+        "category":  "Salon",
+        "hinglish":  "nail\\ art",
+        "gujlish":  "nail\\ art"
+    },
+    {
+        "id":  "pencil-06",
+        "name":  "Brown HB pencil",
+        "category":  "Stationery",
+        "hinglish":  "pencil",
+        "gujlish":  "pencil"
+    },
+    {
+        "id":  "badminton_coaching-07",
+        "name":  "gents badminton coaching",
+        "category":  "Fitness",
+        "hinglish":  "badminton\\ coaching",
+        "gujlish":  "badminton\\ coaching"
+    },
+    {
+        "id":  "weight_loss_program-05",
+        "name":  "Men\u0027s weight loss plan",
+        "category":  "Fitness",
+        "hinglish":  "weight\\ loss\\ program",
+        "gujlish":  "weight\\ loss\\ program"
+    },
+    {
+        "id":  "earphones-08",
+        "name":  "Silver bluetooth earbuds",
+        "category":  "Electronics",
+        "hinglish":  "earphone",
+        "gujlish":  "earphone"
+    },
+    {
+        "id":  "frock-09",
+        "name":  "બેબી લાલ ફ્રોક",
+        "category":  "Clothing",
+        "hinglish":  "frock",
+        "gujlish":  "frock"
+    },
+    {
+        "id":  "palazzo-03",
+        "name":  "Women\u0027s silver palazzo pants",
+        "category":  "Clothing",
+        "hinglish":  "palazzo",
+        "gujlish":  "palazzo"
+    },
+    {
+        "id":  "chaniya_choli-01",
+        "name":  "Brown silk chaniya choli",
+        "category":  "Clothing",
+        "hinglish":  "lehenga\\ choli",
+        "gujlish":  "chaniya\\ choli"
+    },
+    {
+        "id":  "leggings-09",
+        "name":  "છોકરીઓ માટે કેસરી લેગિંગ્સ",
+        "category":  "Clothing",
+        "hinglish":  "legging",
+        "gujlish":  "leggings"
+    },
+    {
+        "id":  "mens_kada-01",
+        "name":  "Men\u0027s orange steel mens kada",
+        "category":  "Accessories",
+        "hinglish":  "mens\\ kada",
+        "gujlish":  "mens\\ kada"
+    },
+    {
+        "id":  "car_dry_cleaning-01",
+        "name":  "Car dry cleaning",
+        "category":  "Vehicle Service",
+        "hinglish":  "car\\ dry\\ cleaning",
+        "gujlish":  "car\\ dry\\ cleaning"
+    },
+    {
+        "id":  "yoga_class-01",
+        "name":  "yoga class",
+        "category":  "Fitness",
+        "hinglish":  "yoga\\ class",
+        "gujlish":  "yoga\\ class"
+    },
+    {
+        "id":  "umbrella-09",
+        "name":  "Blue folding umbrella",
+        "category":  "Accessories",
+        "hinglish":  "chhata",
+        "gujlish":  "chhatri"
+    },
+    {
+        "id":  "pav_bhaji-01",
+        "name":  "Pav bhaji",
+        "category":  "Food",
+        "hinglish":  "pav\\ bhaji",
+        "gujlish":  "pav\\ bhaji"
+    },
+    {
+        "id":  "trimmer-03",
+        "name":  "gents trimmer",
+        "category":  "Electronics",
+        "hinglish":  "trimmer",
+        "gujlish":  "trimmer"
+    },
+    {
+        "id":  "school_shoes-04",
+        "name":  "Red leather school shoes",
+        "category":  "Footwear",
+        "hinglish":  "school\\ ke\\ joote",
+        "gujlish":  "school\\ na\\ boot"
+    },
+    {
+        "id":  "anklet-04",
+        "name":  "Pink gold plated payal pair",
+        "category":  "Accessories",
+        "hinglish":  "payal",
+        "gujlish":  "zanzar"
+    },
+    {
+        "id":  "head_massage_service-04",
+        "name":  "gents head massage",
+        "category":  "Salon",
+        "hinglish":  "head\\ massage",
+        "gujlish":  "head\\ massage"
+    },
+    {
+        "id":  "track_pant-08",
+        "name":  "Women\u0027s red cotton track pants",
+        "category":  "Clothing",
+        "hinglish":  "track\\ pant",
+        "gujlish":  "track\\ pent"
+    },
+    {
+        "id":  "shirt-03",
+        "name":  "Kids\u0027 pink cotton formal shirt",
+        "category":  "Clothing",
+        "hinglish":  "shirt",
+        "gujlish":  "shirt"
+    },
+    {
+        "id":  "shirt-10",
+        "name":  "bachchon ki peeli shirt",
+        "category":  "Clothing",
+        "hinglish":  "shirt",
+        "gujlish":  "shirt"
+    },
+    {
+        "id":  "haircut-01",
+        "name":  "Haircut service",
+        "category":  "Salon",
+        "hinglish":  "haircut",
+        "gujlish":  "haircut"
+    },
+    {
+        "id":  "bindi-09",
+        "name":  "Women\u0027s maroon bindi pack",
+        "category":  "Cosmetics",
+        "hinglish":  "bindi",
+        "gujlish":  "chandlo"
+    },
+    {
+        "id":  "lock-08",
+        "name":  "लोहे का ताला",
+        "category":  "Hardware",
+        "hinglish":  "tala",
+        "gujlish":  "talu"
+    },
+    {
+        "id":  "mobile_cover-02",
+        "name":  "Blue back cover",
+        "category":  "Mobiles",
+        "hinglish":  "mobile\\ cover",
+        "gujlish":  "mobile\\ cover"
+    },
+    {
+        "id":  "diya-03",
+        "name":  "Clay diya set",
+        "category":  "Pooja",
+        "hinglish":  "diya",
+        "gujlish":  "divo"
+    },
+    {
+        "id":  "aerobics_class-04",
+        "name":  "ladies aerobics class",
+        "category":  "Fitness",
+        "hinglish":  "aerobics\\ class",
+        "gujlish":  "aerobics\\ class"
+    },
+    {
+        "id":  "induction-01",
+        "name":  "Induction stove",
+        "category":  "Kitchen",
+        "hinglish":  "induction",
+        "gujlish":  "induction"
+    },
+    {
+        "id":  "kids_shoes-01",
+        "name":  "Girls\u0027 grey leather kids shoes",
+        "category":  "Footwear",
+        "hinglish":  "kids\\ shoes",
+        "gujlish":  "kids\\ shoes"
+    },
+    {
+        "id":  "patila-08",
+        "name":  "એલ્યુમિનિયમની તપેલી",
+        "category":  "Kitchen",
+        "hinglish":  "patila",
+        "gujlish":  "tapeli"
+    },
+    {
+        "id":  "sandals-08",
+        "name":  "Kids\u0027 silver strap sandals",
+        "category":  "Footwear",
+        "hinglish":  "sandal",
+        "gujlish":  "sandal"
+    },
+    {
+        "id":  "bucket-01",
+        "name":  "Black bucket",
+        "category":  "Home",
+        "hinglish":  "balti",
+        "gujlish":  "dol"
+    },
+    {
+        "id":  "bridal_makeup-02",
+        "name":  "bridal makeup",
+        "category":  "Salon",
+        "hinglish":  "bridal\\ makeup",
+        "gujlish":  "bridal\\ makeup"
+    },
+    {
+        "id":  "fan-08",
+        "name":  "Grey pedestal fan",
+        "category":  "Electronics",
+        "hinglish":  "pankha",
+        "gujlish":  "pankho"
+    },
+    {
+        "id":  "mens_sandals-06",
+        "name":  "Orange rubber mens sandals",
+        "category":  "Footwear",
+        "hinglish":  "mens\\ sandals",
+        "gujlish":  "mens\\ sandals"
+    }
+]

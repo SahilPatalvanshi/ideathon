@@ -7,6 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+BACKEND_ROOT = REPO_ROOT / "backend"
 ENV_FILE = REPO_ROOT / ".env"
 
 
@@ -32,6 +33,14 @@ class Settings(BaseSettings):
     # Place names for the Nearby map: OpenStreetMap's free Nominatim service (no key).
     geocoder_url: str = "https://nominatim.openstreetmap.org"
     geocoder_countries: str = "in"  # comma-separated ISO codes that search is limited to
+
+    # Reel videos and covers (spec 012) are stored here on our own server, never in a cloud service.
+    # Relative paths are relative to the backend folder.
+    media_dir: Path = Path("media")
+
+    def media_root(self) -> Path:
+        root = self.media_dir if self.media_dir.is_absolute() else BACKEND_ROOT / self.media_dir
+        return root.resolve()
 
     def database_url(self, *, test: bool = False) -> URL:
         # URL.create escapes special characters in the password safely.

@@ -12,35 +12,17 @@ from app.models import Category, Offer, Reel, Save, Shop
 from app.offers.serialize import offer_out as _offer_out
 from app.offers.serialize import with_counts
 from app.offers.views import totals as view_totals
+from app.reels.serialize import customer_reels_out, owner_reels_out, reel_load_options, visible_to_customers
 from app.schemas import (
     CategoryOut,
     OfferIdeaOut,
     CategoryWithCount,
     CustomerDashboard,
-    ReelOut,
     ShopkeeperDashboard,
     ShopOut,
 )
 
 router = APIRouter(tags=["dashboards"])
-
-
-def _reel_out(reel: Reel, today: date, saves: int = 0) -> ReelOut:
-    # Built field by field: validating the ORM row directly would try to read reel.offer (an Offer
-    # row) as an OfferOut and fail whenever a reel has an offer attached.
-    return ReelOut(
-        id=reel.id,
-        caption=reel.caption,
-        video_url=reel.video_url,
-        thumbnail_url=reel.thumbnail_url,
-        views=reel.views,
-        likes=reel.likes,
-        saves=saves,
-        created_at=reel.created_at,
-        shop_id=reel.shop_id,
-        shop_name=reel.shop.name if reel.shop else None,
-        offer=_offer_out(reel.offer, today) if reel.offer else None,
-    )
 
 
 @router.get("/categories", response_model=list[CategoryOut])
@@ -70,27 +52,23 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
         .options(
             joinedload(Shop.category),
             selectinload(Shop.offers).joinedload(Offer.shop),
-            selectinload(Shop.reels).joinedload(Reel.offer).joinedload(Offer.shop),
-            selectinload(Shop.reels).joinedload(Reel.shop),
         )
     )
     if shop is None:
         zeros = dict.fromkeys(
-            ["reels", "views", "likes", "reel_saves", "shop_saves", "active_offers", "expired_offers",
-             "offer_views", "offer_viewers"],
+            ["reels", "views", "likes", "reel_saves", "reel_comments", "reel_shares", "shop_saves",
+             "active_offers", "expired_offers", "offer_views", "offer_viewers"],
             0,
         )
         return ShopkeeperDashboard(shop=None, totals=zeros, reels=[], offers=[])
 
-    reel_ids = [r.id for r in shop.reels]
-    reel_saves = dict(
-        db.execute(
-            select(Save.reel_id, func.count()).where(Save.reel_id.in_(reel_ids)).group_by(Save.reel_id)
-        ).all()
-    ) if reel_ids else {}
+    reels = db.scalars(
+        select(Reel).where(Reel.shop_id == shop.id).options(*reel_load_options())
+        .order_by(Reel.created_at.desc(), Reel.id.desc())
+    ).unique().all()
+    reel_outs = owner_reels_out(db, reels, today)
 
     offer_views, offer_viewers = view_totals(db, shop.id)
-    reels = sorted(shop.reels, key=lambda r: r.created_at, reverse=True)
     status_order = {"live": 0, "scheduled": 1, "ended": 2}
     offers = sorted(shop.offers, key=lambda o: (status_order[o.status_on(today)], o.end_date))
     active = sum(o.is_active_on(today) for o in shop.offers)
@@ -101,14 +79,16 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
             "reels": len(reels),
             "views": sum(r.views for r in reels),
             "likes": sum(r.likes for r in reels),
-            "reel_saves": sum(reel_saves.values()),
+            "reel_saves": sum(r.saves for r in reel_outs),
+            "reel_comments": sum(r.comments for r in reel_outs),
+            "reel_shares": sum(r.shares for r in reel_outs),
             "shop_saves": db.scalar(select(func.count(Save.id)).where(Save.shop_id == shop.id)) or 0,
             "active_offers": active,
             "expired_offers": sum(o.end_date < today for o in shop.offers),
             "offer_views": offer_views,
             "offer_viewers": offer_viewers,
         },
-        reels=[_reel_out(r, today, reel_saves.get(r.id, 0)) for r in reels],
+        reels=reel_outs,
         offers=with_counts(db, [_offer_out(o, today) for o in offers]),
     )
 
@@ -133,11 +113,10 @@ def customer_dashboard(user: CustomerUser, db: DbSession) -> CustomerDashboard:
     ).all()
 
     reels = db.scalars(
-        select(Reel)
-        .options(joinedload(Reel.shop), joinedload(Reel.offer).joinedload(Offer.shop))
+        visible_to_customers().options(*reel_load_options())
         .order_by(Reel.created_at.desc(), Reel.id.desc())
         .limit(8)
-    ).all()
+    ).unique().all()
 
     saved = {
         "shops": db.scalar(select(func.count()).where(Save.user_id == user.id, Save.shop_id.is_not(None))) or 0,
@@ -150,10 +129,7 @@ def customer_dashboard(user: CustomerUser, db: DbSession) -> CustomerDashboard:
             CategoryWithCount(**CategoryOut.model_validate(c).model_dump(), shop_count=n) for c, n in cat_rows
         ],
         featured_offers=[_offer_out(o, today) for o in offers],
-        # Hide the attached offer once it has expired, so customers never see an old discount.
-        recent_reels=[
-            r if (r.offer is None or r.offer.is_active) else r.model_copy(update={"offer": None})
-            for r in (_reel_out(reel, today) for reel in reels)
-        ],
+        # Live reels only; an attached offer is dropped once it has ended (constitution III).
+        recent_reels=customer_reels_out(db, user.id, reels, today),
         saved_counts=saved,
     )

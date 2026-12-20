@@ -24,6 +24,12 @@ function lanHosts(): string[] {
   return [...new Set([...own, ...extra])];
 }
 
+/**
+ * HTTPS tunnel addresses (`npm run tunnel`, see docs/PHONE-TESTING.md). Phones need HTTPS for
+ * location and for installing the app, and an ngrok address gives that without certificates.
+ */
+const TUNNEL_HOSTS = ["*.ngrok-free.app", "*.ngrok-free.dev", "*.ngrok.app", "*.ngrok.dev", "*.ngrok.io"];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -40,12 +46,16 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${backendUrl}/api/:path*` }];
   },
-  allowedDevOrigins: lanHosts(),
+  allowedDevOrigins: [...lanHosts(), ...TUNNEL_HOSTS],
   poweredByHeader: false,
   experimental: {
     // Installable app (spec 013): failed navigations, prefetches and Server Actions wait and retry
     // when the connection drops, and `useOffline()` from next/offline drives the offline banner.
     useOffline: true,
+    // Reel uploads (spec 012) are up to 50 MB and go through the /api rewrite: allow that body size
+    // (the default is 10 MB) and give slow phone uploads and processing checks two minutes.
+    proxyClientMaxBodySize: "52mb",
+    proxyTimeout: 120_000,
   },
   async headers() {
     return [

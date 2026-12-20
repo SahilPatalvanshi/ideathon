@@ -1,0 +1,422 @@
+[
+    {
+        "id":  "bangles-07",
+        "name":  "સફેદ બંગડી",
+        "category":  "Accessories",
+        "hinglish":  "chudiyan",
+        "gujlish":  "bangdi"
+    },
+    {
+        "id":  "clutch_purse-02",
+        "name":  "Women\u0027s yellow clutch purse",
+        "category":  "Accessories",
+        "hinglish":  "clutch\\ purse",
+        "gujlish":  "clutch\\ purse"
+    },
+    {
+        "id":  "gym_personal_training-03",
+        "name":  "Women\u0027s personal training",
+        "category":  "Fitness",
+        "hinglish":  "personal\\ training",
+        "gujlish":  "personal\\ training"
+    },
+    {
+        "id":  "kids_shoes-04",
+        "name":  "balko mate silver kids shoes",
+        "category":  "Footwear",
+        "hinglish":  "kids\\ shoes",
+        "gujlish":  "kids\\ shoes"
+    },
+    {
+        "id":  "wall_clock-08",
+        "name":  "Purple plastic designer wall clock",
+        "category":  "Home",
+        "hinglish":  "deewar\\ ghadi",
+        "gujlish":  "dival\\ ghadiyal"
+    },
+    {
+        "id":  "pillow-07",
+        "name":  "White pillow",
+        "category":  "Home",
+        "hinglish":  "takiya",
+        "gujlish":  "oshiku"
+    },
+    {
+        "id":  "jeans-09",
+        "name":  "gents rangbirangi jeans",
+        "category":  "Clothing",
+        "hinglish":  "jeans",
+        "gujlish":  "jeans"
+    },
+    {
+        "id":  "saree-10",
+        "name":  "Purple silk saree",
+        "category":  "Clothing",
+        "hinglish":  "saree",
+        "gujlish":  "sadi"
+    },
+    {
+        "id":  "cap-03",
+        "name":  "Pink woollen cap",
+        "category":  "Accessories",
+        "hinglish":  "topi",
+        "gujlish":  "topi"
+    },
+    {
+        "id":  "chair-09",
+        "name":  "सुनहरी स्टील की कुर्सी",
+        "category":  "Home",
+        "hinglish":  "kursi",
+        "gujlish":  "khurshi"
+    },
+    {
+        "id":  "matka-06",
+        "name":  "Clay matka",
+        "category":  "Kitchen",
+        "hinglish":  "matka",
+        "gujlish":  "matlu"
+    },
+    {
+        "id":  "speaker-07",
+        "name":  "Blue portable speaker",
+        "category":  "Electronics",
+        "hinglish":  "speaker",
+        "gujlish":  "speaker"
+    },
+    {
+        "id":  "samosa-01",
+        "name":  "samosa",
+        "category":  "Food",
+        "hinglish":  "samosa",
+        "gujlish":  "samosa"
+    },
+    {
+        "id":  "hair_clip-08",
+        "name":  "Girls\u0027 silver plastic hair band",
+        "category":  "Accessories",
+        "hinglish":  "hair\\ clip",
+        "gujlish":  "vad\\ ni\\ clip"
+    },
+    {
+        "id":  "zumba_personal_session-04",
+        "name":  "Women\u0027s private zumba class",
+        "category":  "Fitness",
+        "hinglish":  "private\\ zumba\\ class",
+        "gujlish":  "private\\ zumba\\ class"
+    },
+    {
+        "id":  "geometry_box-10",
+        "name":  "bachchon ka sleti compass box",
+        "category":  "Stationery",
+        "hinglish":  "compass\\ box",
+        "gujlish":  "kampas"
+    },
+    {
+        "id":  "bottle-10",
+        "name":  "Black plastic 1 litre bottle",
+        "category":  "Kitchen",
+        "hinglish":  "botal",
+        "gujlish":  "botal"
+    },
+    {
+        "id":  "oil_change_service-02",
+        "name":  "Oil change",
+        "category":  "Vehicle Service",
+        "hinglish":  "oil\\ change",
+        "gujlish":  "oil\\ change"
+    },
+    {
+        "id":  "wallet-06",
+        "name":  "जेंट्स सिल्वर बटुआ",
+        "category":  "Accessories",
+        "hinglish":  "batua",
+        "gujlish":  "pakit"
+    },
+    {
+        "id":  "paint-02",
+        "name":  "White emulsion paint",
+        "category":  "Hardware",
+        "hinglish":  "paint",
+        "gujlish":  "kalar"
+    },
+    {
+        "id":  "paint-10",
+        "name":  "Grey wall paint",
+        "category":  "Hardware",
+        "hinglish":  "paint",
+        "gujlish":  "kalar"
+    },
+    {
+        "id":  "watch-02",
+        "name":  "cream ghadi",
+        "category":  "Accessories",
+        "hinglish":  "ghadi",
+        "gujlish":  "ghadiyal"
+    },
+    {
+        "id":  "boys_party_wear-09",
+        "name":  "Boys\u0027 cream cotton boys party wear",
+        "category":  "Clothing",
+        "hinglish":  "boys\\ party\\ wear",
+        "gujlish":  "boys\\ party\\ wear"
+    },
+    {
+        "id":  "hair_colour_service-04",
+        "name":  "Hair coloring",
+        "category":  "Salon",
+        "hinglish":  "hair\\ colour",
+        "gujlish":  "hair\\ colour"
+    },
+    {
+        "id":  "puncture_repair-01",
+        "name":  "puncture repair",
+        "category":  "Vehicle Service",
+        "hinglish":  "puncture\\ repair",
+        "gujlish":  "puncture\\ repair"
+    },
+    {
+        "id":  "ball-04",
+        "name":  "Golden plastic football",
+        "category":  "Sports",
+        "hinglish":  "gend",
+        "gujlish":  "dado"
+    },
+    {
+        "id":  "gym_membership-01",
+        "name":  "Women\u0027s gym subscription",
+        "category":  "Fitness",
+        "hinglish":  "gym\\ membership",
+        "gujlish":  "gym\\ membership"
+    },
+    {
+        "id":  "blanket-07",
+        "name":  "ઊની ધાબળો",
+        "category":  "Home",
+        "hinglish":  "kambal",
+        "gujlish":  "dhablo"
+    },
+    {
+        "id":  "mens_kada-05",
+        "name":  "Men\u0027s cream mens bracelet",
+        "category":  "Accessories",
+        "hinglish":  "mens\\ kada",
+        "gujlish":  "mens\\ kada"
+    },
+    {
+        "id":  "muffler-04",
+        "name":  "Women\u0027s silver winter muffler",
+        "category":  "Clothing",
+        "hinglish":  "muffler",
+        "gujlish":  "mafler"
+    },
+    {
+        "id":  "agarbatti-02",
+        "name":  "agarbatti",
+        "category":  "Pooja",
+        "hinglish":  "agarbatti",
+        "gujlish":  "agarbatti"
+    },
+    {
+        "id":  "frock-06",
+        "name":  "Baby golden cotton frock",
+        "category":  "Clothing",
+        "hinglish":  "frock",
+        "gujlish":  "frock"
+    },
+    {
+        "id":  "doll-03",
+        "name":  "White soft doll",
+        "category":  "Toys",
+        "hinglish":  "gudiya",
+        "gujlish":  "dhingli"
+    },
+    {
+        "id":  "hair_cut_kids-02",
+        "name":  "chhokrio mate kids haircut",
+        "category":  "Salon",
+        "hinglish":  "kids\\ haircut",
+        "gujlish":  "kids\\ haircut"
+    },
+    {
+        "id":  "mens_sandals-07",
+        "name":  "Maroon leather mens sandals",
+        "category":  "Footwear",
+        "hinglish":  "mens\\ sandals",
+        "gujlish":  "mens\\ sandals"
+    },
+    {
+        "id":  "facial_service-01",
+        "name":  "Women\u0027s facial service",
+        "category":  "Salon",
+        "hinglish":  "facial",
+        "gujlish":  "facial"
+    },
+    {
+        "id":  "spoon-04",
+        "name":  "chammach",
+        "category":  "Kitchen",
+        "hinglish":  "chammach",
+        "gujlish":  "chamchi"
+    },
+    {
+        "id":  "bridal_makeup-03",
+        "name":  "Women\u0027s bridal makeup",
+        "category":  "Salon",
+        "hinglish":  "bridal\\ makeup",
+        "gujlish":  "bridal\\ makeup"
+    },
+    {
+        "id":  "soap-02",
+        "name":  "Soap pack of 4",
+        "category":  "Grocery",
+        "hinglish":  "sabun",
+        "gujlish":  "sabu"
+    },
+    {
+        "id":  "mens_kada-04",
+        "name":  "જેન્ટ્સ કથ્થઈ સ્ટીલનો પુરુષોનું કડું",
+        "category":  "Accessories",
+        "hinglish":  "mens\\ kada",
+        "gujlish":  "mens\\ kada"
+    },
+    {
+        "id":  "ball-03",
+        "name":  "Multicolour plastic cricket ball",
+        "category":  "Sports",
+        "hinglish":  "gend",
+        "gujlish":  "dado"
+    },
+    {
+        "id":  "bellies-03",
+        "name":  "Girls\u0027 yellow leather ballerina flats",
+        "category":  "Footwear",
+        "hinglish":  "bellies",
+        "gujlish":  "bellies"
+    },
+    {
+        "id":  "keypad_phone-08",
+        "name":  "पीला कीपैड फ़ोन",
+        "category":  "Mobiles",
+        "hinglish":  "keypad\\ phone",
+        "gujlish":  "keypad\\ phone"
+    },
+    {
+        "id":  "jug-03",
+        "name":  "Plastic jug",
+        "category":  "Kitchen",
+        "hinglish":  "jug",
+        "gujlish":  "jug"
+    },
+    {
+        "id":  "almirah-01",
+        "name":  "Purple steel almirah",
+        "category":  "Furniture",
+        "hinglish":  "almari",
+        "gujlish":  "kabat"
+    },
+    {
+        "id":  "table-04",
+        "name":  "sunehri mez",
+        "category":  "Furniture",
+        "hinglish":  "mez",
+        "gujlish":  "table"
+    },
+    {
+        "id":  "hair_blow_dry-03",
+        "name":  "Women\u0027s blow dry",
+        "category":  "Salon",
+        "hinglish":  "blow\\ dry",
+        "gujlish":  "blow\\ dry"
+    },
+    {
+        "id":  "treadmill-10",
+        "name":  "Pink iron treadmill machine",
+        "category":  "Fitness",
+        "hinglish":  "treadmill",
+        "gujlish":  "treadmill"
+    },
+    {
+        "id":  "grater-02",
+        "name":  "plastic ka kaddukas",
+        "category":  "Kitchen",
+        "hinglish":  "kaddukas",
+        "gujlish":  "khamni"
+    },
+    {
+        "id":  "kids_party_wear-02",
+        "name":  "Girls\u0027 cream cotton kids party wear",
+        "category":  "Clothing",
+        "hinglish":  "kids\\ party\\ wear",
+        "gujlish":  "kids\\ party\\ wear"
+    },
+    {
+        "id":  "seat_cover-04",
+        "name":  "Orange car seat cover",
+        "category":  "Vehicle Service",
+        "hinglish":  "car\\ seat\\ cover",
+        "gujlish":  "car\\ seat\\ cover"
+    },
+    {
+        "id":  "lipstick-10",
+        "name":  "વાદળી લિપસ્ટિક",
+        "category":  "Cosmetics",
+        "hinglish":  "lipstick",
+        "gujlish":  "lipstick"
+    },
+    {
+        "id":  "school_bag-10",
+        "name":  "Multicolour backpack",
+        "category":  "Accessories",
+        "hinglish":  "school\\ bag",
+        "gujlish":  "school\\ bag"
+    },
+    {
+        "id":  "kids_party_wear-07",
+        "name":  "Girls\u0027 blue silk kids party wear",
+        "category":  "Clothing",
+        "hinglish":  "kids\\ party\\ wear",
+        "gujlish":  "kids\\ party\\ wear"
+    },
+    {
+        "id":  "glass-01",
+        "name":  "સ્ટીલનો ગ્લાસ",
+        "category":  "Kitchen",
+        "hinglish":  "gilas",
+        "gujlish":  "glass"
+    },
+    {
+        "id":  "kids_shoes-07",
+        "name":  "Orange leather kids shoes",
+        "category":  "Footwear",
+        "hinglish":  "kids\\ shoes",
+        "gujlish":  "kids\\ shoes"
+    },
+    {
+        "id":  "blouse-02",
+        "name":  "Cream cotton readymade blouse",
+        "category":  "Clothing",
+        "hinglish":  "blouse",
+        "gujlish":  "blouse"
+    },
+    {
+        "id":  "hair_highlights-01",
+        "name":  "hair highlights",
+        "category":  "Salon",
+        "hinglish":  "hair\\ highlights",
+        "gujlish":  "hair\\ highlights"
+    },
+    {
+        "id":  "school_uniform-03",
+        "name":  "Kids\u0027 silver school dress",
+        "category":  "Clothing",
+        "hinglish":  "school\\ uniform",
+        "gujlish":  "school\\ uniform"
+    },
+    {
+        "id":  "bridal_potli_bag-07",
+        "name":  "Purple wedding potli bag",
+        "category":  "Accessories",
+        "hinglish":  "bridal\\ potli\\ bag",
+        "gujlish":  "bridal\\ potli\\ bag"
+    }
+]

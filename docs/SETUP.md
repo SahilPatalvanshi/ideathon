@@ -85,6 +85,8 @@ The seed script can be run again at any time. It creates 80 invented demo shops 
 
 ---
 
+**Reel videos (spec 012):** the seed also makes about 34 short demo videos with ffmpeg, which comes inside the `imageio-ffmpeg` Python package (nothing extra to install). They and every uploaded reel are stored in `backend/media/` (git-ignored); set `MEDIA_DIR` in `.env` to keep them elsewhere. The first seed takes about a minute longer for this; later runs skip videos that already exist.
+
 ## 5. Run the frontend (Next.js)
 
 In a second terminal:
@@ -116,7 +118,7 @@ For the LAN run:
 4. Only port 3000 is shared. The backend (8000) and PostgreSQL stay on this computer; the frontend forwards `/api/*` to them.
 
 Notes:
-- **Location (GPS) is off on the LAN address.** Browsers only share location on `https` pages or on `localhost`. On a phone, the Nearby page says so; use **Change** to pick your area instead. Everything else works.
+- **Location (GPS) is off on the LAN address.** Browsers only share location on `https` pages or on `localhost`. On a phone, the Nearby page says so; use **Change** to pick your area instead. Everything else works. To use real GPS (and install the app) on a phone, open it through an HTTPS ngrok tunnel instead: see [PHONE-TESTING.md](PHONE-TESTING.md).
 - Some routers have *AP / client isolation* or a guest network that stops devices from seeing each other. If the phone can't load the page, join the main (not guest) Wi-Fi or turn isolation off in the router.
 - Opening it from a hostname instead of the IP (e.g. `http://my-laptop:3000`)? Add it to `LAN_HOSTS` in `.env` (comma-separated), then restart. This computer's own IP addresses are allowed automatically.
 - For a faster demo on many phones, use a production build: `npm run build`, then `npm run start:lan`.

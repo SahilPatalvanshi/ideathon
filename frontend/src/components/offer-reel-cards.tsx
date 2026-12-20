@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Clapperboard, Clock, Copy, Eye, Heart, MapPin, Store, Users } from "lucide-react";
+import { ChevronDown, Clapperboard, Clock, Copy, Eye, Heart, MapPin, MessageCircle, Play, Store, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { daysLeft, endsLabel, formatDay } from "@/components/dashboard-bits";
@@ -8,6 +8,7 @@ import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { safeImage } from "@/lib/geo";
 import type { Offer, OfferStatus, Reel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -180,25 +181,52 @@ export function OfferCard({
   );
 }
 
-export function ReelCard({ reel, index = 0, showShop = true }: { reel: Reel; index?: number; showShop?: boolean }) {
-  return (
-    <article className="group relative aspect-[9/14] overflow-hidden rounded-2xl text-white shadow-sm">
-      <div
-        className={cn(
-          "absolute inset-0 bg-gradient-to-br transition-transform duration-300 group-hover:scale-105",
-          REEL_GRADIENTS[index % REEL_GRADIENTS.length],
-        )}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-dot-grid text-white/10" aria-hidden="true" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden="true" />
-      <Clapperboard className="absolute left-1/2 top-[38%] size-10 -translate-x-1/2 -translate-y-1/2 opacity-80" aria-hidden="true" />
+const REEL_STATUS_BADGE: Record<Exclude<Reel["status"], "live">, { label: string; className: string }> = {
+  processing: { label: "Processing…", className: "bg-amber-400 text-amber-950" },
+  failed: { label: "Failed", className: "bg-destructive text-white" },
+  hidden: { label: "Hidden by admin", className: "bg-zinc-900 text-white" },
+};
 
-      {reel.offer?.status === "live" && (
+export function ReelCard({ reel, index = 0, showShop = true }: { reel: Reel; index?: number; showShop?: boolean }) {
+  const cover = safeImage(reel.thumbnail_url);
+  const badge = reel.status !== "live" ? REEL_STATUS_BADGE[reel.status] : null;
+  return (
+    <article className="group relative aspect-[9/14] overflow-hidden rounded-2xl bg-zinc-900 text-white shadow-sm">
+      {cover ? (
+        // eslint-disable-next-line @next/next/no-img-element -- streamed by our own API with the session cookie
+        <img
+          src={cover}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      ) : (
+        <>
+          <div
+            className={cn(
+              "absolute inset-0 bg-gradient-to-br transition-transform duration-300 group-hover:scale-105",
+              REEL_GRADIENTS[index % REEL_GRADIENTS.length],
+            )}
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 bg-dot-grid text-white/10" aria-hidden="true" />
+          <Clapperboard className="absolute left-1/2 top-[38%] size-10 -translate-x-1/2 -translate-y-1/2 opacity-80" aria-hidden="true" />
+        </>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" aria-hidden="true" />
+      {cover && reel.status === "live" && (
+        <Play className="absolute left-1/2 top-[42%] size-10 -translate-x-1/2 -translate-y-1/2 fill-white/90 text-white/90 drop-shadow" aria-hidden="true" />
+      )}
+
+      {badge ? (
+        <span className={cn("absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-bold shadow", badge.className)}>
+          {badge.label}
+        </span>
+      ) : reel.offer?.status === "live" ? (
         <span className="absolute left-3 right-3 top-3 w-fit max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#d6145f] shadow">
           {reel.offer.headline}
         </span>
-      )}
+      ) : null}
 
       <div className="absolute inset-x-0 bottom-0 p-3">
         {showShop && reel.shop_name && <p className="truncate text-xs font-semibold text-white/85">{reel.shop_name}</p>}
@@ -213,6 +241,11 @@ export function ReelCard({ reel, index = 0, showShop = true }: { reel: Reel; ind
             <Heart className="size-3.5" aria-hidden="true" />
             <span className="sr-only">Likes:</span>
             {reel.likes.toLocaleString("en-IN")}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <MessageCircle className="size-3.5" aria-hidden="true" />
+            <span className="sr-only">Comments:</span>
+            {reel.comments.toLocaleString("en-IN")}
           </span>
         </div>
       </div>

@@ -1,0 +1,5186 @@
+{
+  "category_tags": {
+    "Food": {
+      "en": "food",
+      "hi": "खाना",
+      "hinglish": "khana",
+      "gu": "જમવાનું",
+      "gujlish": "jamvanu"
+    },
+    "Salon": {
+      "en": "salon",
+      "hi": "सैलून",
+      "hinglish": "salon",
+      "gu": "સલૂન",
+      "gujlish": "salun"
+    },
+    "Vehicle Service": {
+      "en": "vehicle service",
+      "hi": "गाड़ी सर्विस",
+      "hinglish": "gadi service",
+      "gu": "વાહન સર્વિસ",
+      "gujlish": "vahan service"
+    },
+    "Fitness": {
+      "en": "fitness",
+      "hi": "फिटनेस",
+      "hinglish": "fitness",
+      "gu": "ફિટનેસ",
+      "gujlish": "fitness"
+    }
+  },
+  "items": [
+    {
+      "id": "gujarati_thali",
+      "category": "Food",
+      "names": [
+        "gujarati thali",
+        "veg gujarati thali"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "gujarati thali",
+        "veg thali",
+        "full thali"
+      ],
+      "hi": [
+        "गुजराती थाली",
+        "वेज थाली"
+      ],
+      "hinglish": [
+        "gujarati thali",
+        "gujrati thali",
+        "veg thali"
+      ],
+      "gu": [
+        "ગુજરાતી થાળી",
+        "વેજ થાળી"
+      ],
+      "gujlish": [
+        "gujarati thali",
+        "gujrati thali",
+        "veg thali"
+      ]
+    },
+    {
+      "id": "kathiyawadi_thali",
+      "category": "Food",
+      "names": [
+        "kathiyawadi thali",
+        "kathiawadi thali"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "kathiyawadi thali",
+        "kathiawadi thali",
+        "spicy thali"
+      ],
+      "hi": [
+        "काठियावाड़ी थाली",
+        "काठियावाड़ी खाना"
+      ],
+      "hinglish": [
+        "kathiyawadi thali",
+        "kathiawadi thali",
+        "kathiyawadi jamvanu"
+      ],
+      "gu": [
+        "કાઠિયાવાડી થાળી",
+        "કાઠિયાવાડી જમવાનું"
+      ],
+      "gujlish": [
+        "kathiyawadi thali",
+        "kathiawadi thali",
+        "kathiyawadi jamvanu"
+      ]
+    },
+    {
+      "id": "dhokla",
+      "category": "Food",
+      "names": [
+        "dhokla snack",
+        "white dhokla"
+      ],
+      "hi_g": "m",
+      "gu_g": "n",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "dhokla",
+        "white dhokla",
+        "khatta dhokla"
+      ],
+      "hi": [
+        "ढोकला",
+        "खट्टा ढोकला"
+      ],
+      "hinglish": [
+        "dhokla",
+        "dhokala",
+        "dokla"
+      ],
+      "gu": [
+        "ઢોકળા",
+        "ખાટા ઢોકળા"
+      ],
+      "gujlish": [
+        "dhokla",
+        "dhokala",
+        "dokla"
+      ]
+    },
+    {
+      "id": "khaman",
+      "category": "Food",
+      "names": [
+        "khaman snack",
+        "nylon khaman"
+      ],
+      "hi_g": "m",
+      "gu_g": "n",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "khaman",
+        "nylon khaman",
+        "yellow khaman"
+      ],
+      "hi": [
+        "खमण",
+        "नायलॉन खमण"
+      ],
+      "hinglish": [
+        "khaman",
+        "khamn",
+        "nylon khaman"
+      ],
+      "gu": [
+        "ખમણ",
+        "નાયલોન ખમણ"
+      ],
+      "gujlish": [
+        "khaman",
+        "khamn",
+        "nylon khaman"
+      ]
+    },
+    {
+      "id": "fafda",
+      "category": "Food",
+      "names": [
+        "fafda snack",
+        "fafda gathiya"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "fafda",
+        "fafda gathiya",
+        "fafda jalebi"
+      ],
+      "hi": [
+        "फाफड़ा",
+        "फाफड़ा जलेबी"
+      ],
+      "hinglish": [
+        "fafda",
+        "faphda",
+        "fafda jalebi"
+      ],
+      "gu": [
+        "ફાફડા",
+        "ફાફડા જલેબી"
+      ],
+      "gujlish": [
+        "fafda",
+        "faphda",
+        "fafda jalebi"
+      ]
+    },
+    {
+      "id": "jalebi",
+      "category": "Food",
+      "names": [
+        "jalebi sweet",
+        "hot jalebi"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "jalebi",
+        "hot jalebi",
+        "fafda jalebi"
+      ],
+      "hi": [
+        "जलेबी",
+        "गरम जलेबी"
+      ],
+      "hinglish": [
+        "jalebi",
+        "jilebi",
+        "hot jalebi"
+      ],
+      "gu": [
+        "જલેબી",
+        "ગરમ જલેબી"
+      ],
+      "gujlish": [
+        "jalebi",
+        "jilebi",
+        "garam jalebi"
+      ]
+    },
+    {
+      "id": "samosa",
+      "category": "Food",
+      "names": [
+        "samosa snack",
+        "aloo samosa"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "samosa",
+        "aloo samosa",
+        "punjabi samosa"
+      ],
+      "hi": [
+        "समोसा",
+        "आलू समोसा"
+      ],
+      "hinglish": [
+        "samosa",
+        "samosaa",
+        "aloo samosa"
+      ],
+      "gu": [
+        "સમોસા",
+        "બટાકા સમોસા"
+      ],
+      "gujlish": [
+        "samosa",
+        "samosaa",
+        "bataka samosa"
+      ]
+    },
+    {
+      "id": "kachori",
+      "category": "Food",
+      "names": [
+        "kachori snack",
+        "dal kachori"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "kachori",
+        "dal kachori",
+        "pyaaz kachori"
+      ],
+      "hi": [
+        "कचौरी",
+        "दाल कचौरी"
+      ],
+      "hinglish": [
+        "kachori",
+        "kachauri",
+        "dal kachori"
+      ],
+      "gu": [
+        "કચોરી",
+        "દાળ કચોરી"
+      ],
+      "gujlish": [
+        "kachori",
+        "kachauri",
+        "dal kachori"
+      ]
+    },
+    {
+      "id": "pav_bhaji",
+      "category": "Food",
+      "names": [
+        "pav bhaji",
+        "butter pav bhaji"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "pav bhaji",
+        "butter pav bhaji",
+        "cheese pav bhaji"
+      ],
+      "hi": [
+        "पाव भाजी",
+        "बटर पाव भाजी"
+      ],
+      "hinglish": [
+        "pav bhaji",
+        "pavbhaji",
+        "butter pav bhaji"
+      ],
+      "gu": [
+        "પાવભાજી",
+        "બટર પાવભાજી"
+      ],
+      "gujlish": [
+        "pav bhaji",
+        "pavbhaji",
+        "butter pav bhaji"
+      ]
+    },
+    {
+      "id": "vada_pav",
+      "category": "Food",
+      "names": [
+        "vada pav",
+        "batata vada pav"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "vada pav",
+        "batata vada pav",
+        "cheese vada pav"
+      ],
+      "hi": [
+        "वड़ा पाव",
+        "बटाटा वड़ा पाव"
+      ],
+      "hinglish": [
+        "vada pav",
+        "wada pav",
+        "batata vada pav"
+      ],
+      "gu": [
+        "વડાપાવ",
+        "બટાકા વડાપાવ"
+      ],
+      "gujlish": [
+        "vada pav",
+        "wada pav",
+        "batata vadapav"
+      ]
+    },
+    {
+      "id": "dabeli",
+      "category": "Food",
+      "names": [
+        "dabeli snack",
+        "kutchi dabeli"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "dabeli",
+        "kutchi dabeli",
+        "cheese dabeli"
+      ],
+      "hi": [
+        "दाबेली",
+        "कच्छी दाबेली"
+      ],
+      "hinglish": [
+        "dabeli",
+        "dabheli",
+        "kutchi dabeli"
+      ],
+      "gu": [
+        "દાબેલી",
+        "કચ્છી દાબેલી"
+      ],
+      "gujlish": [
+        "dabeli",
+        "dabheli",
+        "kutchi dabeli"
+      ]
+    },
+    {
+      "id": "sev_usal",
+      "category": "Food",
+      "names": [
+        "sev usal",
+        "butter sev usal"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "sev usal",
+        "sevusal",
+        "butter sev usal"
+      ],
+      "hi": [
+        "सेव उसल",
+        "बटर सेव उसल"
+      ],
+      "hinglish": [
+        "sev usal",
+        "sevusal",
+        "sev usal pav"
+      ],
+      "gu": [
+        "સેવ ઉસળ",
+        "બટર સેવ ઉસળ"
+      ],
+      "gujlish": [
+        "sev usal",
+        "sevusal",
+        "sev usal pav"
+      ]
+    },
+    {
+      "id": "khichdi",
+      "category": "Food",
+      "names": [
+        "khichdi meal",
+        "gujarati khichdi"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "khichdi",
+        "gujarati khichdi",
+        "dal khichdi"
+      ],
+      "hi": [
+        "खिचड़ी",
+        "दाल खिचड़ी"
+      ],
+      "hinglish": [
+        "khichdi",
+        "khichadi",
+        "dal khichdi"
+      ],
+      "gu": [
+        "ખીચડી",
+        "ગુજરાતી ખીચડી"
+      ],
+      "gujlish": [
+        "khichdi",
+        "khichadi",
+        "dal khichdi"
+      ]
+    },
+    {
+      "id": "chole_bhature",
+      "category": "Food",
+      "names": [
+        "chole bhature",
+        "chana bhatura"
+      ],
+      "hi_g": "mp",
+      "gu_g": "np",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "chole bhature",
+        "chana bhatura",
+        "chole bhature plate"
+      ],
+      "hi": [
+        "छोले भटूरे",
+        "छोला भटूरा"
+      ],
+      "hinglish": [
+        "chole bhature",
+        "chole bhature plate",
+        "chana bhatura"
+      ],
+      "gu": [
+        "છોલે ભટૂરે",
+        "છોલા ભટૂરા"
+      ],
+      "gujlish": [
+        "chole bhature",
+        "chole bhature plate",
+        "chana bhatura"
+      ]
+    },
+    {
+      "id": "dosa",
+      "category": "Food",
+      "names": [
+        "dosa plate",
+        "masala dosa"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "dosa",
+        "masala dosa",
+        "plain dosa"
+      ],
+      "hi": [
+        "डोसा",
+        "मसाला डोसा"
+      ],
+      "hinglish": [
+        "dosa",
+        "dosha",
+        "masala dosa"
+      ],
+      "gu": [
+        "ડોસા",
+        "મસાલા ડોસા"
+      ],
+      "gujlish": [
+        "dosa",
+        "dosha",
+        "masala dosa"
+      ]
+    },
+    {
+      "id": "idli",
+      "category": "Food",
+      "names": [
+        "idli plate",
+        "idli sambar"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "idli",
+        "idli sambar",
+        "sambar idli"
+      ],
+      "hi": [
+        "इडली",
+        "इडली सांभर"
+      ],
+      "hinglish": [
+        "idli",
+        "idly",
+        "idli sambar"
+      ],
+      "gu": [
+        "ઇડલી",
+        "ઇડલી સાંભાર"
+      ],
+      "gujlish": [
+        "idli",
+        "idly",
+        "idli sambhar"
+      ]
+    },
+    {
+      "id": "pizza",
+      "category": "Food",
+      "names": [
+        "pizza pie",
+        "cheese pizza"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "pizza",
+        "cheese pizza",
+        "veg pizza"
+      ],
+      "hi": [
+        "पिज़्ज़ा",
+        "चीज़ पिज़्ज़ा"
+      ],
+      "hinglish": [
+        "pizza",
+        "pijja",
+        "cheese pizza"
+      ],
+      "gu": [
+        "પિઝ્ઝા",
+        "ચીઝ પિઝ્ઝા"
+      ],
+      "gujlish": [
+        "pizza",
+        "pijja",
+        "cheese pizza"
+      ]
+    },
+    {
+      "id": "burger",
+      "category": "Food",
+      "names": [
+        "burger meal",
+        "veg burger"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "burger",
+        "veg burger",
+        "cheese burger"
+      ],
+      "hi": [
+        "बर्गर",
+        "वेज बर्गर"
+      ],
+      "hinglish": [
+        "burger",
+        "berger",
+        "veg burger"
+      ],
+      "gu": [
+        "બર્ગર",
+        "વેજ બર્ગર"
+      ],
+      "gujlish": [
+        "burger",
+        "berger",
+        "veg burger"
+      ]
+    },
+    {
+      "id": "sandwich",
+      "category": "Food",
+      "names": [
+        "sandwich snack",
+        "veg sandwich"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "sandwich",
+        "veg sandwich",
+        "grilled sandwich"
+      ],
+      "hi": [
+        "सैंडविच",
+        "वेज सैंडविच"
+      ],
+      "hinglish": [
+        "sandwich",
+        "sandvich",
+        "veg sandwich"
+      ],
+      "gu": [
+        "સેન્ડવિચ",
+        "વેજ સેન્ડવિચ"
+      ],
+      "gujlish": [
+        "sandwich",
+        "sandvich",
+        "veg sandwich"
+      ]
+    },
+    {
+      "id": "momos",
+      "category": "Food",
+      "names": [
+        "momos dumplings",
+        "veg momos"
+      ],
+      "hi_g": "mp",
+      "gu_g": "np",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "momos",
+        "veg momos",
+        "steamed momos"
+      ],
+      "hi": [
+        "मोमोज़",
+        "वेज मोमोज़"
+      ],
+      "hinglish": [
+        "momos",
+        "momo",
+        "veg momos"
+      ],
+      "gu": [
+        "મોમોઝ",
+        "વેજ મોમોઝ"
+      ],
+      "gujlish": [
+        "momos",
+        "momo",
+        "veg momos"
+      ]
+    },
+    {
+      "id": "chai",
+      "category": "Food",
+      "names": [
+        "chai drink",
+        "masala chai"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "chai",
+        "tea",
+        "masala chai"
+      ],
+      "hi": [
+        "चाय",
+        "मसाला चाय"
+      ],
+      "hinglish": [
+        "chai",
+        "chaay",
+        "masala chai"
+      ],
+      "gu": [
+        "ચા",
+        "મસાલા ચા"
+      ],
+      "gujlish": [
+        "chai",
+        "cha",
+        "masala chai"
+      ]
+    },
+    {
+      "id": "coffee",
+      "category": "Food",
+      "names": [
+        "coffee drink",
+        "hot coffee"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "coffee",
+        "hot coffee",
+        "filter coffee"
+      ],
+      "hi": [
+        "कॉफी",
+        "हॉट कॉफी"
+      ],
+      "hinglish": [
+        "coffee",
+        "cofee",
+        "hot coffee"
+      ],
+      "gu": [
+        "કોફી",
+        "હોટ કોફી"
+      ],
+      "gujlish": [
+        "coffee",
+        "cofee",
+        "hot coffee"
+      ]
+    },
+    {
+      "id": "cold_coffee",
+      "category": "Food",
+      "names": [
+        "cold coffee",
+        "iced coffee"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "cold coffee",
+        "iced coffee",
+        "chocolate cold coffee"
+      ],
+      "hi": [
+        "कोल्ड कॉफी",
+        "आइस्ड कॉफी"
+      ],
+      "hinglish": [
+        "cold coffee",
+        "cold cofee",
+        "chocolate cold coffee"
+      ],
+      "gu": [
+        "કોલ્ડ કોફી",
+        "આઈસ્ડ કોફી"
+      ],
+      "gujlish": [
+        "cold coffee",
+        "cold cofee",
+        "chocolate cold coffee"
+      ]
+    },
+    {
+      "id": "lassi",
+      "category": "Food",
+      "names": [
+        "lassi drink",
+        "sweet lassi"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "lassi",
+        "sweet lassi",
+        "mango lassi"
+      ],
+      "hi": [
+        "लस्सी",
+        "मीठी लस्सी"
+      ],
+      "hinglish": [
+        "lassi",
+        "lasi",
+        "mango lassi"
+      ],
+      "gu": [
+        "લસ્સી",
+        "મીઠી લસ્સી"
+      ],
+      "gujlish": [
+        "lassi",
+        "lasi",
+        "mango lassi"
+      ]
+    },
+    {
+      "id": "ice_cream",
+      "category": "Food",
+      "names": [
+        "ice cream",
+        "vanilla ice cream"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "ice cream",
+        "icecream",
+        "vanilla ice cream"
+      ],
+      "hi": [
+        "आइसक्रीम",
+        "वनीला आइसक्रीम"
+      ],
+      "hinglish": [
+        "ice cream",
+        "icecream",
+        "vanilla ice cream"
+      ],
+      "gu": [
+        "આઈસ્ક્રીમ",
+        "વેનીલા આઈસ્ક્રીમ"
+      ],
+      "gujlish": [
+        "ice cream",
+        "icecream",
+        "vanilla ice cream"
+      ]
+    },
+    {
+      "id": "haircut",
+      "category": "Salon",
+      "names": [
+        "haircut service",
+        "hair cut"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women",
+        "kids"
+      ],
+      "en": [
+        "haircut",
+        "hair cut",
+        "hair cutting"
+      ],
+      "hi": [
+        "हेयरकट",
+        "बाल कटिंग"
+      ],
+      "hinglish": [
+        "haircut",
+        "hair cut",
+        "bal cutting"
+      ],
+      "gu": [
+        "હેરકટ",
+        "વાળ કાપવા"
+      ],
+      "gujlish": [
+        "haircut",
+        "hair cut",
+        "val kapva"
+      ]
+    },
+    {
+      "id": "beard_trim",
+      "category": "Salon",
+      "names": [
+        "beard trim",
+        "beard trimming"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men"
+      ],
+      "en": [
+        "beard trim",
+        "beard trimming",
+        "beard shaping"
+      ],
+      "hi": [
+        "दाढ़ी ट्रिम",
+        "दाढ़ी सेटिंग"
+      ],
+      "hinglish": [
+        "beard trim",
+        "beard trimming",
+        "dadhi setting"
+      ],
+      "gu": [
+        "દાઢી ટ્રિમ",
+        "દાઢી સેટિંગ"
+      ],
+      "gujlish": [
+        "dadhi trim",
+        "dadhi setting",
+        "beard trimming"
+      ]
+    },
+    {
+      "id": "shaving_service",
+      "category": "Salon",
+      "names": [
+        "shaving service",
+        "face shave"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men"
+      ],
+      "en": [
+        "shaving",
+        "face shave",
+        "beard shave"
+      ],
+      "hi": [
+        "शेविंग",
+        "दाढ़ी शेव"
+      ],
+      "hinglish": [
+        "shaving",
+        "shave",
+        "dadhi shave"
+      ],
+      "gu": [
+        "શેવિંગ",
+        "દાઢી શેવ"
+      ],
+      "gujlish": [
+        "shaving",
+        "shave",
+        "dadhi shave"
+      ]
+    },
+    {
+      "id": "hair_colour_service",
+      "category": "Salon",
+      "names": [
+        "hair colour",
+        "hair coloring"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "hair colour",
+        "hair color",
+        "hair dye"
+      ],
+      "hi": [
+        "हेयर कलर",
+        "बालों का कलर"
+      ],
+      "hinglish": [
+        "hair colour",
+        "hair color",
+        "bal colour"
+      ],
+      "gu": [
+        "હેર કલર",
+        "વાળનો કલર"
+      ],
+      "gujlish": [
+        "hair colour",
+        "hair color",
+        "val no colour"
+      ]
+    },
+    {
+      "id": "hair_spa",
+      "category": "Salon",
+      "names": [
+        "hair spa",
+        "hair treatment"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "hair spa",
+        "hair treatment",
+        "hair conditioning"
+      ],
+      "hi": [
+        "हेयर स्पा",
+        "बालों का ट्रीटमेंट"
+      ],
+      "hinglish": [
+        "hair spa",
+        "hair treatment",
+        "bal spa"
+      ],
+      "gu": [
+        "હેર સ્પા",
+        "વાળની ટ્રીટમેન્ટ"
+      ],
+      "gujlish": [
+        "hair spa",
+        "hair treatment",
+        "val spa"
+      ]
+    },
+    {
+      "id": "hair_straightening",
+      "category": "Salon",
+      "names": [
+        "hair straightening",
+        "permanent straightening"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "hair straightening",
+        "permanent straightening",
+        "smoothening"
+      ],
+      "hi": [
+        "हेयर स्ट्रेटनिंग",
+        "बाल स्ट्रेट"
+      ],
+      "hinglish": [
+        "hair straightening",
+        "hair straightning",
+        "bal straight"
+      ],
+      "gu": [
+        "હેર સ્ટ્રેટનિંગ",
+        "વાળ સ્ટ્રેટ"
+      ],
+      "gujlish": [
+        "hair straightening",
+        "hair straightning",
+        "val straight"
+      ]
+    },
+    {
+      "id": "facial_service",
+      "category": "Salon",
+      "names": [
+        "facial service",
+        "skin facial"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "facial",
+        "face facial",
+        "gold facial"
+      ],
+      "hi": [
+        "फेशियल",
+        "फेस फेशियल"
+      ],
+      "hinglish": [
+        "facial",
+        "feshial",
+        "face facial"
+      ],
+      "gu": [
+        "ફેશિયલ",
+        "ફેસ ફેશિયલ"
+      ],
+      "gujlish": [
+        "facial",
+        "feshial",
+        "face facial"
+      ]
+    },
+    {
+      "id": "cleanup_service",
+      "category": "Salon",
+      "names": [
+        "cleanup service",
+        "face cleanup"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "cleanup",
+        "face cleanup",
+        "skin cleanup"
+      ],
+      "hi": [
+        "क्लीनअप",
+        "फेस क्लीनअप"
+      ],
+      "hinglish": [
+        "cleanup",
+        "clean up",
+        "face cleanup"
+      ],
+      "gu": [
+        "ક્લીનઅપ",
+        "ફેસ ક્લીનઅપ"
+      ],
+      "gujlish": [
+        "cleanup",
+        "clean up",
+        "face cleanup"
+      ]
+    },
+    {
+      "id": "bleach_service",
+      "category": "Salon",
+      "names": [
+        "face bleach",
+        "bleach service"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "face bleach",
+        "bleach",
+        "skin bleach"
+      ],
+      "hi": [
+        "फेस ब्लीच",
+        "ब्लीच"
+      ],
+      "hinglish": [
+        "face bleach",
+        "bleach",
+        "face bleech"
+      ],
+      "gu": [
+        "ફેસ બ્લીચ",
+        "બ્લીચ"
+      ],
+      "gujlish": [
+        "face bleach",
+        "bleach",
+        "face bleech"
+      ]
+    },
+    {
+      "id": "waxing_service",
+      "category": "Salon",
+      "names": [
+        "waxing service",
+        "body waxing"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "waxing",
+        "body waxing",
+        "full body waxing"
+      ],
+      "hi": [
+        "वैक्सिंग",
+        "बॉडी वैक्सिंग"
+      ],
+      "hinglish": [
+        "waxing",
+        "vaxing",
+        "body waxing"
+      ],
+      "gu": [
+        "વેક્સિંગ",
+        "બોડી વેક્સિંગ"
+      ],
+      "gujlish": [
+        "waxing",
+        "vaxing",
+        "body waxing"
+      ]
+    },
+    {
+      "id": "threading_service",
+      "category": "Salon",
+      "names": [
+        "threading service",
+        "eyebrow threading"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "threading",
+        "eyebrow threading",
+        "upper lip threading"
+      ],
+      "hi": [
+        "थ्रेडिंग",
+        "आइब्रो थ्रेडिंग"
+      ],
+      "hinglish": [
+        "threading",
+        "threding",
+        "eyebrow threading"
+      ],
+      "gu": [
+        "થ્રેડિંગ",
+        "આઈબ્રો થ્રેડિંગ"
+      ],
+      "gujlish": [
+        "threading",
+        "threding",
+        "eyebrow threading"
+      ]
+    },
+    {
+      "id": "manicure_service",
+      "category": "Salon",
+      "names": [
+        "manicure service",
+        "hand manicure"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "manicure",
+        "hand manicure",
+        "nail manicure"
+      ],
+      "hi": [
+        "मैनीक्योर",
+        "हैंड मैनीक्योर"
+      ],
+      "hinglish": [
+        "manicure",
+        "manikure",
+        "hand manicure"
+      ],
+      "gu": [
+        "મેનિક્યોર",
+        "હેન્ડ મેનિક્યોર"
+      ],
+      "gujlish": [
+        "manicure",
+        "manikure",
+        "hand manicure"
+      ]
+    },
+    {
+      "id": "pedicure_service",
+      "category": "Salon",
+      "names": [
+        "pedicure service",
+        "foot pedicure"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "pedicure",
+        "foot pedicure",
+        "spa pedicure"
+      ],
+      "hi": [
+        "पेडीक्योर",
+        "फुट पेडीक्योर"
+      ],
+      "hinglish": [
+        "pedicure",
+        "pedikure",
+        "foot pedicure"
+      ],
+      "gu": [
+        "પેડિક્યોર",
+        "ફૂટ પેડિક્યોર"
+      ],
+      "gujlish": [
+        "pedicure",
+        "pedikure",
+        "foot pedicure"
+      ]
+    },
+    {
+      "id": "bridal_makeup",
+      "category": "Salon",
+      "names": [
+        "bridal makeup",
+        "bridal make up"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "bridal makeup",
+        "bridal make up",
+        "wedding makeup"
+      ],
+      "hi": [
+        "ब्राइडल मेकअप",
+        "दुल्हन मेकअप"
+      ],
+      "hinglish": [
+        "bridal makeup",
+        "bridal make up",
+        "dulhan makeup"
+      ],
+      "gu": [
+        "બ્રાઇડલ મેકઅપ",
+        "દુલ્હન મેકઅપ"
+      ],
+      "gujlish": [
+        "bridal makeup",
+        "bridal make up",
+        "dulhan makeup"
+      ]
+    },
+    {
+      "id": "party_makeup",
+      "category": "Salon",
+      "names": [
+        "party makeup",
+        "party make up"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "party makeup",
+        "party make up",
+        "function makeup"
+      ],
+      "hi": [
+        "पार्टी मेकअप",
+        "फंक्शन मेकअप"
+      ],
+      "hinglish": [
+        "party makeup",
+        "party make up",
+        "function makeup"
+      ],
+      "gu": [
+        "પાર્ટી મેકઅપ",
+        "ફંક્શન મેકઅપ"
+      ],
+      "gujlish": [
+        "party makeup",
+        "party make up",
+        "function makeup"
+      ]
+    },
+    {
+      "id": "bridal_mehendi_service",
+      "category": "Salon",
+      "names": [
+        "bridal mehendi",
+        "bridal henna"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "bridal mehendi",
+        "bridal henna",
+        "wedding mehendi"
+      ],
+      "hi": [
+        "ब्राइडल मेहंदी",
+        "दुल्हन मेहंदी"
+      ],
+      "hinglish": [
+        "bridal mehendi",
+        "bridal mehandi",
+        "dulhan mehendi"
+      ],
+      "gu": [
+        "બ્રાઇડલ મહેંદી",
+        "લગ્નની મહેંદી"
+      ],
+      "gujlish": [
+        "bridal mehendi",
+        "bridal mehandi",
+        "lagna ni mehendi"
+      ]
+    },
+    {
+      "id": "mehendi_design_service",
+      "category": "Salon",
+      "names": [
+        "mehendi design",
+        "henna design"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "mehendi design",
+        "henna design",
+        "hand mehendi"
+      ],
+      "hi": [
+        "मेहंदी डिजाइन",
+        "हाथ की मेहंदी"
+      ],
+      "hinglish": [
+        "mehendi design",
+        "mehandi design",
+        "hand mehendi"
+      ],
+      "gu": [
+        "મહેંદી ડિઝાઇન",
+        "હાથની મહેંદી"
+      ],
+      "gujlish": [
+        "mehendi design",
+        "mehandi design",
+        "hath ni mehendi"
+      ]
+    },
+    {
+      "id": "head_massage_service",
+      "category": "Salon",
+      "names": [
+        "head massage",
+        "head massage service"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "head massage",
+        "head champi",
+        "oil head massage"
+      ],
+      "hi": [
+        "हेड मसाज",
+        "सिर की चंपी"
+      ],
+      "hinglish": [
+        "head massage",
+        "head champi",
+        "sir ki champi"
+      ],
+      "gu": [
+        "હેડ મસાજ",
+        "માથાની ચંપી"
+      ],
+      "gujlish": [
+        "head massage",
+        "head champi",
+        "matha ni champi"
+      ]
+    },
+    {
+      "id": "body_massage_service",
+      "category": "Salon",
+      "names": [
+        "body massage",
+        "full body massage"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "body massage",
+        "full body massage",
+        "relaxing massage"
+      ],
+      "hi": [
+        "बॉडी मसाज",
+        "फुल बॉडी मसाज"
+      ],
+      "hinglish": [
+        "body massage",
+        "full body massage",
+        "body masaj"
+      ],
+      "gu": [
+        "બોડી મસાજ",
+        "ફુલ બોડી મસાજ"
+      ],
+      "gujlish": [
+        "body massage",
+        "full body massage",
+        "body masaj"
+      ]
+    },
+    {
+      "id": "spa_service",
+      "category": "Salon",
+      "names": [
+        "spa service",
+        "salon spa"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "spa",
+        "salon spa",
+        "day spa"
+      ],
+      "hi": [
+        "स्पा",
+        "सैलून स्पा"
+      ],
+      "hinglish": [
+        "spa",
+        "salon spa",
+        "day spa"
+      ],
+      "gu": [
+        "સ્પા",
+        "સલૂન સ્પા"
+      ],
+      "gujlish": [
+        "spa",
+        "salun spa",
+        "day spa"
+      ]
+    },
+    {
+      "id": "hair_wash",
+      "category": "Salon",
+      "names": [
+        "hair wash",
+        "shampoo wash"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women",
+        "kids"
+      ],
+      "en": [
+        "hair wash",
+        "shampoo wash",
+        "salon hair wash"
+      ],
+      "hi": [
+        "हेयर वॉश",
+        "शैम्पू वॉश"
+      ],
+      "hinglish": [
+        "hair wash",
+        "shampoo wash",
+        "bal wash"
+      ],
+      "gu": [
+        "હેર વોશ",
+        "શેમ્પૂ વોશ"
+      ],
+      "gujlish": [
+        "hair wash",
+        "shampoo wash",
+        "val wash"
+      ]
+    },
+    {
+      "id": "hair_blow_dry",
+      "category": "Salon",
+      "names": [
+        "blow dry",
+        "hair blow dry"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "blow dry",
+        "hair blow dry",
+        "salon blow dry"
+      ],
+      "hi": [
+        "ब्लो ड्राय",
+        "हेयर ब्लो ड्राय"
+      ],
+      "hinglish": [
+        "blow dry",
+        "blowdri",
+        "hair blow dry"
+      ],
+      "gu": [
+        "બ્લો ડ્રાય",
+        "હેર બ્લો ડ્રાય"
+      ],
+      "gujlish": [
+        "blow dry",
+        "blowdri",
+        "hair blow dry"
+      ]
+    },
+    {
+      "id": "hair_curling",
+      "category": "Salon",
+      "names": [
+        "hair curling",
+        "hair curls"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "hair curling",
+        "hair curls",
+        "curling service"
+      ],
+      "hi": [
+        "हेयर कर्लिंग",
+        "बाल कर्ल"
+      ],
+      "hinglish": [
+        "hair curling",
+        "hair curls",
+        "bal curl"
+      ],
+      "gu": [
+        "હેર કર્લિંગ",
+        "વાળ કર્લ"
+      ],
+      "gujlish": [
+        "hair curling",
+        "hair curls",
+        "val curl"
+      ]
+    },
+    {
+      "id": "hair_highlights",
+      "category": "Salon",
+      "names": [
+        "hair highlights",
+        "hair streaks"
+      ],
+      "hi_g": "mp",
+      "gu_g": "np",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "hair highlights",
+        "hair streaks",
+        "hair highlight"
+      ],
+      "hi": [
+        "हेयर हाइलाइट्स",
+        "बालों में स्ट्रीक्स"
+      ],
+      "hinglish": [
+        "hair highlights",
+        "hair colour highlights",
+        "hair streaks"
+      ],
+      "gu": [
+        "હેર હાઇલાઇટ્સ",
+        "વાળમાં સ્ટ્રીક્સ"
+      ],
+      "gujlish": [
+        "hair highlights",
+        "hair streaks",
+        "val highlights"
+      ]
+    },
+    {
+      "id": "hair_cut_kids",
+      "category": "Salon",
+      "names": [
+        "kids haircut",
+        "child haircut"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids haircut",
+        "child haircut",
+        "baby haircut"
+      ],
+      "hi": [
+        "बच्चों का हेयरकट",
+        "किड्स हेयरकट"
+      ],
+      "hinglish": [
+        "kids haircut",
+        "child haircut",
+        "baccho ka haircut"
+      ],
+      "gu": [
+        "બાળકોનો હેરકટ",
+        "કિડ્સ હેરકટ"
+      ],
+      "gujlish": [
+        "kids haircut",
+        "child haircut",
+        "balako no haircut"
+      ]
+    },
+    {
+      "id": "bike_service",
+      "category": "Vehicle Service",
+      "names": [
+        "bike service",
+        "two wheeler service"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "bike service",
+        "bike servicing",
+        "two wheeler service"
+      ],
+      "hi": [
+        "बाइक सर्विस",
+        "गाड़ी सर्विस"
+      ],
+      "hinglish": [
+        "bike service",
+        "bike servicing",
+        "gadi service"
+      ],
+      "gu": [
+        "બાઇક સર્વિસ",
+        "ગાડી સર્વિસ"
+      ],
+      "gujlish": [
+        "bike service",
+        "gadi service",
+        "bike sarvis"
+      ]
+    },
+    {
+      "id": "car_service",
+      "category": "Vehicle Service",
+      "names": [
+        "car service",
+        "car servicing"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "car service",
+        "car servicing",
+        "full car service"
+      ],
+      "hi": [
+        "कार सर्विस",
+        "गाड़ी सर्विस"
+      ],
+      "hinglish": [
+        "car service",
+        "car servicing",
+        "gadi service"
+      ],
+      "gu": [
+        "કાર સર્વિસ",
+        "ગાડી સર્વિસ"
+      ],
+      "gujlish": [
+        "car service",
+        "car servicing",
+        "gadi service"
+      ]
+    },
+    {
+      "id": "car_wash",
+      "category": "Vehicle Service",
+      "names": [
+        "car wash",
+        "car washing"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "car wash",
+        "car washing",
+        "foam wash"
+      ],
+      "hi": [
+        "कार वॉश",
+        "कार धुलाई"
+      ],
+      "hinglish": [
+        "car wash",
+        "car washing",
+        "gadi dhulai"
+      ],
+      "gu": [
+        "કાર વોશ",
+        "કાર ધોવડાવવી"
+      ],
+      "gujlish": [
+        "car wash",
+        "car washing",
+        "car dhovadvavi"
+      ]
+    },
+    {
+      "id": "bike_wash",
+      "category": "Vehicle Service",
+      "names": [
+        "bike wash",
+        "bike washing"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "bike wash",
+        "bike washing",
+        "two wheeler wash"
+      ],
+      "hi": [
+        "बाइक वॉश",
+        "बाइक धुलाई"
+      ],
+      "hinglish": [
+        "bike wash",
+        "bike washing",
+        "bike dhulai"
+      ],
+      "gu": [
+        "બાઇક વોશ",
+        "બાઇક ધોવડાવવી"
+      ],
+      "gujlish": [
+        "bike wash",
+        "bike washing",
+        "bike dhovadvavi"
+      ]
+    },
+    {
+      "id": "puncture_repair",
+      "category": "Vehicle Service",
+      "names": [
+        "puncture repair",
+        "tyre puncture repair"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "puncture repair",
+        "tyre puncture",
+        "puncture shop"
+      ],
+      "hi": [
+        "पंक्चर रिपेयर",
+        "टायर पंक्चर"
+      ],
+      "hinglish": [
+        "puncture repair",
+        "pancher repair",
+        "tyre puncture"
+      ],
+      "gu": [
+        "પંક્ચર રિપેર",
+        "ટાયર પંક્ચર"
+      ],
+      "gujlish": [
+        "puncture repair",
+        "pancher repair",
+        "tyre puncture"
+      ]
+    },
+    {
+      "id": "tubeless_puncture",
+      "category": "Vehicle Service",
+      "names": [
+        "tubeless puncture repair",
+        "tubeless tyre repair"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "tubeless puncture",
+        "tubeless tyre repair",
+        "tubeless puncture repair"
+      ],
+      "hi": [
+        "ट्यूबलेस पंक्चर",
+        "ट्यूबलेस टायर रिपेयर"
+      ],
+      "hinglish": [
+        "tubeless puncture",
+        "tubeless pancher",
+        "tubeless tyre repair"
+      ],
+      "gu": [
+        "ટ્યૂબલેસ પંક્ચર",
+        "ટ્યૂબલેસ ટાયર રિપેર"
+      ],
+      "gujlish": [
+        "tubeless puncture",
+        "tubeless pancher",
+        "tubeless tyre repair"
+      ]
+    },
+    {
+      "id": "oil_change_service",
+      "category": "Vehicle Service",
+      "names": [
+        "oil change",
+        "engine oil change"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "oil change",
+        "engine oil change",
+        "bike oil change"
+      ],
+      "hi": [
+        "ऑयल चेंज",
+        "इंजन ऑयल चेंज"
+      ],
+      "hinglish": [
+        "oil change",
+        "engine oil change",
+        "gadi oil change"
+      ],
+      "gu": [
+        "ઓઇલ ચેન્જ",
+        "એન્જિન ઓઇલ ચેન્જ"
+      ],
+      "gujlish": [
+        "oil change",
+        "engine oil change",
+        "gadi oil change"
+      ]
+    },
+    {
+      "id": "engine_oil",
+      "category": "Vehicle Service",
+      "names": [
+        "engine oil",
+        "motor oil"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "engine oil",
+        "bike engine oil",
+        "car engine oil"
+      ],
+      "hi": [
+        "इंजन ऑयल",
+        "मोटर ऑयल"
+      ],
+      "hinglish": [
+        "engine oil",
+        "engine oyl",
+        "motor oil"
+      ],
+      "gu": [
+        "એન્જિન ઓઇલ",
+        "મોટર ઓઇલ"
+      ],
+      "gujlish": [
+        "engine oil",
+        "engine oyl",
+        "motor oil"
+      ]
+    },
+    {
+      "id": "battery_replacement",
+      "category": "Vehicle Service",
+      "names": [
+        "battery replacement",
+        "car battery replacement"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "battery replacement",
+        "new car battery",
+        "bike battery"
+      ],
+      "hi": [
+        "बैटरी बदलना",
+        "नई कार बैटरी"
+      ],
+      "hinglish": [
+        "battery replacement",
+        "battery badalna",
+        "new battery"
+      ],
+      "gu": [
+        "બેટરી બદલાવવી",
+        "નવી કાર બેટરી"
+      ],
+      "gujlish": [
+        "battery replacement",
+        "battery badalvi",
+        "new battery"
+      ]
+    },
+    {
+      "id": "new_tyre",
+      "category": "Vehicle Service",
+      "names": [
+        "new tyre",
+        "new tire"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [
+        "rubber"
+      ],
+      "people": [],
+      "en": [
+        "new tyre",
+        "new tire",
+        "car tyre"
+      ],
+      "hi": [
+        "नया टायर",
+        "कार टायर"
+      ],
+      "hinglish": [
+        "new tyre",
+        "new tire",
+        "naya tyre"
+      ],
+      "gu": [
+        "નવો ટાયર",
+        "કાર ટાયર"
+      ],
+      "gujlish": [
+        "new tyre",
+        "new tire",
+        "navo tyre"
+      ]
+    },
+    {
+      "id": "wheel_alignment",
+      "category": "Vehicle Service",
+      "names": [
+        "wheel alignment",
+        "car wheel alignment"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "wheel alignment",
+        "alignment",
+        "car alignment"
+      ],
+      "hi": [
+        "व्हील अलाइनमेंट",
+        "कार अलाइनमेंट"
+      ],
+      "hinglish": [
+        "wheel alignment",
+        "wheel alinement",
+        "car alignment"
+      ],
+      "gu": [
+        "વ્હીલ અલાઇનમેન્ટ",
+        "કાર અલાઇનમેન્ટ"
+      ],
+      "gujlish": [
+        "wheel alignment",
+        "wheel alinement",
+        "car alignment"
+      ]
+    },
+    {
+      "id": "wheel_balancing",
+      "category": "Vehicle Service",
+      "names": [
+        "wheel balancing",
+        "tyre balancing"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "wheel balancing",
+        "tyre balancing",
+        "car wheel balancing"
+      ],
+      "hi": [
+        "व्हील बैलेंसिंग",
+        "टायर बैलेंसिंग"
+      ],
+      "hinglish": [
+        "wheel balancing",
+        "wheel balance",
+        "tyre balancing"
+      ],
+      "gu": [
+        "વ્હીલ બેલેન્સિંગ",
+        "ટાયર બેલેન્સિંગ"
+      ],
+      "gujlish": [
+        "wheel balancing",
+        "wheel balance",
+        "tyre balancing"
+      ]
+    },
+    {
+      "id": "brake_repair",
+      "category": "Vehicle Service",
+      "names": [
+        "brake repair",
+        "brake service"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "brake repair",
+        "brake service",
+        "brake pad change"
+      ],
+      "hi": [
+        "ब्रेक रिपेयर",
+        "ब्रेक सर्विस"
+      ],
+      "hinglish": [
+        "brake repair",
+        "break repair",
+        "brake service"
+      ],
+      "gu": [
+        "બ્રેક રિપેર",
+        "બ્રેક સર્વિસ"
+      ],
+      "gujlish": [
+        "brake repair",
+        "break repair",
+        "brake service"
+      ]
+    },
+    {
+      "id": "clutch_repair",
+      "category": "Vehicle Service",
+      "names": [
+        "clutch repair",
+        "clutch service"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "clutch repair",
+        "clutch service",
+        "clutch plate change"
+      ],
+      "hi": [
+        "क्लच रिपेयर",
+        "क्लच प्लेट बदलना"
+      ],
+      "hinglish": [
+        "clutch repair",
+        "clutch service",
+        "clutch plate change"
+      ],
+      "gu": [
+        "ક્લચ રિપેર",
+        "ક્લચ પ્લેટ બદલવી"
+      ],
+      "gujlish": [
+        "clutch repair",
+        "clutch service",
+        "clutch plate badalvi"
+      ]
+    },
+    {
+      "id": "car_ac_repair",
+      "category": "Vehicle Service",
+      "names": [
+        "car ac repair",
+        "car air conditioning repair"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "car ac repair",
+        "car ac service",
+        "car ac gas refill"
+      ],
+      "hi": [
+        "कार एसी रिपेयर",
+        "कार एसी सर्विस"
+      ],
+      "hinglish": [
+        "car ac repair",
+        "car ac service",
+        "gadi ac repair"
+      ],
+      "gu": [
+        "કાર એસી રિપેર",
+        "કાર એસી સર્વિસ"
+      ],
+      "gujlish": [
+        "car ac repair",
+        "car ac service",
+        "gadi ac repair"
+      ]
+    },
+    {
+      "id": "denting_painting",
+      "category": "Vehicle Service",
+      "names": [
+        "denting painting",
+        "car dent repair"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "denting painting",
+        "car dent repair",
+        "car repainting"
+      ],
+      "hi": [
+        "डेंटिंग पेंटिंग",
+        "कार डेंट रिपेयर"
+      ],
+      "hinglish": [
+        "denting painting",
+        "denting panting",
+        "car dent repair"
+      ],
+      "gu": [
+        "ડેન્ટિંગ પેઇન્ટિંગ",
+        "કાર ડેન્ટ રિપેર"
+      ],
+      "gujlish": [
+        "denting painting",
+        "denting panting",
+        "car dent repair"
+      ]
+    },
+    {
+      "id": "car_polish",
+      "category": "Vehicle Service",
+      "names": [
+        "car polish",
+        "car polishing"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "car polish",
+        "car polishing",
+        "car rubbing polish"
+      ],
+      "hi": [
+        "कार पॉलिश",
+        "कार पॉलिशिंग"
+      ],
+      "hinglish": [
+        "car polish",
+        "car polishing",
+        "gadi polish"
+      ],
+      "gu": [
+        "કાર પોલિશ",
+        "કાર પોલિશિંગ"
+      ],
+      "gujlish": [
+        "car polish",
+        "car polishing",
+        "gadi polish"
+      ]
+    },
+    {
+      "id": "helmet",
+      "category": "Vehicle Service",
+      "names": [
+        "bike helmet",
+        "motorcycle helmet"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "plastic"
+      ],
+      "people": [
+        "men",
+        "women",
+        "kids"
+      ],
+      "en": [
+        "bike helmet",
+        "helmet",
+        "scooter helmet"
+      ],
+      "hi": [
+        "बाइक हेलमेट",
+        "हेलमेट"
+      ],
+      "hinglish": [
+        "bike helmet",
+        "bike helmat",
+        "scooter helmet"
+      ],
+      "gu": [
+        "બાઇક હેલ્મેટ",
+        "હેલ્મેટ"
+      ],
+      "gujlish": [
+        "bike helmet",
+        "bike helmat",
+        "scooter helmet"
+      ]
+    },
+    {
+      "id": "seat_cover",
+      "category": "Vehicle Service",
+      "names": [
+        "car seat cover",
+        "bike seat cover"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "leather"
+      ],
+      "people": [],
+      "en": [
+        "car seat cover",
+        "bike seat cover",
+        "seat cover"
+      ],
+      "hi": [
+        "कार सीट कवर",
+        "बाइक सीट कवर"
+      ],
+      "hinglish": [
+        "car seat cover",
+        "bike seat cover",
+        "seat cover"
+      ],
+      "gu": [
+        "કાર સીટ કવર",
+        "બાઇક સીટ કવર"
+      ],
+      "gujlish": [
+        "car seat cover",
+        "bike seat cover",
+        "seat cover"
+      ]
+    },
+    {
+      "id": "car_dry_cleaning",
+      "category": "Vehicle Service",
+      "names": [
+        "car dry cleaning",
+        "car interior cleaning"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "car dry cleaning",
+        "car interior cleaning",
+        "car detailing"
+      ],
+      "hi": [
+        "कार ड्राय क्लीनिंग",
+        "कार इंटीरियर क्लीनिंग"
+      ],
+      "hinglish": [
+        "car dry cleaning",
+        "car interior cleaning",
+        "gadi detailing"
+      ],
+      "gu": [
+        "કાર ડ્રાય ક્લીનિંગ",
+        "કાર ઇન્ટિરિયર ક્લીનિંગ"
+      ],
+      "gujlish": [
+        "car dry cleaning",
+        "car interior cleaning",
+        "gadi detailing"
+      ]
+    },
+    {
+      "id": "bike_chain_service",
+      "category": "Vehicle Service",
+      "names": [
+        "bike chain service",
+        "chain cleaning"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "bike chain service",
+        "chain cleaning",
+        "chain lubrication"
+      ],
+      "hi": [
+        "बाइक चेन सर्विस",
+        "चेन सफाई"
+      ],
+      "hinglish": [
+        "bike chain service",
+        "chain cleaning",
+        "chain oiling"
+      ],
+      "gu": [
+        "બાઇક ચેઇન સર્વિસ",
+        "ચેઇન સફાઈ"
+      ],
+      "gujlish": [
+        "bike chain service",
+        "chain cleaning",
+        "chain oiling"
+      ]
+    },
+    {
+      "id": "car_engine_repair",
+      "category": "Vehicle Service",
+      "names": [
+        "car engine repair",
+        "engine repair"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "car engine repair",
+        "engine repair",
+        "engine mechanic"
+      ],
+      "hi": [
+        "कार इंजन रिपेयर",
+        "इंजन मैकेनिक"
+      ],
+      "hinglish": [
+        "car engine repair",
+        "engine repair",
+        "gadi engine repair"
+      ],
+      "gu": [
+        "કાર એન્જિન રિપેર",
+        "એન્જિન મિકેનિક"
+      ],
+      "gujlish": [
+        "car engine repair",
+        "engine repair",
+        "gadi engine repair"
+      ]
+    },
+    {
+      "id": "bike_general_repair",
+      "category": "Vehicle Service",
+      "names": [
+        "bike repair",
+        "motorcycle repair"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "bike repair",
+        "bike mechanic",
+        "motorcycle repair"
+      ],
+      "hi": [
+        "बाइक रिपेयर",
+        "बाइक मैकेनिक"
+      ],
+      "hinglish": [
+        "bike repair",
+        "bike mechanic",
+        "bike repairing"
+      ],
+      "gu": [
+        "બાઇક રિપેર",
+        "બાઇક મિકેનિક"
+      ],
+      "gujlish": [
+        "bike repair",
+        "bike mechanic",
+        "bike repairing"
+      ]
+    },
+    {
+      "id": "car_windshield_repair",
+      "category": "Vehicle Service",
+      "names": [
+        "windshield repair",
+        "car glass repair"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "windshield repair",
+        "car glass repair",
+        "car windshield replacement"
+      ],
+      "hi": [
+        "विंडशील्ड रिपेयर",
+        "कार कांच रिपेयर"
+      ],
+      "hinglish": [
+        "windshield repair",
+        "car glass repair",
+        "gadi ka glass"
+      ],
+      "gu": [
+        "વિન્ડશિલ્ડ રિપેર",
+        "કાર કાચ રિપેર"
+      ],
+      "gujlish": [
+        "windshield repair",
+        "car glass repair",
+        "gadi no glass"
+      ]
+    },
+    {
+      "id": "car_towing",
+      "category": "Vehicle Service",
+      "names": [
+        "car towing",
+        "roadside towing"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "car towing",
+        "tow truck",
+        "roadside assistance"
+      ],
+      "hi": [
+        "कार टोइंग",
+        "रोडसाइड सहायता"
+      ],
+      "hinglish": [
+        "car towing",
+        "tow truck",
+        "gadi towing"
+      ],
+      "gu": [
+        "કાર ટોઇંગ",
+        "રસ્તામાં મદદ"
+      ],
+      "gujlish": [
+        "car towing",
+        "tow truck",
+        "gadi towing"
+      ]
+    },
+    {
+      "id": "vehicle_battery_check",
+      "category": "Vehicle Service",
+      "names": [
+        "battery check",
+        "battery testing"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "battery check",
+        "battery testing",
+        "car battery check"
+      ],
+      "hi": [
+        "बैटरी चेक",
+        "बैटरी टेस्टिंग"
+      ],
+      "hinglish": [
+        "battery check",
+        "battery testing",
+        "battery chek"
+      ],
+      "gu": [
+        "બેટરી ચેક",
+        "બેટરી ટેસ્ટિંગ"
+      ],
+      "gujlish": [
+        "battery check",
+        "battery testing",
+        "battery chek"
+      ]
+    },
+    {
+      "id": "gym_membership",
+      "category": "Fitness",
+      "names": [
+        "gym membership",
+        "gym subscription"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "gym membership",
+        "gym joining",
+        "gym fees"
+      ],
+      "hi": [
+        "जिम मेंबरशिप",
+        "जिम जॉइनिंग"
+      ],
+      "hinglish": [
+        "gym membership",
+        "gym joining",
+        "gym fees"
+      ],
+      "gu": [
+        "જિમ મેમ્બરશિપ",
+        "જિમ જોઈનિંગ"
+      ],
+      "gujlish": [
+        "gym membership",
+        "gym joining",
+        "gym fees"
+      ]
+    },
+    {
+      "id": "personal_trainer",
+      "category": "Fitness",
+      "names": [
+        "personal trainer",
+        "fitness trainer"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "personal trainer",
+        "fitness trainer",
+        "gym trainer"
+      ],
+      "hi": [
+        "पर्सनल ट्रेनर",
+        "जिम ट्रेनर"
+      ],
+      "hinglish": [
+        "personal trainer",
+        "personal triner",
+        "gym trainer"
+      ],
+      "gu": [
+        "પર્સનલ ટ્રેનર",
+        "જિમ ટ્રેનર"
+      ],
+      "gujlish": [
+        "personal trainer",
+        "personal triner",
+        "gym trainer"
+      ]
+    },
+    {
+      "id": "yoga_class",
+      "category": "Fitness",
+      "names": [
+        "yoga class",
+        "yoga session"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "yoga class",
+        "yoga classes",
+        "yoga training"
+      ],
+      "hi": [
+        "योग क्लास",
+        "योग क्लासेस"
+      ],
+      "hinglish": [
+        "yoga class",
+        "yoga classes",
+        "yog class"
+      ],
+      "gu": [
+        "યોગ ક્લાસ",
+        "યોગ ક્લાસિસ"
+      ],
+      "gujlish": [
+        "yoga class",
+        "yoga classes",
+        "yog class"
+      ]
+    },
+    {
+      "id": "zumba_class",
+      "category": "Fitness",
+      "names": [
+        "zumba class",
+        "zumba fitness"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "zumba class",
+        "zumba fitness",
+        "zumba dance"
+      ],
+      "hi": [
+        "ज़ुम्बा क्लास",
+        "ज़ुम्बा डांस"
+      ],
+      "hinglish": [
+        "zumba class",
+        "zumba fitness",
+        "zumba dance"
+      ],
+      "gu": [
+        "ઝુમ્બા ક્લાસ",
+        "ઝુમ્બા ડાન્સ"
+      ],
+      "gujlish": [
+        "zumba class",
+        "zumba fitness",
+        "zumba dance"
+      ]
+    },
+    {
+      "id": "aerobics_class",
+      "category": "Fitness",
+      "names": [
+        "aerobics class",
+        "aerobics training"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "aerobics class",
+        "aerobics training",
+        "aerobic exercise"
+      ],
+      "hi": [
+        "एरोबिक्स क्लास",
+        "एरोबिक्स ट्रेनिंग"
+      ],
+      "hinglish": [
+        "aerobics class",
+        "aerobics training",
+        "aerobik class"
+      ],
+      "gu": [
+        "એરોબિક્સ ક્લાસ",
+        "એરોબિક્સ ટ્રેનિંગ"
+      ],
+      "gujlish": [
+        "aerobics class",
+        "aerobics training",
+        "aerobik class"
+      ]
+    },
+    {
+      "id": "dance_class",
+      "category": "Fitness",
+      "names": [
+        "dance class",
+        "dance fitness"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "women"
+      ],
+      "en": [
+        "dance class",
+        "dance classes",
+        "dance training"
+      ],
+      "hi": [
+        "डांस क्लास",
+        "डांस ट्रेनिंग"
+      ],
+      "hinglish": [
+        "dance class",
+        "dance classes",
+        "dance training"
+      ],
+      "gu": [
+        "ડાન્સ ક્લાસ",
+        "ડાન્સ ટ્રેનિંગ"
+      ],
+      "gujlish": [
+        "dance class",
+        "dance classes",
+        "dance training"
+      ]
+    },
+    {
+      "id": "swimming_class",
+      "category": "Fitness",
+      "names": [
+        "swimming class",
+        "swimming lessons"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "men",
+        "women"
+      ],
+      "en": [
+        "swimming class",
+        "swimming lessons",
+        "swimming coaching"
+      ],
+      "hi": [
+        "स्विमिंग क्लास",
+        "तैराकी क्लास"
+      ],
+      "hinglish": [
+        "swimming class",
+        "swimming lessons",
+        "swimming coaching"
+      ],
+      "gu": [
+        "સ્વિમિંગ ક્લાસ",
+        "તરવાની ક્લાસ"
+      ],
+      "gujlish": [
+        "swimming class",
+        "swimming lessons",
+        "tarvani class"
+      ]
+    },
+    {
+      "id": "cricket_coaching",
+      "category": "Fitness",
+      "names": [
+        "cricket coaching",
+        "cricket classes"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "boys"
+      ],
+      "en": [
+        "cricket coaching",
+        "cricket classes",
+        "cricket academy"
+      ],
+      "hi": [
+        "क्रिकेट कोचिंग",
+        "क्रिकेट क्लास"
+      ],
+      "hinglish": [
+        "cricket coaching",
+        "cricket classes",
+        "cricket academy"
+      ],
+      "gu": [
+        "ક્રિકેટ કોચિંગ",
+        "ક્રિકેટ ક્લાસ"
+      ],
+      "gujlish": [
+        "cricket coaching",
+        "cricket classes",
+        "cricket academy"
+      ]
+    },
+    {
+      "id": "badminton_coaching",
+      "category": "Fitness",
+      "names": [
+        "badminton coaching",
+        "badminton classes"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "men",
+        "women"
+      ],
+      "en": [
+        "badminton coaching",
+        "badminton classes",
+        "badminton academy"
+      ],
+      "hi": [
+        "बैडमिंटन कोचिंग",
+        "बैडमिंटन क्लास"
+      ],
+      "hinglish": [
+        "badminton coaching",
+        "badminton classes",
+        "badminton academy"
+      ],
+      "gu": [
+        "બેડમિન્ટન કોચિંગ",
+        "બેડમિન્ટન ક્લાસ"
+      ],
+      "gujlish": [
+        "badminton coaching",
+        "badminton classes",
+        "badminton academy"
+      ]
+    },
+    {
+      "id": "skating_class",
+      "category": "Fitness",
+      "names": [
+        "skating class",
+        "skating lessons"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids"
+      ],
+      "en": [
+        "skating class",
+        "skating lessons",
+        "roller skating"
+      ],
+      "hi": [
+        "स्केटिंग क्लास",
+        "स्केटिंग सीखना"
+      ],
+      "hinglish": [
+        "skating class",
+        "skating lessons",
+        "skating sikhna"
+      ],
+      "gu": [
+        "સ્કેટિંગ ક્લાસ",
+        "સ્કેટિંગ શીખવું"
+      ],
+      "gujlish": [
+        "skating class",
+        "skating lessons",
+        "skating shikhvu"
+      ]
+    },
+    {
+      "id": "karate_class",
+      "category": "Fitness",
+      "names": [
+        "karate class",
+        "karate training"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "men",
+        "women"
+      ],
+      "en": [
+        "karate class",
+        "karate training",
+        "karate coaching"
+      ],
+      "hi": [
+        "कराटे क्लास",
+        "कराटे ट्रेनिंग"
+      ],
+      "hinglish": [
+        "karate class",
+        "karate training",
+        "karate coaching"
+      ],
+      "gu": [
+        "કરાટે ક્લાસ",
+        "કરાટે ટ્રેનિંગ"
+      ],
+      "gujlish": [
+        "karate class",
+        "karate training",
+        "karate coaching"
+      ]
+    },
+    {
+      "id": "martial_arts_class",
+      "category": "Fitness",
+      "names": [
+        "martial arts class",
+        "martial arts training"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "men",
+        "women"
+      ],
+      "en": [
+        "martial arts class",
+        "martial arts training",
+        "self defence class"
+      ],
+      "hi": [
+        "मार्शल आर्ट्स क्लास",
+        "सेल्फ डिफेंस क्लास"
+      ],
+      "hinglish": [
+        "martial arts class",
+        "martial arts training",
+        "self defence class"
+      ],
+      "gu": [
+        "માર્શલ આર્ટ્સ ક્લાસ",
+        "સેલ્ફ ડિફેન્સ ક્લાસ"
+      ],
+      "gujlish": [
+        "martial arts class",
+        "martial arts training",
+        "self defence class"
+      ]
+    },
+    {
+      "id": "crossfit_class",
+      "category": "Fitness",
+      "names": [
+        "crossfit class",
+        "crossfit training"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "crossfit class",
+        "crossfit training",
+        "crossfit gym"
+      ],
+      "hi": [
+        "क्रॉसफिट क्लास",
+        "क्रॉसफिट ट्रेनिंग"
+      ],
+      "hinglish": [
+        "crossfit class",
+        "crossfit training",
+        "crossfit gym"
+      ],
+      "gu": [
+        "ક્રોસફિટ ક્લાસ",
+        "ક્રોસફિટ ટ્રેનિંગ"
+      ],
+      "gujlish": [
+        "crossfit class",
+        "crossfit training",
+        "crossfit gym"
+      ]
+    },
+    {
+      "id": "weight_loss_program",
+      "category": "Fitness",
+      "names": [
+        "weight loss program",
+        "weight loss plan"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "weight loss program",
+        "weight loss plan",
+        "fat loss program"
+      ],
+      "hi": [
+        "वेट लॉस प्रोग्राम",
+        "वजन घटाने का प्लान"
+      ],
+      "hinglish": [
+        "weight loss program",
+        "weight loss plan",
+        "vajan ghatana"
+      ],
+      "gu": [
+        "વેઇટ લોસ પ્રોગ્રામ",
+        "વજન ઘટાડવાનો પ્લાન"
+      ],
+      "gujlish": [
+        "weight loss program",
+        "weight loss plan",
+        "vajan ghatadvu"
+      ]
+    },
+    {
+      "id": "protein_powder",
+      "category": "Fitness",
+      "names": [
+        "protein powder",
+        "whey protein"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [
+        "plastic"
+      ],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "protein powder",
+        "whey protein",
+        "gym protein"
+      ],
+      "hi": [
+        "प्रोटीन पाउडर",
+        "व्हे प्रोटीन"
+      ],
+      "hinglish": [
+        "protein powder",
+        "protien powder",
+        "whey protein"
+      ],
+      "gu": [
+        "પ્રોટીન પાઉડર",
+        "વ્હે પ્રોટીન"
+      ],
+      "gujlish": [
+        "protein powder",
+        "protien powder",
+        "whey protein"
+      ]
+    },
+    {
+      "id": "yoga_mat",
+      "category": "Fitness",
+      "names": [
+        "yoga mat",
+        "exercise mat"
+      ],
+      "hi_g": "m",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "rubber"
+      ],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "yoga mat",
+        "exercise mat",
+        "gym mat"
+      ],
+      "hi": [
+        "योगा मैट",
+        "एक्सरसाइज मैट"
+      ],
+      "hinglish": [
+        "yoga mat",
+        "yoga matt",
+        "exercise mat"
+      ],
+      "gu": [
+        "યોગા મેટ",
+        "એક્સરસાઇઝ મેટ"
+      ],
+      "gujlish": [
+        "yoga mat",
+        "yoga matt",
+        "exercise mat"
+      ]
+    },
+    {
+      "id": "dumbbells",
+      "category": "Fitness",
+      "names": [
+        "dumbbell set",
+        "dumbbell weights"
+      ],
+      "hi_g": "mp",
+      "gu_g": "np",
+      "colors": true,
+      "materials": [
+        "iron"
+      ],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "dumbbells",
+        "dumbbell set",
+        "gym weights"
+      ],
+      "hi": [
+        "डम्बल",
+        "डम्बल सेट"
+      ],
+      "hinglish": [
+        "dumbbells",
+        "dumbells",
+        "dumbbell set"
+      ],
+      "gu": [
+        "ડમ્બેલ",
+        "ડમ્બેલ સેટ"
+      ],
+      "gujlish": [
+        "dumbbells",
+        "dumbells",
+        "dumbbell set"
+      ]
+    },
+    {
+      "id": "treadmill",
+      "category": "Fitness",
+      "names": [
+        "treadmill machine",
+        "running machine"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "iron",
+        "plastic"
+      ],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "treadmill",
+        "running machine",
+        "home treadmill"
+      ],
+      "hi": [
+        "ट्रेडमिल",
+        "रनिंग मशीन"
+      ],
+      "hinglish": [
+        "treadmill",
+        "tredmill",
+        "running machine"
+      ],
+      "gu": [
+        "ટ્રેડમિલ",
+        "રનિંગ મશીન"
+      ],
+      "gujlish": [
+        "treadmill",
+        "tredmill",
+        "running machine"
+      ]
+    },
+    {
+      "id": "resistance_band",
+      "category": "Fitness",
+      "names": [
+        "resistance band",
+        "exercise band"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "rubber"
+      ],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "resistance band",
+        "exercise band",
+        "fitness band"
+      ],
+      "hi": [
+        "रेजिस्टेंस बैंड",
+        "एक्सरसाइज बैंड"
+      ],
+      "hinglish": [
+        "resistance band",
+        "resistence band",
+        "exercise band"
+      ],
+      "gu": [
+        "રેઝિસ્ટન્સ બેન્ડ",
+        "એક્સરસાઇઝ બેન્ડ"
+      ],
+      "gujlish": [
+        "resistance band",
+        "resistence band",
+        "exercise band"
+      ]
+    },
+    {
+      "id": "skipping_rope",
+      "category": "Fitness",
+      "names": [
+        "skipping rope",
+        "jump rope"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "plastic"
+      ],
+      "people": [
+        "kids",
+        "men",
+        "women"
+      ],
+      "en": [
+        "skipping rope",
+        "jump rope",
+        "exercise rope"
+      ],
+      "hi": [
+        "स्किपिंग रोप",
+        "जंप रोप"
+      ],
+      "hinglish": [
+        "skipping rope",
+        "skiping rope",
+        "jump rope"
+      ],
+      "gu": [
+        "સ્કિપિંગ રોપ",
+        "જમ્પ રોપ"
+      ],
+      "gujlish": [
+        "skipping rope",
+        "skiping rope",
+        "jump rope"
+      ]
+    },
+    {
+      "id": "cricket_coaching_batting",
+      "category": "Fitness",
+      "names": [
+        "cricket batting coaching",
+        "batting practice"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "boys"
+      ],
+      "en": [
+        "cricket batting coaching",
+        "batting practice",
+        "cricket batting class"
+      ],
+      "hi": [
+        "क्रिकेट बैटिंग कोचिंग",
+        "बैटिंग प्रैक्टिस"
+      ],
+      "hinglish": [
+        "cricket batting coaching",
+        "batting practice",
+        "cricket batting class"
+      ],
+      "gu": [
+        "ક્રિકેટ બેટિંગ કોચિંગ",
+        "બેટિંગ પ્રેક્ટિસ"
+      ],
+      "gujlish": [
+        "cricket batting coaching",
+        "batting practice",
+        "cricket batting class"
+      ]
+    },
+    {
+      "id": "gym_personal_training",
+      "category": "Fitness",
+      "names": [
+        "personal training",
+        "one to one training"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "personal training",
+        "one to one training",
+        "1 to 1 gym training"
+      ],
+      "hi": [
+        "पर्सनल ट्रेनिंग",
+        "वन टू वन ट्रेनिंग"
+      ],
+      "hinglish": [
+        "personal training",
+        "one to one training",
+        "1 to 1 training"
+      ],
+      "gu": [
+        "પર્સનલ ટ્રેનિંગ",
+        "વન ટુ વન ટ્રેનિંગ"
+      ],
+      "gujlish": [
+        "personal training",
+        "one to one training",
+        "1 to 1 training"
+      ]
+    },
+    {
+      "id": "pilates_class",
+      "category": "Fitness",
+      "names": [
+        "pilates class",
+        "pilates training"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women",
+        "men"
+      ],
+      "en": [
+        "pilates class",
+        "pilates training",
+        "pilates studio"
+      ],
+      "hi": [
+        "पिलाटेस क्लास",
+        "पिलाटेस ट्रेनिंग"
+      ],
+      "hinglish": [
+        "pilates class",
+        "pilates training",
+        "pilates studio"
+      ],
+      "gu": [
+        "પિલાટિસ ક્લાસ",
+        "પિલાટિસ ટ્રેનિંગ"
+      ],
+      "gujlish": [
+        "pilates class",
+        "pilates training",
+        "pilates studio"
+      ]
+    },
+    {
+      "id": "nutrition_consultation",
+      "category": "Fitness",
+      "names": [
+        "nutrition consultation",
+        "diet consultation"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "nutrition consultation",
+        "diet consultation",
+        "fitness diet plan"
+      ],
+      "hi": [
+        "न्यूट्रिशन कंसल्टेशन",
+        "डाइट कंसल्टेशन"
+      ],
+      "hinglish": [
+        "nutrition consultation",
+        "diet consultation",
+        "diet plan"
+      ],
+      "gu": [
+        "ન્યુટ્રિશન કન્સલ્ટેશન",
+        "ડાયટ કન્સલ્ટેશન"
+      ],
+      "gujlish": [
+        "nutrition consultation",
+        "diet consultation",
+        "diet plan"
+      ]
+    },
+    {
+      "id": "kids_fitness_class",
+      "category": "Fitness",
+      "names": [
+        "kids fitness class",
+        "kids exercise class"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids fitness class",
+        "children fitness",
+        "kids exercise class"
+      ],
+      "hi": [
+        "किड्स फिटनेस क्लास",
+        "बच्चों की एक्सरसाइज"
+      ],
+      "hinglish": [
+        "kids fitness class",
+        "children fitness",
+        "baccho ki exercise"
+      ],
+      "gu": [
+        "કિડ્સ ફિટનેસ ક્લાસ",
+        "બાળકોની કસરત"
+      ],
+      "gujlish": [
+        "kids fitness class",
+        "children fitness",
+        "balako ni kasrat"
+      ]
+    },
+    {
+      "id": "strength_training",
+      "category": "Fitness",
+      "names": [
+        "strength training",
+        "strength workout"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "strength training",
+        "strength workout",
+        "weight training"
+      ],
+      "hi": [
+        "स्ट्रेंथ ट्रेनिंग",
+        "वेट ट्रेनिंग"
+      ],
+      "hinglish": [
+        "strength training",
+        "strength workout",
+        "weight training"
+      ],
+      "gu": [
+        "સ્ટ્રેન્થ ટ્રેનિંગ",
+        "વેઇટ ટ્રેનિંગ"
+      ],
+      "gujlish": [
+        "strength training",
+        "strength workout",
+        "weight training"
+      ]
+    },
+    {
+      "id": "fitness_assessment",
+      "category": "Fitness",
+      "names": [
+        "fitness assessment",
+        "body fitness test"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "fitness assessment",
+        "body fitness test",
+        "body composition test"
+      ],
+      "hi": [
+        "फिटनेस असेसमेंट",
+        "बॉडी फिटनेस टेस्ट"
+      ],
+      "hinglish": [
+        "fitness assessment",
+        "body fitness test",
+        "body composition test"
+      ],
+      "gu": [
+        "ફિટનેસ અસેસમેન્ટ",
+        "બોડી ફિટનેસ ટેસ્ટ"
+      ],
+      "gujlish": [
+        "fitness assessment",
+        "body fitness test",
+        "body composition test"
+      ]
+    },
+    {
+      "id": "zumba_personal_session",
+      "category": "Fitness",
+      "names": [
+        "zumba personal session",
+        "private zumba class"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "private zumba class",
+        "zumba personal session",
+        "one to one zumba"
+      ],
+      "hi": [
+        "प्राइवेट ज़ुम्बा क्लास",
+        "पर्सनल ज़ुम्बा सेशन"
+      ],
+      "hinglish": [
+        "private zumba class",
+        "personal zumba session",
+        "one to one zumba"
+      ],
+      "gu": [
+        "પ્રાઇવેટ ઝુમ્બા ક્લાસ",
+        "પર્સનલ ઝુમ્બા સેશન"
+      ],
+      "gujlish": [
+        "private zumba class",
+        "personal zumba session",
+        "one to one zumba"
+      ]
+    },
+    {
+      "id": "fitness_membership",
+      "category": "Fitness",
+      "names": [
+        "fitness membership",
+        "fitness center membership"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "men",
+        "women"
+      ],
+      "en": [
+        "fitness membership",
+        "fitness center membership",
+        "annual gym membership"
+      ],
+      "hi": [
+        "फिटनेस मेंबरशिप",
+        "फिटनेस सेंटर मेंबरशिप"
+      ],
+      "hinglish": [
+        "fitness membership",
+        "fitness center membership",
+        "annual membership"
+      ],
+      "gu": [
+        "ફિટનેસ મેમ્બરશિપ",
+        "ફિટનેસ સેન્ટર મેમ્બરશિપ"
+      ],
+      "gujlish": [
+        "fitness membership",
+        "fitness center membership",
+        "annual membership"
+      ]
+    },
+    {
+      "id": "imitation_jewellery_set",
+      "category": "Accessories",
+      "names": [
+        "imitation jewellery set",
+        "artificial jewellery set"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "goldplated"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "imitation jewellery set",
+        "artificial jewellery set",
+        "fashion jewellery set"
+      ],
+      "hi": [
+        "इमिटेशन ज्वेलरी सेट",
+        "आर्टिफिशियल ज्वेलरी सेट"
+      ],
+      "hinglish": [
+        "imitation jewellery set",
+        "artificial jewellery set",
+        "fashion jewellery set"
+      ],
+      "gu": [
+        "ઇમિટેશન જ્વેલરી સેટ",
+        "આર્ટિફિશિયલ જ્વેલરી સેટ"
+      ],
+      "gujlish": [
+        "imitation jewellery set",
+        "artificial jewellery set",
+        "fashion jewellery set"
+      ]
+    },
+    {
+      "id": "kids_party_wear",
+      "category": "Clothing",
+      "names": [
+        "kids party wear",
+        "children party outfit"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "cotton",
+        "silk"
+      ],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids party wear",
+        "children party wear",
+        "kids party dress"
+      ],
+      "hi": [
+        "किड्स पार्टी वियर",
+        "बच्चों की पार्टी ड्रेस"
+      ],
+      "hinglish": [
+        "kids party wear",
+        "children party wear",
+        "baccho ki party dress"
+      ],
+      "gu": [
+        "કિડ્સ પાર્ટી વેર",
+        "બાળકોનો પાર્ટી ડ્રેસ"
+      ],
+      "gujlish": [
+        "kids party wear",
+        "children party wear",
+        "balako no party dress"
+      ]
+    },
+    {
+      "id": "bridal_lehenga",
+      "category": "Clothing",
+      "names": [
+        "bridal lehenga",
+        "wedding lehenga"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "silk",
+        "velvet"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "bridal lehenga",
+        "wedding lehenga",
+        "bridal lehnga"
+      ],
+      "hi": [
+        "ब्राइडल लहंगा",
+        "शादी का लहंगा"
+      ],
+      "hinglish": [
+        "bridal lehenga",
+        "bridal lehnga",
+        "wedding lehenga"
+      ],
+      "gu": [
+        "બ્રાઇડલ લહેંગા",
+        "લગ્નનો લહેંગો"
+      ],
+      "gujlish": [
+        "bridal lehenga",
+        "bridal lehnga",
+        "lagna no lehenga"
+      ]
+    },
+    {
+      "id": "ladies_purse",
+      "category": "Accessories",
+      "names": [
+        "ladies purse",
+        "women purse"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "leather"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "ladies purse",
+        "women purse",
+        "ladies wallet purse"
+      ],
+      "hi": [
+        "लेडीज पर्स",
+        "महिलाओं का पर्स"
+      ],
+      "hinglish": [
+        "ladies purse",
+        "ladies pars",
+        "women purse"
+      ],
+      "gu": [
+        "લેડીઝ પર્સ",
+        "મહિલાઓનું પર્સ"
+      ],
+      "gujlish": [
+        "ladies purse",
+        "ladies pars",
+        "women purse"
+      ]
+    },
+    {
+      "id": "sling_bag",
+      "category": "Accessories",
+      "names": [
+        "sling bag",
+        "sling purse"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "leather",
+        "plastic"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "sling bag",
+        "sling purse",
+        "crossbody bag"
+      ],
+      "hi": [
+        "स्लिंग बैग",
+        "क्रॉसबॉडी बैग"
+      ],
+      "hinglish": [
+        "sling bag",
+        "sling beg",
+        "crossbody bag"
+      ],
+      "gu": [
+        "સ્લિંગ બેગ",
+        "ક્રોસબોડી બેગ"
+      ],
+      "gujlish": [
+        "sling bag",
+        "sling beg",
+        "crossbody bag"
+      ]
+    },
+    {
+      "id": "clutch_purse",
+      "category": "Accessories",
+      "names": [
+        "clutch purse",
+        "ladies clutch"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "leather",
+        "velvet"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "clutch purse",
+        "ladies clutch",
+        "party clutch"
+      ],
+      "hi": [
+        "क्लच पर्स",
+        "लेडीज क्लच"
+      ],
+      "hinglish": [
+        "clutch purse",
+        "ladies clutch",
+        "party clutch"
+      ],
+      "gu": [
+        "ક્લચ પર્સ",
+        "લેડીઝ ક્લચ"
+      ],
+      "gujlish": [
+        "clutch purse",
+        "ladies clutch",
+        "party clutch"
+      ]
+    },
+    {
+      "id": "mens_sandals",
+      "category": "Footwear",
+      "names": [
+        "mens sandals",
+        "gents sandals"
+      ],
+      "hi_g": "mp",
+      "gu_g": "mp",
+      "colors": true,
+      "materials": [
+        "leather",
+        "rubber"
+      ],
+      "people": [
+        "men"
+      ],
+      "en": [
+        "men's sandals",
+        "mens sandals",
+        "gents sandals"
+      ],
+      "hi": [
+        "पुरुषों की सैंडल",
+        "जेंट्स सैंडल"
+      ],
+      "hinglish": [
+        "mens sandals",
+        "mens sendal",
+        "gents sandals"
+      ],
+      "gu": [
+        "પુરુષોની સેન્ડલ",
+        "જેન્ટ્સ સેન્ડલ"
+      ],
+      "gujlish": [
+        "mens sandals",
+        "mens sendal",
+        "gents sandals"
+      ]
+    },
+    {
+      "id": "kids_shoes",
+      "category": "Footwear",
+      "names": [
+        "kids shoes",
+        "children shoes"
+      ],
+      "hi_g": "mp",
+      "gu_g": "np",
+      "colors": true,
+      "materials": [
+        "leather",
+        "rubber"
+      ],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids shoes",
+        "children shoes",
+        "kids footwear"
+      ],
+      "hi": [
+        "बच्चों के जूते",
+        "किड्स शूज़"
+      ],
+      "hinglish": [
+        "kids shoes",
+        "kids shooes",
+        "baccho ke jute"
+      ],
+      "gu": [
+        "બાળકોનાં જૂતાં",
+        "કિડ્સ શૂઝ"
+      ],
+      "gujlish": [
+        "kids shoes",
+        "kids shooes",
+        "balako na juta"
+      ]
+    },
+    {
+      "id": "kids_school_bag",
+      "category": "Accessories",
+      "names": [
+        "school bag for kids",
+        "kids school bag"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "plastic",
+        "cotton"
+      ],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids school bag",
+        "school bag for kids",
+        "children school bag"
+      ],
+      "hi": [
+        "बच्चों का स्कूल बैग",
+        "किड्स स्कूल बैग"
+      ],
+      "hinglish": [
+        "kids school bag",
+        "school bag for kids",
+        "baccho ka school bag"
+      ],
+      "gu": [
+        "બાળકોની સ્કૂલ બેગ",
+        "કિડ્સ સ્કૂલ બેગ"
+      ],
+      "gujlish": [
+        "kids school bag",
+        "school bag for kids",
+        "balako ni school bag"
+      ]
+    },
+    {
+      "id": "juttis",
+      "category": "Footwear",
+      "names": [
+        "ethnic juttis",
+        "punjabi jutti"
+      ],
+      "hi_g": "mp",
+      "gu_g": "np",
+      "colors": true,
+      "materials": [
+        "leather",
+        "silk"
+      ],
+      "people": [
+        "women",
+        "men"
+      ],
+      "en": [
+        "juttis",
+        "punjabi jutti",
+        "embroidered jutti"
+      ],
+      "hi": [
+        "जुत्ती",
+        "पंजाबी जुत्ती"
+      ],
+      "hinglish": [
+        "juttis",
+        "jutti",
+        "punjabi jutti"
+      ],
+      "gu": [
+        "જત્તી",
+        "પંજાબી જત્તી"
+      ],
+      "gujlish": [
+        "juttis",
+        "jutti",
+        "punjabi jutti"
+      ]
+    },
+    {
+      "id": "nose_pin",
+      "category": "Accessories",
+      "names": [
+        "nose pin",
+        "nose stud"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "goldplated"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "nose pin",
+        "nose stud",
+        "ladies nose pin"
+      ],
+      "hi": [
+        "नोज़ पिन",
+        "नाक की कील"
+      ],
+      "hinglish": [
+        "nose pin",
+        "nose pin ladies",
+        "nak ki keel"
+      ],
+      "gu": [
+        "નોઝ પિન",
+        "નાકની ચૂંક"
+      ],
+      "gujlish": [
+        "nose pin",
+        "nose pin ladies",
+        "nak ni chunk"
+      ]
+    },
+    {
+      "id": "payal",
+      "category": "Accessories",
+      "names": [
+        "payal anklet",
+        "anklet chain"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "goldplated"
+      ],
+      "people": [
+        "women",
+        "girls"
+      ],
+      "en": [
+        "payal",
+        "anklet",
+        "payal chain"
+      ],
+      "hi": [
+        "पायल",
+        "पायल की चेन"
+      ],
+      "hinglish": [
+        "payal",
+        "payal chain",
+        "pajeb"
+      ],
+      "gu": [
+        "પાયલ",
+        "ઝાંઝર"
+      ],
+      "gujlish": [
+        "payal",
+        "payal chain",
+        "zanzar"
+      ]
+    },
+    {
+      "id": "mens_kada",
+      "category": "Accessories",
+      "names": [
+        "mens kada",
+        "mens bracelet"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "steel",
+        "goldplated"
+      ],
+      "people": [
+        "men"
+      ],
+      "en": [
+        "men's kada",
+        "mens kada",
+        "gents kada"
+      ],
+      "hi": [
+        "पुरुषों का कड़ा",
+        "जेंट्स कड़ा"
+      ],
+      "hinglish": [
+        "mens kada",
+        "gents kada",
+        "men kada"
+      ],
+      "gu": [
+        "પુરુષોનું કડું",
+        "જેન્ટ્સ કડું"
+      ],
+      "gujlish": [
+        "mens kada",
+        "gents kada",
+        "men kada"
+      ]
+    },
+    {
+      "id": "bridal_jewellery_set",
+      "category": "Accessories",
+      "names": [
+        "bridal jewellery set",
+        "bridal jewellery"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "goldplated"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "bridal jewellery set",
+        "bridal jewellery",
+        "wedding jewellery set"
+      ],
+      "hi": [
+        "ब्राइडल ज्वेलरी सेट",
+        "दुल्हन ज्वेलरी"
+      ],
+      "hinglish": [
+        "bridal jewellery set",
+        "bridal jewelry set",
+        "dulhan jewellery"
+      ],
+      "gu": [
+        "બ્રાઇડલ જ્વેલરી સેટ",
+        "દુલ્હનની જ્વેલરી"
+      ],
+      "gujlish": [
+        "bridal jewellery set",
+        "bridal jewelry set",
+        "dulhan jewellery"
+      ]
+    },
+    {
+      "id": "oxidised_jewellery",
+      "category": "Accessories",
+      "names": [
+        "oxidised jewellery",
+        "oxidised jewellery set"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "goldplated"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "oxidised jewellery",
+        "oxidised jewellery set",
+        "oxidized jewellery"
+      ],
+      "hi": [
+        "ऑक्सीडाइज़्ड ज्वेलरी",
+        "ऑक्सीडाइज़्ड सेट"
+      ],
+      "hinglish": [
+        "oxidised jewellery",
+        "oxidized jewellery",
+        "oxidised set"
+      ],
+      "gu": [
+        "ઓક્સિડાઇઝ્ડ જ્વેલરી",
+        "ઓક્સિડાઇઝ્ડ સેટ"
+      ],
+      "gujlish": [
+        "oxidised jewellery",
+        "oxidized jewellery",
+        "oxidised set"
+      ]
+    },
+    {
+      "id": "potli_bag",
+      "category": "Accessories",
+      "names": [
+        "potli bag",
+        "bridal potli"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "silk",
+        "velvet"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "potli bag",
+        "bridal potli",
+        "ladies potli bag"
+      ],
+      "hi": [
+        "पोटली बैग",
+        "ब्राइडल पोटली"
+      ],
+      "hinglish": [
+        "potli bag",
+        "potli beg",
+        "bridal potli"
+      ],
+      "gu": [
+        "પોટલી બેગ",
+        "બ્રાઇડલ પોટલી"
+      ],
+      "gujlish": [
+        "potli bag",
+        "potli beg",
+        "bridal potli"
+      ]
+    },
+    {
+      "id": "kids_party_shoes",
+      "category": "Footwear",
+      "names": [
+        "kids party shoes",
+        "children party shoes"
+      ],
+      "hi_g": "mp",
+      "gu_g": "np",
+      "colors": true,
+      "materials": [
+        "leather",
+        "rubber"
+      ],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids party shoes",
+        "children party shoes",
+        "kids fancy shoes"
+      ],
+      "hi": [
+        "बच्चों के पार्टी जूते",
+        "किड्स पार्टी शूज़"
+      ],
+      "hinglish": [
+        "kids party shoes",
+        "kids fancy shoes",
+        "baccho ke party shoes"
+      ],
+      "gu": [
+        "બાળકોનાં પાર્ટી શૂઝ",
+        "કિડ્સ પાર્ટી શૂઝ"
+      ],
+      "gujlish": [
+        "kids party shoes",
+        "kids fancy shoes",
+        "balako na party shoes"
+      ]
+    },
+    {
+      "id": "boys_party_wear",
+      "category": "Clothing",
+      "names": [
+        "boys party wear",
+        "boys party outfit"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "cotton",
+        "silk"
+      ],
+      "people": [
+        "boys",
+        "kids"
+      ],
+      "en": [
+        "boys party wear",
+        "boys party outfit",
+        "boys wedding wear"
+      ],
+      "hi": [
+        "बॉयज़ पार्टी वियर",
+        "लड़कों की पार्टी ड्रेस"
+      ],
+      "hinglish": [
+        "boys party wear",
+        "boys party outfit",
+        "ladko ki party dress"
+      ],
+      "gu": [
+        "બોયઝ પાર્ટી વેર",
+        "છોકરાઓનો પાર્ટી ડ્રેસ"
+      ],
+      "gujlish": [
+        "boys party wear",
+        "boys party outfit",
+        "chhokarao no party dress"
+      ]
+    },
+    {
+      "id": "girls_party_wear",
+      "category": "Clothing",
+      "names": [
+        "girls party wear",
+        "girls party dress"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "cotton",
+        "silk"
+      ],
+      "people": [
+        "girls",
+        "kids"
+      ],
+      "en": [
+        "girls party wear",
+        "girls party dress",
+        "kids girls party dress"
+      ],
+      "hi": [
+        "गर्ल्स पार्टी वियर",
+        "लड़कियों की पार्टी ड्रेस"
+      ],
+      "hinglish": [
+        "girls party wear",
+        "girls party dress",
+        "ladkiyo ki party dress"
+      ],
+      "gu": [
+        "ગર્લ્સ પાર્ટી વેર",
+        "છોકરીઓનો પાર્ટી ડ્રેસ"
+      ],
+      "gujlish": [
+        "girls party wear",
+        "girls party dress",
+        "chhokario no party dress"
+      ]
+    },
+    {
+      "id": "ladies_crossbody_bag",
+      "category": "Accessories",
+      "names": [
+        "ladies crossbody bag",
+        "women crossbody bag"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "leather",
+        "plastic"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "ladies crossbody bag",
+        "women crossbody bag",
+        "cross body purse"
+      ],
+      "hi": [
+        "लेडीज क्रॉसबॉडी बैग",
+        "महिलाओं का क्रॉसबॉडी बैग"
+      ],
+      "hinglish": [
+        "ladies crossbody bag",
+        "ladies cross body bag",
+        "women crossbody purse"
+      ],
+      "gu": [
+        "લેડીઝ ક્રોસબોડી બેગ",
+        "મહિલાઓની ક્રોસબોડી બેગ"
+      ],
+      "gujlish": [
+        "ladies crossbody bag",
+        "ladies cross body bag",
+        "women crossbody purse"
+      ]
+    },
+    {
+      "id": "kids_jutti",
+      "category": "Footwear",
+      "names": [
+        "kids jutti",
+        "children jutti"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "leather",
+        "silk"
+      ],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids jutti",
+        "children jutti",
+        "kids ethnic shoes"
+      ],
+      "hi": [
+        "बच्चों की जुत्ती",
+        "किड्स जुत्ती"
+      ],
+      "hinglish": [
+        "kids jutti",
+        "kids jutis",
+        "baccho ki jutti"
+      ],
+      "gu": [
+        "બાળકોની જત્તી",
+        "કિડ્સ જત્તી"
+      ],
+      "gujlish": [
+        "kids jutti",
+        "kids jutis",
+        "balako ni jutti"
+      ]
+    },
+    {
+      "id": "artificial_earring_set",
+      "category": "Accessories",
+      "names": [
+        "artificial earring set",
+        "imitation earring set"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "goldplated"
+      ],
+      "people": [
+        "women",
+        "girls"
+      ],
+      "en": [
+        "artificial earring set",
+        "imitation earring set",
+        "fashion earrings set"
+      ],
+      "hi": [
+        "आर्टिफिशियल इयररिंग सेट",
+        "इमिटेशन ईयरिंग सेट"
+      ],
+      "hinglish": [
+        "artificial earring set",
+        "imitation earring set",
+        "fashion earrings set"
+      ],
+      "gu": [
+        "આર્ટિફિશિયલ ઇયરિંગ સેટ",
+        "ઇમિટેશન ઇયરિંગ સેટ"
+      ],
+      "gujlish": [
+        "artificial earring set",
+        "imitation earring set",
+        "fashion earrings set"
+      ]
+    },
+    {
+      "id": "bridal_clutch",
+      "category": "Accessories",
+      "names": [
+        "bridal clutch",
+        "wedding clutch purse"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "velvet"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "bridal clutch",
+        "wedding clutch purse",
+        "bridal purse"
+      ],
+      "hi": [
+        "ब्राइडल क्लच",
+        "शादी का क्लच पर्स"
+      ],
+      "hinglish": [
+        "bridal clutch",
+        "wedding clutch purse",
+        "dulhan clutch"
+      ],
+      "gu": [
+        "બ્રાઇડલ ક્લચ",
+        "લગ્નનો ક્લચ પર્સ"
+      ],
+      "gujlish": [
+        "bridal clutch",
+        "wedding clutch purse",
+        "dulhan clutch"
+      ]
+    },
+    {
+      "id": "mens_leather_sandals",
+      "category": "Footwear",
+      "names": [
+        "mens leather sandals",
+        "gents leather sandals"
+      ],
+      "hi_g": "mp",
+      "gu_g": "mp",
+      "colors": true,
+      "materials": [
+        "leather",
+        "rubber"
+      ],
+      "people": [
+        "men"
+      ],
+      "en": [
+        "men's leather sandals",
+        "gents leather sandals",
+        "leather mens sandals"
+      ],
+      "hi": [
+        "पुरुषों की लेदर सैंडल",
+        "जेंट्स लेदर सैंडल"
+      ],
+      "hinglish": [
+        "mens leather sandals",
+        "gents leather sandals",
+        "leather mens sandal"
+      ],
+      "gu": [
+        "પુરુષોની લેધર સેન્ડલ",
+        "જેન્ટ્સ લેધર સેન્ડલ"
+      ],
+      "gujlish": [
+        "mens leather sandals",
+        "gents leather sandals",
+        "leather mens sandal"
+      ]
+    },
+    {
+      "id": "kids_ethnic_wear",
+      "category": "Clothing",
+      "names": [
+        "kids ethnic wear",
+        "children ethnic wear"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "cotton",
+        "silk"
+      ],
+      "people": [
+        "kids",
+        "boys",
+        "girls"
+      ],
+      "en": [
+        "kids ethnic wear",
+        "children ethnic wear",
+        "kids traditional wear"
+      ],
+      "hi": [
+        "किड्स एथनिक वियर",
+        "बच्चों के पारंपरिक कपड़े"
+      ],
+      "hinglish": [
+        "kids ethnic wear",
+        "children ethnic wear",
+        "baccho ke traditional kapde"
+      ],
+      "gu": [
+        "કિડ્સ એથનિક વેર",
+        "બાળકોનાં પરંપરાગત કપડાં"
+      ],
+      "gujlish": [
+        "kids ethnic wear",
+        "children ethnic wear",
+        "balako na traditional kapda"
+      ]
+    },
+    {
+      "id": "ladies_party_clutch",
+      "category": "Accessories",
+      "names": [
+        "ladies party clutch",
+        "party wear clutch"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "velvet"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "ladies party clutch",
+        "party wear clutch",
+        "party purse"
+      ],
+      "hi": [
+        "लेडीज पार्टी क्लच",
+        "पार्टी वियर क्लच"
+      ],
+      "hinglish": [
+        "ladies party clutch",
+        "party wear clutch",
+        "party purse"
+      ],
+      "gu": [
+        "લેડીઝ પાર્ટી ક્લચ",
+        "પાર્ટી વેર ક્લચ"
+      ],
+      "gujlish": [
+        "ladies party clutch",
+        "party wear clutch",
+        "party purse"
+      ]
+    },
+    {
+      "id": "girls_ethnic_wear",
+      "category": "Clothing",
+      "names": [
+        "girls ethnic wear",
+        "girls traditional wear"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "cotton",
+        "silk"
+      ],
+      "people": [
+        "girls",
+        "kids"
+      ],
+      "en": [
+        "girls ethnic wear",
+        "girls traditional wear",
+        "girls ethnic dress"
+      ],
+      "hi": [
+        "गर्ल्स एथनिक वियर",
+        "लड़कियों के पारंपरिक कपड़े"
+      ],
+      "hinglish": [
+        "girls ethnic wear",
+        "girls traditional wear",
+        "ladkiyo ke ethnic kapde"
+      ],
+      "gu": [
+        "ગર્લ્સ એથનિક વેર",
+        "છોકરીઓનાં પરંપરાગત કપડાં"
+      ],
+      "gujlish": [
+        "girls ethnic wear",
+        "girls traditional wear",
+        "chhokario na ethnic kapda"
+      ]
+    },
+    {
+      "id": "mens_ethnic_jutti",
+      "category": "Footwear",
+      "names": [
+        "mens jutti",
+        "mens ethnic jutti"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": true,
+      "materials": [
+        "leather"
+      ],
+      "people": [
+        "men"
+      ],
+      "en": [
+        "men's jutti",
+        "mens jutti",
+        "gents ethnic jutti"
+      ],
+      "hi": [
+        "पुरुषों की जुत्ती",
+        "जेंट्स जुत्ती"
+      ],
+      "hinglish": [
+        "mens jutti",
+        "gents jutti",
+        "men ethnic jutti"
+      ],
+      "gu": [
+        "પુરુષોની જત્તી",
+        "જેન્ટ્સ જત્તી"
+      ],
+      "gujlish": [
+        "mens jutti",
+        "gents jutti",
+        "men ethnic jutti"
+      ]
+    },
+    {
+      "id": "bridal_potli_bag",
+      "category": "Accessories",
+      "names": [
+        "bridal potli bag",
+        "wedding potli bag"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": true,
+      "materials": [
+        "silk",
+        "velvet"
+      ],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "bridal potli bag",
+        "wedding potli bag",
+        "bride potli"
+      ],
+      "hi": [
+        "ब्राइडल पोटली बैग",
+        "शादी की पोटली"
+      ],
+      "hinglish": [
+        "bridal potli bag",
+        "wedding potli bag",
+        "dulhan potli"
+      ],
+      "gu": [
+        "બ્રાઇડલ પોટલી બેગ",
+        "લગ્નની પોટલી"
+      ],
+      "gujlish": [
+        "bridal potli bag",
+        "wedding potli bag",
+        "dulhan potli"
+      ]
+    }
+  ]
+}

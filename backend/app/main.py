@@ -1,8 +1,30 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import admin, auth, dashboards, my_shop, offers, places, shops
+from app.api.routes import (
+    admin,
+    auth,
+    dashboards,
+    my_shop,
+    offers,
+    places,
+    reels_admin,
+    reels_customer,
+    reels_media,
+    reels_shopkeeper,
+    shops,
+)
 from app.core.config import get_settings
+from app.reels.processing import fail_stuck_reels
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    fail_stuck_reels()  # reels a restart interrupted can never finish processing
+    yield
 
 
 def create_app() -> FastAPI:
@@ -13,6 +35,7 @@ def create_app() -> FastAPI:
         docs_url="/api/docs",
         openapi_url="/api/openapi.json",
         redoc_url=None,
+        lifespan=lifespan,
     )
 
     # The browser normally reaches the API through the Next.js /api rewrite (same origin).
@@ -26,7 +49,8 @@ def create_app() -> FastAPI:
     )
 
     for router in (auth.router, admin.router, dashboards.router, offers.router, shops.router, places.router,
-                   places.shopkeeper_router, my_shop.router):
+                   places.shopkeeper_router, my_shop.router, reels_shopkeeper.router, reels_customer.router,
+                   reels_admin.router, reels_media.router):
         app.include_router(router, prefix="/api")
 
     @app.get("/api/health", tags=["health"])

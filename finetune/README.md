@@ -14,6 +14,10 @@
 | `out/review.csv` | Same data as a sheet for Hindi / Gujarati speakers to check (open in Excel) |
 | `out/search-queries.jsonl` | Search test queries (native script, transliteration, typos) for the 40 test products |
 | `out/test-products.json` | The 40 test products for `model-test/run-test.ps1` |
+| `data/lexicon-services-food.json` | 134 more types: Food, Salon, Vehicle Service, Fitness (with their own `category_tags`) |
+| `data/lexicon-extra.json` | 8 sample types (slippers, pani puri, undhiyu, handvo, thepla, nail art, keratin, tyre puncture); words still need a native-speaker check |
+| `out-v3/` | Final dataset with all 313 types (3,551 train examples). Built with `-HoldoutItems 0 -OutName out-v3`. `out-v2/` is the older build without lexicon-extra |
+| `RETRAIN-GUIDE.md` | Step-by-step guide (Hinglish) to retrain in Colab with new data, with time per step |
 | `colab/finetune_gemma3_shop_tags.ipynb` | Colab notebook: train, score base vs fine-tuned, export GGUF |
 | `ollama/Modelfile` | Loads the fine-tuned GGUF into Ollama |
 

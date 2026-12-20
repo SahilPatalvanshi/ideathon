@@ -25,6 +25,12 @@ foreach ($it in $lex.items) { $allItems.Add($it) }
 foreach ($f in (Get-ChildItem (Join-Path $root "data") -Filter "lexicon-*.json" | Sort-Object Name)) {
     $extra = [IO.File]::ReadAllText($f.FullName, $utf8) | ConvertFrom-Json
     foreach ($it in $extra.items) { $allItems.Add($it) }
+    # New categories (Food, Salon ...) can bring their own category words
+    if ($extra.category_tags) {
+        foreach ($p in $extra.category_tags.PSObject.Properties) {
+            if (-not $lex.category_tags.PSObject.Properties[$p.Name]) { $lex.category_tags | Add-Member -NotePropertyName $p.Name -NotePropertyValue $p.Value }
+        }
+    }
 }
 $ids = @{}
 foreach ($it in $allItems) { if ($ids.ContainsKey($it.id)) { throw "Duplicate item id: $($it.id)" }; $ids[$it.id] = $true }

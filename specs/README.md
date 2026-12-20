@@ -15,8 +15,7 @@ is in [`docs/idea.md`](../docs/idea.md).
 | [004](004-nearby-shops-map/spec.md) | Nearby shops map (OpenStreetMap): customer location, shop pins by real distance, category / distance / discount filters, shop preview card; customer shop page with live offers, reels, save and a free Open in Google Maps link | Customer shop page, 2. Location | ✅ Done |
 | [013](013-installable-pwa/spec.md) | Installable app (PWA): manifest and brand icons, Install app button (Android / desktop prompt, iOS Add to Home Screen steps), service worker with a branded offline page and offline banner; no personal data or offers cached | — | 🟡 Built, phone install check left |
 | 011 | Shop profile: shopkeeper creates and edits shop details (logo and cover images) | 1. Shop profile | Next |
-| 012 | Reels: upload, caption, attach an offer, edit, delete | 1. Reels | Planned |
-| 006 | Reel feed with offer badges; tap to open the shop | 2. Reels section | Planned |
+| [012](012-reels/spec.md) | Reels (includes the old 006 feed): shopkeeper upload (≤ 90 s, ≤ 50 MB, compressed with bundled ffmpeg on our own server), one live offer + up to 5 products, edit/delete, comment replies; customer full-screen swipe feed (nearby first), like, save, share, comments, report; admin Reports queue (hide / restore / dismiss); 34 generated demo reels | 1. Reels, 2. Reels section | ✅ Done |
 | 007 | Search by product, shop, category, area or offer; browse by category | 2. Search bar, Categories | Planned |
 | 008 | Compare offers side by side (discount, end date, shop, distance) | 2. Compare offers | Planned |
 | 009 | Saved page: shops, reels and offers | 2. Save button | Planned |

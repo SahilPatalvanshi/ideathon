@@ -23,11 +23,12 @@ from sqlalchemy.orm import Session
 from app.catalog.categories import CATEGORIES
 from app.core.security import hash_password
 from app.db import SessionLocal
-from app.models import CatalogItem, Category, Offer, OfferView, Reel, Role, Save, Shop, User
+from app.models import CatalogItem, Category, Offer, OfferView, Reel, ReelComment, ReelProduct, Role, Save, Shop, User
 from app.offers.types import OfferType as T
 from app.offers.types import validate_details
 from scripts.seed_ahmedabad import HAND_WRITTEN_POOL, catalog_for, generated_shopkeepers
 
+DEMO_SECONDS = 12.0  # length of each generated demo clip (scripts/demo_videos.py)
 DOMAIN = "example.com"  # reserved for examples; .local is rejected by email validation
 PASSWORDS = {Role.ADMIN: "Admin@123", Role.SHOPKEEPER: "Shop@123", Role.CUSTOMER: "Customer@123"}
 
@@ -299,6 +300,28 @@ SHOPKEEPERS: list[dict[str, Any]] = [
 
 SHOPKEEPERS += generated_shopkeepers(first_number=len(SHOPKEEPERS) + 1)
 
+# Every fifth generated shop also gets a demo reel, so the feed has reels all over the city (spec 012).
+GENERATED_REEL_CAPTIONS = {
+    "food-restaurants": "Fresh from our kitchen today",
+    "fashion-footwear": "New arrivals on the rack",
+    "salon-beauty": "Look of the week",
+    "car-bike-service": "Service done right, every time",
+    "health-fitness": "Join the morning batch",
+}
+for _n, _sk in enumerate(SHOPKEEPERS[13:]):
+    if _n % 5 == 0 and not _sk["reels"]:
+        _sk["reels"] = [(GENERATED_REEL_CAPTIONS[_sk["shop"]["category"]], 300 + 37 * _n, 25 + _n,
+                         0 if _sk["offers"] else None)]
+
+DEMO_COMMENTS = [
+    "Love this! Is it available in other colours?",
+    "Visited yesterday, great service.",
+    "What time do you open on Sunday?",
+    "Price please?",
+    "Going this weekend with friends!",
+]
+DEMO_REPLY = "Thank you! Do visit us, we're open all week."
+
 
 def maps_url(lat: float, lng: float) -> str:
     return f"https://www.google.com/maps/search/?api=1&query={quote_plus(f'{lat},{lng}')}"
@@ -388,6 +411,24 @@ def seed_views(db: Session, customers: list[User], offers: list[Offer], today: d
     return added
 
 
+def seed_reel_comments(db: Session, customers: list[User], reels: list[Reel]) -> int:
+    """Two customer comments and a shop reply on every third demo reel that has no comments yet."""
+    added = 0
+    for n, reel in enumerate(reels):
+        if n % 3 or db.scalar(select(ReelComment.id).where(ReelComment.reel_id == reel.id)):
+            continue
+        first = ReelComment(reel_id=reel.id, user_id=customers[n % len(customers)].id,
+                            body=DEMO_COMMENTS[n % len(DEMO_COMMENTS)])
+        second = ReelComment(reel_id=reel.id, user_id=customers[(n + 1) % len(customers)].id,
+                             body=DEMO_COMMENTS[(n + 1) % len(DEMO_COMMENTS)])
+        db.add_all([first, second])
+        db.flush()
+        db.add(ReelComment(reel_id=reel.id, user_id=reel.shop.owner_id, parent_id=first.id, body=DEMO_REPLY))
+        reel.comments_count = 3
+        added += 3
+    return added
+
+
 def seed(db: Session) -> dict[str, int]:
     today = date.today()
 
@@ -438,10 +479,20 @@ def seed(db: Session) -> dict[str, int]:
         for n, (caption, views, likes, offer_idx) in enumerate(sk["reels"], start=1):
             reel = db.scalar(select(Reel).where(Reel.shop_id == shop.id, Reel.caption == caption))
             reel = reel or Reel(shop_id=shop.id, caption=caption)
-            reel.video_url = f"/media/reels/{info['category']}-{n}.mp4"  # placeholder until uploads exist
+            # Videos are made locally by scripts/demo_videos.py (main() below runs it after seeding).
+            base = f"demo-{sk['key']}-{n}"
+            reel.status, reel.video_file, reel.thumbnail_file = "live", f"{base}.mp4", f"{base}.jpg"
+            reel.duration_seconds = DEMO_SECONDS
             reel.views, reel.likes = views, likes
-            reel.offer_id = offers[offer_idx].id if offer_idx is not None else None
+            reel.offer_id = offers[offer_idx].id if offer_idx is not None and offer_idx < len(offers) else None
             db.add(reel)
+            db.flush()
+            if not reel.product_links:
+                first_items = db.scalars(
+                    select(CatalogItem.id).where(CatalogItem.shop_id == shop.id)
+                    .order_by(CatalogItem.position, CatalogItem.id).limit(2)
+                ).all()
+                reel.product_links = [ReelProduct(item_id=i, position=p) for p, i in enumerate(first_items)]
             all_reels.append(reel)
         db.flush()
 
@@ -465,6 +516,7 @@ def seed(db: Session) -> dict[str, int]:
             db.add(save)
 
     views = seed_views(db, customers, all_offers, today)
+    comments = seed_reel_comments(db, customers, all_reels)
     db.commit()
     live_types = {o.offer_type for o in all_offers if o.is_active_on(today)}
     return {
@@ -476,6 +528,7 @@ def seed(db: Session) -> dict[str, int]:
         "offers": len(all_offers),
         "offer types live": len(live_types),
         "reels": len(all_reels),
+        "reel comments": comments,
         "catalog items": items,
         "offer views": views,
     }
@@ -486,6 +539,14 @@ def main() -> None:
         counts = seed(db)
 
     print("\nSeed complete:", ", ".join(f"{v} {k}" for k, v in counts.items()))
+
+    # Demo reel videos are made on this computer with the bundled ffmpeg (no downloads).
+    from scripts.demo_videos import generate
+
+    print("\nMaking demo reel videos (first run takes about a minute)...")
+    with SessionLocal() as db:
+        made = generate(db)
+    print(f"Demo reel videos ready ({made} new).")
     rows = [
         ("Admin", f"admin@{DOMAIN}", PASSWORDS[Role.ADMIN]),
         ("Shopkeeper", f"shopkeeper1..{len(SHOPKEEPERS)}@{DOMAIN}", PASSWORDS[Role.SHOPKEEPER]),

@@ -177,7 +177,7 @@ def test_other_shops_offers_are_404(client, shop_owner, other_shop_offer):
 def test_delete_detaches_reels(client, shop_owner):
     offer = client.post("/api/shopkeeper/offers", json=_body("percentage", {"percent": 20})).json()
     with SessionLocal() as db:
-        reel = Reel(shop_id=shop_owner, video_url="/x.mp4", caption="x", offer_id=offer["id"])
+        reel = Reel(shop_id=shop_owner, status="live", video_file="x.mp4", caption="x", offer_id=offer["id"])
         db.add(reel)
         db.commit()
         reel_id = reel.id

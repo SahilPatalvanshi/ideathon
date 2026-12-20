@@ -307,18 +307,49 @@ class CustomerOfferPage(BaseModel):
     total: int
 
 
-class ReelOut(ORMModel):
+class ReelShop(BaseModel):
     id: int
+    name: str
+    area: str | None = None
+    logo_url: str | None = None
+    category_name: str | None = None
+    category_slug: str | None = None
+
+
+class ReelProductOut(BaseModel):
+    id: int
+    name: str
+    price_type: str
+    price: float | None
+    image_url: str | None = None
+
+
+class ReelOut(BaseModel):
+    """A reel (spec 012). Media URLs point at our own backend; offer is None for customers once it ends."""
+
+    id: int
+    status: str = "live"
     caption: str | None
-    video_url: str
+    error: str | None = None
+    video_url: str | None
     thumbnail_url: str | None
-    views: int
-    likes: int
-    saves: int = 0
+    duration_seconds: float | None = None
     created_at: datetime
     shop_id: int
     shop_name: str | None = None
+    shop: ReelShop | None = None
+    distance_m: int | None = None
     offer: OfferOut | None = None
+    products: list[ReelProductOut] = []
+    views: int
+    likes: int
+    saves: int = 0
+    comments: int = 0
+    shares: int = 0
+    liked: bool = False
+    saved: bool = False
+    reported: bool = False
+    open_reports: int = 0
 
 
 # ---------- Dashboards ----------

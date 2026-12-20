@@ -107,23 +107,6 @@ class Offer(Base):
         return "live"
 
 
-class Reel(Base):
-    __tablename__ = "reels"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    shop_id: Mapped[int] = mapped_column(ForeignKey("shops.id", ondelete="CASCADE"), index=True)
-    offer_id: Mapped[int | None] = mapped_column(ForeignKey("offers.id", ondelete="SET NULL"))
-    video_url: Mapped[str] = mapped_column(String(500))
-    thumbnail_url: Mapped[str | None] = mapped_column(String(500))
-    caption: Mapped[str | None] = mapped_column(String(300))
-    views: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
-    likes: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-
-    shop: Mapped[Shop] = relationship(back_populates="reels")
-    offer: Mapped[Offer | None] = relationship()
-
-
 class Save(Base):
     """A customer saving exactly one shop, reel or offer."""
 

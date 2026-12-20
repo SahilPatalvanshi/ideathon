@@ -1,0 +1,1 @@
+Product types    : 313 (held out completely: ) Products         : 2084 Train examples   : 3551   name in English          : 2024   English name with typo   : 427   name in Hinglish         : 410   name in Gujlish          : 272   name in Gujarati script  : 259   name in Hindi script     : 159 Test (seen types)   : 60 Test (unseen types) : 0 Search queries   : 60 products

@@ -83,3 +83,22 @@ def test_seed_removes_demo_shopkeepers_it_no_longer_defines(make_user):
         assert db.scalar(select(User).where(User.email == "shopkeeper999@example.com")) is None
         assert db.scalar(select(Shop).where(Shop.name == "Old shop")) is None
         assert db.scalar(select(Category).where(Category.slug == "old-cat")) is None
+
+
+def test_seed_has_live_demo_reels_across_shops():
+    """Spec 012 US6: at least 20 live demo reels across at least 10 shops, with products and comments."""
+    from app.models import ReelComment, ReelProduct
+
+    with SessionLocal() as db:
+        seed(db)
+        reels = db.scalars(select(Reel)).all()
+        assert len(reels) >= 20
+        assert len({r.shop_id for r in reels}) >= 10
+        assert all(r.status == "live" and r.video_file.startswith("demo-") for r in reels)
+        assert db.scalar(select(func.count()).select_from(ReelProduct)) >= 20
+        comments = db.scalar(select(func.count()).select_from(ReelComment))
+        assert comments > 0
+
+    with SessionLocal() as db:
+        seed(db)
+        assert db.scalar(select(func.count()).select_from(ReelComment)) == comments

@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start --hostname localhost",
     "start:lan": "next start --hostname 0.0.0.0",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tunnel": "ngrok http 3000"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

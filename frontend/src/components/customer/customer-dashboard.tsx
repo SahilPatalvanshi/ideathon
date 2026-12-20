@@ -100,7 +100,9 @@ export function CustomerDashboard() {
               <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4">
                 {data.recent_reels.map((reel, i) => (
                   <div key={reel.id} className="w-40 shrink-0 snap-start sm:w-auto">
-                    <ReelCard reel={reel} index={i} />
+                    <Link href={`/customer/reels?reel=${reel.id}`} aria-label={`Play reel: ${reel.caption ?? "reel"}`} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                      <ReelCard reel={reel} index={i} />
+                    </Link>
                   </div>
                 ))}
               </div>

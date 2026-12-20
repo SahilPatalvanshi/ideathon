@@ -222,18 +222,95 @@ export interface CustomerOfferPage {
   total: number;
 }
 
+// ---------- Reels (spec 012) ----------
+
+export type ReelStatus = "processing" | "live" | "failed" | "hidden";
+
+export interface ReelShop {
+  id: number;
+  name: string;
+  area: string | null;
+  logo_url: string | null;
+  category_name: string | null;
+  category_slug: string | null;
+}
+
+export interface ReelProduct {
+  id: number;
+  name: string;
+  price_type: "fixed" | "from" | "on_request";
+  price: number | null;
+  image_url: string | null;
+}
+
 export interface Reel {
   id: number;
+  status: ReelStatus;
   caption: string | null;
-  video_url: string;
+  error: string | null;
+  /** Streamed by our own backend; null while processing or after a failure. */
+  video_url: string | null;
   thumbnail_url: string | null;
-  views: number;
-  likes: number;
-  saves: number;
+  duration_seconds: number | null;
   created_at: string;
   shop_id: number;
   shop_name: string | null;
+  shop: ReelShop | null;
+  distance_m: number | null;
   offer: Offer | null;
+  products: ReelProduct[];
+  views: number;
+  likes: number;
+  saves: number;
+  comments: number;
+  shares: number;
+  liked: boolean;
+  saved: boolean;
+  reported: boolean;
+  open_reports: number;
+}
+
+export interface ReelPage {
+  items: Reel[];
+  next_offset: number | null;
+  located: boolean;
+}
+
+export interface ReelOptions {
+  offers: Offer[];
+  products: { id: number; name: string; price_type: ReelProduct["price_type"]; price: number | null }[];
+}
+
+export interface ReelComment {
+  id: number;
+  body: string;
+  created_at: string;
+  author_name: string;
+  is_shop: boolean;
+  is_mine: boolean;
+  replies: ReelComment[];
+}
+
+export type ReportReason = "spam" | "wrong_offer" | "inappropriate" | "fake_shop" | "other";
+
+export interface ReelReportItem {
+  id: number;
+  reason: ReportReason;
+  note: string | null;
+  status: "open" | "dismissed" | "resolved";
+  reporter_name: string;
+  reporter_email: string;
+  created_at: string;
+  reviewed_at: string | null;
+  reviewed_by: string | null;
+}
+
+export interface ReportedReel {
+  reel: Reel;
+  open_count: number;
+  total_count: number;
+  last_reported_at: string;
+  reports: ReelReportItem[];
 }
 
 export interface AdminStats {
@@ -264,6 +341,8 @@ export interface ShopkeeperDashboard {
     | "views"
     | "likes"
     | "reel_saves"
+    | "reel_comments"
+    | "reel_shares"
     | "shop_saves"
     | "active_offers"
     | "expired_offers"

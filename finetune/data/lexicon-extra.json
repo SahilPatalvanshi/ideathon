@@ -1,0 +1,278 @@
+{
+  "_note": "Sample extra product types that were not already in lexicon.json / lexicon-more.json. Check Hindi / Gujarati words with a native speaker (out-v3/review.csv).",
+  "items": [
+    {
+      "id": "slippers",
+      "category": "Footwear",
+      "names": [
+        "house slippers",
+        "flip flops"
+      ],
+      "hi_g": "f",
+      "gu_g": "n",
+      "colors": true,
+      "materials": [],
+      "people": [
+        "men",
+        "women",
+        "kids"
+      ],
+      "en": [
+        "slippers",
+        "house slippers",
+        "flip flops"
+      ],
+      "hi": [
+        "स्लीपर",
+        "हवाई चप्पल"
+      ],
+      "hinglish": [
+        "slipper",
+        "hawai chappal"
+      ],
+      "gu": [
+        "સ્લીપર"
+      ],
+      "gujlish": [
+        "slipper",
+        "hawai champal"
+      ]
+    },
+    {
+      "id": "pani_puri",
+      "category": "Food",
+      "names": [
+        "pani puri",
+        "golgappa snack"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "pani puri",
+        "golgappa",
+        "puchka"
+      ],
+      "hi": [
+        "पानी पूरी",
+        "गोलगप्पे"
+      ],
+      "hinglish": [
+        "pani puri",
+        "golgappa",
+        "puchka"
+      ],
+      "gu": [
+        "પાણીપુરી"
+      ],
+      "gujlish": [
+        "pani puri",
+        "puchka"
+      ]
+    },
+    {
+      "id": "undhiyu",
+      "category": "Food",
+      "names": [
+        "undhiyu",
+        "gujarati undhiyu"
+      ],
+      "hi_g": "m",
+      "gu_g": "n",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "undhiyu",
+        "gujarati undhiyu",
+        "mixed vegetable"
+      ],
+      "hi": [
+        "उंधियू",
+        "गुजराती उंधियू"
+      ],
+      "hinglish": [
+        "undhiyu",
+        "undhiyo",
+        "undhiyu sabji"
+      ],
+      "gu": [
+        "ઊંધિયું"
+      ],
+      "gujlish": [
+        "undhiyu",
+        "undhiyo"
+      ]
+    },
+    {
+      "id": "handvo",
+      "category": "Food",
+      "names": [
+        "handvo",
+        "gujarati handvo"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "handvo",
+        "gujarati handvo"
+      ],
+      "hi": [
+        "हांडवो"
+      ],
+      "hinglish": [
+        "handvo",
+        "handvo snack"
+      ],
+      "gu": [
+        "હાંડવો"
+      ],
+      "gujlish": [
+        "handvo"
+      ]
+    },
+    {
+      "id": "thepla",
+      "category": "Food",
+      "names": [
+        "thepla",
+        "methi thepla"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "thepla",
+        "methi thepla",
+        "gujarati thepla"
+      ],
+      "hi": [
+        "थेपला",
+        "मेथी थेपला"
+      ],
+      "hinglish": [
+        "thepla",
+        "theplaa",
+        "methi thepla"
+      ],
+      "gu": [
+        "થેપલા",
+        "મેથી થેપલા"
+      ],
+      "gujlish": [
+        "thepla",
+        "thepala",
+        "methi thepla"
+      ]
+    },
+    {
+      "id": "nail_art",
+      "category": "Salon",
+      "names": [
+        "nail art",
+        "nail extension"
+      ],
+      "hi_g": "f",
+      "gu_g": "f",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "nail art",
+        "nail extension",
+        "nail design"
+      ],
+      "hi": [
+        "नेल आर्ट"
+      ],
+      "hinglish": [
+        "nail art",
+        "nail design"
+      ],
+      "gu": [
+        "નેઇલ આર્ટ"
+      ],
+      "gujlish": [
+        "nail art",
+        "nail design"
+      ]
+    },
+    {
+      "id": "keratin_treatment",
+      "category": "Salon",
+      "names": [
+        "keratin treatment",
+        "keratin hair"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [
+        "women"
+      ],
+      "en": [
+        "keratin treatment",
+        "keratin",
+        "hair keratin"
+      ],
+      "hi": [
+        "केराटिन ट्रीटमेंट"
+      ],
+      "hinglish": [
+        "keratin",
+        "keratin treatment"
+      ],
+      "gu": [
+        "કેરાટિન ટ્રીટમેન્ટ"
+      ],
+      "gujlish": [
+        "keratin",
+        "keratin treatment"
+      ]
+    },
+    {
+      "id": "tyre_puncture",
+      "category": "Vehicle Service",
+      "names": [
+        "tyre puncture",
+        "bike puncture"
+      ],
+      "hi_g": "m",
+      "gu_g": "m",
+      "colors": false,
+      "materials": [],
+      "people": [],
+      "en": [
+        "puncture",
+        "tyre puncture",
+        "tube repair"
+      ],
+      "hi": [
+        "पंक्चर",
+        "टायर पंक्चर"
+      ],
+      "hinglish": [
+        "puncture",
+        "tyre puncture",
+        "pancture"
+      ],
+      "gu": [
+        "પંક્ચર"
+      ],
+      "gujlish": [
+        "puncture",
+        "taayar puncture"
+      ]
+    }
+  ]
+}
