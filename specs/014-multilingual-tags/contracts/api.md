@@ -33,10 +33,11 @@ generator is off, too slow (90 s) or returns nothing usable. Nothing is saved by
 
 ## Item search (customer)
 
-`GET /customer/search/items?q=kurtee&latitude=23.03&longitude=72.58&radius=10000`
+`GET /customer/search/items?q=kurtee&latitude=23.03&longitude=72.58`
 
-`q` 2-60 chars (required). `latitude`/`longitude` optional (together); `radius` 500-50 000 m,
-default 10 000, used only when located.
+`q` 2-60 chars (required). `latitude`/`longitude` optional (together): they only sort results
+nearest first and add `distance_m`, never hide a match. `radius` (500-50 000 m) is optional and
+off by default; send it only to limit results to close shops.
 
 ```json
 { "query": "kurtee", "located": true, "total": 1,

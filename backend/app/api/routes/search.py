@@ -2,6 +2,8 @@
 
 Matches names, descriptions and the multilingual tags with typos allowed (app/catalog/search.py).
 Only visible items of shops whose owner is active are shown. Ordered by match, then distance.
+A location only sorts the results (nearest first); it never hides a match, unless the caller asks
+for a radius. Hiding far shops made a tagged item "disappear" for customers more than 10 km away.
 """
 
 from typing import Annotated
@@ -28,7 +30,7 @@ def search_items(
     q: Annotated[str, Query(min_length=2, max_length=60, description="What to find, in any language")],
     latitude: Annotated[float | None, Query(ge=-90, le=90)] = None,
     longitude: Annotated[float | None, Query(ge=-180, le=180)] = None,
-    radius: Annotated[int, Query(ge=500, le=50_000, description="Metres, used only with a location")] = 10_000,
+    radius: Annotated[int | None, Query(ge=500, le=50_000, description="Optional: only shops this close (metres)")] = None,
 ) -> ItemSearchPage:
     if (latitude is None) != (longitude is None):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Send latitude and longitude together")
@@ -44,7 +46,7 @@ def search_items(
         .outerjoin(Category, Category.id == Shop.category_id)
         .where(where, CatalogItem.is_visible.is_(True), User.is_active.is_(True))
     )
-    if located:
+    if located and radius:
         min_lat, max_lat, min_lng, max_lng = bounding_box(latitude, longitude, radius)  # type: ignore[arg-type]
         query = query.where(Shop.latitude.between(min_lat, max_lat), Shop.longitude.between(min_lng, max_lng))
     query = query.order_by(score.desc(), CatalogItem.id).limit(CANDIDATES)
@@ -54,7 +56,7 @@ def search_items(
         distance: int | None = None
         if located and shop.latitude is not None and shop.longitude is not None:
             distance = round(haversine_m(latitude, longitude, shop.latitude, shop.longitude))  # type: ignore[arg-type]
-            if distance > radius:
+            if radius and distance > radius:
                 continue
         found.append((
             round(float(item_score), 1),

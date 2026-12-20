@@ -71,8 +71,10 @@ export function ItemSearch({ initial }: { initial: string }) {
     window.history.replaceState(null, "", url);
   }, [q]);
 
+  // Search at once; when the location arrives the same search re-runs, sorted nearest first.
+  // A location never hides results, it only orders them.
   let path: string | null = null;
-  if (q.length >= 2 && !waitingForLocation) {
+  if (q.length >= 2) {
     const params = new URLSearchParams({ q });
     if (location.point) {
       params.set("latitude", String(location.point.latitude));
@@ -116,7 +118,7 @@ export function ItemSearch({ initial }: { initial: string }) {
         {waitingForLocation
           ? "Finding your location…"
           : location.point
-            ? `Nearest shops first${location.label ? `, from ${location.label}` : ""} (within 10 km)`
+            ? `Nearest shops first${location.label ? `, from ${location.label}` : ""}`
             : "Location is off, so results are not sorted by distance."}
       </p>
 
@@ -140,7 +142,7 @@ export function ItemSearch({ initial }: { initial: string }) {
         </section>
       ) : error ? (
         <ErrorState message={error.message} onRetry={reload} />
-      ) : loading || waitingForLocation || !data ? (
+      ) : !data || (loading && data.query !== q) ? (
         <div className="grid gap-3 sm:grid-cols-2" aria-busy="true">
           {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-24 rounded-2xl" />)}
         </div>

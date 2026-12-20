@@ -208,3 +208,17 @@ def test_query_with_extra_space_still_ranks_exact_item_first(keeper, customer):
     _add(keeper, "Hair colour")
     _add(keeper, "Men's haircut")
     assert _names(customer.get("/api/customer/search/items", params={"q": "hair cut"}))[0] == "Men's haircut"
+
+
+def test_far_customer_still_finds_item_by_every_tag(keeper, customer):
+    """A location only sorts results; it must not hide a match (bug: 10 km cut-off)."""
+    item = _add(keeper, "Kids' school shoes", {
+        "en": ["school shoes", "footwear"], "hinglish": ["school ke joote", "joote"],
+        "gujlish": ["school na boot", "balko mate school na boot"], "hi": ["स्कूल के जूते", "जूते"],
+        "gu": ["સ્કૂલના બૂટ", "બૂટ"],
+    })
+    far = {"latitude": 23.2, "longitude": 72.65}  # ~20 km from the shop
+    for tag in [t for tags in item["tags"].values() for t in tags]:
+        res = customer.get("/api/customer/search/items", params={"q": tag, **far})
+        assert "Kids' school shoes" in _names(res), tag
+        assert res.json()["items"][0]["distance_m"] > 15_000
