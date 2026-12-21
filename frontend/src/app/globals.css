@@ -63,8 +63,8 @@
 }
 
 /*
- * Palette (spec 015): the AasPass reference design. Warm peach page, deep purple ink and an orange
- * accent by day; deep purple night with orange and peach text. Checked for WCAG AA (4.5:1):
+ * Palette: indigo-purple and hot pink (the pre-015 look, restored in spec 016). Indigo primary, pink
+ * accent by day; deep purple night with soft violet and pink. Checked for WCAG AA (4.5:1):
  * white on primary #d6145f 4.9:1, ink #16112b on page 15:1, muted #57536b on page 5.8:1;
  * dark: page text #fbeee4 on #0f0b1f 16:1, #140b33 on primary #ff5c9b 7.6:1, muted #c9b2d9 9:1.
  */
@@ -106,8 +106,8 @@
   --chart-3: #16a34a;
   --chart-4: #2563eb;
   --chart-5: #f59e0b;
-  /* Audience charts (spec 016): validated slots on #ffffff (blue and pink pass every colour-blind check). */
-  --viz-1: #257de0;
+  /* Audience charts (spec 016): validated slots on #ffffff (brand violet and pink: pass every colour-blind check). */
+  --viz-1: #6d4aff;
   --viz-2: #d6145f;
   --viz-grid: #e5e3f0;
   --radius: 0.875rem;
@@ -160,7 +160,7 @@
   --chart-4: #60a5fa;
   --chart-5: #fbbf24;
   /* Audience charts: dark steps of the same hues, validated on the dark card #1a1433. */
-  --viz-1: #338ced;
+  --viz-1: #8b6dff;
   --viz-2: #f2468a;
   --viz-grid: #2a2150;
   --sidebar: #130e28;
@@ -202,13 +202,13 @@
   /* Soft glow used behind hero and auth panels */
   .bg-market-glow {
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, rgb(239 210 189 / 0.7), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(124 58 237 / 0.1), transparent 60%);
+      radial-gradient(60rem 30rem at 10% -10%, rgb(109 74 255 / 0.16), transparent 60%),
+      radial-gradient(40rem 24rem at 100% 0%, rgb(214 20 95 / 0.08), transparent 60%);
   }
   .dark .bg-market-glow {
     background-image:
       radial-gradient(60rem 30rem at 10% -10%, rgb(124 74 232 / 0.22), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(255 138 61 / 0.12), transparent 60%);
+      radial-gradient(40rem 24rem at 100% 0%, rgb(255 92 155 / 0.12), transparent 60%);
   }
   /* The deep purple brand band: app header and hero panels */
   .bg-band {
@@ -437,17 +437,17 @@
 --win-a:#ff9ab0;--win-b:#e0457b;--frame:#fff;--door-in:#6b1240;--door-glow:#ffd3e4;
 --awn-w:#fff;--awn-o:#f0287a;--awn-s:#f7a1c4;--bench:#fff;--bench-line:#d6cdf8}
  .dark .aas-hero{
---bg:#0f0b1f;--ink:#ff7ab0;--aas-muted:#f2b890;--accent-hover:#ffd3e4;--veil:26,13,46;
+--bg:#0f0b1f;--ink:#ff7ab0;--aas-muted:#c9b4ff;--accent-hover:#ffd3e4;--veil:26,13,46;
 --nav-bg:rgba(44,24,84,.94);--nav-shadow:rgba(0,0,0,.4);
---btn-bg:rgba(255,154,92,.15);--btn-ink:#ffb3d1;--btn2-bg:#ff4d8d;--btn2-ink:#140b33;
+--btn-bg:rgba(255,92,155,.15);--btn-ink:#ffb3d1;--btn2-bg:#ff4d8d;--btn2-ink:#140b33;
 --search-bg:#2c1858;--search-line:#4d3685;--search-shadow:rgba(0,0,0,.45);--go-bg:#7b2ff7;--go-ink:#ffb3d1;
 --logo-t:#6d4aff;--logo-p:#fff;--logo-d:#140b33;--logo-b:#a594ff;
 --tile-a:#3d2470;--tile-b:#2b1652;--tile-line:#7a58c8;--glow:#a98bff;--shadow:#05000f;
 --belt-a:#5b36a2;--belt-b:#3c2172;--belt-side:#25134a;--belt-edge:#6f4dba;--belt-dash:#9a78e0;
 --wall-l:#6b44c2;--wall-r:#4f3099;--wall-t:#7e59d8;--roof:#9677e8;--roof-in:#7e59d8;--corner:#c9b4ff;
 --sign-a:#b290ff;--sign-b:#6d3bdc;--sign-sh:#3b1a8c;--sign-text:#ffb3d1;
---win-a:#ffd09a;--win-b:#ff4d8d;--frame:#f3e8ff;--door-in:#ffb35c;--door-glow:#fff1d0;
---awn-w:#e6d9ff;--awn-o:#ff4d8d;--awn-s:#c9702f;--bench:#7a58c8;--bench-line:#5a3aa8}
+--win-a:#ffd3e4;--win-b:#ff4d8d;--frame:#f3e8ff;--door-in:#ff7ab0;--door-glow:#fde7f0;
+--awn-w:#e6d9ff;--awn-o:#ff4d8d;--awn-s:#9c0d45;--bench:#7a58c8;--bench-line:#5a3aa8}
 
 .aas-hero .scene text{font-family:var(--font-sans),system-ui,sans-serif}
 .aas-hero .scene .fh{font-family:var(--font-poppins),var(--font-sans),sans-serif}
