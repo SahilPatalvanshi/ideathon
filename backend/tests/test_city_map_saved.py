@@ -84,3 +84,11 @@ def test_saved_is_for_customers_only(client, make_user, login):
     login(client, "k@example.com")
     assert client.get("/api/customer/saved").status_code == 403
     assert client.post("/api/customer/items/1/save").status_code == 403
+
+
+def test_items_can_keep_a_demo_photo_path(make_user, login, cats):  # noqa: F811
+    keeper, = _shops(make_user, login, cats, [("Thali Ghar", 23.03, 72.517)])
+    item = keeper.post("/api/shopkeeper/catalog", json={"name": "Thali", "price": 199, "image_url": "/catalog/thali.jpg"})
+    assert item.status_code == 201 and item.json()["image_url"] == "/catalog/thali.jpg"
+    bad = keeper.patch(f"/api/shopkeeper/catalog/{item.json()['id']}", json={"image_url": "/catalog/../secret.jpg"})
+    assert bad.status_code == 422

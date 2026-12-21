@@ -30,6 +30,7 @@ from app.models import CatalogItem, Category, Offer, OfferView, Reel, ReelCommen
 from app.offers.types import OfferType as T
 from app.offers.types import validate_details
 from scripts.seed_ahmedabad import HAND_WRITTEN_POOL, catalog_for, generated_shopkeepers
+from scripts.catalog_photos import photo_url_for
 from scripts.seed_audience import GENERATED_COUNT, apply_hand_written, generated_customers, seed_activity
 
 DEMO_SECONDS = 12.0  # length of each generated demo clip (scripts/demo_videos.py)
@@ -390,6 +391,8 @@ def sync_catalog(db: Session, shop: Shop, wanted: list[dict[str, Any]]) -> int:
         item.is_visible = True
         item.position = position
         item.tags = DEMO_TAGS.get(spec["name"], {})
+        # Free-licence demo photos (spec 017), when scripts/catalog_photos.py has fetched them.
+        item.image_url = photo_url_for(spec["name"])
         db.add(item)
     for stale in existing.values():
         db.delete(stale)

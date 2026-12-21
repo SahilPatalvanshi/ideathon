@@ -1,3 +1,4 @@
+import re
 from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
@@ -268,10 +269,15 @@ class AdminOfferPage(BaseModel):
     totals: dict[str, int]
 
 
+_OWN_PHOTO = re.compile(r"/catalog/[a-z0-9-]+\.jpg")
+
+
 def check_web_url(value: str | None) -> str | None:
     """Allow only http(s) links (or empty), so no javascript: or data: URLs reach the page."""
     if not value:
         return None
+    if _OWN_PHOTO.fullmatch(value):
+        return value  # a demo product photo we serve ourselves (spec 017)
     if not value.lower().startswith(("https://", "http://")) or any(c.isspace() for c in value):
         raise ValueError("Enter a full web link starting with https://")
     return value
