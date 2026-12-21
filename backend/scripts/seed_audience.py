@@ -1,4 +1,4 @@
-"""Demo customers with profile details and 90 days of activity, so audience charts have data (spec 016).
+"""Demo customers with profile details and 90 days of activity, so audience charts have data (spec 010).
 
 Everything is invented and deterministic (fixed random seeds), so the demo looks the same each run.
 Names are common Gujarati and Indian first names and surnames picked at random, not real people.

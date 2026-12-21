@@ -1,4 +1,4 @@
-"""Download free-licence product photos for the demo catalog (spec 017 US4).
+"""Download free-licence product photos for the demo catalog (spec 011 US4).
 
 Run once from the backend folder:  uv run python -m scripts.catalog_photos
 

@@ -1,6 +1,6 @@
 import type { Gender, Language } from "@/lib/types";
 
-/** Optional profile details (spec 016). Values match backend/app/users/profile.py. */
+/** Optional profile details (spec 010). Values match backend/app/users/profile.py. */
 export const GENDERS: { value: Gender; label: string }[] = [
   { value: "female", label: "Female" },
   { value: "male", label: "Male" },

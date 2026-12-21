@@ -9,6 +9,7 @@ from app.api.routes import (
     auth,
     dashboards,
     insights,
+    items,
     my_shop,
     offers,
     places,
@@ -57,7 +58,7 @@ def create_app() -> FastAPI:
 
     for router in (auth.router, admin.router, dashboards.router, offers.router, shops.router, places.router,
                    places.shopkeeper_router, my_shop.router, reels_shopkeeper.router, reels_customer.router,
-                   reels_admin.router, reels_media.router, search.router, public.router, users.router,
+                   reels_admin.router, reels_media.router, search.router, items.router, public.router, users.router,
                    insights.router, saved.router):
         app.include_router(router, prefix="/api")
 

@@ -1,4 +1,4 @@
-"""Multilingual search tags for catalog items (spec 014).
+"""Multilingual search tags for catalog items (spec 008).
 
 Tags come from the fine-tuned `shop-tags` model in a local Ollama, or are typed by the shopkeeper.
 Both go through the same cleaning rules (research.md §2). `search_text` joins the item's name,

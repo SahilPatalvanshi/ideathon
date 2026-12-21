@@ -2,28 +2,22 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ImageOff, MapPin, Search, SearchX, Store, X } from "lucide-react";
+import { ImageOff, MapPin, SearchX, Store } from "lucide-react";
 import { EmptyState, ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { useLocation } from "@/components/nearby/use-location";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
-import { useDebounced } from "@/hooks/use-debounced";
 import { formatDistance, safeImage } from "@/lib/geo";
+import { SEARCH_EXAMPLES } from "@/lib/recent-searches";
 import type { ItemSearchPage, ItemSearchResult } from "@/lib/types";
-
 import { SaveItemButton } from "@/components/saved/save-item-button";
-
-const EXAMPLES = ["kurti", "joota", "chappal", "haircut", "कुर्ती", "ચંપલ", "mithai"];
 
 function ResultCard({ item }: { item: ItemSearchResult }) {
   const img = safeImage(item.image_url);
   const distance = formatDistance(item.distance_m);
   return (
     <Link
-      href={`/customer/shops/${item.shop.id}`}
+      href={`/customer/items/${item.id}`}
       className="flex h-full gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-muted text-muted-foreground">
@@ -54,25 +48,15 @@ function ResultCard({ item }: { item: ItemSearchResult }) {
   );
 }
 
-export function ItemSearchFromUrl() {
-  return <ItemSearch initial={useSearchParams().get("q") ?? ""} />;
-}
-
 /**
- * Customer search for products and services at nearby shops (spec 014 US2). Matches names and the
- * shopkeepers' search tags in English, Hinglish, Gujlish, Hindi and Gujarati, with spelling mistakes.
+ * All results of a search from the top bar, read from the address (?q=) (specs 008 and 012). Matches
+ * names and the shopkeepers' search tags in English, Hinglish, Gujlish, Hindi and Gujarati, with
+ * spelling mistakes.
  */
-export function ItemSearch({ initial }: { initial: string }) {
-  const [query, setQuery] = useState(initial);
-  const q = useDebounced(query.trim(), 350);
+export function ItemSearch() {
+  const q = (useSearchParams().get("q") ?? "").trim().slice(0, 60);
   const location = useLocation();
   const waitingForLocation = location.status === "locating";
-
-  // Keep the address bar in step so Back and sharing keep the search (no navigation needed).
-  useEffect(() => {
-    const url = q ? `?q=${encodeURIComponent(q)}` : window.location.pathname;
-    window.history.replaceState(null, "", url);
-  }, [q]);
 
   // Search at once; when the location arrives the same search re-runs, sorted nearest first.
   // A location never hides results, it only orders them.
@@ -91,30 +75,9 @@ export function ItemSearch({ initial }: { initial: string }) {
     <>
       <PageHeader
         eyebrow="Search"
-        title="Find it nearby"
-        description="Type in any language: English, Hindi, Gujarati, Hinglish or Gujlish. Spelling mistakes are fine."
+        title={q ? `Results for “${q}”` : "Find it nearby"}
+        description="Search from the top bar, in any language: English, Hindi, Gujarati, Hinglish or Gujlish. Spelling mistakes are fine."
       />
-
-      <form role="search" onSubmit={(e) => e.preventDefault()} className="relative mb-4 max-w-2xl">
-        <label htmlFor="item-search" className="sr-only">Search products and services</label>
-        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <Input
-          id="item-search"
-          type="search"
-          autoFocus
-          enterKeyHint="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          maxLength={60}
-          placeholder="kurti, joota, बाल कटवाना, ચંપલ…"
-          className="h-12 rounded-2xl bg-card pl-12 pr-12 text-base [&::-webkit-search-cancel-button]:hidden"
-        />
-        {query && (
-          <Button type="button" variant="ghost" size="icon" className="absolute right-0.5 top-0.5 size-11" onClick={() => setQuery("")} aria-label="Clear search">
-            <X aria-hidden="true" />
-          </Button>
-        )}
-      </form>
 
       <p className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
         <MapPin className="size-3.5" aria-hidden="true" />
@@ -129,19 +92,18 @@ export function ItemSearch({ initial }: { initial: string }) {
         <section aria-labelledby="try-heading">
           <h2 id="try-heading" className="mb-3 text-sm font-semibold">Try searching for</h2>
           <ul className="flex flex-wrap gap-2">
-            {EXAMPLES.map((ex) => (
+            {SEARCH_EXAMPLES.map((ex) => (
               <li key={ex}>
-                <button
-                  type="button"
-                  onClick={() => setQuery(ex)}
+                <Link
+                  href={`?q=${encodeURIComponent(ex)}`}
                   className="inline-flex min-h-11 items-center rounded-full border bg-card px-4 text-sm font-medium hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {ex}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
-          {query.trim().length === 1 && <p className="mt-4 text-sm text-muted-foreground">Type at least 2 letters.</p>}
+          {q.length === 1 && <p className="mt-4 text-sm text-muted-foreground">Type at least 2 letters.</p>}
         </section>
       ) : error ? (
         <ErrorState message={error.message} onRetry={reload} />

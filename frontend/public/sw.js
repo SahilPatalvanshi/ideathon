@@ -1,5 +1,5 @@
 /*
- * ShopNear service worker (spec 013).
+ * ShopNear service worker (spec 007).
  *
  * What it caches: only things that are the same for everyone and never go stale:
  *   - the offline page and the app icons (on install)

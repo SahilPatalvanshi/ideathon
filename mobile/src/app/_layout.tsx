@@ -11,15 +11,15 @@ import {
   PlusJakartaSans_800ExtraBold,
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { Stack, usePathname, useRouter } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { BrandMark } from "@/components/brand";
 import { ToastProvider } from "@/components/toast";
-import { AuthProvider, useAuth } from "@/lib/auth";
+import { AuthProvider, homeFor, useAuth } from "@/lib/auth";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -58,6 +58,22 @@ export default function RootLayout() {
 function Root() {
   const { colors, dark } = useTheme();
   const { user } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+  const role = user?.role;
+
+  // Send people to their own home after login or a cold start. Left alone, the router picks the first
+  // unlocked screen by name, which for shopkeepers is /settings. Links to a real screen are kept.
+  const entry = useRef<string | null>(null);
+  useEffect(() => {
+    if (!role) {
+      entry.current = pathname;
+    } else if (entry.current !== null) {
+      const from = entry.current;
+      entry.current = null;
+      if (["/", "/login", "/signup"].includes(from)) router.replace(homeFor(role));
+    }
+  }, [role, pathname, router]);
 
   // Checking the saved session.
   if (user === undefined) {
@@ -71,10 +87,9 @@ function Root() {
   }
 
   const signedIn = user !== null;
-  const role = user?.role;
   return (
     <>
-      <StatusBar style={signedIn ? "light" : dark ? "light" : "dark"} />
+      <StatusBar style={dark ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Protected guard={!signedIn}>
           <Stack.Screen name="(auth)" />
@@ -82,6 +97,7 @@ function Root() {
         <Stack.Protected guard={role === "customer"}>
           <Stack.Screen name="(customer)" />
           <Stack.Screen name="shops/[id]" />
+          <Stack.Screen name="items/[id]" />
         </Stack.Protected>
         {/* Shopkeepers (merchants): their shop, offers, catalog, reels and insights. */}
         <Stack.Protected guard={role === "shopkeeper"}>
@@ -90,7 +106,7 @@ function Root() {
         <Stack.Protected guard={role === "admin"}>
           <Stack.Screen name="admin" />
         </Stack.Protected>
-        {/* Theme settings, for every role. Kept last so login never lands here. */}
+        {/* Theme settings, for every role. */}
         <Stack.Protected guard={signedIn}>
           <Stack.Screen name="settings" />
         </Stack.Protected>

@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Validated in one pass. Open decisions were settled with defaults recorded under Assumptions: price ranges use "Special fixed price" or "Other"; media on offers waits for the Reels feature; side-by-side comparison stays in feature 008; demo shops are fictional with real area names (the user asked for "real-like" shops; real business names were avoided so the app never shows offers a real shop isn't running).
+- Validated in one pass. Open decisions were settled with defaults recorded under Assumptions: price ranges use "Special fixed price" or "Other"; media on offers waits for the Reels feature; side-by-side comparison stays in feature 014; demo shops are fictional with real area names (the user asked for "real-like" shops; real business names were avoided so the app never shows offers a real shop isn't running).
 - Ready for `/speckit-plan`.

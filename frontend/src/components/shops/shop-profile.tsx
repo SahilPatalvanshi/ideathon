@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, AtSign, CalendarDays, Clapperboard, Clock, Heart, MapPin, Navigation, Phone, Store, TicketPercent } from "lucide-react";
+import { ArrowLeft, AtSign, CalendarDays, Clapperboard, Clock, MapPin, Navigation, Phone, Store, TicketPercent } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -18,6 +18,7 @@ import { useApi } from "@/hooks/use-api";
 import { api, post } from "@/lib/api";
 import { formatDistance, lastLocation, safeImage } from "@/lib/geo";
 import type { Offer, Reel, ShopProfile } from "@/lib/types";
+import { SavedIcon } from "@/components/saved-icon";
 
 function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) {
   const img = safeImage(offer.image_url);
@@ -27,14 +28,14 @@ function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) 
       onClick={onOpen}
       className="flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
-      <span className="relative grid aspect-[16/9] w-full place-items-center bg-gradient-to-br from-[#431cc9] via-[#7b2ff7] to-[#ef1c74] text-white">
+      <span className="relative grid aspect-[16/9] w-full place-items-center bg-gradient-to-br from-cover-via via-[#7c3aed] to-cover-to text-white">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
         ) : (
           <OfferTypeIcon name={offer.type_icon} className="size-10 opacity-80" />
         )}
-        <span className="absolute left-3 top-3 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-[#d6145f] shadow">
+        <span className="absolute left-3 top-3 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-offer-ink shadow">
           {offer.discount_percent ? `${offer.discount_percent}% OFF` : offer.headline}
         </span>
         <Badge className="absolute right-3 top-3 bg-green-600 text-white">Active offer</Badge>
@@ -103,7 +104,7 @@ export function ShopProfilePage() {
         <Button variant="ghost" size="sm" className="mb-3" render={<Link href="/customer/nearby" />} nativeButton={false}>
           <ArrowLeft aria-hidden="true" /> Nearby
         </Button>
-        <div className="relative h-40 overflow-hidden rounded-2xl bg-gradient-to-br from-[#2d1287] via-[#431cc9] to-[#ef1c74] sm:h-56">
+        <div className="relative h-40 overflow-hidden rounded-2xl bg-gradient-to-br from-cover-from via-cover-via to-cover-to sm:h-56">
           {cover && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={cover} alt="" className="size-full object-cover" />
@@ -130,7 +131,7 @@ export function ShopProfilePage() {
               </Button>
             )}
             <Button size="lg" variant={shop.is_saved ? "secondary" : "outline"} onClick={toggleSave} disabled={saving} aria-pressed={shop.is_saved}>
-              <Heart className={shop.is_saved ? "fill-current text-rose-600" : ""} aria-hidden="true" />
+              <SavedIcon className={shop.is_saved ? "fill-current text-hot" : ""} aria-hidden="true" />
               {shop.is_saved ? "Saved" : "Save shop"}
             </Button>
           </div>

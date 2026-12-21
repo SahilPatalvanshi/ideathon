@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Clapperboard, Heart, ImageOff, Navigation, Package, Store, TicketPercent } from "lucide-react";
+import { Clapperboard, ImageOff, Navigation, Package, Store, TicketPercent } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ErrorState } from "@/components/dashboard-bits";
@@ -14,6 +14,7 @@ import { ApiError, del } from "@/lib/api";
 import { safeImage } from "@/lib/geo";
 import type { SavedLists as Lists, SavedShopRef } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { SavedIcon } from "@/components/saved-icon";
 
 type Tab = "shops" | "items" | "reels" | "offers";
 
@@ -48,13 +49,13 @@ export function OpenInMaps({ shop, compact = false }: { shop: SavedShopRef; comp
 function UnsaveButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
     <Button variant="ghost" size="icon" className="size-9 shrink-0 rounded-full text-hot hover:text-hot" onClick={onClick} aria-label={label}>
-      <Heart className="size-4.5 fill-current" aria-hidden="true" />
+      <SavedIcon className="size-4.5 fill-current" aria-hidden="true" />
     </Button>
   );
 }
 
 /**
- * The customer's saved shops, products, reels and offers (spec 017 US2).
+ * The customer's saved shops, products, reels and offers (spec 011 US2).
  * `compact` is the map's side panel (no offers tab, smaller cards); otherwise the full Saved page.
  */
 export function SavedLists({ compact = false, onShowShop }: { compact?: boolean; onShowShop?: (id: number) => void }) {
@@ -128,7 +129,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
         {counts[current.key] === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-5 py-8 text-center">
             <span className="grid size-11 place-items-center rounded-full bg-hot-soft text-hot">
-              <Heart className="size-5" aria-hidden="true" />
+              <SavedIcon className="size-5" aria-hidden="true" />
             </span>
             <p className="font-semibold">No saved {current.label.toLowerCase()} yet</p>
             <p className="max-w-xs text-sm text-muted-foreground">{current.empty}</p>
@@ -175,7 +176,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{i.name}</p>
+                    <Link href={`/customer/items/${i.id}`} className="block truncate font-semibold hover:underline">{i.name}</Link>
                     <p className="font-heading font-bold text-primary">{i.price_label}</p>
                     <Link href={`/customer/shops/${i.shop.id}`} className="block truncate text-xs text-muted-foreground hover:underline">
                       {[i.shop.name, i.shop.area].filter(Boolean).join(" · ")}
@@ -204,7 +205,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
                     onClick={() => unsave("reels", r.id)}
                     aria-label="Remove reel from Saved"
                   >
-                    <Heart className="size-4 fill-current" aria-hidden="true" />
+                    <SavedIcon className="size-4 fill-current" aria-hidden="true" />
                   </Button>
                 </span>
               </li>
@@ -218,7 +219,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
                   offer={o}
                   actions={
                     <Button variant="ghost" size="sm" className="text-hot" onClick={() => unsave("offers", o.id)}>
-                      <Heart className="fill-current" aria-hidden="true" /> Saved
+                      <SavedIcon className="fill-current" aria-hidden="true" /> Saved
                     </Button>
                   }
                 />

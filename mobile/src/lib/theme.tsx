@@ -4,30 +4,30 @@ import { useColorScheme } from "react-native";
 
 /**
  * Two colour themes, each with a light and a dark mode, picked in Theme settings:
- * - "orange": the first AasPass palette (spec 015), peach background and orange buttons;
- * - "violet": the website's current palette (frontend/src/app/globals.css), violet and pink.
+ * - "orange" (default): the AasPass reference design, peach page, purple ink, orange accents;
+ * - "violet": violet and pink.
+ * Both match the website (frontend/src/app/globals.css).
  */
 
+export type Wordmark = "orange-light" | "orange-dark" | "violet-light" | "violet-dark";
+
 const orangeLight = {
-  background: "#fff6ef",
-  foreground: "#2a1456",
+  background: "#fbe9dc",
+  foreground: "#3b1f73",
   card: "#ffffff",
-  primary: "#c8420c",
+  primary: "#3b1f73",
   primaryForeground: "#ffffff",
   secondary: "#f4eefb",
   secondaryForeground: "#3b1f73",
   muted: "#f8ece3",
-  mutedForeground: "#6b5a8c",
+  mutedForeground: "#5f4e80",
   accent: "#fdeee3",
-  destructive: "#dc2626",
+  destructive: "#c81e1e",
   destructiveSoft: "#fdecec",
-  border: "#f0dfd2",
-  input: "#e8d4c5",
-  brand: "#c8420c",
-  hotSoft: "#ffe7d8",
-  bandFrom: "#3b1f73",
-  bandTo: "#5a2aa0",
-  bandAccent: "#ffb27a",
+  border: "#ebdcd2",
+  input: "#dccbc0",
+  brand: "#b83a0a",
+  hotSoft: "#ffeadb",
   map: "#1d4ed8",
   mapForeground: "#ffffff",
   mapSoft: "#dbeafe",
@@ -37,25 +37,29 @@ const orangeLight = {
   warningSoft: "#fef3c7",
   warningBorder: "#fcd34d",
   warningText: "#78350f",
-  pinkSoft: "#fdf2f8",
-  pinkBorder: "#fbcfe8",
-  pinkText: "#9d174d",
-  pinkBadge: "#fce7f3",
-  skeleton: "#f1e3d8",
+  pinkSoft: "#fff7ed",
+  pinkBorder: "#fed7aa",
+  pinkText: "#9a3412",
+  pinkBadge: "#ffeadb",
+  skeleton: "#f3e2d6",
   overlay: "rgba(26, 13, 46, 0.45)",
-  // Brand mark, logo words and decorations.
+  // Brand mark and offer accents.
   coin: "#e2561a",
   coinDot: "#e2561a",
-  brandWord1: "#3b1f73",
-  brandWord2: "#e2561a",
-  bandStroke: "#3b1f73",
-  glow: "rgba(239, 210, 189, 0.7)",
   /** Offer text on white chips (works in light and dark). */
   offerText: "#c8420c",
   cover: ["#3b1f73", "#5a2aa0", "#e2561a"] as [string, string, string],
   progress: ["#ff8a3d", "#c8420c"] as [string, string],
   pinOffer: "#c8420c",
   pinSelected: "#3b1f73",
+  /** The floating top bar, the login page behind the form, fields and picked choices. */
+  nav: "#ffffff",
+  navShadow: "#b4501e",
+  page: "#efd2bd",
+  /** Which आसPASS picture suits this theme (assets/images/brand). */
+  wordmark: "orange-light" as Wordmark,
+  field: "#ffffff",
+  choice: "#e2561a",
 };
 
 export type Colors = typeof orangeLight;
@@ -64,22 +68,20 @@ const orangeDark: Colors = {
   ...orangeLight,
   background: "#1a0d2e",
   foreground: "#fbeee4",
-  card: "#261446",
-  primary: "#ff8a3d",
+  card: "#2a1750",
+  primary: "#ff7a2b",
   primaryForeground: "#2a1250",
-  secondary: "#3a2170",
-  secondaryForeground: "#ffd9bf",
+  secondary: "#3d2470",
+  secondaryForeground: "#ffd1a8",
   muted: "#241240",
-  mutedForeground: "#c9b2d9",
-  accent: "#33205f",
+  mutedForeground: "#d3bcdc",
+  accent: "#3a2170",
   destructive: "#f87171",
   destructiveSoft: "rgba(248, 113, 113, 0.12)",
   border: "rgba(255, 255, 255, 0.1)",
-  input: "rgba(255, 255, 255, 0.16)",
+  input: "#4d3685",
   brand: "#ff9a5c",
-  hotSoft: "rgba(255, 138, 61, 0.15)",
-  bandFrom: "#2c1858",
-  bandTo: "#3d2470",
+  hotSoft: "rgba(255, 154, 92, 0.15)",
   map: "#60a5fa",
   mapForeground: "#0b1220",
   mapSoft: "rgba(96, 165, 250, 0.15)",
@@ -89,18 +91,20 @@ const orangeDark: Colors = {
   warningSoft: "rgba(251, 191, 36, 0.1)",
   warningBorder: "rgba(251, 191, 36, 0.3)",
   warningText: "#fef3c7",
-  pinkSoft: "rgba(236, 72, 153, 0.1)",
-  pinkBorder: "rgba(236, 72, 153, 0.25)",
-  pinkText: "#fbcfe8",
-  pinkBadge: "rgba(236, 72, 153, 0.15)",
+  pinkSoft: "rgba(249, 115, 22, 0.1)",
+  pinkBorder: "rgba(249, 115, 22, 0.25)",
+  pinkText: "#fed7aa",
+  pinkBadge: "rgba(249, 115, 22, 0.15)",
   skeleton: "#2f1b52",
   overlay: "rgba(0, 0, 0, 0.6)",
   coin: "#7c4ae8",
   coinDot: "#7c4ae8",
-  brandWord1: "#ff9a5c",
-  brandWord2: "#b79cff",
-  bandStroke: "#2c1858",
-  glow: "rgba(124, 74, 232, 0.22)",
+  nav: "#2c1854",
+  navShadow: "#000000",
+  page: "#1a0d2e",
+  wordmark: "orange-dark",
+  field: "#2c1858",
+  choice: "#ff7a2b",
 };
 
 const violetLight: Colors = {
@@ -119,22 +123,26 @@ const violetLight: Colors = {
   input: "#d9d6e8",
   brand: "#d6145f",
   hotSoft: "#fde7f0",
-  bandFrom: "#2d1287",
-  bandTo: "#431cc9",
-  bandAccent: "#ffb3d1",
   skeleton: "#e9e7f3",
   overlay: "rgba(22, 17, 43, 0.45)",
   coin: "#431cc9",
   coinDot: "#d6145f",
-  brandWord1: "#2d1287",
-  brandWord2: "#ef1c74",
-  bandStroke: "#2d1287",
-  glow: "rgba(109, 74, 255, 0.16)",
   offerText: "#d6145f",
   cover: ["#2d1287", "#431cc9", "#d6145f"],
   progress: ["#ff5c9b", "#d6145f"],
   pinOffer: "#d6145f",
   pinSelected: "#2d1287",
+  destructive: "#dc2626",
+  nav: "#ffffff",
+  navShadow: "#431cc9",
+  page: "#e7e2fb",
+  wordmark: "violet-light",
+  field: "#ffffff",
+  choice: "#431cc9",
+  pinkSoft: "#fdf2f8",
+  pinkBorder: "#fbcfe8",
+  pinkText: "#9d174d",
+  pinkBadge: "#fce7f3",
 };
 
 const violetDark: Colors = {
@@ -153,34 +161,37 @@ const violetDark: Colors = {
   input: "rgba(255, 255, 255, 0.15)",
   brand: "#ff5c9b",
   hotSoft: "rgba(255, 92, 155, 0.14)",
-  bandFrom: "#1b0f4d",
-  bandTo: "#2d1287",
-  bandAccent: "#ffb3d1",
   skeleton: "#261d4d",
   coin: "#6d4aff",
   coinDot: "#d6145f",
-  brandWord1: "#ff7ab0",
-  brandWord2: "#a594ff",
-  bandStroke: "#2c1858",
-  glow: "rgba(124, 74, 232, 0.22)",
   offerText: "#d6145f",
   cover: ["#1b0f4d", "#431cc9", "#d6145f"],
   progress: ["#ff5c9b", "#d6145f"],
   pinOffer: "#d6145f",
   pinSelected: "#2d1287",
+  nav: "#1a1433",
+  navShadow: "#000000",
+  page: "#0f0b1f",
+  wordmark: "violet-dark",
+  field: "#221a40",
+  choice: "#a594ff",
+  pinkSoft: "rgba(236, 72, 153, 0.1)",
+  pinkBorder: "rgba(236, 72, 153, 0.25)",
+  pinkText: "#fbcfe8",
+  pinkBadge: "rgba(236, 72, 153, 0.15)",
 };
 
 export type Palette = "violet" | "orange";
 export type Mode = "system" | "light" | "dark";
 
 export const PALETTES: Record<Palette, { label: string; description: string; light: Colors; dark: Colors }> = {
-  violet: { label: "Violet", description: "The new AasPass look, same as the website", light: violetLight, dark: violetDark },
-  orange: { label: "Orange", description: "The classic AasPass look with warm peach tones", light: orangeLight, dark: orangeDark },
+  orange: { label: "Orange", description: "Warm peach with purple and orange", light: orangeLight, dark: orangeDark },
+  violet: { label: "Violet", description: "Cool violet with pink", light: violetLight, dark: violetDark },
 };
 
 /** One soft colour per category tile (globals.css .cat-tile-*). */
 export const CATEGORY_TILES: Record<string, { light: [string, string]; dark: [string, string] }> = {
-  "food-restaurants": { light: ["#fff1e6", "#9a3412"], dark: ["#3b1d0e", "#fed7aa"] },
+  "food-restaurants": { light: ["#ffd9bd", "#9a3412"], dark: ["#3b1d0e", "#fed7aa"] },
   "fashion-footwear": { light: ["#fde7f0", "#9d174d"], dark: ["#3d1027", "#fbcfe8"] },
   "salon-beauty": { light: ["#f3e8ff", "#6b21a8"], dark: ["#2e1a47", "#e9d5ff"] },
   "car-bike-service": { light: ["#e0f2fe", "#075985"], dark: ["#0c2a3d", "#bae6fd"] },
@@ -226,7 +237,7 @@ const PALETTE_KEY = "aaspass-palette";
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const [mode, setModeState] = useState<Mode>("system");
-  const [palette, setPaletteState] = useState<Palette>("violet");
+  const [palette, setPaletteState] = useState<Palette>("orange");
 
   useEffect(() => {
     AsyncStorage.multiGet([MODE_KEY, PALETTE_KEY])

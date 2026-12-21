@@ -180,7 +180,7 @@ for all 16 types.
 
 - **Price ranges** ("branded kurtas ₹399–₹599") are entered as "Special fixed price" with a usual-price field, or as "Other (custom)"; a dedicated range type isn't one of the 16.
 - **Images or reels on offers** are out of scope here; attaching media comes with the Reels feature (004). Existing reels can still link to an offer.
-- **Comparing offers side by side** is feature 008; this feature only provides badges and type filters.
+- **Comparing offers side by side** is feature 014; this feature only provides badges and type filters.
 - Demo shop names, people and handles are invented. Areas are real Ahmedabad neighbourhoods so the demo feels local.
 - Amounts are in Indian rupees, whole numbers only.
 - One shop per shopkeeper still applies. Editing the shop profile is a separate roadmap feature; the new demo shops come from the seed.

@@ -1,4 +1,4 @@
-"""Profile photos (spec 016 FR-002): stored on our own server, re-encoded so no metadata survives.
+"""Profile photos (spec 010 FR-002): stored on our own server, re-encoded so no metadata survives.
 
 The upload is checked by its first bytes (JPEG, PNG or WebP), then ffmpeg crops it to a centred
 square, scales it to 512 px and writes a fresh JPEG with all metadata (camera, GPS) dropped.

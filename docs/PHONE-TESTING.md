@@ -53,4 +53,4 @@ works from any phone, on any network, with no certificates to set up.
 - Anyone with the address can open the site while the tunnel runs. Stop the tunnel when done.
 - To test the installable app and offline page, run the production build instead
   (`npm run build`, `npm run start`) and tunnel that port, e.g. `ngrok http 3000` while
-  `npm start` runs on 3000. See [specs/013-installable-pwa/quickstart.md](../specs/013-installable-pwa/quickstart.md).
+  `npm start` runs on 3000. See [specs/007-installable-pwa/quickstart.md](../specs/007-installable-pwa/quickstart.md).

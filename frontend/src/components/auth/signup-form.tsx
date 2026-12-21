@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, Check, Loader2, ShoppingBag, Store } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { Field, FormAlert, PasswordField, SelectField } from "@/components/auth/form-bits";
+import { SectionIcon, type SectionIconName } from "@/components/landing/section-icon";
 import { Button } from "@/components/ui/button";
 import { ApiError, post } from "@/lib/api";
 import { CITIES } from "@/lib/cities";
@@ -14,9 +15,9 @@ import { cn } from "@/lib/utils";
 
 type SignupRole = "customer" | "shopkeeper";
 
-const ROLE_OPTIONS: { value: SignupRole; title: string; text: string; icon: typeof Store }[] = [
-  { value: "customer", title: "I'm shopping", text: "Find nearby shops, reels and live offers.", icon: ShoppingBag },
-  { value: "shopkeeper", title: "I own a shop", text: "Put your shop, reels and offers online for free.", icon: Store },
+const ROLE_OPTIONS: { value: SignupRole; title: string; text: string; icon: SectionIconName }[] = [
+  { value: "customer", title: "I'm a Customer", text: "Find nearby shops, reels and live offers.", icon: "customer" },
+  { value: "shopkeeper", title: "I'm a Merchant", text: "Put your shop, reels and offers online for free.", icon: "merchant" },
 ];
 
 interface FormState {
@@ -95,23 +96,26 @@ export function SignupForm() {
 
   return (
     <div>
-      <h1 className="text-3xl font-extrabold tracking-tight">Create your account</h1>
-      <p className="mt-2 text-muted-foreground">It&apos;s free for shoppers and shopkeepers.</p>
+      <Link href="/" className="inline-flex items-center gap-1 rounded font-medium underline underline-offset-4">
+        <ArrowLeft className="size-4" aria-hidden="true" /> Back
+      </Link>
+      <h1 className="mt-3 text-[2rem] font-bold leading-tight tracking-tight">Create your account</h1>
+      <p className="mt-2 text-muted-foreground">It&apos;s free for Customers and Merchants.</p>
 
-      <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-5">
+      <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
         {formError && <FormAlert ref={alertRef} message={formError} />}
 
         <fieldset>
-          <legend className="mb-2 text-sm font-semibold">I want to…</legend>
+          <legend className="sr-only">Account type</legend>
           <div className="grid grid-cols-2 gap-3">
-            {ROLE_OPTIONS.map(({ value, title, text, icon: Icon }) => {
+            {ROLE_OPTIONS.map(({ value, title, text, icon }) => {
               const checked = role === value;
               return (
                 <label
                   key={value}
                   className={cn(
-                    "relative flex cursor-pointer flex-col gap-2 rounded-2xl border-2 bg-card p-4 transition-colors has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
-                    checked ? "border-primary bg-accent" : "border-border hover:border-primary/40",
+                    "relative flex cursor-pointer flex-col gap-2 rounded-[1.125rem] border-2 bg-field p-4 transition-colors has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+                    checked ? "border-(--go-bg)" : "border-(--search-line) hover:border-(--go-bg)/50",
                   )}
                 >
                   <input
@@ -122,18 +126,11 @@ export function SignupForm() {
                     onChange={() => setRole(value)}
                     className="sr-only"
                   />
-                  <span
-                    className={cn(
-                      "grid size-10 place-items-center rounded-xl",
-                      checked ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
-                    )}
-                  >
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
+                  <SectionIcon name={icon} className="size-12" />
                   <span className="font-bold">{title}</span>
                   <span className="text-xs leading-snug text-muted-foreground">{text}</span>
                   {checked && (
-                    <span className="absolute right-3 top-3 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground">
+                    <span className="absolute right-3 top-3 grid size-5 place-items-center rounded-full bg-(--go-bg) text-white">
                       <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                     </span>
                   )}
@@ -175,7 +172,7 @@ export function SignupForm() {
           onChange={update("phone")}
           error={fieldErrors.phone}
         />
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <SelectField
             label="City"
             name="city"
@@ -222,14 +219,14 @@ export function SignupForm() {
           </ul>
         </div>
 
-        <Button type="submit" size="lg" className="mt-1 w-full" disabled={submitting}>
+        <Button type="submit" size="lg" className="mt-1 h-13 w-full rounded-[0.875rem] font-bold" disabled={submitting}>
           {submitting ? (
             <>
               <Loader2 className="animate-spin" aria-hidden="true" /> Creating account…
             </>
           ) : (
             <>
-              Create {role === "shopkeeper" ? "shopkeeper" : "customer"} account <ArrowRight aria-hidden="true" />
+              Create account <ArrowRight aria-hidden="true" />
             </>
           )}
         </Button>
@@ -237,7 +234,7 @@ export function SignupForm() {
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-primary underline-offset-4 hover:underline">
+        <Link href="/login" className="font-semibold text-foreground underline underline-offset-4 hover:underline">
           Log in
         </Link>
       </p>

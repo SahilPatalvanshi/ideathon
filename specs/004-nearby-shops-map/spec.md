@@ -13,7 +13,7 @@ active offers, best offer, discount, expiry, View Shop Profile); the shop profil
 details, phone, Instagram, Open in Google Maps, Save, all active offers and the shop's reels. The
 in-app map is the main map; Google Maps is only a free link for directions."
 
-Covers roadmap items **005 Shop page for customers** and **010 Location** from
+Covers roadmap items **Shop page for customers** and **Location** from
 [`specs/README.md`](../README.md).
 
 ## Context
@@ -199,7 +199,7 @@ after visiting another page and coming back.
 
 - The in-app map uses OpenStreetMap tiles; attribution is shown as required. No paid map APIs.
 - Only customers use the Nearby and Shop profile pages in this feature (admins and shopkeepers have their own areas). The constitution puts customer APIs under `/api/customer/*`, so the requested `/api/shops/...` endpoints live at `/api/customer/shops/...`.
-- Logo, cover and offer images are URLs for now; the upload form arrives with the shop profile editor (roadmap 011). The demo seed leaves them empty so the fallbacks show.
+- Logo, cover and offer images are URLs for now; the upload form arrives with the shop profile editor (roadmap 012). The demo seed leaves them empty so the fallbacks show.
 - Demo reels point at placeholder video paths; the player shows "Video not available yet" for them.
 - A shop whose owner account is deactivated is not "registered" for customers and is hidden.
 - Distance filter maximum is 10 km; the server accepts up to 50 km for future use.

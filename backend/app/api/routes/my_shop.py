@@ -150,7 +150,7 @@ def list_my_catalog(
 
 @router.post("/catalog/generate-tags", response_model=GenerateTagsOut)
 def generate_item_tags(body: GenerateTagsIn, user: ShopkeeperUser, db: DbSession) -> GenerateTagsOut:
-    """Suggest search tags in five languages from the local tag model (spec 014). Saves nothing."""
+    """Suggest search tags in five languages from the local tag model (spec 008). Saves nothing."""
     shop = _my_shop(db, user)
     if shop is None:
         raise _no_shop
@@ -180,7 +180,7 @@ def create_catalog_item(body: CatalogItemIn, user: ShopkeeperUser, db: DbSession
 
 @router.get("/catalog/{item_id}", response_model=CatalogItemOut)
 def get_catalog_item(item_id: int, user: ShopkeeperUser, db: DbSession) -> CatalogItemOut:
-    """One of my items, for the edit page (spec 015 US9)."""
+    """One of my items, for the edit page (spec 009 US9)."""
     return item_out(_item_or_404(db, user, item_id))
 
 

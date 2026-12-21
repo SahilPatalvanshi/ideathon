@@ -1,4 +1,4 @@
-"""Reels (spec 012): upload and processing, limits, ownership, feed, engagement, comments, reports."""
+"""Reels (spec 006): upload and processing, limits, ownership, feed, engagement, comments, reports."""
 
 import subprocess
 from datetime import date, timedelta

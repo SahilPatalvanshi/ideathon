@@ -1,4 +1,4 @@
-"""Rich profiles, profile photos and audience insights (spec 016)."""
+"""Rich profiles, profile photos and audience insights (spec 010)."""
 
 import subprocess
 from datetime import UTC, date, datetime, timedelta

@@ -233,7 +233,7 @@ def shop_offers(shop_id: int, _: CustomerUser, db: DbSession) -> list[OfferOut]:
 
 @router.get("/{shop_id}/reels", response_model=list[ReelOut])
 def shop_reels(shop_id: int, user: CustomerUser, db: DbSession) -> list[ReelOut]:
-    """The shop's live reels, newest first; ended offers are dropped (spec 012, constitution III)."""
+    """The shop's live reels, newest first; ended offers are dropped (spec 006, constitution III)."""
     shop = _shop_or_404(db, shop_id)
     reels = db.scalars(
         visible_to_customers()

@@ -1,4 +1,4 @@
-"""Public, login-free numbers for the landing page (spec 015 FR-004). Counts only, no user data."""
+"""Public, login-free numbers for the landing page (spec 009 FR-004). Counts only, no user data."""
 
 from datetime import date
 

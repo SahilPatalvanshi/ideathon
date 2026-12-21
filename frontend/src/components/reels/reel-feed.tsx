@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
-  Bookmark,
   Clapperboard,
   Flag,
   Heart,
@@ -34,6 +33,7 @@ import { api, ApiError, del, post } from "@/lib/api";
 import { formatDistance, safeImage } from "@/lib/geo";
 import type { Category, Reel, ReelPage } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { SavedIcon } from "@/components/saved-icon";
 
 const PAGE = 8;
 
@@ -187,7 +187,7 @@ function ReelSlide(props: SlideProps) {
         <ActionButton icon={Heart} label={reel.liked ? "Unlike" : "Like"} count={reel.likes} pressed={reel.liked}
           activeClass="fill-[#ef1c74] text-[#ef1c74]" onClick={props.onLike} />
         <ActionButton icon={MessageCircle} label="Comments" count={reel.comments} onClick={props.onComments} />
-        <ActionButton icon={Bookmark} label={reel.saved ? "Unsave" : "Save"} pressed={reel.saved}
+        <ActionButton icon={SavedIcon} label={reel.saved ? "Unsave" : "Save"} pressed={reel.saved}
           activeClass="fill-white" onClick={props.onSave} />
         <ActionButton icon={Send} label="Share" count={reel.shares} onClick={props.onShare} />
         <ActionButton icon={Flag} label={reel.reported ? "Reported" : "Report"} pressed={reel.reported}
@@ -229,7 +229,7 @@ function ReelSlide(props: SlideProps) {
             <button
               type="button"
               onClick={props.onOffer}
-              className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-[#d6145f] shadow"
+              className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-offer-ink shadow"
             >
               <TicketPercent className="size-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{reel.offer.headline}</span>

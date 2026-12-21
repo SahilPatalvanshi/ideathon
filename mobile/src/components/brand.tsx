@@ -37,32 +37,35 @@ import { useTheme } from "@/lib/theme";
 import { Txt } from "./ui";
 
 /** The AasPass mark: a pin in a coin of the theme colour, with a notification dot. */
-export function BrandMark({ size = 36, onBand = false }: { size?: number; onBand?: boolean }) {
+export function BrandMark({ size = 36 }: { size?: number }) {
   const { colors } = useTheme();
-  const coin = colors.coin;
   return (
     <Svg width={size} height={size} viewBox="0 0 44 44">
-      <Circle cx={22} cy={23} r={19} fill={coin} />
+      <Circle cx={22} cy={23} r={19} fill={colors.coin} />
       <Circle cx={22} cy={23} r={19} fill="#fff" fillOpacity={0.14} stroke="#fff" strokeOpacity={0.45} strokeWidth={1.5} />
       <G transform="translate(11 10) scale(.92)">
         <Path fill="#fff" d="M12 29C5 20 2 16 2 11a10 10 0 0120 0c0 5-3 9-10 18z" />
         <Circle cx={12} cy={11} r={4} fill={colors.coinDot} />
       </G>
-      <Circle cx={35} cy={8} r={5.5} fill="#ff3b5c" strokeWidth={2.2} stroke={onBand ? colors.bandStroke : colors.card} />
+      <Circle cx={35} cy={8} r={5.5} fill="#ff3b5c" strokeWidth={2.2} stroke={colors.nav} />
     </Svg>
   );
 }
 
-export function Brand({ onBand = false, size = 20 }: { onBand?: boolean; size?: number }) {
+const WORDMARKS = {
+  "orange-light": require("../../assets/images/brand/wordmark-orange-light.png"),
+  "orange-dark": require("../../assets/images/brand/wordmark-orange-dark.png"),
+  "violet-light": require("../../assets/images/brand/wordmark-violet-light.png"),
+  "violet-dark": require("../../assets/images/brand/wordmark-violet-dark.png"),
+};
+
+/** The logo: the mark and the आसPASS lettering, in the colours of the theme. */
+export function Brand({ size = 20 }: { size?: number }) {
   const { colors } = useTheme();
-  const first = onBand ? "#ffffff" : colors.brandWord1;
-  const second = onBand ? colors.bandAccent : colors.brandWord2;
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }} accessibilityLabel="AasPass">
-      <BrandMark onBand={onBand} size={size * 1.8} />
-      <Txt heading weight="800" size={size} color={first}>
-        Aas<Txt heading weight="800" size={size} color={second}>Pass</Txt>
-      </Txt>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }} accessible accessibilityLabel="AasPass">
+      <BrandMark size={size * 1.8} />
+      <Image source={WORDMARKS[colors.wordmark]} style={{ height: size, width: (size * 417) / 67 }} contentFit="contain" />
     </View>
   );
 }

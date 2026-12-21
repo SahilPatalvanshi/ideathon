@@ -1,4 +1,4 @@
-"""Typo-tolerant catalog search with PostgreSQL pg_trgm (spec 014, research.md §4).
+"""Typo-tolerant catalog search with PostgreSQL pg_trgm (spec 008, research.md §4).
 
 An item matches when its search_text (name + description + tags in all five languages) contains
 the query, or when the query is close to a stretch of it (word_similarity >= MIN_SIMILARITY, also tried without spaces), so

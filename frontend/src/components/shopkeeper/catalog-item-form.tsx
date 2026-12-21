@@ -55,7 +55,7 @@ function tagErrorsFrom(err: ApiError): Partial<Record<TagLang, string>> {
 /**
  * Add or edit one product or service: name, price, description, photo link and any number of
  * free-form detail rows such as Size → "7, 8, 9" (spec 005 US2, FR-010 to FR-014). Laid out as a
- * full page in numbered sections with a live customer preview and a sticky save bar (spec 015 US9).
+ * full page in numbered sections with a live customer preview and a sticky save bar (spec 009 US9).
  */
 export function CatalogItemForm({
   item,

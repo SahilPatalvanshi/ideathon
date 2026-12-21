@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
 import { useVideoPlayer, VideoView } from "expo-video";
-import { Bookmark, Eye, Heart, MessageCircle, Reply, Save, Share2, Trash2 } from "lucide-react-native";
+import { Eye, Heart, MessageCircle, Reply, Save, Share2, Trash2 } from "lucide-react-native";
+import { SavedIcon } from "@/components/saved-icon";
 import { useState } from "react";
 import { View } from "react-native";
 import { AppHeader } from "@/components/app-header";
@@ -115,7 +116,7 @@ function ReelDetail({ reel, onChanged }: { reel: Reel; onChanged: () => void }) 
           {[
             [Eye, reel.views, "views"],
             [Heart, reel.likes, "likes"],
-            [Bookmark, reel.saves, "saves"],
+            [SavedIcon, reel.saves, "saves"],
             [MessageCircle, reel.comments, "comments"],
             [Share2, reel.shares, "shares"],
           ].map(([Icon, n, label]) => {

@@ -1,12 +1,11 @@
 import { Tabs } from "expo-router/js-tabs";
-import { Clapperboard, House, MapPinned, Search, TicketPercent, type LucideIcon } from "lucide-react-native";
+import { Clapperboard, House, MapPinned, TicketPercent, type LucideIcon } from "lucide-react-native";
 import { View } from "react-native";
 import { AppHeader } from "@/components/app-header";
 import { FONTS, useTheme } from "@/lib/theme";
 
 const TABS: { name: string; title: string; icon: LucideIcon }[] = [
   { name: "index", title: "Home", icon: House },
-  { name: "search", title: "Search", icon: Search },
   { name: "nearby", title: "Nearby", icon: MapPinned },
   { name: "reels", title: "Reels", icon: Clapperboard },
   { name: "offers", title: "Offers", icon: TicketPercent },
@@ -35,6 +34,8 @@ export default function CustomerLayout() {
             options={{ title, tabBarIcon: ({ color, size }) => <Icon color={color} size={size - 2} /> }}
           />
         ))}
+        {/* Opened from the search button beside the logo (spec 012). */}
+        <Tabs.Screen name="search" options={{ href: null, title: "Search" }} />
         <Tabs.Screen name="profile" options={{ href: null, title: "Profile" }} />
       </Tabs>
     </View>

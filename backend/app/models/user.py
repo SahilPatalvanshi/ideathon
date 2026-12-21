@@ -24,7 +24,7 @@ class User(Base):
     phone: Mapped[str | None] = mapped_column(String(20))
     area: Mapped[str | None] = mapped_column(String(120))
     city: Mapped[str | None] = mapped_column(String(60), index=True)
-    # Optional profile details (spec 016). Used only as counts in audience insights.
+    # Optional profile details (spec 010). Used only as counts in audience insights.
     gender: Mapped[str | None] = mapped_column(String(20))
     date_of_birth: Mapped[date | None] = mapped_column(Date)
     interests: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")

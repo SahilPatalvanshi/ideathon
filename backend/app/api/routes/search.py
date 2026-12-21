@@ -1,4 +1,4 @@
-"""Customer search for products and services at nearby shops (spec 014, contracts/api.md).
+"""Customer search for products and services at nearby shops (spec 008, contracts/api.md).
 
 Matches names, descriptions and the multilingual tags with typos allowed (app/catalog/search.py).
 Only visible items of shops whose owner is active are shown. Ordered by match, then distance.

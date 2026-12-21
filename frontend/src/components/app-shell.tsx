@@ -7,7 +7,6 @@ import {
   Eye,
   Clapperboard,
   Flag,
-  Heart,
   Home,
   LayoutDashboard,
   LogOut,
@@ -15,7 +14,6 @@ import {
   Package,
   PanelLeftClose,
   PanelLeftOpen,
-  Search,
   type LucideIcon,
   Store,
   TicketPercent,
@@ -24,8 +22,8 @@ import {
 } from "lucide-react";
 import { Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { Brand, BrandMark } from "@/components/brand";
+import { HeaderSearch } from "@/components/customer/header-search";
 import { InstallAppButton } from "@/components/pwa/install-app-button";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,6 +42,7 @@ import { UserProvider, useUser } from "@/components/user-provider";
 import { ROLE_HOME, ROLE_LABEL } from "@/lib/roles";
 import type { Role } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { SavedIcon } from "@/components/saved-icon";
 
 interface NavItem {
   label: string;
@@ -75,11 +74,10 @@ const NAV: Record<Role, NavItem[]> = {
   ],
   customer: [
     { label: "Home", href: "/customer", icon: Home },
-    { label: "Search", href: "/customer/search", icon: Search },
     { label: "Nearby", href: "/customer/nearby", icon: MapPinned },
     { label: "Reels", href: "/customer/reels", icon: Clapperboard },
     { label: "Offers", href: "/customer/offers", icon: TicketPercent },
-    { label: "Saved", href: "/customer/saved", icon: Heart },
+    { label: "Saved", href: "/customer/saved", icon: SavedIcon },
     { label: "Profile", href: "/customer/profile", icon: UserRound, desktopOnly: true },
   ],
 };
@@ -90,7 +88,7 @@ function isActive(pathname: string, href: string, role: Role) {
   return href === ROLE_HOME[role] ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-// ----- Collapsible sidebar (spec 015 US4): remembered per device in localStorage -----
+// ----- Collapsible sidebar (spec 009 US4): remembered per device in localStorage -----
 
 const SIDEBAR_KEY = "aaspass-sidebar";
 const sidebarListeners = new Set<() => void>();
@@ -130,7 +128,7 @@ function PageTitle({ role }: { role: Role }) {
   const pathname = usePathname();
   const item = NAV[role].find((i) => isActive(pathname, i.href, role));
   if (!item) return null;
-  return <p className="truncate font-heading text-lg font-bold text-white">{item.label}</p>;
+  return <p className="truncate font-heading text-lg font-bold">{item.label}</p>;
 }
 
 // usePathname() is request data on dynamic routes, so each nav renders inside <Suspense>;
@@ -356,17 +354,25 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
         <Sidebar role={role} />
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="bg-band sticky top-0 z-30 flex h-16 items-center gap-3 px-4 shadow-sm shadow-indigo-950/20 sm:px-6">
-            <Brand href={ROLE_HOME[role]} className="lg:hidden" onBand />
-            <div className="hidden min-w-0 lg:block">
+          <header className="sticky top-0 z-30 h-16 px-2 pt-2 sm:px-4">
+            <div className="relative flex h-13 items-center gap-2 rounded-full sm:gap-3 bg-nav pl-4 pr-2 shadow-[0_0.5rem_1.5rem_var(--nav-shadow)] backdrop-blur sm:pl-6">
+            <Brand href={ROLE_HOME[role]} className="lg:hidden" />
+            {role === "customer" ? (
+              // Beside the logo on every customer page (spec 012); the page title would only repeat the heading.
               <Suspense fallback={null}>
-                <PageTitle role={role} />
+                <HeaderSearch />
               </Suspense>
-            </div>
-            <div className="ml-auto flex items-center gap-1 text-white [&_button:hover]:bg-white/15 [&_button]:text-white">
+            ) : (
+              <div className="hidden min-w-0 lg:block">
+                <Suspense fallback={null}>
+                  <PageTitle role={role} />
+                </Suspense>
+              </div>
+            )}
+            <div className={cn("flex items-center gap-1", role === "customer" ? "md:ml-auto" : "ml-auto")}>
               <InstallAppButton />
-              <ThemeToggle />
               <UserMenu role={role} />
+            </div>
             </div>
           </header>
           <main

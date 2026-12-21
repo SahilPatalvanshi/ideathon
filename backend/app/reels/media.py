@@ -1,4 +1,4 @@
-"""Reel video files on our own server (spec 012): upload, check, compress, cover picture, delete.
+"""Reel video files on our own server (spec 006): upload, check, compress, cover picture, delete.
 
 ffmpeg comes bundled with the imageio-ffmpeg package, so nothing extra is installed on the machine
 and nothing is sent to an outside media service.

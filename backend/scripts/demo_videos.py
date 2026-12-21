@@ -1,4 +1,4 @@
-"""Make the demo reel videos on this computer with the bundled ffmpeg (spec 012 US6).
+"""Make the demo reel videos on this computer with the bundled ffmpeg (spec 006 US6).
 
 No downloads: each clip is a moving colour gradient with the shop name, caption and offer drawn on
 it, plus a soft tone. Files go to MEDIA_DIR/reels as demo-<key>.mp4 / .jpg and are skipped when

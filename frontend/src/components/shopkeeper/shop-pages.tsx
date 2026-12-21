@@ -40,7 +40,7 @@ export function ShopSetupPage() {
   );
 }
 
-/** My shop (spec 015 US8): details first; the form only after Edit (spec 005 FR-007). */
+/** My shop (spec 009 US8): details first; the form only after Edit (spec 005 FR-007). */
 export function MyShopPage() {
   const { shop, setShop } = useMyShop();
   const [editing, setEditing] = useState(false);

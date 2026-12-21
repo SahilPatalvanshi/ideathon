@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Bookmark, Clapperboard, Heart, MapPin, Search, Store, TicketPercent } from "lucide-react";
+import { ArrowRight, Clapperboard, MapPin, Store, TicketPercent } from "lucide-react";
 import {
   CategoryIcon,
   EmptyState,
@@ -19,6 +19,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import type { CustomerDashboard as Dashboard } from "@/lib/types";
+import { SavedIcon } from "@/components/saved-icon";
 
 export function CustomerDashboard() {
   const { user } = useUser();
@@ -40,14 +41,6 @@ export function CustomerDashboard() {
           )
         }
       />
-
-      <Link
-        href="/customer/search"
-        className="mb-8 flex min-h-12 max-w-2xl items-center gap-3 rounded-2xl border bg-card px-4 text-muted-foreground shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-      >
-        <Search className="size-5" aria-hidden="true" />
-        <span className="text-base">Search products and services: kurti, joota, बाल कटवाना…</span>
-      </Link>
 
       {error ? (
         <ErrorState message={error.message} onRetry={reload} />
@@ -120,12 +113,19 @@ export function CustomerDashboard() {
           </section>
 
           <section>
-            <SectionTitle title="Your saved items" />
+            <SectionTitle
+              title="Your saved items"
+              action={
+                <Link href="/customer/saved" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
+                  <SavedIcon className="size-4" aria-hidden="true" /> Open Saved
+                </Link>
+              }
+            />
             <div className="grid grid-cols-3 gap-3">
               {[
                 { label: "Shops", value: data.saved_counts.shops, icon: Store },
-                { label: "Reels", value: data.saved_counts.reels, icon: Heart },
-                { label: "Offers", value: data.saved_counts.offers, icon: Bookmark },
+                { label: "Reels", value: data.saved_counts.reels, icon: Clapperboard },
+                { label: "Offers", value: data.saved_counts.offers, icon: TicketPercent },
               ].map(({ label, value, icon: Icon }) => (
                 <Card key={label} className="items-center gap-1 p-4 text-center">
                   <Icon className="size-5 text-brand" aria-hidden="true" />

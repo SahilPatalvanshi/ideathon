@@ -1,6 +1,7 @@
 "use client";
 
-import { Bookmark, Eye, Heart, ShieldCheck, TicketPercent, Users } from "lucide-react";
+import { Eye, Heart, ShieldCheck, TicketPercent, Users } from "lucide-react";
+import { SavedIcon } from "@/components/saved-icon";
 import { useState } from "react";
 import {
   BarList,
@@ -44,11 +45,11 @@ function Totals({ totals, previous, days, peopleLabel }: { totals: InsightTotals
   const period = `${days} days`;
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
-      <InsightStat label={peopleLabel} value={totals.people} previous={previous.people} icon={Users} iconClass="bg-gradient-to-br from-[#9b6cf0] to-[#431cc9]" periodLabel={period} />
-      <InsightStat label="Offer views" value={totals.offer_views} previous={previous.offer_views} icon={TicketPercent} iconClass="bg-gradient-to-br from-[#ff5c9b] to-[#d6145f]" periodLabel={period} />
+      <InsightStat label={peopleLabel} value={totals.people} previous={previous.people} icon={Users} iconClass="bg-gradient-to-br from-[#9b6cf0] to-cover-via" periodLabel={period} />
+      <InsightStat label="Offer views" value={totals.offer_views} previous={previous.offer_views} icon={TicketPercent} iconClass="bg-gradient-to-br from-spark-from to-spark-to" periodLabel={period} />
       <InsightStat label="Reel views" value={totals.reel_views} previous={previous.reel_views} icon={Eye} iconClass="bg-gradient-to-br from-[#6aa8ff] to-[#2f64c8]" periodLabel={period} />
       <InsightStat label="Likes" value={totals.likes} previous={previous.likes} icon={Heart} iconClass="bg-gradient-to-br from-[#f06aa0] to-[#b52a66]" periodLabel={period} />
-      <InsightStat label="Saves" value={totals.saves} previous={previous.saves} icon={Bookmark} iconClass="bg-gradient-to-br from-[#2cc4b5] to-[#0f7f78]" periodLabel={period} />
+      <InsightStat label="Saves" value={totals.saves} previous={previous.saves} icon={SavedIcon} iconClass="bg-gradient-to-br from-[#2cc4b5] to-[#0f7f78]" periodLabel={period} />
     </div>
   );
 }
@@ -115,7 +116,7 @@ function LoadingBlock() {
   );
 }
 
-/** The shopkeeper's audience: who engaged with their shop, offers and reels (spec 016 US2). */
+/** The shopkeeper's audience: who engaged with their shop, offers and reels (spec 010 US2). */
 export function ShopAudienceInsights() {
   const [days, setDays] = useState(30);
   const { data, error, loading, reload } = useApi<ShopInsights>(`/shopkeeper/insights?days=${days}`);
@@ -165,7 +166,7 @@ const SIGNUP_SERIES: LineSeries[] = [
   { key: "shopkeepers", label: "Shopkeepers", color: "var(--viz-2)" },
 ];
 
-/** Platform-wide activity and customer mix for admins (spec 016 US3). */
+/** Platform-wide activity and customer mix for admins (spec 010 US3). */
 export function PlatformAudienceInsights() {
   const [days, setDays] = useState(30);
   const { data, error, loading, reload } = useApi<PlatformInsights>(`/admin/insights?days=${days}`);

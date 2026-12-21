@@ -1,4 +1,4 @@
-"""In-the-city map mode, saved products and the Saved lists (spec 017)."""
+"""In-the-city map mode, saved products and the Saved lists (spec 011)."""
 
 from fastapi.testclient import TestClient
 

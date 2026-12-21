@@ -1,4 +1,4 @@
-"""Customer reel feed order (spec 012 FR-011): nearest shops first in distance bands, newest inside a band."""
+"""Customer reel feed order (spec 006 FR-011): nearest shops first in distance bands, newest inside a band."""
 
 from collections.abc import Sequence
 

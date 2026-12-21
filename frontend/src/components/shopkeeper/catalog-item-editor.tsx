@@ -25,7 +25,7 @@ function Loading() {
   );
 }
 
-/** The add/edit page for one catalog item (spec 015 US9). `mode` is "new" or the item id route. */
+/** The add/edit page for one catalog item (spec 009 US9). `mode` is "new" or the item id route. */
 export function CatalogItemEditor({ mode }: { mode: "new" | "edit" }) {
   const router = useRouter();
   const { id } = useParams<{ id?: string }>();

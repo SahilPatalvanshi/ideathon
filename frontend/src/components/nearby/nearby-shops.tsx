@@ -5,7 +5,6 @@ import {
   ChevronDown,
   ChevronUp,
   Crosshair,
-  Heart,
   Loader2,
   LocateFixed,
   Map as MapIcon,
@@ -37,6 +36,7 @@ import {
 import { DEFAULT_CITY } from "@/lib/cities";
 import type { Category, NearbyShop, NearbyShopPage } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { SavedIcon } from "@/components/saved-icon";
 
 const ShopsMap = dynamic(() => import("@/components/nearby/shops-map"), {
   ssr: false,
@@ -89,7 +89,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
   const { user } = useUser();
   const city = user?.city ?? DEFAULT_CITY;
   const [category, setCategory] = useState(initialCategory);
-  // A number of metres, or "city" for every shop in the customer's city (spec 017).
+  // A number of metres, or "city" for every shop in the customer's city (spec 011).
   const [distance, setDistance] = useState<string>(String(DEFAULT_RADIUS));
   const [offer, setOffer] = useState<OfferFilter>("all");
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -179,7 +179,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
       {(
         [
           { key: "map", label: `On the map${data ? ` (${data.total})` : ""}`, icon: MapIcon },
-          { key: "saved", label: "Saved", icon: Heart },
+          { key: "saved", label: "Saved", icon: SavedIcon },
         ] as const
       ).map((t) => (
         <button
@@ -370,7 +370,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
   );
 }
 
-const CHIP_COLOURS = ["bg-[#431cc9]", "bg-[#d6145f]", "bg-[#7b2ff7]", "bg-[#0f9d94]", "bg-[#e08a0f]", "bg-[#2563eb]"];
+const CHIP_COLOURS = ["bg-cover-via", "bg-offer-ink", "bg-[#7b2ff7]", "bg-[#0f9d94]", "bg-[#e08a0f]", "bg-[#2563eb]"];
 
 /** A rounded select that floats on the map, with an icon and a hidden label. */
 function PillSelect({

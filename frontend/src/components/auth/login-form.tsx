@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { Field, FormAlert, PasswordField } from "@/components/auth/form-bits";
 import { Button } from "@/components/ui/button";
@@ -52,7 +52,10 @@ export function LoginForm() {
 
   return (
     <div>
-      <h1 className="text-3xl font-extrabold tracking-tight">Welcome back</h1>
+      <Link href="/" className="inline-flex items-center gap-1 rounded font-medium underline underline-offset-4">
+        <ArrowLeft className="size-4" aria-hidden="true" /> Back
+      </Link>
+      <h1 className="mt-3 text-[2rem] font-bold leading-tight tracking-tight">Welcome back</h1>
       <p className="mt-2 text-muted-foreground">Log in to see your shops, reels and offers.</p>
 
       {loggedOut && !formError && (
@@ -61,7 +64,7 @@ export function LoginForm() {
         </p>
       )}
 
-      <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-5">
+      <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
         {formError && <FormAlert ref={alertRef} message={formError} />}
         <Field
           label="Email"
@@ -84,7 +87,7 @@ export function LoginForm() {
           error={fieldErrors.password}
           required
         />
-        <Button type="submit" size="lg" className="mt-1 w-full" disabled={submitting}>
+        <Button type="submit" size="lg" className="mt-1 h-13 w-full rounded-[0.875rem] font-bold" disabled={submitting}>
           {submitting ? (
             <>
               <Loader2 className="animate-spin" aria-hidden="true" /> Logging in…
@@ -99,7 +102,7 @@ export function LoginForm() {
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         New here?{" "}
-        <Link href="/signup" className="font-semibold text-primary underline-offset-4 hover:underline">
+        <Link href="/signup" className="font-semibold text-foreground underline underline-offset-4 hover:underline">
           Create an account
         </Link>
       </p>

@@ -1,4 +1,4 @@
-"""Reels (spec 012): a shop's short video, its products, likes, views, comments and reports."""
+"""Reels (spec 006): a shop's short video, its products, likes, views, comments and reports."""
 
 from datetime import datetime
 from typing import Literal

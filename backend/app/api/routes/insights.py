@@ -1,4 +1,4 @@
-"""Audience insights with charts (spec 016): a shopkeeper's own shop, and the whole platform for admins."""
+"""Audience insights with charts (spec 010): a shopkeeper's own shop, and the whole platform for admins."""
 
 from typing import Annotated
 

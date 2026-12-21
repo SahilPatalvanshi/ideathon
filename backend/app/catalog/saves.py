@@ -1,4 +1,4 @@
-"""Which catalog items a customer has saved (spec 017)."""
+"""Which catalog items a customer has saved (spec 011)."""
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session

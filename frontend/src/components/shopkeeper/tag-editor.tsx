@@ -70,7 +70,7 @@ export function withPending(tags: TagSet, pending: Partial<Record<TagLang, strin
 }
 
 /**
- * Multilingual search tags for one product or service (spec 014 US1). "Generate tags" asks our own
+ * Multilingual search tags for one product or service (spec 008 US1). "Generate tags" asks our own
  * tag model for words in English, Hinglish, Gujlish, Hindi and Gujarati; the shopkeeper removes
  * wrong ones and adds their own. Nothing is saved until the item form is saved.
  */

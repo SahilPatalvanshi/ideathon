@@ -1,4 +1,4 @@
-"""Reel video and cover files, streamed from our own server (spec 012 FR-014).
+"""Reel video and cover files, streamed from our own server (spec 006 FR-014).
 
 Only logged-in users get media, and only for reels they may see: customers live reels of active
 shops; the shop's owner and admins any reel. FileResponse answers HTTP Range requests (206), so

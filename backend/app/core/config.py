@@ -34,11 +34,11 @@ class Settings(BaseSettings):
     geocoder_url: str = "https://nominatim.openstreetmap.org"
     geocoder_countries: str = "in"  # comma-separated ISO codes that search is limited to
 
-    # Reel videos and covers (spec 012) are stored here on our own server, never in a cloud service.
+    # Reel videos and covers (spec 006) are stored here on our own server, never in a cloud service.
     # Relative paths are relative to the backend folder.
     media_dir: Path = Path("media")
 
-    # Search tags (spec 014): the fine-tuned model in a local Ollama. Only the Generate tags button
+    # Search tags (spec 008): the fine-tuned model in a local Ollama. Only the Generate tags button
     # uses it; search never waits for it. The Next.js /api proxy gives up after 120 s.
     ollama_url: str = "http://localhost:11434"
     tag_model: str = "shop-tags-v2"

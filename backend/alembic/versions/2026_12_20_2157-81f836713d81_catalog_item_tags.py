@@ -1,6 +1,6 @@
 """catalog item tags
 
-Spec 014: multilingual search tags on catalog items, a lower-case search_text column and a
+Spec 008: multilingual search tags on catalog items, a lower-case search_text column and a
 pg_trgm GIN index for typo-tolerant search. Existing items get search_text from name + description.
 
 Revision ID: 81f836713d81

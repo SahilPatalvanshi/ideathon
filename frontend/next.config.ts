@@ -49,10 +49,10 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: [...lanHosts(), ...TUNNEL_HOSTS],
   poweredByHeader: false,
   experimental: {
-    // Installable app (spec 013): failed navigations, prefetches and Server Actions wait and retry
+    // Installable app (spec 007): failed navigations, prefetches and Server Actions wait and retry
     // when the connection drops, and `useOffline()` from next/offline drives the offline banner.
     useOffline: true,
-    // Reel uploads (spec 012) are up to 50 MB and go through the /api rewrite: allow that body size
+    // Reel uploads (spec 006) are up to 50 MB and go through the /api rewrite: allow that body size
     // (the default is 10 MB) and give slow phone uploads and processing checks two minutes.
     proxyClientMaxBodySize: "52mb",
     proxyTimeout: 120_000,

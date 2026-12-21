@@ -1,4 +1,4 @@
-"""Saved products and the customer's Saved lists (spec 017)."""
+"""Saved products and the customer's Saved lists (spec 011)."""
 
 from datetime import date
 

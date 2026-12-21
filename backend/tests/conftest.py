@@ -28,7 +28,7 @@ assert engine.url.database == get_settings().test_db_name, "Tests must never tou
 
 @pytest.fixture(scope="session", autouse=True)
 def _schema():
-    with engine.begin() as conn:  # the catalog search index needs pg_trgm (spec 014)
+    with engine.begin() as conn:  # the catalog search index needs pg_trgm (spec 008)
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS pg_trgm"))
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)

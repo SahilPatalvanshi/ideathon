@@ -1,5 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
-import { Bookmark, Clapperboard, Eye, Heart, MessageCircle, Plus, Store, TicketPercent, Users } from "lucide-react-native";
+import { Clapperboard, Eye, Heart, MessageCircle, Plus, Store, TicketPercent, Users } from "lucide-react-native";
+import { SavedIcon } from "@/components/saved-icon";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 import { ShopLogo } from "@/components/brand";
@@ -86,7 +87,7 @@ export default function ShopkeeperHome() {
               <StatTile label="Reel views" value={d.totals.views} icon={Eye} />
               <StatTile label="Likes" value={d.totals.likes} icon={Heart} />
               <StatTile label="Comments" value={d.totals.reel_comments} icon={MessageCircle} />
-              <StatTile label="Shop saves" value={d.totals.shop_saves} icon={Bookmark} />
+              <StatTile label="Shop saves" value={d.totals.shop_saves} icon={SavedIcon} />
             </TileGrid>
           </View>
 

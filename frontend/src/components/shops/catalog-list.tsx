@@ -1,6 +1,7 @@
 "use client";
 
 import { ImageOff, Package } from "lucide-react";
+import Link from "next/link";
 import { EmptyState, ErrorState, SectionTitle } from "@/components/dashboard-bits";
 import { SaveItemButton } from "@/components/saved/save-item-button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,7 +12,7 @@ import type { CatalogItem, CategoryKind, CustomerCatalog } from "@/lib/types";
 function CatalogCard({ item }: { item: CatalogItem }) {
   const img = safeImage(item.image_url);
   return (
-    <article className="flex h-full gap-3 rounded-2xl border bg-card p-4">
+    <article className="relative flex h-full gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/40">
       {img ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={img} alt="" className="size-20 shrink-0 rounded-xl object-cover" loading="lazy" />
@@ -22,7 +23,12 @@ function CatalogCard({ item }: { item: CatalogItem }) {
       )}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <h3 className="font-semibold leading-snug">{item.name}</h3>
+          <h3 className="font-semibold leading-snug">
+            {/* The link covers the whole card; the save button sits above it. */}
+            <Link href={`/customer/items/${item.id}`} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring">
+              {item.name}
+            </Link>
+          </h3>
           <p className="font-heading font-bold text-primary">{item.price_label}</p>
         </div>
         {item.description && <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>}
@@ -37,7 +43,7 @@ function CatalogCard({ item }: { item: CatalogItem }) {
           </dl>
         )}
       </div>
-      <SaveItemButton itemId={item.id} name={item.name} initial={Boolean(item.is_saved)} className="-mr-2 -mt-2" />
+      <SaveItemButton itemId={item.id} name={item.name} initial={Boolean(item.is_saved)} className="relative -mr-2 -mt-2" />
     </article>
   );
 }

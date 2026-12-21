@@ -1,4 +1,4 @@
-"""Reel comments (spec 012): newest first, with the shop's replies nested one level under each."""
+"""Reel comments (spec 006): newest first, with the shop's replies nested one level under each."""
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session, joinedload

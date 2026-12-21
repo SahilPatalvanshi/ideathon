@@ -401,11 +401,11 @@ export function Field({ label, error, hint, optional, right, style, editable = t
           style={[
             styles.input,
             {
-              backgroundColor: editable ? colors.card : colors.muted,
+              backgroundColor: editable ? colors.field : colors.muted,
               color: editable ? colors.foreground : colors.mutedForeground,
               borderColor: error ? colors.destructive : focused ? colors.primary : colors.input,
               fontFamily: FONTS.body["400"],
-              paddingRight: right ? 48 : 14,
+              paddingRight: right ? 50 : 18,
             },
             style as StyleProp<TextStyle>,
           ]}
@@ -463,11 +463,11 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    borderRadius: 14,
+    borderRadius: 999,
     borderWidth: 1,
   },
   card: {
-    borderRadius: 18,
+    borderRadius: 20,
     borderWidth: 1,
   },
   badge: {
@@ -522,15 +522,15 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   input: {
-    minHeight: 46,
+    minHeight: 48,
     borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 14,
+    borderRadius: 24,
+    paddingHorizontal: 18,
     fontSize: 16,
   },
   inputRight: {
     position: "absolute",
-    right: 3,
+    right: 5,
     top: 0,
     bottom: 0,
     justifyContent: "center",

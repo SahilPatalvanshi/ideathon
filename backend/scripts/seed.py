@@ -35,7 +35,7 @@ from scripts.seed_audience import GENERATED_COUNT, apply_hand_written, generated
 
 DEMO_SECONDS = 12.0  # length of each generated demo clip (scripts/demo_videos.py)
 DOMAIN = "example.com"  # reserved for examples; .local is rejected by email validation
-# One password for every demo account (spec 015 FR-009).
+# One password for every demo account (spec 009 FR-009).
 DEMO_PASSWORD = "Test@1234"
 PASSWORDS = {Role.ADMIN: DEMO_PASSWORD, Role.SHOPKEEPER: DEMO_PASSWORD, Role.CUSTOMER: DEMO_PASSWORD}
 
@@ -307,7 +307,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
 
 SHOPKEEPERS += generated_shopkeepers(first_number=len(SHOPKEEPERS) + 1)
 
-# Every fifth generated shop also gets a demo reel, so the feed has reels all over the city (spec 012).
+# Every fifth generated shop also gets a demo reel, so the feed has reels all over the city (spec 006).
 GENERATED_REEL_CAPTIONS = {
     "food-restaurants": "Fresh from our kitchen today",
     "fashion-footwear": "New arrivals on the rack",
@@ -372,7 +372,7 @@ def sync_offers(db: Session, shop: Shop, wanted: list[dict[str, Any]], today: da
     return result
 
 
-# Search tags for demo items, made once by scripts/generate_demo_tags.py with the tag model (spec 014).
+# Search tags for demo items, made once by scripts/generate_demo_tags.py with the tag model (spec 008).
 _DEMO_TAGS_FILE = Path(__file__).with_name("demo_tags.json")
 DEMO_TAGS: dict[str, dict[str, list[str]]] = (
     json.loads(_DEMO_TAGS_FILE.read_text(encoding="utf-8")) if _DEMO_TAGS_FILE.exists() else {}
@@ -391,7 +391,7 @@ def sync_catalog(db: Session, shop: Shop, wanted: list[dict[str, Any]]) -> int:
         item.is_visible = True
         item.position = position
         item.tags = DEMO_TAGS.get(spec["name"], {})
-        # Free-licence demo photos (spec 017), when scripts/catalog_photos.py has fetched them.
+        # Free-licence demo photos (spec 011), when scripts/catalog_photos.py has fetched them.
         item.image_url = photo_url_for(spec["name"])
         db.add(item)
     for stale in existing.values():
@@ -464,7 +464,7 @@ def seed(db: Session) -> dict[str, int]:
     for key, name, phone, area in ADMINS:
         upsert_user(db, key, name, phone, area, Role.ADMIN)
     customers = [upsert_user(db, *c, Role.CUSTOMER) for c in CUSTOMERS]
-    apply_hand_written(customers)  # gender, date of birth, interests, language, bio (spec 016)
+    apply_hand_written(customers)  # gender, date of birth, interests, language, bio (spec 010)
 
     all_shops: list[Shop] = []
     all_reels: list[Reel] = []
@@ -537,7 +537,7 @@ def seed(db: Session) -> dict[str, int]:
     views = seed_views(db, customers, all_offers, today)
     comments = seed_reel_comments(db, customers, all_reels)
 
-    # More demo customers with profile details, and 90 days of their activity (spec 016).
+    # More demo customers with profile details, and 90 days of their activity (spec 010).
     areas = sorted({s.area for s in all_shops if s.area})
     generated = generated_customers(db, areas, DOMAIN, PASSWORDS[Role.CUSTOMER], today)
     activity = seed_activity(db, customers, generated, all_shops)

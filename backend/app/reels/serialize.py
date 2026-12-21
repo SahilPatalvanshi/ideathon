@@ -1,4 +1,4 @@
-"""Turn Reel rows into ReelOut for each audience (spec 012)."""
+"""Turn Reel rows into ReelOut for each audience (spec 006)."""
 
 from collections.abc import Sequence
 from datetime import date

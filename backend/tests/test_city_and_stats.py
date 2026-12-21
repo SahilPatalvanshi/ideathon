@@ -1,4 +1,4 @@
-"""City at signup and the public landing-page numbers (spec 015)."""
+"""City at signup and the public landing-page numbers (spec 009)."""
 
 from datetime import date, timedelta
 

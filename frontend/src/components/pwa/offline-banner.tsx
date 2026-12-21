@@ -3,7 +3,7 @@
 import { WifiOff } from "lucide-react";
 import { useOffline } from "next/offline";
 
-/** Shows on every page while the connection is down (spec 013, FR-013). */
+/** Shows on every page while the connection is down (spec 007, FR-013). */
 export function OfflineBanner() {
   const isOffline = useOffline();
   if (!isOffline) return null;

@@ -7,7 +7,7 @@ export interface User {
   phone: string | null;
   area: string | null;
   city: string | null;
-  /** Optional profile details (spec 016). */
+  /** Optional profile details (spec 010). */
   gender: Gender | null;
   date_of_birth: string | null;
   interests: string[];
@@ -23,7 +23,7 @@ export interface User {
 export type Gender = "female" | "male" | "non_binary" | "prefer_not";
 export type Language = "en" | "hi" | "gu";
 
-// ---------- Audience insights (spec 016) ----------
+// ---------- Audience insights (spec 010) ----------
 
 export interface Bucket {
   key: string;
@@ -297,7 +297,7 @@ export interface CustomerOfferPage {
   total: number;
 }
 
-// ---------- Reels (spec 012) ----------
+// ---------- Reels (spec 006) ----------
 
 export type ReelStatus = "processing" | "live" | "failed" | "hidden";
 
@@ -474,12 +474,12 @@ export interface NearbyShopPage {
   radius: number | null;
   total: number;
   items: NearbyShop[];
-  /** "In the city" mode (spec 017). */
+  /** "In the city" mode (spec 011). */
   city: string | null;
   bounds: MapBounds | null;
 }
 
-// ---------- Saved (spec 017) ----------
+// ---------- Saved (spec 011) ----------
 
 export interface SavedShopRef {
   id: number;
@@ -569,7 +569,7 @@ export interface CatalogItem {
   tags: TagSet;
   created_at: string;
   updated_at: string;
-  /** For customers: saved by them (spec 017). */
+  /** For customers: saved by them (spec 011). */
   is_saved?: boolean;
 }
 
@@ -584,7 +584,7 @@ export interface CatalogItemInput {
   tags: TagSet;
 }
 
-/** Search tags by language (spec 014). hi = Devanagari, gu = Gujarati, the rest in English letters. */
+/** Search tags by language (spec 008). hi = Devanagari, gu = Gujarati, the rest in English letters. */
 export type TagLang = "en" | "hi" | "gu" | "hinglish" | "gujlish";
 export type TagSet = Record<TagLang, string[]>;
 
@@ -593,7 +593,7 @@ export interface GeneratedTags {
   model: string;
 }
 
-/** One product or service found by customer search (spec 014). */
+/** One product or service found by customer search (spec 008). */
 export interface ItemSearchResult {
   id: number;
   name: string;
@@ -611,6 +611,26 @@ export interface ItemSearchPage {
   located: boolean;
   total: number;
   items: ItemSearchResult[];
+}
+
+/** A product's or service's own page (spec 012). */
+export interface ItemDetail {
+  id: number;
+  name: string;
+  price_label: string;
+  description: string | null;
+  image_url: string | null;
+  kind: CategoryKind;
+  details: DetailRow[];
+  is_saved: boolean;
+  shop: {
+    id: number;
+    name: string;
+    area: string | null;
+    category: Category | null;
+    logo_url: string | null;
+    distance_m: number | null;
+  };
 }
 
 export interface CustomerCatalog {

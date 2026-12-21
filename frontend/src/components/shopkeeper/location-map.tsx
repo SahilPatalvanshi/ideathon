@@ -32,7 +32,7 @@ export default function LocationMap({
   const darkRef = useRef(dark);
   const shownDark = useRef(dark);
 
-  // Day and night: swap the street style live (spec 015 US7). The pin is a DOM marker and stays.
+  // Day and night: swap the street style live (spec 009 US7). The pin is a DOM marker and stays.
   useEffect(() => {
     darkRef.current = dark;
     if (!map.current || shownDark.current === dark) return;
@@ -66,7 +66,7 @@ export default function LocationMap({
       return;
     }
     instance.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
-    const pin = new maplibregl.Marker({ color: "#d6145f", draggable: !readOnly });
+    const pin = new maplibregl.Marker({ color: getComputedStyle(document.documentElement).getPropertyValue("--offer-ink").trim() || "#c8420c", draggable: !readOnly });
     if (!readOnly) {
       pin.on("dragend", () => {
         const { lat, lng } = pin.getLngLat();

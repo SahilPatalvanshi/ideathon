@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   AtSign,
-  Bookmark,
   Clapperboard,
   Clock,
   Eye,
@@ -31,13 +30,14 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import type { Shop, ShopkeeperDashboard as Dashboard } from "@/lib/types";
+import { SavedIcon } from "@/components/saved-icon";
 
 function ShopCard({ shop }: { shop: Shop }) {
   return (
     <Card className="relative gap-0 overflow-hidden p-0">
       <div className="bg-market-glow relative border-b p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#6d4aff] to-[#2d1287] text-white shadow-md shadow-indigo-900/25">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-cover-via to-cover-from text-white shadow-md shadow-indigo-900/25">
             {shop.category ? <CategoryIcon name={shop.category.icon} className="size-8" /> : <Store className="size-8" aria-hidden="true" />}
           </span>
           <div className="min-w-0 flex-1">
@@ -145,7 +145,7 @@ export function ShopkeeperDashboard() {
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <StatCard label="Reel views" value={data.totals.views} icon={Eye} tone="blue" />
               <StatCard label="Reel likes" value={data.totals.likes} icon={Heart} tone="pink" />
-              <StatCard label="Reel saves" value={data.totals.reel_saves} icon={Bookmark} tone="purple" />
+              <StatCard label="Reel saves" value={data.totals.reel_saves} icon={SavedIcon} tone="purple" />
               <StatCard label="Reel comments" value={data.totals.reel_comments} icon={MessageCircle} tone="green" />
               <StatCard label="Reel shares" value={data.totals.reel_shares} icon={Send} tone="blue" />
               <StatCard label="Saved your shop" value={data.totals.shop_saves} icon={Store} tone="orange" hint="Customers who saved your shop" />
@@ -183,7 +183,7 @@ export function ShopkeeperDashboard() {
                       <ReelCard reel={reel} index={i} showShop={false} />
                     </Link>
                     <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Bookmark className="size-3.5" aria-hidden="true" /> {reel.saves} {reel.saves === 1 ? "save" : "saves"}
+                      <SavedIcon className="size-3.5" aria-hidden="true" /> {reel.saves} {reel.saves === 1 ? "save" : "saves"}
                       {reel.offer && (
                         <>
                           <span aria-hidden="true">·</span>

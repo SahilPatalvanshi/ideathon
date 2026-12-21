@@ -8,7 +8,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstra
 
 from app.catalog.tags import MAX_PER_LANG, normalize, tag_problem
 from app.offers.money import rupees
-from app.schemas import ORMModel, ShopOut, check_web_url
+from app.schemas import CategoryOut, ORMModel, ShopOut, check_web_url
 
 PriceType = Literal["fixed", "from", "on_request"]
 
@@ -29,7 +29,7 @@ def _blank_to_none(v: str | None) -> str | None:
     return v or None
 
 
-# ---------- Search tags (spec 014) ----------
+# ---------- Search tags (spec 008) ----------
 
 def _tag(lang: str):
     def check(value: str) -> str:
@@ -232,7 +232,7 @@ class CatalogItemOut(ORMModel):
     tags: TagSet
     created_at: datetime
     updated_at: datetime
-    is_saved: bool = False  # for customers (spec 017)
+    is_saved: bool = False  # for customers (spec 011)
 
 
 class CustomerCatalog(BaseModel):
@@ -240,7 +240,7 @@ class CustomerCatalog(BaseModel):
     items: list[CatalogItemOut]
 
 
-# ---------- Item search (spec 014) ----------
+# ---------- Item search (spec 008) ----------
 
 class SearchShop(BaseModel):
     id: int
@@ -265,6 +265,28 @@ class ItemSearchPage(BaseModel):
     located: bool
     total: int
     items: list[ItemSearchResult]
+
+
+# ---------- Product page (spec 012) ----------
+
+class ItemShop(SearchShop):
+    """The shop that sells the item. Contact details stay on the shop's own page."""
+
+    category: CategoryOut | None
+    logo_url: str | None
+    distance_m: int | None
+
+
+class ItemDetail(BaseModel):
+    id: int
+    name: str
+    price_label: str
+    description: str | None
+    image_url: str | None
+    kind: Literal["product", "service"]
+    details: list[DetailRow]
+    is_saved: bool
+    shop: ItemShop
 
 
 def price_label(price_type: str, price: float | None) -> str:

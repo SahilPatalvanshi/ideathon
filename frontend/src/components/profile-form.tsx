@@ -5,6 +5,7 @@ import { useRef, useState, type ChangeEvent, type SubmitEvent } from "react";
 import { toast } from "sonner";
 import { Field, SelectField } from "@/components/auth/form-bits";
 import { CategoryIcon, formatDate, PageHeader } from "@/components/dashboard-bits";
+import { ThemeOptions } from "@/components/theme-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -144,9 +145,9 @@ function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => vo
         }
       />
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
-        <div className="grid h-fit gap-6 lg:sticky lg:top-24">
+        <div className="grid h-fit gap-6">
           <Card className="items-center gap-3 overflow-hidden p-0 pb-6 text-center">
-            <div className="h-20 w-full bg-gradient-to-r from-[#2d1287] via-[#431cc9] to-[#d6145f]" aria-hidden="true" />
+            <div className="h-20 w-full bg-gradient-to-r from-cover-from via-cover-via to-cover-to" aria-hidden="true" />
             <PhotoPicker user={user} setUser={setUser} />
             <div className="px-6">
               <p className="text-lg font-bold">{user.full_name}</p>
@@ -188,7 +189,7 @@ function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => vo
                 aria-label="Profile complete"
               >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#ff5c9b] to-[#d6145f] transition-[width] duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-spark-from to-spark-to transition-[width] duration-500"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -197,6 +198,11 @@ function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => vo
               </p>
             </Card>
           )}
+
+          <Card className="gap-4 p-5">
+            <SectionTitle title="Theme" description="Saved on this device." />
+            <ThemeOptions />
+          </Card>
         </div>
 
         <form onSubmit={onSubmit} noValidate className="grid gap-6 pb-20 lg:pb-0">
@@ -373,7 +379,7 @@ function ProfileEditor({ user, setUser }: { user: User; setUser: (u: User) => vo
   );
 }
 
-const INTEREST_COLOURS = ["bg-[#ef1c74]", "bg-[#7b2ff7]", "bg-[#d63a78]", "bg-[#0f9d94]", "bg-[#e08a0f]"];
+const INTEREST_COLOURS = ["bg-cover-to", "bg-[#7b2ff7]", "bg-[#d63a78]", "bg-[#0f9d94]", "bg-[#e08a0f]"];
 
 function SectionTitle({ title, description }: { title: string; description: string }) {
   return (

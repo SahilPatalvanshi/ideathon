@@ -5,9 +5,10 @@ import { PwaRegister } from "@/components/pwa/pwa-register";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { PALETTE_SCRIPT } from "@/lib/palette-script";
 import "./globals.css";
 
-// Body text (spec 015: fonts of the AasPass reference design).
+// Body text (spec 009: fonts of the AasPass reference design).
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   description:
     "Offers, details and locations of shops near you. Check the deal and find the shop before you step out.",
   applicationName: "AasPass",
-  // Installable app (spec 013): the manifest comes from app/manifest.ts; these cover iOS Safari.
+  // Installable app (spec 007): the manifest comes from app/manifest.ts; these cover iOS Safari.
   appleWebApp: {
     capable: true,
     title: "AasPass",
@@ -45,14 +46,17 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#2d1287" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0b1f" },
+    { media: "(prefers-color-scheme: light)", color: "#efd2bd" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a0d2e" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${jakarta.variable} ${bricolage.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PALETTE_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <OfflineBanner />

@@ -23,7 +23,7 @@ function Photo({ url, name }: { url: string; name: string }) {
   const ok = /^https?:\/\/\S+$/.test(url) && brokenUrl !== url;
   if (!ok) {
     return (
-      <div className="grid aspect-[4/3] w-full place-items-center bg-gradient-to-br from-[#fde7f0] via-[#f3f0ff] to-[#dcf7f4] text-[#57536b] dark:from-[#3a2170] dark:via-[#2c1858] dark:to-[#1f3a4a] dark:text-[#c9b2d9]">
+      <div className="grid aspect-[4/3] w-full place-items-center bg-gradient-to-br from-hot-soft via-accent to-secondary text-muted-foreground">
         <span className="flex flex-col items-center gap-1.5 text-xs font-semibold">
           <ImageIcon className="size-8" aria-hidden="true" />
           {url && brokenUrl === url ? "This link isn't a picture" : "No photo yet"}
@@ -37,7 +37,7 @@ function Photo({ url, name }: { url: string; name: string }) {
   );
 }
 
-/** How customers will see the item, updated as the shopkeeper types (spec 015 US9). */
+/** How customers will see the item, updated as the shopkeeper types (spec 009 US9). */
 export function ItemPreview({
   name,
   description,

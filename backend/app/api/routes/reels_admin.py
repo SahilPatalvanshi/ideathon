@@ -1,4 +1,4 @@
-"""Admin reel moderation (spec 012 US4): the reports queue, hide, restore, dismiss."""
+"""Admin reel moderation (spec 006 US4): the reports queue, hide, restore, dismiss."""
 
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal

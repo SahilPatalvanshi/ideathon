@@ -1,4 +1,4 @@
-"""A shopkeeper's own reels (spec 012): upload, list, edit, delete, and their comments.
+"""A shopkeeper's own reels (spec 006): upload, list, edit, delete, and their comments.
 
 Another shop's reel or comment looks exactly like a missing one (404), so ids don't leak.
 """

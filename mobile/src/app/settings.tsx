@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { Check, Monitor, Moon, Sun, type LucideIcon } from "lucide-react-native";
 import { Pressable, StyleSheet, View } from "react-native";
 import { AppHeader } from "@/components/app-header";
@@ -106,14 +105,14 @@ function Radio({ on }: { on: boolean }) {
   );
 }
 
-/** A tiny screen drawn in a palette's colours: header band, a card and a button. */
+/** A tiny screen drawn in a palette's colours: top bar, a card and a button. */
 function MiniPreview({ c }: { c: Colors }) {
   return (
     <View style={[styles.preview, { backgroundColor: c.background, borderColor: c.border }]}>
-      <LinearGradient colors={[c.bandFrom, c.bandTo]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.previewBand}>
+      <View style={[styles.previewBand, { backgroundColor: c.nav }]}>
         <View style={[styles.previewCoin, { backgroundColor: c.coin }]} />
-        <View style={[styles.previewLine, { width: 34, backgroundColor: "rgba(255,255,255,0.8)" }]} />
-      </LinearGradient>
+        <View style={[styles.previewLine, { width: 34, backgroundColor: c.foreground }]} />
+      </View>
       <View style={{ padding: 8, gap: 6 }}>
         <View style={[styles.previewCard, { backgroundColor: c.card, borderColor: c.border }]}>
           <View style={[styles.previewLine, { width: "70%", backgroundColor: c.foreground }]} />
@@ -130,13 +129,13 @@ function MiniPreview({ c }: { c: Colors }) {
 
 const styles = StyleSheet.create({
   option: { borderWidth: 2, borderRadius: 18, padding: 12, gap: 12 },
-  preview: { flex: 1, height: 120, borderRadius: 12, borderWidth: 1, overflow: "hidden" },
-  previewBand: { height: 24, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 8 },
+  preview: { flex: 1, height: 126, borderRadius: 12, borderWidth: 1, overflow: "hidden" },
+  previewBand: { height: 22, margin: 6, marginBottom: 0, borderRadius: 11, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 8 },
   previewCoin: { width: 12, height: 12, borderRadius: 6 },
   previewLine: { height: 5, borderRadius: 3 },
   previewCard: { borderWidth: 1, borderRadius: 8, padding: 6, gap: 5 },
   previewChip: { alignSelf: "flex-start", paddingHorizontal: 5, paddingVertical: 3, borderRadius: 6 },
-  previewButton: { height: 16, borderRadius: 6 },
+  previewButton: { height: 16, borderRadius: 8 },
   modeRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 12 },
   modeIcon: { width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center" },
   radio: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, alignItems: "center", justifyContent: "center" },

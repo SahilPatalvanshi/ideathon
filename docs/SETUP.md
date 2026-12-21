@@ -85,9 +85,9 @@ The seed script can be run again at any time. It creates 80 invented demo shops 
 
 ---
 
-**Reel videos (spec 012):** the seed also makes about 34 short demo videos with ffmpeg, which comes inside the `imageio-ffmpeg` Python package (nothing extra to install). They and every uploaded reel are stored in `backend/media/` (git-ignored); set `MEDIA_DIR` in `.env` to keep them elsewhere. The first seed takes about a minute longer for this; later runs skip videos that already exist.
+**Reel videos (spec 006):** the seed also makes about 34 short demo videos with ffmpeg, which comes inside the `imageio-ffmpeg` Python package (nothing extra to install). They and every uploaded reel are stored in `backend/media/` (git-ignored); set `MEDIA_DIR` in `.env` to keep them elsewhere. The first seed takes about a minute longer for this; later runs skip videos that already exist.
 
-**Search tags (spec 014, optional):** the **Generate tags** button in the product form uses our fine-tuned tag model in [Ollama](https://ollama.com) on this computer. Install Ollama, put the GGUF file from Colab in `finetune/ollama/` and run `ollama create shop-tags-v2 -f Modelfile` in that folder (see [`finetune/RETRAIN-GUIDE.md`](../finetune/RETRAIN-GUIDE.md)). Change `OLLAMA_URL` / `TAG_MODEL` in `.env` only if yours differ. Without Ollama everything else works: shopkeepers type tags by hand, search works, and the seed uses the ready-made tags in `backend/scripts/demo_tags.json`.
+**Search tags (spec 008, optional):** the **Generate tags** button in the product form uses our fine-tuned tag model in [Ollama](https://ollama.com) on this computer. Install Ollama, put the GGUF file from Colab in `finetune/ollama/` and run `ollama create shop-tags-v2 -f Modelfile` in that folder (see [`finetune/RETRAIN-GUIDE.md`](../finetune/RETRAIN-GUIDE.md)). Change `OLLAMA_URL` / `TAG_MODEL` in `.env` only if yours differ. Without Ollama everything else works: shopkeepers type tags by hand, search works, and the seed uses the ready-made tags in `backend/scripts/demo_tags.json`.
 
 ## 5. Run the frontend (Next.js)
 
@@ -252,6 +252,7 @@ docs/
 | POST | `/api/shopkeeper/catalog/generate-tags` | shopkeeper |
 | GET | `/api/shopkeeper/catalog?q=` (search own items) | shopkeeper |
 | GET | `/api/customer/search/items?q=` | customer |
+| GET | `/api/customer/items/{id}` (product page) | customer |
 
 ---
 

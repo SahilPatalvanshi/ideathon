@@ -65,7 +65,7 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * "Install app" icon button for the top bars (spec 013). Shows only when the app can really be
+ * "Install app" icon button for the top bars (spec 007). Shows only when the app can really be
  * installed: Chromium's install prompt, or the Add to Home Screen steps on iOS Safari.
  */
 export function InstallAppButton() {

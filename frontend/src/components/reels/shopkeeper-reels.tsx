@@ -5,7 +5,6 @@ import { useParams, useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
-  Bookmark,
   Clapperboard,
   EyeOff,
   Eye,
@@ -29,6 +28,7 @@ import { useApi } from "@/hooks/use-api";
 import { ApiError, del } from "@/lib/api";
 import { safeImage } from "@/lib/geo";
 import type { Reel } from "@/lib/types";
+import { SavedIcon } from "@/components/saved-icon";
 
 /** Re-fetch every 3 seconds while something is still processing. */
 function usePollWhileProcessing(processing: boolean, reload: () => void) {
@@ -84,7 +84,7 @@ export function ShopkeeperReels() {
                 <ReelCard reel={reel} index={i} showShop={false} />
               </Link>
               <p className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-                <span className="inline-flex items-center gap-1"><Bookmark className="size-3.5" aria-hidden="true" /> {reel.saves}</span>
+                <span className="inline-flex items-center gap-1"><SavedIcon className="size-3.5" aria-hidden="true" /> {reel.saves}</span>
                 <span className="inline-flex items-center gap-1"><Send className="size-3.5" aria-hidden="true" /> {reel.shares}</span>
                 {reel.open_reports > 0 && (
                   <span className="inline-flex items-center gap-1 text-warning">
@@ -187,7 +187,7 @@ export function ManageReel() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <StatCard label="Views" value={data.views} icon={Eye} tone="blue" />
             <StatCard label="Likes" value={data.likes} icon={Heart} tone="pink" />
-            <StatCard label="Saves" value={data.saves} icon={Bookmark} tone="purple" />
+            <StatCard label="Saves" value={data.saves} icon={SavedIcon} tone="purple" />
             <StatCard label="Comments" value={data.comments} icon={MessageCircle} tone="green" />
             <StatCard label="Shares" value={data.shares} icon={Send} tone="orange" />
           </div>

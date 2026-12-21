@@ -1,4 +1,4 @@
-"""Request and response models for reels (spec 012). ReelOut itself lives in app.schemas."""
+"""Request and response models for reels (spec 006). ReelOut itself lives in app.schemas."""
 
 from datetime import datetime
 from typing import Annotated, Literal

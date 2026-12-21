@@ -1,6 +1,6 @@
 /** OpenFreeMap's free, key-less light street style, shared by every map in the app (spec 004, 005). */
 export const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
-/** Its dark street style, used in night mode (spec 015 US7). */
+/** Its dark street style, used in night mode (spec 009 US7). */
 export const MAP_STYLE_DARK_URL = "https://tiles.openfreemap.org/styles/dark";
 
 export function mapStyleUrl(dark: boolean): string {

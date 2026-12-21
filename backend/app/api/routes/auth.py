@@ -155,7 +155,7 @@ def update_me(data: ProfileUpdateIn, user: CurrentUser, db: DbSession) -> User:
 
 @router.post("/me/photo", response_model=UserOut)
 async def upload_my_photo(file: Annotated[UploadFile, File()], user: CurrentUser, db: DbSession) -> User:
-    """Set or replace the profile photo (spec 016 FR-002). The old file is removed after the swap."""
+    """Set or replace the profile photo (spec 010 FR-002). The old file is removed after the swap."""
     try:
         name = await photos.save_photo(file)
     except photos.PhotoError as exc:

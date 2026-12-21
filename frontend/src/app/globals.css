@@ -46,6 +46,15 @@
   --color-hot: var(--hot);
   --color-hot-foreground: var(--hot-foreground);
   --color-hot-soft: var(--hot-soft);
+  --color-nav: var(--nav);
+  --color-field: var(--field);
+  --color-cover-from: var(--cover-from);
+  --color-cover-via: var(--cover-via);
+  --color-cover-to: var(--cover-to);
+  --color-spark-from: var(--spark-from);
+  --color-spark-to: var(--spark-to);
+  --color-offer-ink: var(--offer-ink);
+  --color-tick: var(--tick);
   --color-band-accent: var(--band-accent);
   --color-map: var(--map);
   --color-map-foreground: var(--map-foreground);
@@ -63,12 +72,142 @@
 }
 
 /*
- * Palette: indigo-purple and hot pink (the pre-015 look, restored in spec 016). Indigo primary, pink
- * accent by day; deep purple night with soft violet and pink. Checked for WCAG AA (4.5:1):
- * white on primary #d6145f 4.9:1, ink #16112b on page 15:1, muted #57536b on page 5.8:1;
- * dark: page text #fbeee4 on #0f0b1f 16:1, #140b33 on primary #ff5c9b 7.6:1, muted #c9b2d9 9:1.
+ * Two colour themes, each with a light and a dark mode, picked from the Theme button:
+ * - Orange (default): the AasPass reference pages. Peach page, deep purple ink, orange accents.
+ * - Violet: indigo-purple and hot pink, switched on by <html data-palette="violet">.
+ * Text pairs are chosen for WCAG AA (4.5:1).
  */
 :root {
+  --background: #fbe9dc;
+  --foreground: #3b1f73;
+  --card: #ffffff;
+  --card-foreground: #3b1f73;
+  --popover: #ffffff;
+  --popover-foreground: #3b1f73;
+  --primary: #3b1f73;
+  --primary-foreground: #ffffff;
+  --secondary: #f4eefb;
+  --secondary-foreground: #3b1f73;
+  --muted: #f8ece3;
+  --muted-foreground: #5f4e80;
+  --accent: #fdeee3;
+  --accent-foreground: #3b1f73;
+  --destructive: #c81e1e;
+  --border: #ebdcd2;
+  --input: #dccbc0;
+  --ring: #c8420c;
+  --brand: #b83a0a;
+  --hot: #b83a0a;
+  --hot-foreground: #ffffff;
+  --hot-soft: #ffeadb;
+  --band-from: #3b1f73;
+  --band-to: #592eb8;
+  --band-foreground: #ffffff;
+  --band-accent: #ffb27a;
+  --map: #1d4ed8;
+  --map-foreground: #ffffff;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --chart-1: #e2561a;
+  --chart-2: #7c3aed;
+  --chart-3: #0f9d94;
+  --chart-4: #e08a0f;
+  --chart-5: #d63a78;
+  /* Audience charts: violet against orange. */
+  --viz-1: #7c3aed;
+  --viz-2: #e2561a;
+  --viz-grid: #ebdcd2;
+  --radius: 0.875rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3b1f73;
+  --sidebar-primary: #3b1f73;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fdeee3;
+  --sidebar-accent-foreground: #3b1f73;
+  --sidebar-border: #ebdcd2;
+  --sidebar-ring: #c8420c;
+  /* Floating top bar, logo coin, covers and offer accents. */
+  --nav: rgb(255 255 255 / 0.96);
+  --field: #ffffff;
+  --nav-shadow: rgb(180 80 30 / 0.14);
+  --cover-from: #3b1f73;
+  --cover-via: #592eb8;
+  --cover-to: #e2561a;
+  --spark-from: #ff8a3d;
+  --spark-to: #c8420c;
+  --offer-ink: #c8420c;
+  --coin: #e2561a;
+  --coin-eye: #e2561a;
+  /* Landing, login and signup pages. */
+  --page: #efd2bd;
+  --page-ink: #3b1f73;
+  --page-muted: #5f4e80;
+  --tick: #4520c4;
+}
+
+.dark {
+  --background: #1a0d2e;
+  --foreground: #fbeee4;
+  --card: #2a1750;
+  --card-foreground: #fbeee4;
+  --popover: #2c1858;
+  --popover-foreground: #fbeee4;
+  --primary: #ff7a2b;
+  --primary-foreground: #2a1250;
+  --secondary: #3d2470;
+  --secondary-foreground: #ffd1a8;
+  --muted: #241240;
+  --muted-foreground: #d3bcdc;
+  --accent: #3a2170;
+  --accent-foreground: #ffd1a8;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.1);
+  --input: #4d3685;
+  --ring: #ff9a5c;
+  --brand: #ff9a5c;
+  --hot: #ff9a5c;
+  --hot-foreground: #2a1250;
+  --hot-soft: rgb(255 154 92 / 0.15);
+  --band-from: #2c1858;
+  --band-to: #592eb8;
+  --band-foreground: #ffffff;
+  --band-accent: #ffb27a;
+  --map: #60a5fa;
+  --map-foreground: #0b1220;
+  --success: #4ade80;
+  --success-soft: rgb(74 222 128 / 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgb(251 191 36 / 0.12);
+  --chart-1: #ff8a3d;
+  --chart-2: #b290ff;
+  --chart-3: #2dd4bf;
+  --chart-4: #fbbf24;
+  --chart-5: #f472b6;
+  --viz-1: #a98bff;
+  --viz-2: #ff7a2b;
+  --viz-grid: #3d2470;
+  --sidebar: #211040;
+  --sidebar-foreground: #fbeee4;
+  --sidebar-primary: #ff7a2b;
+  --sidebar-primary-foreground: #2a1250;
+  --sidebar-accent: #3a2170;
+  --sidebar-accent-foreground: #ffd1a8;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #ff9a5c;
+  --nav: rgb(44 24 84 / 0.94);
+  --field: #2c1858;
+  --nav-shadow: rgb(0 0 0 / 0.4);
+  --coin: #7c4ae8;
+  --coin-eye: #7c4ae8;
+  --page: #1a0d2e;
+  --page-ink: #ff9a5c;
+  --page-muted: #f2b890;
+  --tick: #7c4ae8;
+}
+
+[data-palette="violet"] {
   --background: #f6f6fb;
   --foreground: #16112b;
   --card: #ffffff;
@@ -106,7 +245,7 @@
   --chart-3: #16a34a;
   --chart-4: #2563eb;
   --chart-5: #f59e0b;
-  /* Audience charts (spec 016): validated slots on #ffffff (brand violet and pink: pass every colour-blind check). */
+  /* Audience charts (spec 010): validated slots on #ffffff (brand violet and pink: pass every colour-blind check). */
   --viz-1: #6d4aff;
   --viz-2: #d6145f;
   --viz-grid: #e5e3f0;
@@ -119,9 +258,24 @@
   --sidebar-accent-foreground: #2d1287;
   --sidebar-border: #e5e3f0;
   --sidebar-ring: #6d4aff;
+  --nav: rgb(255 255 255 / 0.96);
+  --field: #ffffff;
+  --nav-shadow: rgb(67 28 201 / 0.12);
+  --cover-from: #2d1287;
+  --cover-via: #431cc9;
+  --cover-to: #d6145f;
+  --spark-from: #ff5c9b;
+  --spark-to: #d6145f;
+  --offer-ink: #d6145f;
+  --coin: #431cc9;
+  --coin-eye: #d6145f;
+  --page: #e7e2fb;
+  --page-ink: #2d1287;
+  --page-muted: #57536b;
+  --tick: #431cc9;
 }
 
-.dark {
+.dark[data-palette="violet"] {
   --background: #0f0b1f;
   --foreground: #f4f2ff;
   --card: #1a1433;
@@ -171,6 +325,28 @@
   --sidebar-accent-foreground: #ded7ff;
   --sidebar-border: rgb(255 255 255 / 0.1);
   --sidebar-ring: #a594ff;
+  --nav: rgb(26 20 51 / 0.94);
+  --field: #221a40;
+  --nav-shadow: rgb(0 0 0 / 0.35);
+  --coin: #6d4aff;
+  --page: #0f0b1f;
+  --page-ink: #ded7ff;
+  --page-muted: #a9a3c4;
+  --tick: #6d4aff;
+}
+
+/* Offer and accent tints are written with Tailwind's pink: in the Orange theme they turn orange. */
+:root:not([data-palette="violet"]) {
+  --color-pink-50: #fff7ed;
+  --color-pink-100: #ffeadb;
+  --color-pink-200: #fed7aa;
+  --color-pink-300: #fdba74;
+  --color-pink-400: #ff9a5c;
+  --color-pink-500: #f97316;
+  --color-pink-600: #e2561a;
+  --color-pink-700: #b83a0a;
+  --color-pink-800: #9a3412;
+  --color-pink-900: #7c2d12;
 }
 
 @layer base {
@@ -202,15 +378,20 @@
   /* Soft glow used behind hero and auth panels */
   .bg-market-glow {
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, rgb(109 74 255 / 0.16), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(214 20 95 / 0.08), transparent 60%);
+      radial-gradient(60rem 30rem at 10% -10%, color-mix(in srgb, var(--cover-via) 16%, transparent), transparent 60%),
+      radial-gradient(40rem 24rem at 100% 0%, color-mix(in srgb, var(--cover-to) 12%, transparent), transparent 60%);
   }
-  .dark .bg-market-glow {
-    background-image:
-      radial-gradient(60rem 30rem at 10% -10%, rgb(124 74 232 / 0.22), transparent 60%),
-      radial-gradient(40rem 24rem at 100% 0%, rgb(255 92 155 / 0.12), transparent 60%);
+  /* Landing, login and signup: the page colours of the reference design. */
+  .aas-page {
+    --background: var(--page);
+    --foreground: var(--page-ink);
+    --muted-foreground: var(--page-muted);
+    --card: var(--nav);
+    --card-foreground: var(--page-ink);
+    background: var(--page);
+    color: var(--page-ink);
   }
-  /* The deep purple brand band: app header and hero panels */
+  /* The deep purple brand band: hero panels */
   .bg-band {
     background-color: var(--band-to);
     background-image: linear-gradient(120deg, var(--band-from), var(--band-to));
@@ -318,21 +499,21 @@
   z-index: -1;
 }
 .shop-pin--offer .shop-pin__body {
-  background: #d6145f;
+  background: var(--offer-ink);
   color: #ffffff;
   border-color: #ffffff;
 }
 .shop-pin--offer::after {
-  background: #d6145f;
+  background: var(--offer-ink);
 }
 .shop-pin--selected::after {
-  background: #2d1287;
+  background: var(--cover-from);
 }
 .shop-pin--selected {
   transform: translate(-50%, calc(-100% - 7px)) scale(1.18);
 }
 .shop-pin--selected .shop-pin__body {
-  background: #2d1287;
+  background: var(--cover-from);
   color: #ffffff;
 }
 .shop-pin:hover {
@@ -405,15 +586,15 @@
 }
 .shop-pin-anchor--selected .shop-pin__walk {
   color: #ffffff;
-  border-color: #2d1287;
-  background: #2d1287;
+  border-color: var(--cover-from);
+  background: var(--cover-from);
   font-size: 12px;
   padding: 3px 9px;
 }
 
 /* ---------- Category tiles (spec 005): one soft colour per category, AA text ---------- */
 
-.cat-tile-food-restaurants { background: #f6f3ff; color: #9a3412; }
+.cat-tile-food-restaurants { background: #ffd9bd; color: #9a3412; }
 .cat-tile-fashion-footwear { background: #fde7f0; color: #9d174d; }
 .cat-tile-salon-beauty { background: #f3e8ff; color: #6b21a8; }
 .cat-tile-car-bike-service { background: #e0f2fe; color: #075985; }
@@ -424,8 +605,32 @@
 .dark .cat-tile-car-bike-service { background: #0c2a3d; color: #bae6fd; }
 .dark .cat-tile-health-fitness { background: #0f2e1c; color: #bbf7d0; }
 
-/* ---------- AasPass landing hero scene (spec 015 US1), from the reference design ---------- */
-.aas-hero{--bg:#e7e2fb;--ink:#2d1287;--aas-muted:#57536b;--accent-hover:#d6145f;--veil:246,246,251;
+/* ---------- AasPass landing hero scene (spec 009 US1), from the reference design ---------- */
+.aas-hero{--bg:#efd2bd;--ink:#3b1f73;--aas-muted:#5f4e80;--accent-hover:#c8420c;--veil:255,246,239;
+--nav-bg:rgba(255,255,255,.96);--nav-shadow:rgba(180,80,30,.14);
+--btn-bg:#f4eefb;--btn-ink:#3b1f73;--btn2-bg:#3b1f73;--btn2-ink:#fff;
+--search-bg:#fff;--search-line:#e6dcf0;--search-shadow:rgba(180,80,30,.2);--go-bg:#e2561a;--go-ink:#fff;
+--logo-t:#e2561a;--logo-p:#fff;--logo-d:#c8420c;--logo-b:#e2561a;
+--tile-a:#fffbf7;--tile-b:#fbe6d6;--tile-line:#fff;--glow:#fff;--shadow:#8f2f06;
+--belt-a:#f9dcc8;--belt-b:#eebb9b;--belt-side:#d9966b;--belt-edge:#e4a982;--belt-dash:#fff3ea;
+--wall-l:#fff1e6;--wall-r:#ffd5b8;--wall-t:#ffe3cf;--roof:#fff;--roof-in:#ffe9da;--corner:#fff;
+--sign-a:#ff9a5c;--sign-b:#e2561a;--sign-sh:#b83a0a;--sign-text:#fff;
+--win-a:#ff9ab0;--win-b:#e0457b;--frame:#fff;--door-in:#8a2f5c;--door-glow:#ffd1a8;
+--awn-w:#fff;--awn-o:#ff6a2b;--awn-s:#f2a27a;--bench:#fff;--bench-line:#efc9ae;
+--fx:#ff7a3d;--fx-strong:#e2561a;--ribbon-a:#ffb685;--ribbon-b:#f2682a}
+.dark .aas-hero{--bg:#1a0d2e;--ink:#ff9a5c;--aas-muted:#f2b890;--accent-hover:#ffd1a8;--veil:26,13,46;
+--nav-bg:rgba(44,24,84,.94);--nav-shadow:rgba(0,0,0,.4);
+--btn-bg:rgba(255,154,92,.15);--btn-ink:#ffb27a;--btn2-bg:#ff7a2b;--btn2-ink:#2a1250;
+--search-bg:#2c1858;--search-line:#4d3685;--search-shadow:rgba(0,0,0,.45);--go-bg:#7c3aed;--go-ink:#ffb27a;
+--logo-t:#7c4ae8;--logo-p:#fff;--logo-d:#2a1250;--logo-b:#b79cff;
+--tile-a:#3d2470;--tile-b:#2b1652;--tile-line:#7a58c8;--glow:#a98bff;--shadow:#05000f;
+--belt-a:#5b36a2;--belt-b:#3c2172;--belt-side:#25134a;--belt-edge:#6f4dba;--belt-dash:#9a78e0;
+--wall-l:#6b44c2;--wall-r:#4f3099;--wall-t:#7e59d8;--roof:#9677e8;--roof-in:#7e59d8;--corner:#c9b4ff;
+--sign-a:#b290ff;--sign-b:#6d3bdc;--sign-sh:#3b1a8c;--sign-text:#ffb27a;
+--win-a:#ffd09a;--win-b:#ff7a2b;--frame:#f3e8ff;--door-in:#ffb35c;--door-glow:#fff1d0;
+--awn-w:#e6d9ff;--awn-o:#ff7a2b;--awn-s:#c9702f;--bench:#7a58c8;--bench-line:#5a3aa8}
+/* The same scene in the Violet theme. */
+[data-palette="violet"] .aas-hero{--bg:#e7e2fb;--ink:#2d1287;--aas-muted:#57536b;--accent-hover:#d6145f;--veil:246,246,251;
 --nav-bg:rgba(255,255,255,.96);--nav-shadow:rgba(67,28,201,.14);
 --btn-bg:#f3f0ff;--btn-ink:#2d1287;--btn2-bg:#2d1287;--btn2-ink:#fff;
 --search-bg:#fff;--search-line:#e5e3f0;--search-shadow:rgba(67,28,201,.2);--go-bg:#ef1c74;--go-ink:#fff;
@@ -435,8 +640,9 @@
 --wall-l:#f6f3ff;--wall-r:#ddd4fd;--wall-t:#ebe5ff;--roof:#fff;--roof-in:#efeaff;--corner:#fff;
 --sign-a:#ff7ab0;--sign-b:#ef1c74;--sign-sh:#9c0d45;--sign-text:#fff;
 --win-a:#ff9ab0;--win-b:#e0457b;--frame:#fff;--door-in:#6b1240;--door-glow:#ffd3e4;
---awn-w:#fff;--awn-o:#f0287a;--awn-s:#f7a1c4;--bench:#fff;--bench-line:#d6cdf8}
- .dark .aas-hero{
+--awn-w:#fff;--awn-o:#f0287a;--awn-s:#f7a1c4;--bench:#fff;--bench-line:#d6cdf8;
+--fx:#ff4d8d;--fx-strong:#ef1c74;--ribbon-a:#ffb8d6;--ribbon-b:#e8247a}
+.dark[data-palette="violet"] .aas-hero{
 --bg:#0f0b1f;--ink:#ff7ab0;--aas-muted:#c9b4ff;--accent-hover:#ffd3e4;--veil:26,13,46;
 --nav-bg:rgba(44,24,84,.94);--nav-shadow:rgba(0,0,0,.4);
 --btn-bg:rgba(255,92,155,.15);--btn-ink:#ffb3d1;--btn2-bg:#ff4d8d;--btn2-ink:#140b33;
@@ -519,10 +725,24 @@
 .aas-hero .it1 .lid{transform:translate(0,-28px) rotate(-7deg)}
 .aas-hero .go{transition:none}}
 
-/* Full-screen Nearby map (spec 017): keep map controls clear of the phone bottom sheet. */
+/* Full-screen Nearby map (spec 011): keep map controls clear of the phone bottom sheet. */
 @media (max-width: 1023px) {
   [data-full-bleed] .maplibregl-ctrl-bottom-left,
   [data-full-bleed] .maplibregl-ctrl-bottom-right {
     bottom: 4.75rem;
   }
 }
+
+/* Press ripple and page wipe of the reference pages (components/landing/press-effects.tsx). */
+.aas-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);animation:aas-ripple .55s ease-out forwards;pointer-events:none}
+@keyframes aas-ripple{to{transform:scale(1);opacity:0}}
+.aas-wipe{position:fixed;inset:0;z-index:99;background:var(--cover-to);pointer-events:none;clip-path:circle(0 at var(--x) var(--y));animation:aas-wipe .45s ease-in forwards}
+.aas-wipe.out{clip-path:circle(150% at var(--x) var(--y));animation:aas-unwipe .5s ease-out forwards}
+@keyframes aas-wipe{to{clip-path:circle(150% at var(--x) var(--y))}}
+@keyframes aas-unwipe{to{clip-path:circle(0 at var(--x) var(--y))}}
+
+/* The आसPASS lettering (components/brand.tsx): one picture per theme and mode, 417 x 67. */
+.aas-wordmark{display:inline-block;height:1em;aspect-ratio:417/67;vertical-align:-.12em;background:url("/brand/wordmark-orange-light.png") center/contain no-repeat}
+.dark .aas-wordmark,.aas-wordmark-on-dark{background-image:url("/brand/wordmark-orange-dark.png")}
+[data-palette="violet"] .aas-wordmark{background-image:url("/brand/wordmark-violet-light.png")}
+.dark[data-palette="violet"] .aas-wordmark,[data-palette="violet"] .aas-wordmark-on-dark{background-image:url("/brand/wordmark-violet-dark.png")}

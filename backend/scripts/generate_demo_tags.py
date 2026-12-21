@@ -1,4 +1,4 @@
-"""Make search tags for the demo catalog with the local tag model (spec 014).
+"""Make search tags for the demo catalog with the local tag model (spec 008).
 
 Run after the seed, with Ollama running:  uv run python -m scripts.generate_demo_tags
 It asks the model once per unique item name and writes scripts/demo_tags.json, which the seed

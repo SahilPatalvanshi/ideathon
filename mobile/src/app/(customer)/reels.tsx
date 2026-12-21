@@ -3,7 +3,6 @@ import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useVideoPlayer, VideoView, type VideoPlayer } from "expo-video";
 import {
   ArrowLeft,
-  Bookmark,
   Clapperboard,
   Flag,
   Heart,
@@ -19,6 +18,7 @@ import {
   VolumeX,
   type LucideIcon,
 } from "lucide-react-native";
+import { SavedIcon } from "@/components/saved-icon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, View, type ListViewToken } from "react-native";
 import { RemoteImage } from "@/components/brand";
@@ -174,7 +174,7 @@ function ReelSlide(props: SlideProps) {
       <View style={styles.actions}>
         <ActionButton icon={Heart} label={reel.liked ? "Unlike" : "Like"} count={reel.likes} pressed={reel.liked} activeColor="#ef1c74" onPress={props.onLike} />
         <ActionButton icon={MessageCircle} label="Comments" count={reel.comments} onPress={props.onComments} />
-        <ActionButton icon={Bookmark} label={reel.saved ? "Unsave" : "Save"} pressed={reel.saved} activeColor="#fff" onPress={props.onSave} />
+        <ActionButton icon={SavedIcon} label={reel.saved ? "Unsave" : "Save"} pressed={reel.saved} activeColor="#fff" onPress={props.onSave} />
         <ActionButton icon={Send} label="Share" count={reel.shares} onPress={props.onShare} />
         <ActionButton icon={Flag} label={reel.reported ? "Reported" : "Report"} pressed={reel.reported} activeColor="#fff" onPress={props.onReport} />
       </View>

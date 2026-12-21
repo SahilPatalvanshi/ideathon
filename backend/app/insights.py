@@ -1,4 +1,4 @@
-"""Audience insights (spec 016): who engages with a shop, or with the whole platform.
+"""Audience insights (spec 010): who engages with a shop, or with the whole platform.
 
 Activity events come from four tables: offer views, reel views, reel likes and saves (of the shop,
 its reels or its offers). Days are counted in Indian time. Breakdowns describe *people*, the

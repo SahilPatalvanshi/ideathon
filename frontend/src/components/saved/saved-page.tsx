@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/dashboard-bits";
 import { SavedLists } from "@/components/saved/saved-lists";
 import { Button } from "@/components/ui/button";
 
-/** Everything the customer saved: shops, products, reels and offers (spec 017 US2). */
+/** Everything the customer saved: shops, products, reels and offers (spec 011 US2). */
 export function SavedPage() {
   return (
     <>

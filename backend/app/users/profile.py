@@ -1,4 +1,4 @@
-"""Optional profile details (spec 016): allowed values and checks shared by schemas and seed."""
+"""Optional profile details (spec 010): allowed values and checks shared by schemas and seed."""
 
 from datetime import date
 
@@ -10,7 +10,7 @@ INTEREST_SLUGS = tuple(c.slug for c in CATEGORIES)
 MAX_INTERESTS = 5
 MIN_AGE = 13
 
-# Age bands for audience charts (spec 016 FR-004), as (key, label, lowest age, highest age).
+# Age bands for audience charts (spec 010 FR-004), as (key, label, lowest age, highest age).
 AGE_GROUPS: list[tuple[str, str, int, int]] = [
     ("u18", "Under 18", 0, 17),
     ("18-24", "18–24", 18, 24),

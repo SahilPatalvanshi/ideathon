@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 /**
- * Web app manifest (spec 013), served at /manifest.webmanifest and linked from every page.
+ * Web app manifest (spec 007), served at /manifest.webmanifest and linked from every page.
  * start_url is /login: the route guard (src/proxy.ts) sends a signed-in user straight to their
  * role's home, and a signed-out user sees the login page with a link to sign up.
  * Icons are made by scripts/generate-icons.mjs.
@@ -17,8 +17,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#f6f6fb",
-    theme_color: "#2d1287",
+    background_color: "#efd2bd",
+    theme_color: "#efd2bd",
     lang: "en",
     dir: "ltr",
     categories: ["shopping", "lifestyle"],

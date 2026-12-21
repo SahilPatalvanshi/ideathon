@@ -5,8 +5,8 @@ import { cn, initials } from "@/lib/utils";
 
 /** Warm-to-cool gradient pairs from the AasPass palette; a name always gets the same one. */
 const GRADIENTS = [
-  "from-[#ff5c9b] to-[#d6145f]",
-  "from-[#9b6cf0] to-[#431cc9]",
+  "from-spark-from to-spark-to",
+  "from-[#9b6cf0] to-cover-via",
   "from-[#2cc4b5] to-[#0f7f78]",
   "from-[#f6b13a] to-[#d07a06]",
   "from-[#f06aa0] to-[#b52a66]",

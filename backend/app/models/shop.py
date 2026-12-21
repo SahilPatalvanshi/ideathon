@@ -111,7 +111,7 @@ class Offer(Base):
 
 
 class Save(Base):
-    """A customer saving exactly one shop, reel, offer or catalog item (items: spec 017)."""
+    """A customer saving exactly one shop, reel, offer or catalog item (items: spec 011)."""
 
     __tablename__ = "saves"
     __table_args__ = (
@@ -160,7 +160,7 @@ class CatalogItem(Base):
     is_visible: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     # Search tags by language: {"en": [...], "hi": [...], "gu": [...], "hinglish": [...], "gujlish": [...]}
-    # (spec 014). search_text = lower(name + description + tags), rebuilt on every save, trigram-indexed.
+    # (spec 008). search_text = lower(name + description + tags), rebuilt on every save, trigram-indexed.
     tags: Mapped[dict[str, list[str]]] = mapped_column(JSONB, default=dict, server_default="{}")
     search_text: Mapped[str] = mapped_column(Text, default="", server_default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

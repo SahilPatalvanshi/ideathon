@@ -30,7 +30,7 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
 
 const missing = <span className="font-normal text-muted-foreground">Not added yet</span>;
 
-/** My shop, read-only (spec 015 US8): what customers see, with an Edit button. */
+/** My shop, read-only (spec 009 US8): what customers see, with an Edit button. */
 export function ShopDetails({ shop, onEdit }: { shop: MyShop; onEdit: () => void }) {
   const point = shop.latitude != null && shop.longitude != null ? { latitude: shop.latitude, longitude: shop.longitude } : null;
   const mapsUrl =
@@ -44,7 +44,7 @@ export function ShopDetails({ shop, onEdit }: { shop: MyShop; onEdit: () => void
         <div className="bg-band relative px-5 pb-6 pt-8 sm:px-8">
           <div className="absolute inset-0 bg-dot-grid text-white/[0.07]" aria-hidden="true" />
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end">
-            <span className="grid size-20 shrink-0 place-items-center rounded-3xl bg-white text-[#d6145f] shadow-lg">
+            <span className="grid size-20 shrink-0 place-items-center rounded-3xl bg-white text-offer-ink shadow-lg">
               {shop.category ? <CategoryIcon name={shop.category.icon} className="size-9" /> : <Store className="size-9" aria-hidden="true" />}
             </span>
             <div className="min-w-0 flex-1 text-white">
@@ -54,7 +54,7 @@ export function ShopDetails({ shop, onEdit }: { shop: MyShop; onEdit: () => void
                 <MapPin className="size-4 shrink-0" aria-hidden="true" /> {shop.area ?? "Area not set"}
               </p>
             </div>
-            <Button size="lg" onClick={onEdit} className="w-full rounded-full bg-white text-[#2d1287] hover:bg-white/90 sm:w-auto">
+            <Button size="lg" onClick={onEdit} className="w-full rounded-full bg-white text-cover-from hover:bg-white/90 sm:w-auto">
               <Pencil aria-hidden="true" /> Edit shop
             </Button>
           </div>

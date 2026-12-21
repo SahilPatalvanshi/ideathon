@@ -1,5 +1,6 @@
 import { router } from "expo-router";
-import { ArrowRight, Bookmark, Clapperboard, Heart, MapPin, Search, Store, TicketPercent } from "lucide-react-native";
+import { ArrowRight, Clapperboard, MapPin, Store, TicketPercent } from "lucide-react-native";
+import { SavedIcon } from "@/components/saved-icon";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { CategoryIcon } from "@/components/brand";
@@ -36,20 +37,6 @@ export default function HomeScreen() {
           )
         }
       />
-
-      <Pressable
-        onPress={() => router.navigate("/search")}
-        accessibilityRole="search"
-        style={({ pressed }) => [
-          styles.searchBar,
-          { backgroundColor: colors.card, borderColor: pressed ? colors.primary + "66" : colors.border },
-        ]}
-      >
-        <Search size={20} color={colors.mutedForeground} />
-        <Txt muted numberOfLines={1} style={{ flex: 1 }}>
-          Search products and services: kurti, joota, बाल कटवाना…
-        </Txt>
-      </Pressable>
 
       {error ? (
         <ErrorState message={error.message} onRetry={reload} />
@@ -136,12 +123,12 @@ export default function HomeScreen() {
           </View>
 
           <View>
-            <SectionTitle title="Your saved items" />
+            <SectionTitle title="Your saved items" action={<SavedIcon size={20} color={colors.brand} fill={colors.brand} />} />
             <View style={[styles.row, { gap: 12 }]}>
               {[
                 { label: "Shops", value: data.saved_counts.shops, icon: Store },
-                { label: "Reels", value: data.saved_counts.reels, icon: Heart },
-                { label: "Offers", value: data.saved_counts.offers, icon: Bookmark },
+                { label: "Reels", value: data.saved_counts.reels, icon: Clapperboard },
+                { label: "Offers", value: data.saved_counts.offers, icon: TicketPercent },
               ].map(({ label, value, icon: Icon }) => (
                 <Card key={label} style={{ flex: 1, alignItems: "center", gap: 4 }}>
                   <Icon size={20} color={colors.brand} />
@@ -164,16 +151,6 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 6 },
-  searchBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    minHeight: 50,
-    borderWidth: 1,
-    borderRadius: 18,
-    paddingHorizontal: 16,
-    marginBottom: 28,
-  },
   grid: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -6 },
   tileCell: { width: "50%", padding: 6 },
   tile: { minHeight: 128, borderRadius: 18, padding: 16, justifyContent: "space-between", gap: 12 },

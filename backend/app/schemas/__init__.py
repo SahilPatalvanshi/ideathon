@@ -277,7 +277,7 @@ def check_web_url(value: str | None) -> str | None:
     if not value:
         return None
     if _OWN_PHOTO.fullmatch(value):
-        return value  # a demo product photo we serve ourselves (spec 017)
+        return value  # a demo product photo we serve ourselves (spec 011)
     if not value.lower().startswith(("https://", "http://")) or any(c.isspace() for c in value):
         raise ValueError("Enter a full web link starting with https://")
     return value
@@ -363,7 +363,7 @@ class ReelProductOut(BaseModel):
 
 
 class ReelOut(BaseModel):
-    """A reel (spec 012). Media URLs point at our own backend; offer is None for customers once it ends."""
+    """A reel (spec 006). Media URLs point at our own backend; offer is None for customers once it ends."""
 
     id: int
     status: str = "live"
@@ -457,7 +457,7 @@ class NearbyShopPage(BaseModel):
     radius: int | None
     total: int
     items: list[NearbyShop]
-    # "In the city" mode (spec 017): the city searched and its bounds, for fitting the map.
+    # "In the city" mode (spec 011): the city searched and its bounds, for fitting the map.
     city: str | None = None
     bounds: MapBounds | None = None
 

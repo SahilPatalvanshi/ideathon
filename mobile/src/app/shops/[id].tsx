@@ -1,6 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
-import { AtSign, CalendarDays, Clapperboard, Clock, Heart, ImageOff, MapPin, Navigation, Package, Phone, Store, TicketPercent } from "lucide-react-native";
+import { AtSign, CalendarDays, Clapperboard, Clock, ImageOff, MapPin, Navigation, Package, Phone, Store, TicketPercent } from "lucide-react-native";
+import { SavedIcon } from "@/components/saved-icon";
 import { useMemo, useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { AppHeader } from "@/components/app-header";
@@ -59,7 +60,11 @@ function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) 
 function CatalogCard({ item }: { item: CatalogItem }) {
   const { colors } = useTheme();
   return (
-    <Card style={{ flexDirection: "row", gap: 12 }}>
+    <Pressable
+      onPress={() => router.push(`/items/${item.id}`)}
+      accessibilityRole="link"
+      style={({ pressed }) => [styles.itemCard, { backgroundColor: colors.card, borderColor: pressed ? colors.primary + "66" : colors.border }]}
+    >
       <RemoteImage
         url={item.image_url}
         style={styles.itemImg}
@@ -98,7 +103,7 @@ function CatalogCard({ item }: { item: CatalogItem }) {
           </View>
         ) : null}
       </View>
-    </Card>
+    </Pressable>
   );
 }
 
@@ -213,9 +218,9 @@ export default function ShopScreen() {
                 size="lg"
                 disabled={saving}
                 onPress={() => void toggleSave()}
-                icon={Heart}
-                iconColor={shop.is_saved ? "#e11d48" : undefined}
-                iconFill={shop.is_saved ? "#e11d48" : undefined}
+                icon={SavedIcon}
+                iconColor={shop.is_saved ? colors.brand : undefined}
+                iconFill={shop.is_saved ? colors.brand : undefined}
               />
             </View>
           </View>
@@ -325,6 +330,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 4 },
   cover: { height: 170, borderRadius: 20, overflow: "hidden" },
   detail: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
+  itemCard: { flexDirection: "row", gap: 12, borderWidth: 1, borderRadius: 20, padding: 16 },
   itemImg: { width: 80, height: 80, borderRadius: 14, overflow: "hidden" },
   offerCard: { borderWidth: 1, borderRadius: 18, overflow: "hidden" },
   offerCover: { aspectRatio: 16 / 9, alignItems: "center", justifyContent: "center" },

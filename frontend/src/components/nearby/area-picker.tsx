@@ -82,7 +82,7 @@ export function AreaPicker({
   onLocateMe,
   variant = "card",
 }: {
-  /** "pill": a compact chip that floats on the full-screen map (spec 017). */
+  /** "pill": a compact chip that floats on the full-screen map (spec 011). */
   variant?: "card" | "pill";
   status: LocationStatus;
   point: LatLng | null;

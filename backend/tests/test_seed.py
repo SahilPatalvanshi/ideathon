@@ -86,7 +86,7 @@ def test_seed_removes_demo_shopkeepers_it_no_longer_defines(make_user):
 
 
 def test_seed_has_live_demo_reels_across_shops():
-    """Spec 012 US6: at least 20 live demo reels across at least 10 shops, with products and comments."""
+    """Spec 006 US6: at least 20 live demo reels across at least 10 shops, with products and comments."""
     from app.models import ReelComment, ReelProduct
 
     with SessionLocal() as db:

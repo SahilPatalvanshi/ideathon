@@ -1,4 +1,4 @@
-"""Cities a user can pick at signup (spec 015 FR-010). Add more here; the frontend mirrors this list."""
+"""Cities a user can pick at signup (spec 009 FR-010). Add more here; the frontend mirrors this list."""
 
 CITIES: tuple[str, ...] = (
     "Ahmedabad",
@@ -30,7 +30,7 @@ def check_city(value: str | None) -> str | None:
     raise ValueError("Choose a city from the list")
 
 
-# Rough bounds of each city for the map's "In the city" filter (spec 017), as
+# Rough bounds of each city for the map's "In the city" filter (spec 011), as
 # (min_lat, max_lat, min_lng, max_lng). Ahmedabad matches app/catalog/service_area.py.
 CITY_BOUNDS: dict[str, tuple[float, float, float, float]] = {
     "Ahmedabad": (22.90, 23.17, 72.45, 72.72),

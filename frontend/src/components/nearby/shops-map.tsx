@@ -138,7 +138,7 @@ export default function ShopsMap({
 }: {
   point: LatLng | null;
   radius: number;
-  /** "In the city" mode (spec 017): fit the whole city and skip the radius circle. */
+  /** "In the city" mode (spec 011): fit the whole city and skip the radius circle. */
   bounds?: MapBounds | null;
   shops: NearbyShop[];
   selectedId: number | null;

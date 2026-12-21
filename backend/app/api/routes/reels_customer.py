@@ -1,4 +1,4 @@
-"""Customer reels (spec 012): the swipe feed, one reel, like, save, view, share, comments, report.
+"""Customer reels (spec 006): the swipe feed, one reel, like, save, view, share, comments, report.
 
 Customers only ever see live reels of active shops (app.reels.serialize.visible_to_customers).
 """

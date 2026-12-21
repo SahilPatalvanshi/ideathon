@@ -1,6 +1,6 @@
 """reels v2
 
-Spec 012: reel status and media files on our own server, counters, products, likes, unique views,
+Spec 006: reel status and media files on our own server, counters, products, likes, unique views,
 comments and reports. Existing demo reels become live (the seed points them at generated videos).
 
 Revision ID: cabb26369e2a

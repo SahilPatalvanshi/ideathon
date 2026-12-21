@@ -1,4 +1,4 @@
-"""Multilingual search tags and typo-tolerant search (spec 014)."""
+"""Multilingual search tags and typo-tolerant search (spec 008)."""
 
 import pytest
 from fastapi.testclient import TestClient

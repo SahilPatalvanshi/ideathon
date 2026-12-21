@@ -1,4 +1,4 @@
-"""Profile photos for logged-in users only (spec 016 FR-003)."""
+"""Profile photos for logged-in users only (spec 010 FR-003)."""
 
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import FileResponse

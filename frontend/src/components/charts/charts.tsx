@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Small hand-written SVG/HTML charts for audience insights (spec 016). No chart library.
+ * Small hand-written SVG/HTML charts for audience insights (spec 010). No chart library.
  *
  * Colours come from --viz-1 / --viz-2 (validated for colour-blind separation in light and dark).
  * Every chart prints its values or has a tooltip on hover and keyboard focus, and every ChartCard
@@ -445,7 +445,7 @@ export const RANGES = [
 
 export function RangePicker({ value, onChange }: { value: number; onChange: (days: number) => void }) {
   return (
-    <div role="radiogroup" aria-label="Date range" className="inline-flex rounded-full border bg-card p-1 shadow-sm">
+    <div role="radiogroup" aria-label="Date range" className="inline-flex shrink-0 rounded-full border bg-card p-1 shadow-sm">
       {RANGES.map((r) => (
         <button
           key={r.days}
@@ -454,7 +454,7 @@ export function RangePicker({ value, onChange }: { value: number; onChange: (day
           aria-checked={value === r.days}
           onClick={() => onChange(r.days)}
           className={cn(
-            "min-h-9 rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+            "min-h-9 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
             value === r.days ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >

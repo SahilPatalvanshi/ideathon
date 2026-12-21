@@ -1,4 +1,4 @@
-/** Cities a user can pick (spec 015 FR-010). Keep in step with backend/app/core/cities.py. */
+/** Cities a user can pick (spec 009 FR-010). Keep in step with backend/app/core/cities.py. */
 export const CITIES = [
   "Ahmedabad",
   "Gandhinagar",

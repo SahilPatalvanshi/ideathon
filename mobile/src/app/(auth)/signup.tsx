@@ -85,14 +85,14 @@ export default function SignupScreen() {
       </Txt>
       <Txt muted style={{ marginTop: 8 }}>
         {role === "customer"
-          ? "Free for shoppers. Find nearby shops, reels and live offers."
-          : "Free for shop owners. List your shop, post offers and reels, and see who views them."}
+          ? "Free for Customers. Find nearby shops, reels and live offers."
+          : "Free for Merchants. List your shop, post offers and reels, and see who views them."}
       </Txt>
 
       <View style={{ marginTop: 22, flexDirection: "row", gap: 10 }} accessibilityRole="radiogroup">
         {([
-          { value: "customer", label: "I shop", icon: ShoppingBag },
-          { value: "shopkeeper", label: "I own a shop", icon: Store },
+          { value: "customer", label: "I'm a Customer", icon: ShoppingBag },
+          { value: "shopkeeper", label: "I'm a Merchant", icon: Store },
         ] as const).map(({ value, label, icon: Icon }) => {
           const on = role === value;
           return (
@@ -107,15 +107,15 @@ export default function SignupScreen() {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: 8,
-                minHeight: 48,
-                borderRadius: 14,
-                borderWidth: 1.5,
-                borderColor: on ? colors.primary : colors.input,
-                backgroundColor: on ? colors.hotSoft : colors.card,
+                minHeight: 56,
+                borderRadius: 18,
+                borderWidth: 2,
+                borderColor: on ? colors.choice : colors.border,
+                backgroundColor: colors.field,
               }}
             >
-              <Icon size={18} color={on ? colors.primary : colors.mutedForeground} />
-              <Txt size={14} weight="700" color={on ? colors.primary : colors.foreground}>
+              <Icon size={20} color={on ? colors.choice : colors.mutedForeground} />
+              <Txt size={14} weight="700" color={colors.foreground}>
                 {label}
               </Txt>
             </Pressable>
@@ -154,7 +154,7 @@ export default function SignupScreen() {
           </View>
         </View>
         <Button
-          title={submitting ? "Creating account…" : role === "customer" ? "Create customer account" : "Create shopkeeper account"}
+          title={submitting ? "Creating account…" : "Create account"}
           iconRight={submitting ? undefined : ArrowRight}
           size="lg"
           loading={submitting}

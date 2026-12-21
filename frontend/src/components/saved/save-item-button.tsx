@@ -1,13 +1,13 @@
 "use client";
 
-import { Heart } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ApiError, del, post } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { SavedIcon } from "@/components/saved-icon";
 
-/** Save or unsave a product or service (spec 017). Flips at once and rolls back if the server says no. */
+/** Save or unsave a product or service (spec 011). Flips at once and rolls back if the server says no. */
 export function SaveItemButton({
   itemId,
   name,
@@ -53,7 +53,7 @@ export function SaveItemButton({
       aria-label={saved ? `Remove ${name} from Saved` : `Save ${name}`}
       className={cn("size-10 shrink-0 rounded-full", saved ? "text-hot hover:text-hot" : "text-muted-foreground", className)}
     >
-      <Heart className={cn("size-5", saved && "fill-current")} aria-hidden="true" />
+      <SavedIcon className={cn("size-5", saved && "fill-current")} aria-hidden="true" />
     </Button>
   );
 }
