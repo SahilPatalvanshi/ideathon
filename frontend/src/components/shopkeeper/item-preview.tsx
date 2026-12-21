@@ -23,7 +23,7 @@ function Photo({ url, name }: { url: string; name: string }) {
   const ok = /^https?:\/\/\S+$/.test(url) && brokenUrl !== url;
   if (!ok) {
     return (
-      <div className="grid aspect-[4/3] w-full place-items-center bg-gradient-to-br from-[#ffe7d8] via-[#f4eefb] to-[#dcf7f4] text-[#6b5a8c] dark:from-[#3a2170] dark:via-[#2c1858] dark:to-[#1f3a4a] dark:text-[#c9b2d9]">
+      <div className="grid aspect-[4/3] w-full place-items-center bg-gradient-to-br from-[#fde7f0] via-[#f3f0ff] to-[#dcf7f4] text-[#57536b] dark:from-[#3a2170] dark:via-[#2c1858] dark:to-[#1f3a4a] dark:text-[#c9b2d9]">
         <span className="flex flex-col items-center gap-1.5 text-xs font-semibold">
           <ImageIcon className="size-8" aria-hidden="true" />
           {url && brokenUrl === url ? "This link isn't a picture" : "No photo yet"}

@@ -229,7 +229,7 @@ function ReelSlide(props: SlideProps) {
             <button
               type="button"
               onClick={props.onOffer}
-              className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-[#c8420c] shadow"
+              className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-[#d6145f] shadow"
             >
               <TicketPercent className="size-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{reel.offer.headline}</span>

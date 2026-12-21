@@ -23,34 +23,21 @@ import {
 } from "lucide-react";
 import { CategoryIcon, EmptyState, ErrorState, PageHeader, SectionTitle, StatCard, StatGridSkeleton } from "@/components/dashboard-bits";
 import { OfferCard, ReelCard } from "@/components/offer-reel-cards";
+import { ShopAudienceInsights } from "@/components/insights/audience-insights";
 import { useUser } from "@/components/user-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useApi } from "@/hooks/use-api";
 import type { Shop, ShopkeeperDashboard as Dashboard } from "@/lib/types";
-
-function SoonButton({ icon: Icon, label, variant = "outline" }: { icon: typeof Plus; label: string; variant?: "default" | "outline" }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger render={<span tabIndex={0} className="inline-flex rounded-lg focus-visible:outline-2 focus-visible:outline-ring" />}>
-        <Button variant={variant} disabled tabIndex={-1}>
-          <Icon aria-hidden="true" /> {label}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>Coming in the next update</TooltipContent>
-    </Tooltip>
-  );
-}
 
 function ShopCard({ shop }: { shop: Shop }) {
   return (
     <Card className="relative gap-0 overflow-hidden p-0">
       <div className="bg-market-glow relative border-b p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#7c4ae8] to-[#3b1f73] text-white shadow-md shadow-indigo-900/25">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#6d4aff] to-[#2d1287] text-white shadow-md shadow-indigo-900/25">
             {shop.category ? <CategoryIcon name={shop.category.icon} className="size-8" /> : <Store className="size-8" aria-hidden="true" />}
           </span>
           <div className="min-w-0 flex-1">
@@ -103,7 +90,9 @@ function ShopCard({ shop }: { shop: Shop }) {
             <Navigation aria-hidden="true" /> Open in Google Maps
           </Button>
         )}
-        <SoonButton icon={Pencil} label="Edit shop" />
+        <Button variant="outline" render={<Link href="/shopkeeper/shop" />} nativeButton={false}>
+          <Pencil aria-hidden="true" /> Edit shop
+        </Button>
       </div>
     </Card>
   );
@@ -118,7 +107,7 @@ export function ShopkeeperDashboard() {
       <PageHeader
         eyebrow="Insights"
         title={user ? `Hi ${user.full_name.split(" ")[0]}, here's your shop` : "Your shop"}
-        description="Views, likes and saves for your reels, and the status of every offer."
+        description="Who your customers are, what they open and save, and how every reel and offer is doing."
         actions={
           <>
             <Button render={<Link href="/shopkeeper/reels/new" />} nativeButton={false}>
@@ -149,8 +138,10 @@ export function ShopkeeperDashboard() {
         <div className="grid grid-cols-1 gap-8">
           <ShopCard shop={data.shop} />
 
-          <section aria-labelledby="totals">
-            <h2 id="totals" className="sr-only">Totals</h2>
+          <ShopAudienceInsights />
+
+          <section aria-labelledby="totals" className="grid gap-4">
+            <h2 id="totals" className="font-heading text-xl font-bold tracking-tight">All-time totals</h2>
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <StatCard label="Reel views" value={data.totals.views} icon={Eye} tone="blue" />
               <StatCard label="Reel likes" value={data.totals.likes} icon={Heart} tone="pink" />

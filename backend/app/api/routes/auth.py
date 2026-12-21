@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 import jwt
-from fastapi import APIRouter, Cookie, HTTPException, Response, status
+from fastapi import APIRouter, Cookie, File, HTTPException, Response, UploadFile, status
 from sqlalchemy import func, select, update
 
 from app.api.deps import ACCESS_COOKIE, REFRESH_COOKIE, CurrentUser, DbSession
@@ -12,6 +12,7 @@ from app.core.config import get_settings
 from app.core.security import create_token, decode_token, hash_password, verify_password
 from app.models import RefreshToken, Role, User
 from app.schemas import LoginIn, ProfileUpdateIn, RegisterIn, UserOut
+from app.users import photos
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -140,9 +141,36 @@ def me(user: CurrentUser) -> User:
 @router.patch("/me", response_model=UserOut)
 def update_me(data: ProfileUpdateIn, user: CurrentUser, db: DbSession) -> User:
     for field, value in data.model_dump(exclude_unset=True).items():
-        if field in ("full_name", "city") and value is None:
+        if field in ("full_name", "city", "interests") and value is None:
             continue
-        setattr(user, field, value.strip() if isinstance(value, str) else value)
+        if isinstance(value, str):
+            value = value.strip() or None
+        if field in ("full_name", "city") and value is None:
+            continue  # required fields can't be blanked
+        setattr(user, field, value)
     db.commit()
     db.refresh(user)
+    return user
+
+
+@router.post("/me/photo", response_model=UserOut)
+async def upload_my_photo(file: Annotated[UploadFile, File()], user: CurrentUser, db: DbSession) -> User:
+    """Set or replace the profile photo (spec 016 FR-002). The old file is removed after the swap."""
+    try:
+        name = await photos.save_photo(file)
+    except photos.PhotoError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+    old, user.photo_file = user.photo_file, name
+    db.commit()
+    db.refresh(user)
+    photos.delete_photo(old)
+    return user
+
+
+@router.delete("/me/photo", response_model=UserOut)
+def remove_my_photo(user: CurrentUser, db: DbSession) -> User:
+    old, user.photo_file = user.photo_file, None
+    db.commit()
+    db.refresh(user)
+    photos.delete_photo(old)
     return user

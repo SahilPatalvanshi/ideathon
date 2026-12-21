@@ -13,11 +13,11 @@ import type { Offer, OfferStatus, Reel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const REEL_GRADIENTS = [
-  "from-[#5a2aa0] via-[#7c3aed] to-[#e2561a]",
+  "from-[#431cc9] via-[#7b2ff7] to-[#ef1c74]",
   "from-blue-600 via-indigo-500 to-violet-600",
-  "from-[#3b1f73] via-[#7c4ae8] to-[#b79cff]",
+  "from-[#2d1287] via-[#6d4aff] to-[#a594ff]",
   "from-emerald-500 via-teal-500 to-cyan-600",
-  "from-[#e2561a] via-[#c026d3] to-[#5a2aa0]",
+  "from-[#ef1c74] via-[#c026d3] to-[#431cc9]",
 ];
 
 const inr = new Intl.NumberFormat("en-IN");
@@ -223,7 +223,7 @@ export function ReelCard({ reel, index = 0, showShop = true }: { reel: Reel; ind
           {badge.label}
         </span>
       ) : reel.offer?.status === "live" ? (
-        <span className="absolute left-3 right-3 top-3 w-fit max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#c8420c] shadow">
+        <span className="absolute left-3 right-3 top-3 w-fit max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#d6145f] shadow">
           {reel.offer.headline}
         </span>
       ) : null}

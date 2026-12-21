@@ -8,6 +8,7 @@ from app.api.routes import (
     admin,
     auth,
     dashboards,
+    insights,
     my_shop,
     offers,
     places,
@@ -18,6 +19,7 @@ from app.api.routes import (
     reels_shopkeeper,
     search,
     shops,
+    users,
 )
 from app.core.config import get_settings
 from app.reels.processing import fail_stuck_reels
@@ -41,10 +43,12 @@ def create_app() -> FastAPI:
     )
 
     # The browser normally reaches the API through the Next.js /api rewrite (same origin).
-    # CORS is only for calling the API directly from the frontend's origin.
+    # CORS is only for calling the API directly from the frontend's origin, and from the
+    # Expo app's web build (mobile/, `npm run web` on port 8081). The Expo app on a phone is
+    # not a browser, so CORS doesn't apply to it.
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[settings.frontend_url],
+        allow_origins=[settings.frontend_url, "http://localhost:8081", "http://127.0.0.1:8081"],
         allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Content-Type"],
@@ -52,7 +56,8 @@ def create_app() -> FastAPI:
 
     for router in (auth.router, admin.router, dashboards.router, offers.router, shops.router, places.router,
                    places.shopkeeper_router, my_shop.router, reels_shopkeeper.router, reels_customer.router,
-                   reels_admin.router, reels_media.router, search.router, public.router):
+                   reels_admin.router, reels_media.router, search.router, public.router, users.router,
+                   insights.router):
         app.include_router(router, prefix="/api")
 
     @app.get("/api/health", tags=["health"])

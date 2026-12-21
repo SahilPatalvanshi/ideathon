@@ -27,14 +27,14 @@ function svg({ maskable }) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff8a3d"/>
-      <stop offset="1" stop-color="#c8420c"/>
+      <stop offset="0" stop-color="#6d4aff"/>
+      <stop offset="1" stop-color="#2d1287"/>
     </linearGradient>
   </defs>
   ${tile}
   <g transform="translate(${pinX} ${pinY}) scale(${pinScale})">
     <path fill="#ffffff" d="M12 29C5 20 2 16 2 11a10 10 0 0120 0c0 5-3 9-10 18z"/>
-    <circle cx="12" cy="11" r="4" fill="#e2561a"/>
+    <circle cx="12" cy="11" r="4" fill="#d6145f"/>
   </g>
   <circle cx="${dot.cx}" cy="${dot.cy}" r="${dot.r}" fill="#ff3b5c" stroke="#ffffff" stroke-width="${maskable ? 10 : 12}"/>
 </svg>`;

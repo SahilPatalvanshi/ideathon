@@ -15,7 +15,6 @@ import {
   UserX,
 } from "lucide-react";
 import { RoleBadge } from "@/components/admin/role-badge";
-import { initials } from "@/components/app-shell";
 import {
   ErrorState,
   formatDate,
@@ -24,8 +23,9 @@ import {
   StatCard,
   StatGridSkeleton,
 } from "@/components/dashboard-bits";
+import { PlatformAudienceInsights } from "@/components/insights/audience-insights";
+import { UserAvatar } from "@/components/user-avatar";
 import { useUser } from "@/components/user-provider";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -129,9 +129,7 @@ export function AdminOverview() {
               <ul className="divide-y">
                 {data.recent_users.map((u) => (
                   <li key={u.id} className="flex items-center gap-3 py-3">
-                    <Avatar className="size-10">
-                      <AvatarFallback className="bg-muted text-xs font-semibold">{initials(u.full_name)}</AvatarFallback>
-                    </Avatar>
+                    <UserAvatar name={u.full_name} photoUrl={u.photo_url} className="size-10" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{u.full_name}</p>
                       <p className="truncate text-sm text-muted-foreground">{u.email}</p>
@@ -151,6 +149,8 @@ export function AdminOverview() {
               )}
             </Card>
           </div>
+
+          <PlatformAudienceInsights />
         </div>
       )}
     </>

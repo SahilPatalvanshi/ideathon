@@ -1,9 +1,10 @@
 from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, computed_field, field_validator
 
 from app.core.cities import check_city
+from app.users.profile import check_date_of_birth, check_gender, check_interests, check_language
 from app.models.user import Role
 from app.offers.types import OfferType
 
@@ -52,10 +53,24 @@ class UserOut(ORMModel):
     phone: str | None
     area: str | None
     city: str | None = None
+    gender: str | None = None
+    date_of_birth: date | None = None
+    interests: list[str] = []
+    preferred_language: str | None = None
+    bio: str | None = None
+    photo_file: str | None = Field(default=None, exclude=True)
     role: Role
     is_active: bool
     created_at: datetime
     last_login_at: datetime | None = None
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def photo_url(self) -> str | None:
+        """Served only to logged-in users; the file name in the query busts caches after a change."""
+        if not self.photo_file:
+            return None
+        return f"/api/users/{self.id}/photo?v={self.photo_file.split('.')[0]}"
 
 
 class ProfileUpdateIn(BaseModel):
@@ -63,7 +78,17 @@ class ProfileUpdateIn(BaseModel):
     phone: str | None = Field(default=None, max_length=20)
     area: str | None = Field(default=None, max_length=120)
     city: str | None = Field(default=None, max_length=60)
+    gender: str | None = None
+    date_of_birth: date | None = None
+    interests: list[str] | None = Field(default=None, max_length=20)
+    preferred_language: str | None = None
+    bio: str | None = Field(default=None, max_length=160)
+
     _city = field_validator("city")(check_city)
+    _gender = field_validator("gender")(check_gender)
+    _dob = field_validator("date_of_birth")(check_date_of_birth)
+    _interests = field_validator("interests")(check_interests)
+    _language = field_validator("preferred_language")(check_language)
 
 
 class AdminCreateIn(BaseModel):

@@ -1,7 +1,8 @@
 import enum
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import Boolean, DateTime, Enum, String, func
+from sqlalchemy import Boolean, Date, DateTime, Enum, String, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -23,6 +24,13 @@ class User(Base):
     phone: Mapped[str | None] = mapped_column(String(20))
     area: Mapped[str | None] = mapped_column(String(120))
     city: Mapped[str | None] = mapped_column(String(60), index=True)
+    # Optional profile details (spec 016). Used only as counts in audience insights.
+    gender: Mapped[str | None] = mapped_column(String(20))
+    date_of_birth: Mapped[date | None] = mapped_column(Date)
+    interests: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
+    preferred_language: Mapped[str | None] = mapped_column(String(5))
+    bio: Mapped[str | None] = mapped_column(String(160))
+    photo_file: Mapped[str | None] = mapped_column(String(120))
     role: Mapped[Role] = mapped_column(
         Enum(Role, name="user_role", values_callable=lambda e: [m.value for m in e]),
         index=True,

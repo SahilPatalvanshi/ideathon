@@ -7,10 +7,84 @@ export interface User {
   phone: string | null;
   area: string | null;
   city: string | null;
+  /** Optional profile details (spec 016). */
+  gender: Gender | null;
+  date_of_birth: string | null;
+  interests: string[];
+  preferred_language: Language | null;
+  bio: string | null;
+  photo_url: string | null;
   role: Role;
   is_active: boolean;
   created_at: string;
   last_login_at: string | null;
+}
+
+export type Gender = "female" | "male" | "non_binary" | "prefer_not";
+export type Language = "en" | "hi" | "gu";
+
+// ---------- Audience insights (spec 016) ----------
+
+export interface Bucket {
+  key: string;
+  label: string;
+  count: number;
+}
+
+export interface DayPoint {
+  day: string;
+  offer_views: number;
+  reel_views: number;
+  likes: number;
+  saves: number;
+}
+
+export interface InsightTotals {
+  people: number;
+  offer_views: number;
+  reel_views: number;
+  likes: number;
+  saves: number;
+}
+
+export interface Breakdowns {
+  enough: boolean;
+  gender: Bucket[];
+  age: Bucket[];
+  area: Bucket[];
+  interests: Bucket[];
+  language: Bucket[];
+}
+
+export interface TopItem {
+  id: number;
+  title: string;
+  views: number;
+}
+
+export interface ShopInsights {
+  days: number;
+  start: string;
+  end: string;
+  totals: InsightTotals;
+  previous: InsightTotals;
+  daily: DayPoint[];
+  audience: Breakdowns;
+  top_offers: TopItem[];
+  top_reels: TopItem[];
+}
+
+export interface PlatformInsights {
+  days: number;
+  start: string;
+  end: string;
+  totals: InsightTotals;
+  previous: InsightTotals;
+  daily: DayPoint[];
+  signups: { day: string; customers: number; shopkeepers: number }[];
+  customers: number;
+  breakdowns: Breakdowns;
+  cities: Bucket[];
 }
 
 export type CategoryKind = "product" | "service";

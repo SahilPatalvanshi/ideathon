@@ -30,6 +30,7 @@ from app.models import CatalogItem, Category, Offer, OfferView, Reel, ReelCommen
 from app.offers.types import OfferType as T
 from app.offers.types import validate_details
 from scripts.seed_ahmedabad import HAND_WRITTEN_POOL, catalog_for, generated_shopkeepers
+from scripts.seed_audience import GENERATED_COUNT, apply_hand_written, generated_customers, seed_activity
 
 DEMO_SECONDS = 12.0  # length of each generated demo clip (scripts/demo_videos.py)
 DOMAIN = "example.com"  # reserved for examples; .local is rejected by email validation
@@ -460,6 +461,7 @@ def seed(db: Session) -> dict[str, int]:
     for key, name, phone, area in ADMINS:
         upsert_user(db, key, name, phone, area, Role.ADMIN)
     customers = [upsert_user(db, *c, Role.CUSTOMER) for c in CUSTOMERS]
+    apply_hand_written(customers)  # gender, date of birth, interests, language, bio (spec 016)
 
     all_shops: list[Shop] = []
     all_reels: list[Reel] = []
@@ -531,20 +533,28 @@ def seed(db: Session) -> dict[str, int]:
 
     views = seed_views(db, customers, all_offers, today)
     comments = seed_reel_comments(db, customers, all_reels)
+
+    # More demo customers with profile details, and 90 days of their activity (spec 016).
+    areas = sorted({s.area for s in all_shops if s.area})
+    generated = generated_customers(db, areas, DOMAIN, PASSWORDS[Role.CUSTOMER], today)
+    activity = seed_activity(db, customers, generated, all_shops)
     db.commit()
     live_types = {o.offer_type for o in all_offers if o.is_active_on(today)}
     return {
         "categories": len(categories),
         "admins": len(ADMINS),
         "shopkeepers": len(SHOPKEEPERS),
-        "customers": len(customers),
+        "customers": len(customers) + len(generated),
         "shops": len(all_shops),
         "offers": len(all_offers),
         "offer types live": len(live_types),
         "reels": len(all_reels),
         "reel comments": comments,
         "catalog items": items,
-        "offer views": views,
+        "offer views": views + activity["offer_view"],
+        "reel views": activity["reel_view"],
+        "reel likes": activity["like"],
+        "saves": activity["save"],
     }
 
 
@@ -564,7 +574,7 @@ def main() -> None:
     rows = [
         ("Admin", f"admin@{DOMAIN}", PASSWORDS[Role.ADMIN]),
         ("Shopkeeper", f"shopkeeper1..{len(SHOPKEEPERS)}@{DOMAIN}", PASSWORDS[Role.SHOPKEEPER]),
-        ("Customer", f"customer1..{len(CUSTOMERS)}@{DOMAIN}", PASSWORDS[Role.CUSTOMER]),
+        ("Customer", f"customer1..{len(CUSTOMERS) + GENERATED_COUNT}@{DOMAIN}", PASSWORDS[Role.CUSTOMER]),
     ]
     print("\nDev logins:")
     for role, email, password in rows:

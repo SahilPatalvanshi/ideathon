@@ -12,11 +12,11 @@ export function BrandMark({ className, onBand = false }: { className?: string; o
       aria-hidden="true"
       className={cn("size-9 shrink-0 drop-shadow-sm", className)}
     >
-      <circle cx="22" cy="23" r="19" className="fill-[#e2561a] dark:fill-[#7c4ae8]" />
+      <circle cx="22" cy="23" r="19" className="fill-[#431cc9] dark:fill-[#6d4aff]" />
       <circle cx="22" cy="23" r="19" fill="#fff" fillOpacity=".14" stroke="#fff" strokeOpacity=".45" strokeWidth="1.5" />
       <g transform="translate(11 10) scale(.92)">
         <path fill="#fff" d="M12 29C5 20 2 16 2 11a10 10 0 0120 0c0 5-3 9-10 18z" />
-        <circle cx="12" cy="11" r="4" className="fill-[#e2561a] dark:fill-[#7c4ae8]" />
+        <circle cx="12" cy="11" r="4" className="fill-[#d6145f]" />
       </g>
       <circle
         cx="35"
@@ -24,7 +24,7 @@ export function BrandMark({ className, onBand = false }: { className?: string; o
         r="5.5"
         fill="#ff3b5c"
         strokeWidth="2.2"
-        className={onBand ? "stroke-[#3b1f73] dark:stroke-[#2c1858]" : "stroke-card"}
+        className={onBand ? "stroke-[#2d1287] dark:stroke-[#2c1858]" : "stroke-card"}
       />
     </svg>
   );
@@ -42,8 +42,8 @@ export function Brand({ href = "/", className, onBand = false }: { href?: string
       aria-label="AasPass home"
     >
       <BrandMark onBand={onBand} />
-      <span className={cn(onBand ? "text-white" : "text-[#3b1f73] dark:text-[#ff9a5c]")}>
-        Aas<span className={onBand ? "text-band-accent" : "text-[#e2561a] dark:text-[#b79cff]"}>Pass</span>
+      <span className={cn(onBand ? "text-white" : "text-[#2d1287] dark:text-[#ff7ab0]")}>
+        Aas<span className={onBand ? "text-band-accent" : "text-[#ef1c74] dark:text-[#a594ff]"}>Pass</span>
       </span>
     </Link>
   );

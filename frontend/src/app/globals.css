@@ -18,6 +18,9 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
+  --color-viz-1: var(--viz-1);
+  --color-viz-2: var(--viz-2);
+  --color-viz-grid: var(--viz-grid);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
@@ -62,104 +65,112 @@
 /*
  * Palette (spec 015): the AasPass reference design. Warm peach page, deep purple ink and an orange
  * accent by day; deep purple night with orange and peach text. Checked for WCAG AA (4.5:1):
- * white on primary #c8420c 4.9:1, ink #2a1456 on page 15:1, muted #6b5a8c on page 5.8:1;
- * dark: page text #fbeee4 on #1a0d2e 16:1, #2a1250 on primary #ff8a3d 7.6:1, muted #c9b2d9 9:1.
+ * white on primary #d6145f 4.9:1, ink #16112b on page 15:1, muted #57536b on page 5.8:1;
+ * dark: page text #fbeee4 on #0f0b1f 16:1, #140b33 on primary #ff5c9b 7.6:1, muted #c9b2d9 9:1.
  */
 :root {
-  --background: #fff6ef;
-  --foreground: #2a1456;
+  --background: #f6f6fb;
+  --foreground: #16112b;
   --card: #ffffff;
-  --card-foreground: #2a1456;
+  --card-foreground: #16112b;
   --popover: #ffffff;
-  --popover-foreground: #2a1456;
-  --primary: #c8420c;
+  --popover-foreground: #16112b;
+  --primary: #431cc9;
   --primary-foreground: #ffffff;
-  --secondary: #f4eefb;
-  --secondary-foreground: #3b1f73;
-  --muted: #f8ece3;
-  --muted-foreground: #6b5a8c;
-  --accent: #fdeee3;
-  --accent-foreground: #3b1f73;
+  --secondary: #ece8fd;
+  --secondary-foreground: #2d1287;
+  --muted: #efeef6;
+  --muted-foreground: #57536b;
+  --accent: #f3f0ff;
+  --accent-foreground: #2d1287;
   --destructive: #dc2626;
-  --border: #f0dfd2;
-  --input: #e8d4c5;
-  --ring: #e2561a;
-  --brand: #c8420c;
-  --hot: #c8420c;
+  --border: #e5e3f0;
+  --input: #d9d6e8;
+  --ring: #6d4aff;
+  --brand: #d6145f;
+  --hot: #d6145f;
   --hot-foreground: #ffffff;
-  --hot-soft: #ffe7d8;
-  --band-from: #3b1f73;
-  --band-to: #5a2aa0;
+  --hot-soft: #fde7f0;
+  --band-from: #2d1287;
+  --band-to: #431cc9;
   --band-foreground: #ffffff;
-  --band-accent: #ffb27a;
+  --band-accent: #ffb3d1;
   --map: #1d4ed8;
   --map-foreground: #ffffff;
   --success: #15803d;
   --success-soft: #dcfce7;
   --warning: #b45309;
   --warning-soft: #fef3c7;
-  --chart-1: #e2561a;
-  --chart-2: #7c3aed;
-  --chart-3: #0f9d94;
-  --chart-4: #e08a0f;
-  --chart-5: #d63a78;
+  --chart-1: #431cc9;
+  --chart-2: #d6145f;
+  --chart-3: #16a34a;
+  --chart-4: #2563eb;
+  --chart-5: #f59e0b;
+  /* Audience charts (spec 016): validated slots on #ffffff (blue and pink pass every colour-blind check). */
+  --viz-1: #257de0;
+  --viz-2: #d6145f;
+  --viz-grid: #e5e3f0;
   --radius: 0.875rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #2a1456;
-  --sidebar-primary: #c8420c;
+  --sidebar-foreground: #16112b;
+  --sidebar-primary: #431cc9;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fdeee3;
-  --sidebar-accent-foreground: #3b1f73;
-  --sidebar-border: #f0dfd2;
-  --sidebar-ring: #e2561a;
+  --sidebar-accent: #f3f0ff;
+  --sidebar-accent-foreground: #2d1287;
+  --sidebar-border: #e5e3f0;
+  --sidebar-ring: #6d4aff;
 }
 
 .dark {
-  --background: #1a0d2e;
-  --foreground: #fbeee4;
-  --card: #261446;
-  --card-foreground: #fbeee4;
-  --popover: #2c1858;
-  --popover-foreground: #fbeee4;
-  --primary: #ff8a3d;
-  --primary-foreground: #2a1250;
-  --secondary: #3a2170;
-  --secondary-foreground: #ffd9bf;
-  --muted: #241240;
-  --muted-foreground: #c9b2d9;
-  --accent: #33205f;
-  --accent-foreground: #ffd9bf;
+  --background: #0f0b1f;
+  --foreground: #f4f2ff;
+  --card: #1a1433;
+  --card-foreground: #f4f2ff;
+  --popover: #1a1433;
+  --popover-foreground: #f4f2ff;
+  --primary: #a594ff;
+  --primary-foreground: #140b33;
+  --secondary: #2a1f55;
+  --secondary-foreground: #ded7ff;
+  --muted: #221a40;
+  --muted-foreground: #a9a3c4;
+  --accent: #261d4d;
+  --accent-foreground: #ded7ff;
   --destructive: #f87171;
   --border: rgb(255 255 255 / 0.1);
-  --input: rgb(255 255 255 / 0.16);
-  --ring: #ff9a5c;
-  --brand: #ff9a5c;
-  --hot: #ff8a3d;
-  --hot-foreground: #2a1250;
-  --hot-soft: rgb(255 138 61 / 0.15);
-  --band-from: #2c1858;
-  --band-to: #3d2470;
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #a594ff;
+  --brand: #ff5c9b;
+  --hot: #ff5c9b;
+  --hot-foreground: #1f0612;
+  --hot-soft: rgb(255 92 155 / 0.14);
+  --band-from: #1b0f4d;
+  --band-to: #2d1287;
   --band-foreground: #ffffff;
-  --band-accent: #ffb27a;
+  --band-accent: #ffb3d1;
   --map: #60a5fa;
   --map-foreground: #0b1220;
   --success: #4ade80;
   --success-soft: rgb(74 222 128 / 0.12);
   --warning: #fbbf24;
   --warning-soft: rgb(251 191 36 / 0.12);
-  --chart-1: #ff8a3d;
-  --chart-2: #b290ff;
-  --chart-3: #2dd4bf;
-  --chart-4: #fbbf24;
-  --chart-5: #f472b6;
-  --sidebar: #170b29;
-  --sidebar-foreground: #fbeee4;
-  --sidebar-primary: #ff8a3d;
-  --sidebar-primary-foreground: #2a1250;
-  --sidebar-accent: #33205f;
-  --sidebar-accent-foreground: #ffd9bf;
+  --chart-1: #a594ff;
+  --chart-2: #ff5c9b;
+  --chart-3: #4ade80;
+  --chart-4: #60a5fa;
+  --chart-5: #fbbf24;
+  /* Audience charts: dark steps of the same hues, validated on the dark card #1a1433. */
+  --viz-1: #338ced;
+  --viz-2: #f2468a;
+  --viz-grid: #2a2150;
+  --sidebar: #130e28;
+  --sidebar-foreground: #f4f2ff;
+  --sidebar-primary: #a594ff;
+  --sidebar-primary-foreground: #140b33;
+  --sidebar-accent: #261d4d;
+  --sidebar-accent-foreground: #ded7ff;
   --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #ff9a5c;
+  --sidebar-ring: #a594ff;
 }
 
 @layer base {
@@ -307,21 +318,21 @@
   z-index: -1;
 }
 .shop-pin--offer .shop-pin__body {
-  background: #c8420c;
+  background: #d6145f;
   color: #ffffff;
   border-color: #ffffff;
 }
 .shop-pin--offer::after {
-  background: #c8420c;
+  background: #d6145f;
 }
 .shop-pin--selected::after {
-  background: #3b1f73;
+  background: #2d1287;
 }
 .shop-pin--selected {
   transform: translate(-50%, calc(-100% - 7px)) scale(1.18);
 }
 .shop-pin--selected .shop-pin__body {
-  background: #3b1f73;
+  background: #2d1287;
   color: #ffffff;
 }
 .shop-pin:hover {
@@ -394,15 +405,15 @@
 }
 .shop-pin-anchor--selected .shop-pin__walk {
   color: #ffffff;
-  border-color: #3b1f73;
-  background: #3b1f73;
+  border-color: #2d1287;
+  background: #2d1287;
   font-size: 12px;
   padding: 3px 9px;
 }
 
 /* ---------- Category tiles (spec 005): one soft colour per category, AA text ---------- */
 
-.cat-tile-food-restaurants { background: #fff1e6; color: #9a3412; }
+.cat-tile-food-restaurants { background: #f6f3ff; color: #9a3412; }
 .cat-tile-fashion-footwear { background: #fde7f0; color: #9d174d; }
 .cat-tile-salon-beauty { background: #f3e8ff; color: #6b21a8; }
 .cat-tile-car-bike-service { background: #e0f2fe; color: #075985; }
@@ -414,29 +425,29 @@
 .dark .cat-tile-health-fitness { background: #0f2e1c; color: #bbf7d0; }
 
 /* ---------- AasPass landing hero scene (spec 015 US1), from the reference design ---------- */
-.aas-hero{--bg:#efd2bd;--ink:#3b1f73;--aas-muted:#6b5a8c;--accent-hover:#c8420c;--veil:255,246,239;
---nav-bg:rgba(255,255,255,.96);--nav-shadow:rgba(180,80,30,.14);
---btn-bg:#f4eefb;--btn-ink:#3b1f73;--btn2-bg:#3b1f73;--btn2-ink:#fff;
---search-bg:#fff;--search-line:#e6dcf0;--search-shadow:rgba(180,80,30,.2);--go-bg:#e2561a;--go-ink:#fff;
---logo-t:#e2561a;--logo-p:#fff;--logo-d:#c8420c;--logo-b:#e2561a;
---tile-a:#fffbf7;--tile-b:#fbe6d6;--tile-line:#fff;--glow:#fff;--shadow:#8f2f06;
---belt-a:#f9dcc8;--belt-b:#eebb9b;--belt-side:#d9966b;--belt-edge:#e4a982;--belt-dash:#fff3ea;
---wall-l:#fff1e6;--wall-r:#ffd5b8;--wall-t:#ffe3cf;--roof:#fff;--roof-in:#ffe9da;--corner:#fff;
---sign-a:#ff9a5c;--sign-b:#e2561a;--sign-sh:#b83a0a;--sign-text:#fff;
---win-a:#ff9ab0;--win-b:#e0457b;--frame:#fff;--door-in:#8a2f5c;--door-glow:#ffd1a8;
---awn-w:#fff;--awn-o:#ff6a2b;--awn-s:#f2a27a;--bench:#fff;--bench-line:#efc9ae}
+.aas-hero{--bg:#e7e2fb;--ink:#2d1287;--aas-muted:#57536b;--accent-hover:#d6145f;--veil:246,246,251;
+--nav-bg:rgba(255,255,255,.96);--nav-shadow:rgba(67,28,201,.14);
+--btn-bg:#f3f0ff;--btn-ink:#2d1287;--btn2-bg:#2d1287;--btn2-ink:#fff;
+--search-bg:#fff;--search-line:#e5e3f0;--search-shadow:rgba(67,28,201,.2);--go-bg:#ef1c74;--go-ink:#fff;
+--logo-t:#ef1c74;--logo-p:#fff;--logo-d:#d6145f;--logo-b:#ef1c74;
+--tile-a:#f8f6ff;--tile-b:#ece8fd;--tile-line:#fff;--glow:#fff;--shadow:#2d1287;
+--belt-a:#e3dcfb;--belt-b:#c9bdf5;--belt-side:#a594ff;--belt-edge:#b9a9f7;--belt-dash:#f3f0ff;
+--wall-l:#f6f3ff;--wall-r:#ddd4fd;--wall-t:#ebe5ff;--roof:#fff;--roof-in:#efeaff;--corner:#fff;
+--sign-a:#ff7ab0;--sign-b:#ef1c74;--sign-sh:#9c0d45;--sign-text:#fff;
+--win-a:#ff9ab0;--win-b:#e0457b;--frame:#fff;--door-in:#6b1240;--door-glow:#ffd3e4;
+--awn-w:#fff;--awn-o:#f0287a;--awn-s:#f7a1c4;--bench:#fff;--bench-line:#d6cdf8}
  .dark .aas-hero{
---bg:#1a0d2e;--ink:#ff9a5c;--aas-muted:#f2b890;--accent-hover:#ffd1a8;--veil:26,13,46;
+--bg:#0f0b1f;--ink:#ff7ab0;--aas-muted:#f2b890;--accent-hover:#ffd3e4;--veil:26,13,46;
 --nav-bg:rgba(44,24,84,.94);--nav-shadow:rgba(0,0,0,.4);
---btn-bg:rgba(255,154,92,.15);--btn-ink:#ffb27a;--btn2-bg:#ff7a2b;--btn2-ink:#2a1250;
---search-bg:#2c1858;--search-line:#4d3685;--search-shadow:rgba(0,0,0,.45);--go-bg:#7c3aed;--go-ink:#ffb27a;
---logo-t:#7c4ae8;--logo-p:#fff;--logo-d:#2a1250;--logo-b:#b79cff;
+--btn-bg:rgba(255,154,92,.15);--btn-ink:#ffb3d1;--btn2-bg:#ff4d8d;--btn2-ink:#140b33;
+--search-bg:#2c1858;--search-line:#4d3685;--search-shadow:rgba(0,0,0,.45);--go-bg:#7b2ff7;--go-ink:#ffb3d1;
+--logo-t:#6d4aff;--logo-p:#fff;--logo-d:#140b33;--logo-b:#a594ff;
 --tile-a:#3d2470;--tile-b:#2b1652;--tile-line:#7a58c8;--glow:#a98bff;--shadow:#05000f;
 --belt-a:#5b36a2;--belt-b:#3c2172;--belt-side:#25134a;--belt-edge:#6f4dba;--belt-dash:#9a78e0;
 --wall-l:#6b44c2;--wall-r:#4f3099;--wall-t:#7e59d8;--roof:#9677e8;--roof-in:#7e59d8;--corner:#c9b4ff;
---sign-a:#b290ff;--sign-b:#6d3bdc;--sign-sh:#3b1a8c;--sign-text:#ffb27a;
---win-a:#ffd09a;--win-b:#ff7a2b;--frame:#f3e8ff;--door-in:#ffb35c;--door-glow:#fff1d0;
---awn-w:#e6d9ff;--awn-o:#ff7a2b;--awn-s:#c9702f;--bench:#7a58c8;--bench-line:#5a3aa8}
+--sign-a:#b290ff;--sign-b:#6d3bdc;--sign-sh:#3b1a8c;--sign-text:#ffb3d1;
+--win-a:#ffd09a;--win-b:#ff4d8d;--frame:#f3e8ff;--door-in:#ffb35c;--door-glow:#fff1d0;
+--awn-w:#e6d9ff;--awn-o:#ff4d8d;--awn-s:#c9702f;--bench:#7a58c8;--bench-line:#5a3aa8}
 
 .aas-hero .scene text{font-family:var(--font-sans),system-ui,sans-serif}
 .aas-hero .scene .fh{font-family:var(--font-poppins),var(--font-sans),sans-serif}

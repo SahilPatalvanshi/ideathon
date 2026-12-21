@@ -26,7 +26,7 @@ import { Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { Brand, BrandMark } from "@/components/brand";
 import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -84,15 +84,7 @@ const NAV: Record<Role, NavItem[]> = {
   ],
 };
 
-export function initials(name: string | undefined): string {
-  if (!name) return "?";
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]!.toUpperCase())
-    .join("");
-}
+export { initials } from "@/lib/utils";
 
 function isActive(pathname: string, href: string, role: Role) {
   return href === ROLE_HOME[role] ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
@@ -268,11 +260,7 @@ function UserMenu({ role }: { role: Role }) {
           <Button variant="ghost" className="h-11 gap-2.5 rounded-full pl-1.5 pr-3" aria-label="Open account menu" />
         }
       >
-        <Avatar className="size-8">
-          <AvatarFallback className="bg-secondary text-xs font-semibold text-secondary-foreground">
-            {initials(user?.full_name)}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar name={user?.full_name} photoUrl={user?.photo_url} className="size-8" />
         <span className="hidden max-w-36 truncate text-sm font-semibold sm:inline">{user?.full_name}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">

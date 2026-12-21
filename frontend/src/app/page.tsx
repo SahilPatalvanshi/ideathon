@@ -73,24 +73,24 @@ function Nav() {
       className="absolute inset-x-3 top-3 z-20 mx-auto flex h-15 max-w-6xl items-center gap-2 rounded-full bg-white/95 pl-4 pr-2 shadow-[0_0.6rem_2rem_rgba(180,80,30,0.14)] backdrop-blur sm:inset-x-6 sm:top-5 sm:h-18 sm:pl-6 sm:pr-3 dark:bg-[rgba(44,24,84,0.94)] dark:shadow-[0_0.6rem_2rem_rgba(0,0,0,0.4)]"
     >
       <Brand />
-      <div className="mx-auto hidden items-center gap-8 whitespace-nowrap text-[0.95rem] font-semibold text-[#3b1f73] lg:flex dark:text-[#ffb27a]">
-        <a href="#how" className="rounded hover:text-[#c8420c] dark:hover:text-[#ffd1a8]">How it works</a>
-        <a href="#numbers" className="rounded hover:text-[#c8420c] dark:hover:text-[#ffd1a8]">In numbers</a>
-        <Link href="/signup?role=shopkeeper" className="rounded hover:text-[#c8420c] dark:hover:text-[#ffd1a8]">List your shop</Link>
+      <div className="mx-auto hidden items-center gap-8 whitespace-nowrap text-[0.95rem] font-semibold text-[#2d1287] lg:flex dark:text-[#ffb3d1]">
+        <a href="#how" className="rounded hover:text-[#d6145f] dark:hover:text-[#ffd3e4]">How it works</a>
+        <a href="#numbers" className="rounded hover:text-[#d6145f] dark:hover:text-[#ffd3e4]">In numbers</a>
+        <Link href="/signup?role=shopkeeper" className="rounded hover:text-[#d6145f] dark:hover:text-[#ffd3e4]">List your shop</Link>
       </div>
-      <div className="ml-auto flex items-center gap-1.5 lg:ml-0 [&_button]:rounded-full [&_button]:text-[#3b1f73] dark:[&_button]:text-[#ffb27a]">
+      <div className="ml-auto flex items-center gap-1.5 lg:ml-0 [&_button]:rounded-full [&_button]:text-[#2d1287] dark:[&_button]:text-[#ffb3d1]">
         <InstallAppButton />
         <ThemeToggle />
         <Button
           variant="ghost"
-          className="h-10 rounded-full bg-[#f4eefb] px-5 font-semibold text-[#3b1f73] hover:bg-[#ebe2f8] dark:bg-[rgba(255,154,92,0.15)] dark:text-[#ffb27a] dark:hover:bg-[rgba(255,154,92,0.25)]"
+          className="h-10 rounded-full bg-[#f3f0ff] px-5 font-semibold text-[#2d1287] hover:bg-[#ebe2f8] dark:bg-[rgba(255,154,92,0.15)] dark:text-[#ffb3d1] dark:hover:bg-[rgba(255,154,92,0.25)]"
           render={<Link href="/login" />}
           nativeButton={false}
         >
           Log in
         </Button>
         <Button
-          className="hidden h-10 rounded-full bg-[#3b1f73] px-5 font-semibold text-white hover:bg-[#2a1456] sm:inline-flex dark:bg-[#ff7a2b] dark:text-[#2a1250] dark:hover:bg-[#ff8a3d]"
+          className="hidden h-10 rounded-full bg-[#2d1287] px-5 font-semibold text-white hover:bg-[#16112b] sm:inline-flex dark:bg-[#ff4d8d] dark:text-[#140b33] dark:hover:bg-[#ff5c9b]"
           render={<Link href="/signup" />}
           nativeButton={false}
         >
@@ -119,8 +119,8 @@ function Hero() {
             aria-hidden="true"
             className="pointer-events-none absolute -left-24 -top-16 -z-10 hidden h-[34rem] w-[38rem] bg-[radial-gradient(ellipse_at_28%_50%,rgba(var(--veil),0.97)_0%,rgba(var(--veil),0.93)_45%,rgba(var(--veil),0)_72%)] md:block"
           />
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#c8420c] shadow-sm dark:bg-white/10 dark:text-[#ffb27a]">
-            <span className="size-2 rounded-full bg-[#e2561a]" aria-hidden="true" /> Local shops, one app
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#d6145f] shadow-sm dark:bg-white/10 dark:text-[#ffb3d1]">
+            <span className="size-2 rounded-full bg-[#ef1c74]" aria-hidden="true" /> Local shops, one app
           </p>
           <h1 className="font-heading text-[3rem] font-extrabold leading-[0.98] tracking-[-0.04em] sm:text-[4.5rem] lg:text-[5.5rem]">
             Know
@@ -134,7 +134,7 @@ function Hero() {
           </p>
           <form action="/customer/search" method="get" role="search" className="mt-6 flex h-15 w-full max-w-[26rem] items-center gap-3 rounded-full bg-[var(--search-bg)] pl-5 pr-2 shadow-[0_0.9rem_2.2rem_var(--search-shadow)] sm:h-[4.5rem] sm:pl-7">
             <svg aria-hidden="true" viewBox="0 0 24 30" className="h-6 w-5 shrink-0">
-              <path fill="#e2561a" d="M12 29C5 20 2 16 2 11a10 10 0 0120 0c0 5-3 9-10 18z" />
+              <path fill="#ef1c74" d="M12 29C5 20 2 16 2 11a10 10 0 0120 0c0 5-3 9-10 18z" />
               <circle cx="12" cy="11" r="4" fill="#fff" />
             </svg>
             <i className="h-6 w-px shrink-0 bg-[var(--search-line)]" aria-hidden="true" />
@@ -288,7 +288,7 @@ export default function HomePage() {
               Free for shoppers and for shopkeepers. Set up in under two minutes.
             </p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button size="lg" className="rounded-full bg-[#ff7a2b] text-[#2a1250] hover:bg-[#ff8a3d]" render={<Link href="/signup?role=customer" />} nativeButton={false}>
+              <Button size="lg" className="rounded-full bg-[#ff4d8d] text-[#140b33] hover:bg-[#ff5c9b]" render={<Link href="/signup?role=customer" />} nativeButton={false}>
                 I&apos;m shopping <ArrowRight aria-hidden="true" />
               </Button>
               <Button
