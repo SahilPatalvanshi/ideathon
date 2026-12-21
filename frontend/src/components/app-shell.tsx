@@ -79,7 +79,7 @@ const NAV: Record<Role, NavItem[]> = {
     { label: "Nearby", href: "/customer/nearby", icon: MapPinned },
     { label: "Reels", href: "/customer/reels", icon: Clapperboard },
     { label: "Offers", href: "/customer/offers", icon: TicketPercent },
-    { label: "Saved", href: "/customer/saved", icon: Heart, soon: true },
+    { label: "Saved", href: "/customer/saved", icon: Heart },
     { label: "Profile", href: "/customer/profile", icon: UserRound, desktopOnly: true },
   ],
 };
@@ -369,7 +369,10 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
               <UserMenu role={role} />
             </div>
           </header>
-          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-10 lg:pt-8">
+          <main
+            id="main"
+            className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-10 lg:pt-8 has-[[data-full-bleed]]:max-w-none has-[[data-full-bleed]]:p-0"
+          >
             {children}
           </main>
         </div>

@@ -1,10 +1,26 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Crosshair, Loader2, LocateFixed, MapPinOff, Navigation, RefreshCw, SearchX, X } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Crosshair,
+  Heart,
+  Loader2,
+  LocateFixed,
+  Map as MapIcon,
+  MapPinOff,
+  Navigation,
+  RefreshCw,
+  SearchX,
+  TicketPercent,
+  X,
+} from "lucide-react";
 import dynamic from "next/dynamic";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { ErrorState } from "@/components/dashboard-bits";
+import { useCallback, useMemo, useState } from "react";
+import { CategoryIcon, ErrorState } from "@/components/dashboard-bits";
+import { SavedLists } from "@/components/saved/saved-lists";
+import { useUser } from "@/components/user-provider";
 import { AreaPicker } from "@/components/nearby/area-picker";
 import { ShopLogo, ShopPreview } from "@/components/nearby/shop-preview";
 import { locationMessage, useLocation } from "@/components/nearby/use-location";
@@ -18,6 +34,7 @@ import {
   type OfferFilter,
   RADIUS_OPTIONS,
 } from "@/lib/geo";
+import { DEFAULT_CITY } from "@/lib/cities";
 import type { Category, NearbyShop, NearbyShopPage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -25,39 +42,6 @@ const ShopsMap = dynamic(() => import("@/components/nearby/shops-map"), {
   ssr: false,
   loading: () => <Skeleton className="size-full rounded-none" />,
 });
-
-function FilterSelect({
-  id,
-  label,
-  value,
-  onChange,
-  disabled,
-  children,
-}: {
-  id: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  disabled?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1">
-      <label htmlFor={id} className="text-xs font-semibold text-muted-foreground">
-        {label}
-      </label>
-      <select
-        id={id}
-        value={value}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-11 w-full min-w-0 rounded-xl border border-input bg-card px-3 text-sm font-semibold shadow-xs outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
-      >
-        {children}
-      </select>
-    </div>
-  );
-}
 
 function ShopRow({ shop, selected, onSelect }: { shop: NearbyShop; selected: boolean; onSelect: () => void }) {
   const distance = formatDistance(shop.distance_m);
@@ -102,15 +86,21 @@ export function NearbyShopsFromUrl() {
 
 export function NearbyShops({ initialCategory = "" }: { initialCategory?: string }) {
   const location = useLocation();
+  const { user } = useUser();
+  const city = user?.city ?? DEFAULT_CITY;
   const [category, setCategory] = useState(initialCategory);
-  const [radius, setRadius] = useState(DEFAULT_RADIUS);
+  // A number of metres, or "city" for every shop in the customer's city (spec 017).
+  const [distance, setDistance] = useState<string>(String(DEFAULT_RADIUS));
   const [offer, setOffer] = useState<OfferFilter>("all");
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [recenterKey, setRecenterKey] = useState(0);
-  const mapBox = useRef<HTMLDivElement>(null);
+  const [panel, setPanel] = useState<"map" | "saved">("map");
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   const categories = useApi<Category[]>("/categories");
   const located = (location.status === "gps" || location.status === "manual") && location.point !== null;
+  const inCity = distance === "city";
+  const radius = inCity ? DEFAULT_RADIUS : Number(distance);
 
   // Wait for the location answer before the first search, so we don't load twice.
   const path = useMemo(() => {
@@ -121,209 +111,298 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
       q.set("longitude", String(location.point.longitude));
       q.set("radius", String(radius));
     }
+    if (inCity) q.set("city", city);
     if (category) q.set("category", category);
     if (offer === "active") q.set("has_active_offers", "true");
     else if (offer !== "all") q.set("minimum_discount", offer);
     return `/customer/shops/nearby?${q}`;
-  }, [location.status, location.point, located, radius, category, offer]);
+  }, [location.status, location.point, located, radius, inCity, city, category, offer]);
 
   const { data, error, loading, reload } = useApi<NearbyShopPage>(path);
   const shops = useMemo(() => data?.items ?? [], [data]);
   const selected = shops.find((s) => s.id === selectedId) ?? null;
 
-  const filtered = category !== "" || offer !== "all" || radius !== DEFAULT_RADIUS;
+  const filtered = category !== "" || offer !== "all" || distance !== String(DEFAULT_RADIUS);
   const clearFilters = () => {
     setCategory("");
     setOffer("all");
-    setRadius(DEFAULT_RADIUS);
+    setDistance(String(DEFAULT_RADIUS));
   };
   const closePreview = useCallback(() => setSelectedId(null), []);
   const message = locationMessage(location.status);
 
-  // Picking from the list on a phone: bring the map (and its preview card) into view.
   const pickFromList = (id: number) => {
     setSelectedId(id);
-    const box = mapBox.current;
-    if (box && box.getBoundingClientRect().top < 0) {
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      box.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-    }
+    setSheetOpen(false); // on phones, show the map with the picked shop
   };
 
+  const listTitle = inCity ? `All of ${city}` : located ? `Within ${formatDistance(radius)}` : "All shops";
+  const emptyText = inCity
+    ? `No shops on AasPass in ${city} yet.`
+    : located
+      ? "No shops match here. Try a bigger distance or In the city."
+      : "No shops match. Try another category or fewer offer filters.";
+
+  const list = error ? (
+    <ErrorState message={error.message} onRetry={reload} />
+  ) : !data ? (
+    <div className="grid gap-2">
+      {Array.from({ length: 5 }, (_, i) => (
+        <Skeleton key={i} className="h-[76px] rounded-xl" />
+      ))}
+    </div>
+  ) : shops.length === 0 ? (
+    <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-6 py-10 text-center">
+      <span className="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
+        <SearchX className="size-6" aria-hidden="true" />
+      </span>
+      <p className="font-semibold">No shops match</p>
+      <p className="max-w-sm text-sm text-muted-foreground">{emptyText}</p>
+      {filtered && (
+        <Button variant="outline" className="mt-2" onClick={clearFilters}>
+          <RefreshCw aria-hidden="true" /> Reset filters
+        </Button>
+      )}
+    </div>
+  ) : (
+    <ul className={cn("grid gap-2 pb-1", loading && "opacity-60")} aria-busy={loading}>
+      {shops.map((shop) => (
+        <li key={shop.id}>
+          <ShopRow shop={shop} selected={shop.id === selectedId} onSelect={() => pickFromList(shop.id)} />
+        </li>
+      ))}
+    </ul>
+  );
+
+  const panelTabs = (
+    <div role="tablist" aria-label="Side panel" className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+      {(
+        [
+          { key: "map", label: `On the map${data ? ` (${data.total})` : ""}`, icon: MapIcon },
+          { key: "saved", label: "Saved", icon: Heart },
+        ] as const
+      ).map((t) => (
+        <button
+          key={t.key}
+          role="tab"
+          type="button"
+          aria-selected={panel === t.key}
+          onClick={() => {
+            setPanel(t.key);
+            setSheetOpen(true);
+          }}
+          className={cn(
+            "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+            panel === t.key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          <t.icon className={cn("size-4", t.key === "saved" && "text-hot")} aria-hidden="true" />
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+
+  const panelBody =
+    panel === "map" ? (
+      <div className="grid gap-2">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-map">
+          <Navigation className="size-3.5" aria-hidden="true" />
+          {listTitle}
+          {located && !inCity ? " · nearest first" : located ? " · nearest first" : ""}
+        </p>
+        {list}
+      </div>
+    ) : (
+      <SavedLists compact onShowShop={(id) => { setPanel("map"); pickFromList(id); }} />
+    );
+
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <p className="text-sm font-semibold text-brand">Nearby</p>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Shops around you</h1>
+    <div
+      data-full-bleed
+      className="relative isolate h-[calc(100dvh-4rem-3.5rem-env(safe-area-inset-bottom))] min-h-[480px] overflow-hidden lg:h-[calc(100dvh-4rem)]"
+    >
+      <h1 className="sr-only">Shops near you</h1>
+
+      <div className="absolute inset-0 bg-muted">
+        <ShopsMap
+          point={located ? location.point : null}
+          radius={radius}
+          bounds={inCity ? data?.bounds ?? null : null}
+          shops={shops}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          onMapClick={closePreview}
+          recenterKey={recenterKey}
+        />
       </div>
 
-      <AreaPicker
-        status={location.status}
-        point={location.point}
-        label={location.label}
-        onChoose={location.chooseArea}
-        onLocateMe={location.locateMe}
-      />
-
-      <div
-        role="group"
-        aria-label="Map filters"
-        className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end sm:gap-3"
-      >
-        <FilterSelect id="filter-category" label="Category" value={category} onChange={setCategory}>
-          <option value="">All categories</option>
-          {categories.data?.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.name}
-            </option>
-          ))}
-        </FilterSelect>
-        <FilterSelect
-          id="filter-distance"
-          label={located ? "Distance" : "Distance (needs location)"}
-          value={String(radius)}
-          onChange={(v) => setRadius(Number(v))}
-          disabled={!located}
-        >
-          {RADIUS_OPTIONS.map((r) => (
-            <option key={r.value} value={r.value}>
-              Within {r.label}
-            </option>
-          ))}
-        </FilterSelect>
-        <div className="col-span-2 sm:col-span-1">
-          <FilterSelect id="filter-offer" label="Offers" value={offer} onChange={(v) => setOffer(v as OfferFilter)}>
+      {/* Filters float over the top of the map. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1000] grid gap-2 bg-gradient-to-b from-background/70 via-background/30 to-transparent p-3 pb-6 lg:right-[24.5rem]">
+        <div role="group" aria-label="Map filters" className="flex flex-wrap items-center gap-2">
+          <div className="pointer-events-auto min-w-0 max-w-full flex-1 basis-56 sm:flex-none">
+            <AreaPicker
+              variant="pill"
+              status={location.status}
+              point={location.point}
+              label={location.label}
+              onChoose={location.chooseArea}
+              onLocateMe={location.locateMe}
+            />
+          </div>
+          <PillSelect id="filter-distance" label="Distance" value={distance} onChange={setDistance} icon={Navigation}>
+            {RADIUS_OPTIONS.map((r) => (
+              <option key={r.value} value={r.value} disabled={!located}>
+                Within {r.label}{located ? "" : " (set your area)"}
+              </option>
+            ))}
+            <option value="city">In the city: {city}</option>
+          </PillSelect>
+          <PillSelect id="filter-offer" label="Offers" value={offer} onChange={(v) => setOffer(v as OfferFilter)} icon={TicketPercent}>
             {OFFER_FILTERS.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
             ))}
-          </FilterSelect>
-        </div>
-        {filtered && (
-          <Button variant="ghost" className="col-span-2 h-11 sm:col-span-1" onClick={clearFilters}>
-            <X aria-hidden="true" /> Clear
-          </Button>
-        )}
-      </div>
-
-      {message && (
-        <div
-          role="status"
-          className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 sm:flex-row sm:items-center dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100"
-        >
-          <MapPinOff className="size-5 shrink-0" aria-hidden="true" />
-          <p className="flex-1">
-            {message} Showing every shop for now. Press <strong>Change</strong> above to pick your area
-            {location.status === "denied" ? ", or allow location for this site in your browser settings and try again." : "."}
-          </p>
-          {location.status !== "unsupported" && location.status !== "insecure" && (
-            <Button variant="outline" size="sm" className="h-10 shrink-0 bg-card" onClick={location.locateMe}>
-              <LocateFixed aria-hidden="true" /> Try again
-            </Button>
-          )}
-        </div>
-      )}
-
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-        {/* `isolate` keeps the map's own z-indexes inside it, below the app header and nav. */}
-        <div ref={mapBox} className="relative isolate scroll-mt-20 h-[calc(100dvh-20rem)] min-h-[420px] overflow-hidden rounded-2xl border bg-muted shadow-sm xl:h-[calc(100dvh-14rem)] xl:min-h-[520px]">
-          <ShopsMap
-            point={located ? location.point : null}
-            radius={radius}
-            shops={shops}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            onMapClick={closePreview}
-            recenterKey={recenterKey}
-          />
-
-          <div className="pointer-events-none absolute inset-x-3 top-3 z-[1000] flex justify-end gap-2">
+          </PillSelect>
+          <span className="pointer-events-auto ml-auto flex items-center gap-2">
             {(loading || location.status === "locating") && (
-              <span className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full bg-card px-3 text-sm font-semibold shadow-md">
+              <span className="inline-flex h-11 items-center gap-2 rounded-full bg-card/95 px-3 text-sm font-semibold shadow-md">
                 <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-                {location.status === "locating" ? "Finding you…" : "Loading shops…"}
-              </span>
-            )}
-            {data && !loading && (
-              <span className="pointer-events-auto inline-flex h-10 items-center rounded-full bg-card px-3 text-sm font-semibold shadow-md" aria-live="polite">
-                {data.total} {data.total === 1 ? "shop" : "shops"}
+                <span className="hidden sm:inline">{location.status === "locating" ? "Finding you…" : "Loading…"}</span>
               </span>
             )}
             <Button
               variant="outline"
               size="icon"
-              className="pointer-events-auto size-10 rounded-full bg-card shadow-md"
-              aria-label={located ? "Back to my area" : "Show all shops"}
-              title={located ? "Back to my area" : "Show all shops"}
+              className="size-11 rounded-full bg-card/95 shadow-md"
+              aria-label={inCity ? `Show all of ${city}` : located ? "Back to my area" : "Show all shops"}
+              title={inCity ? `Show all of ${city}` : located ? "Back to my area" : "Show all shops"}
               onClick={() => setRecenterKey((k) => k + 1)}
             >
               <Crosshair aria-hidden="true" />
             </Button>
-          </div>
+          </span>
+        </div>
 
-          {data && shops.length === 0 && !loading && !error && (
-            <div className="pointer-events-none absolute inset-x-3 top-16 z-[1000] flex justify-center">
-              <p className="pointer-events-auto rounded-xl bg-card px-4 py-2 text-sm font-medium shadow-md">
-                No shops match here. Try a bigger distance.
-              </p>
-            </div>
-          )}
-
-          {selected && (
-            <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1000] sm:left-auto sm:w-96 sm:max-w-[calc(100%-1.5rem)]">
-              <ShopPreview shop={selected} onClose={closePreview} />
-            </div>
+        <div role="radiogroup" aria-label="Category" className="pointer-events-auto -mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none]">
+          {[{ slug: "", name: "All", icon: "store" }, ...(categories.data ?? [])].map((c, i) => {
+            const on = category === c.slug;
+            return (
+              <button
+                key={c.slug || "all"}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => setCategory(c.slug)}
+                className={cn(
+                  "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border pl-1.5 pr-3.5 text-sm font-semibold shadow-md transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  on ? "border-primary bg-primary text-primary-foreground" : "bg-card/95 backdrop-blur hover:bg-card",
+                )}
+              >
+                <span className={cn("grid size-7 place-items-center rounded-full text-white", CHIP_COLOURS[i % CHIP_COLOURS.length])}>
+                  <CategoryIcon name={c.icon} className="size-3.5" />
+                </span>
+                {c.name}
+              </button>
+            );
+          })}
+          {filtered && (
+            <Button variant="ghost" className="h-10 shrink-0 rounded-full bg-card/95 shadow-md" onClick={clearFilters}>
+              <X aria-hidden="true" /> Clear
+            </Button>
           )}
         </div>
 
-        <section aria-labelledby="nearby-list-title" className="flex min-h-0 flex-col gap-3 xl:h-[calc(100dvh-14rem)] xl:min-h-[520px]">
-          <div className="flex items-center justify-between gap-2">
-            <h2 id="nearby-list-title" className="font-bold">
-              {located ? "Nearest first" : "All shops"}
-            </h2>
-            {located && data && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-map">
-                <Navigation className="size-3.5" aria-hidden="true" />
-                within {formatDistance(radius)}
-              </span>
+        {message && (
+          <div
+            role="status"
+            className="pointer-events-auto flex items-center gap-3 rounded-xl border border-amber-300 bg-amber-50/95 p-2.5 text-sm text-amber-900 shadow-md dark:border-amber-500/30 dark:bg-amber-950/90 dark:text-amber-100"
+          >
+            <MapPinOff className="size-5 shrink-0" aria-hidden="true" />
+            <p className="flex-1">{message} Tap your area above to pick one.</p>
+            {location.status !== "unsupported" && location.status !== "insecure" && (
+              <Button variant="outline" size="sm" className="h-9 shrink-0 bg-card" onClick={location.locateMe}>
+                <LocateFixed aria-hidden="true" /> Try again
+              </Button>
             )}
           </div>
-
-          {error ? (
-            <ErrorState message={error.message} onRetry={reload} />
-          ) : !data ? (
-            <div className="grid gap-2">
-              {Array.from({ length: 5 }, (_, i) => (
-                <Skeleton key={i} className="h-[76px] rounded-xl" />
-              ))}
-            </div>
-          ) : shops.length === 0 ? (
-            <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-6 py-10 text-center">
-              <span className="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
-                <SearchX className="size-6" aria-hidden="true" />
-              </span>
-              <p className="font-semibold">No shops match</p>
-              <p className="max-w-sm text-sm text-muted-foreground">
-                {located ? "Try a bigger distance, another category or fewer offer filters." : "Try another category or fewer offer filters."}
-              </p>
-              {filtered && (
-                <Button variant="outline" className="mt-2" onClick={clearFilters}>
-                  <RefreshCw aria-hidden="true" /> Reset filters
-                </Button>
-              )}
-            </div>
-          ) : (
-            <ul className={cn("grid gap-2 overflow-y-auto pb-1 xl:pr-1", loading && "opacity-60")} aria-busy={loading}>
-              {shops.map((shop) => (
-                <li key={shop.id}>
-                  <ShopRow shop={shop} selected={shop.id === selectedId} onSelect={() => pickFromList(shop.id)} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        )}
       </div>
+
+      {selected && (
+        <div className="pointer-events-none absolute inset-x-3 bottom-[4.75rem] z-[1001] sm:left-3 sm:right-auto sm:w-96 lg:bottom-3 lg:left-14">
+          <ShopPreview shop={selected} onClose={closePreview} />
+        </div>
+      )}
+
+      {/* Desktop: a side panel on the right. */}
+      <aside
+        aria-label="Shops and saved"
+        className="absolute bottom-3 right-3 top-3 z-[1000] hidden w-[23rem] flex-col gap-3 rounded-2xl border bg-card/95 p-3 shadow-xl backdrop-blur lg:flex"
+      >
+        {panelTabs}
+        <div className="min-h-0 flex-1 overflow-y-auto pr-1">{panelBody}</div>
+      </aside>
+
+      {/* Phones and tablets: a bottom sheet. */}
+      <section
+        aria-label="Shops and saved"
+        className={cn(
+          "absolute inset-x-0 bottom-0 z-[1000] flex flex-col gap-3 rounded-t-3xl border-t bg-card/97 px-3 pb-3 pt-2 shadow-[0_-8px_30px_rgb(0_0_0/0.15)] backdrop-blur transition-[height] duration-300 lg:hidden",
+          sheetOpen ? "h-[65%]" : "h-[4.25rem]",
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => setSheetOpen((o) => !o)}
+          aria-expanded={sheetOpen}
+          aria-label={sheetOpen ? "Close the list" : "Open the list"}
+          className="mx-auto flex h-3 w-16 items-center justify-center"
+        >
+          <span className="h-1.5 w-12 rounded-full bg-muted-foreground/30" />
+          {sheetOpen ? <ChevronDown className="sr-only" /> : <ChevronUp className="sr-only" />}
+        </button>
+        {panelTabs}
+        {sheetOpen && <div className="min-h-0 flex-1 overflow-y-auto">{panelBody}</div>}
+      </section>
+    </div>
+  );
+}
+
+const CHIP_COLOURS = ["bg-[#431cc9]", "bg-[#d6145f]", "bg-[#7b2ff7]", "bg-[#0f9d94]", "bg-[#e08a0f]", "bg-[#2563eb]"];
+
+/** A rounded select that floats on the map, with an icon and a hidden label. */
+function PillSelect({
+  id,
+  label,
+  value,
+  onChange,
+  icon: Icon,
+  children,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  icon: typeof Navigation;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="pointer-events-auto relative">
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <Icon className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-primary" aria-hidden="true" />
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-11 max-w-[13rem] appearance-none truncate rounded-full border bg-card/95 pl-9 pr-8 text-sm font-semibold shadow-md outline-none backdrop-blur focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
     </div>
   );
 }

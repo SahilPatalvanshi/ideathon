@@ -16,7 +16,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import type { LatLng } from "@/lib/geo";
 import { mapStyleUrl } from "@/lib/map-style";
-import type { NearbyShop } from "@/lib/types";
+import type { MapBounds, NearbyShop } from "@/lib/types";
 
 /** Whole-country view, used only before we know where to look. */
 const FALLBACK_VIEW = { center: [79.0, 22.5] as [number, number], zoom: 4 };
@@ -134,9 +134,12 @@ export default function ShopsMap({
   onSelect,
   onMapClick,
   recenterKey,
+  bounds = null,
 }: {
   point: LatLng | null;
   radius: number;
+  /** "In the city" mode (spec 017): fit the whole city and skip the radius circle. */
+  bounds?: MapBounds | null;
   shops: NearbyShop[];
   selectedId: number | null;
   onSelect: (id: number) => void;
@@ -184,7 +187,7 @@ export default function ShopsMap({
       Promise.resolve().then(() => setFailed(true)); // no WebGL on this device
       return;
     }
-    instance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-left");
+    instance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
     instance.on("style.load", () => {
       addRadiusLayers(instance);
       setReady(true);
@@ -206,8 +209,8 @@ export default function ShopsMap({
   useEffect(() => {
     if (!map || !ready) return;
     const source = map.getSource("radius") as maplibregl.GeoJSONSource | undefined;
-    source?.setData(point ? circlePolygon(point, radius) : EMPTY);
-  }, [map, ready, point, radius, styleTick]);
+    source?.setData(point && !bounds ? circlePolygon(point, radius) : EMPTY);
+  }, [map, ready, point, radius, styleTick, bounds]);
 
   // Day and night: swap the street style live. Pins are DOM markers and stay put.
   useEffect(() => {
@@ -256,7 +259,9 @@ export default function ShopsMap({
   }, [selectedId, shops, map]);
 
   // Fly to the search area whenever the search itself changes (not when a pin is picked).
-  const fitKey = point
+  const fitKey = bounds
+    ? `city:${bounds.min_lat},${bounds.min_lng},${bounds.max_lat},${bounds.max_lng},${recenterKey}`
+    : point
     ? `${point.latitude},${point.longitude},${radius},${recenterKey}`
     : `all:${shops.length ? shops.map((s) => s.id).join(",") : "none"},${recenterKey}`;
   const lastPoint = useRef<string | null>(null);
@@ -266,16 +271,17 @@ export default function ShopsMap({
     const newArea = pointKey !== lastPoint.current;
     lastPoint.current = pointKey;
 
-    let bounds: LngLatBoundsLike | null = null;
-    if (point) bounds = circleBounds(point, radius);
+    let fit: LngLatBoundsLike | null = null;
+    if (bounds) fit = [[bounds.min_lng, bounds.min_lat], [bounds.max_lng, bounds.max_lat]];
+    else if (point) fit = circleBounds(point, radius);
     else if (shops.length > 0) {
       const b = new maplibregl.LngLatBounds();
       for (const s of shops) b.extend([s.longitude, s.latitude]);
-      bounds = b;
+      fit = b;
     }
-    if (!bounds) return;
+    if (!fit) return;
 
-    const camera = map.cameraForBounds(bounds, { padding: 40, maxZoom: 16 });
+    const camera = map.cameraForBounds(fit, { padding: 40, maxZoom: 16 });
     if (!camera) return;
     // North up and flat, like a normal street map (the compass button tilts it to see 3D buildings).
     const target = { ...camera, bearing: 0, pitch: 0 };

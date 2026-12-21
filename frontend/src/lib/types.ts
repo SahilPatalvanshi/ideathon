@@ -462,11 +462,56 @@ export interface NearbyShop {
   best_offer: BestOffer | null;
 }
 
+export interface MapBounds {
+  min_lat: number;
+  max_lat: number;
+  min_lng: number;
+  max_lng: number;
+}
+
 export interface NearbyShopPage {
   located: boolean;
   radius: number | null;
   total: number;
   items: NearbyShop[];
+  /** "In the city" mode (spec 017). */
+  city: string | null;
+  bounds: MapBounds | null;
+}
+
+// ---------- Saved (spec 017) ----------
+
+export interface SavedShopRef {
+  id: number;
+  name: string;
+  area: string | null;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  directions_url: string | null;
+}
+
+export interface SavedShop extends SavedShopRef {
+  category: Category | null;
+  logo_url: string | null;
+  live_offers: number;
+}
+
+export interface SavedItem {
+  id: number;
+  name: string;
+  price_label: string;
+  description: string | null;
+  image_url: string | null;
+  kind: CategoryKind;
+  shop: SavedShopRef;
+}
+
+export interface SavedLists {
+  shops: SavedShop[];
+  items: SavedItem[];
+  reels: Reel[];
+  offers: Offer[];
 }
 
 export interface ShopProfile extends Shop {
@@ -524,6 +569,8 @@ export interface CatalogItem {
   tags: TagSet;
   created_at: string;
   updated_at: string;
+  /** For customers: saved by them (spec 017). */
+  is_saved?: boolean;
 }
 
 export interface CatalogItemInput {
@@ -556,6 +603,7 @@ export interface ItemSearchResult {
   kind: CategoryKind;
   shop: { id: number; name: string; area: string | null };
   distance_m: number | null;
+  is_saved: boolean;
 }
 
 export interface ItemSearchPage {

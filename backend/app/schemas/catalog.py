@@ -232,6 +232,7 @@ class CatalogItemOut(ORMModel):
     tags: TagSet
     created_at: datetime
     updated_at: datetime
+    is_saved: bool = False  # for customers (spec 017)
 
 
 class CustomerCatalog(BaseModel):
@@ -256,6 +257,7 @@ class ItemSearchResult(BaseModel):
     kind: Literal["product", "service"]
     shop: SearchShop
     distance_m: int | None
+    is_saved: bool = False
 
 
 class ItemSearchPage(BaseModel):

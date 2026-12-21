@@ -80,7 +80,10 @@ export function AreaPicker({
   label,
   onChoose,
   onLocateMe,
+  variant = "card",
 }: {
+  /** "pill": a compact chip that floats on the full-screen map (spec 017). */
+  variant?: "card" | "pill";
   status: LocationStatus;
   point: LatLng | null;
   label: string | null;
@@ -111,6 +114,27 @@ export function AreaPicker({
 
   return (
     <>
+      {variant === "pill" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex h-11 min-w-0 max-w-full items-center gap-2 rounded-full border bg-card/95 pl-1.5 pr-4 text-left shadow-md backdrop-blur outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          aria-label={`Your area: ${shown ?? "finding you"}. Change area`}
+        >
+          <span
+            className={cn(
+              "grid size-8 shrink-0 place-items-center rounded-full",
+              status === "gps" || status === "manual" ? "bg-map text-map-foreground" : "bg-muted text-muted-foreground",
+            )}
+          >
+            {status === "manual" ? <MapPin className="size-4" aria-hidden="true" /> : <Navigation className="size-4" aria-hidden="true" />}
+          </span>
+          <span className="min-w-0" aria-live="polite">
+            <span className="block text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{note}</span>
+            <span className="block truncate text-sm font-bold leading-tight">{shown ?? "Finding you…"}</span>
+          </span>
+        </button>
+      ) : (
       <div className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-xs">
         <span
           className={cn(
@@ -132,6 +156,7 @@ export function AreaPicker({
           Change
         </Button>
       </div>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">

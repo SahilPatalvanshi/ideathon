@@ -2,6 +2,7 @@
 
 import { ImageOff, Package } from "lucide-react";
 import { EmptyState, ErrorState, SectionTitle } from "@/components/dashboard-bits";
+import { SaveItemButton } from "@/components/saved/save-item-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { safeImage } from "@/lib/geo";
@@ -36,6 +37,7 @@ function CatalogCard({ item }: { item: CatalogItem }) {
           </dl>
         )}
       </div>
+      <SaveItemButton itemId={item.id} name={item.name} initial={Boolean(item.is_saved)} className="-mr-2 -mt-2" />
     </article>
   );
 }

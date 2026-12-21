@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 from sqlalchemy import select
 
 from app.api.deps import CustomerUser, DbSession
+from app.catalog.saves import saved_item_ids
 from app.catalog.search import match
 from app.geo import bounding_box, haversine_m
 from app.models import CatalogItem, Category, Shop, User
@@ -25,7 +26,7 @@ CANDIDATES = 300  # best matches looked at before distance ordering
 
 @router.get("/items", response_model=ItemSearchPage)
 def search_items(
-    _: CustomerUser,
+    user: CustomerUser,
     db: DbSession,
     q: Annotated[str, Query(min_length=2, max_length=60, description="What to find, in any language")],
     latitude: Annotated[float | None, Query(ge=-90, le=90)] = None,
@@ -76,4 +77,7 @@ def search_items(
     # Better match first; among equally good matches, the nearer shop first.
     found.sort(key=lambda f: (-f[0], f[1] if f[1] is not None else 10**9, f[2].name.lower()))
     items = [r for _, _, r in found[:MAX_RESULTS]]
+    saved = saved_item_ids(db, user.id, [i.id for i in items])
+    for i in items:
+        i.is_saved = i.id in saved
     return ItemSearchPage(query=q.strip(), located=located, total=len(items), items=items)

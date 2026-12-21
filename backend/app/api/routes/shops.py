@@ -18,6 +18,7 @@ from app.offers.serialize import offer_out
 from app.offers.types import discount_percent, headline_for
 from app.schemas import (
     BestOffer,
+    MapBounds,
     NearbyShop,
     NearbyShopPage,
     OfferOut,
@@ -28,6 +29,8 @@ from app.schemas import (
 )
 from app.schemas.catalog import CustomerCatalog
 from app.catalog.items import item_out
+from app.catalog.saves import saved_item_ids
+from app.core.cities import CITY_BOUNDS, check_city
 
 router = APIRouter(prefix="/customer/shops", tags=["shops"])
 
@@ -83,8 +86,16 @@ def nearby_shops(
     category: Annotated[str | None, Query(max_length=60, description="Category slug")] = None,
     minimum_discount: Annotated[int | None, Query(ge=1, le=100)] = None,
     has_active_offers: bool = False,
+    city: Annotated[str | None, Query(max_length=60, description="In the city: every shop inside this city")] = None,
 ) -> NearbyShopPage:
     located = _check_point(latitude, longitude)
+    box: tuple[float, float, float, float] | None = None
+    if city:
+        try:
+            city = check_city(city)
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        box = CITY_BOUNDS.get(city)  # type: ignore[arg-type]
     today = date.today()
 
     query = (
@@ -94,7 +105,9 @@ def nearby_shops(
     )
     if category:
         query = query.join(Category, Category.id == Shop.category_id).where(Category.slug == category)
-    if located:
+    if box:
+        query = query.where(Shop.latitude.between(box[0], box[1]), Shop.longitude.between(box[2], box[3]))
+    elif located:
         min_lat, max_lat, min_lng, max_lng = bounding_box(latitude, longitude, radius)  # type: ignore[arg-type]
         query = query.where(Shop.latitude.between(min_lat, max_lat), Shop.longitude.between(min_lng, max_lng))
 
@@ -102,7 +115,7 @@ def nearby_shops(
     for shop in db.scalars(query).unique():
         if located:
             distance = haversine_m(latitude, longitude, shop.latitude, shop.longitude)  # type: ignore[arg-type]
-            if distance > radius:
+            if not box and distance > radius:
                 continue
             candidates.append((shop, round(distance)))
         else:
@@ -149,7 +162,11 @@ def nearby_shops(
         )
 
     items.sort(key=lambda s: (s.distance_m, s.name) if located else (0, s.name.lower()))
-    return NearbyShopPage(located=located, radius=radius if located else None, total=len(items), items=items)
+    bounds = MapBounds(min_lat=box[0], max_lat=box[1], min_lng=box[2], max_lng=box[3]) if box else None
+    return NearbyShopPage(
+        located=located, radius=radius if located and not box else None, total=len(items), items=items,
+        city=city if box else None, bounds=bounds,
+    )
 
 
 @router.get("/{shop_id}", response_model=ShopProfile)
@@ -188,7 +205,7 @@ def shop_profile(
 
 
 @router.get("/{shop_id}/catalog", response_model=CustomerCatalog)
-def shop_catalog(shop_id: int, _: CustomerUser, db: DbSession) -> CustomerCatalog:
+def shop_catalog(shop_id: int, user: CustomerUser, db: DbSession) -> CustomerCatalog:
     """The shop's visible products or services, in the shopkeeper's order (spec 005 FR-016, FR-017)."""
     shop = _shop_or_404(db, shop_id)
     items = db.scalars(
@@ -197,7 +214,11 @@ def shop_catalog(shop_id: int, _: CustomerUser, db: DbSession) -> CustomerCatalo
         .order_by(CatalogItem.position, CatalogItem.id)
     )
     kind = shop.category.kind if shop.category else "product"
-    return CustomerCatalog(kind=kind, items=[item_out(i) for i in items])
+    outs = [item_out(i) for i in items]
+    saved = saved_item_ids(db, user.id, [o.id for o in outs])
+    for out in outs:
+        out.is_saved = out.id in saved
+    return CustomerCatalog(kind=kind, items=outs)
 
 
 @router.get("/{shop_id}/offers", response_model=list[OfferOut])

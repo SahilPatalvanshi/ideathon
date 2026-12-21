@@ -111,16 +111,17 @@ class Offer(Base):
 
 
 class Save(Base):
-    """A customer saving exactly one shop, reel or offer."""
+    """A customer saving exactly one shop, reel, offer or catalog item (items: spec 017)."""
 
     __tablename__ = "saves"
     __table_args__ = (
         CheckConstraint(
-            "num_nonnulls(shop_id, reel_id, offer_id) = 1", name="exactly_one_target"
+            "num_nonnulls(shop_id, reel_id, offer_id, item_id) = 1", name="exactly_one_target"
         ),
         UniqueConstraint("user_id", "shop_id", name="uq_save_shop"),
         UniqueConstraint("user_id", "reel_id", name="uq_save_reel"),
         UniqueConstraint("user_id", "offer_id", name="uq_save_offer"),
+        UniqueConstraint("user_id", "item_id", name="uq_save_item"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -128,6 +129,7 @@ class Save(Base):
     shop_id: Mapped[int | None] = mapped_column(ForeignKey("shops.id", ondelete="CASCADE"), index=True)
     reel_id: Mapped[int | None] = mapped_column(ForeignKey("reels.id", ondelete="CASCADE"), index=True)
     offer_id: Mapped[int | None] = mapped_column(ForeignKey("offers.id", ondelete="CASCADE"), index=True)
+    item_id: Mapped[int | None] = mapped_column(ForeignKey("catalog_items.id", ondelete="CASCADE"), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

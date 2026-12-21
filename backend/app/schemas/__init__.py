@@ -439,11 +439,21 @@ class NearbyShop(BaseModel):
     best_offer: BestOffer | None
 
 
+class MapBounds(BaseModel):
+    min_lat: float
+    max_lat: float
+    min_lng: float
+    max_lng: float
+
+
 class NearbyShopPage(BaseModel):
     located: bool
     radius: int | None
     total: int
     items: list[NearbyShop]
+    # "In the city" mode (spec 017): the city searched and its bounds, for fitting the map.
+    city: str | None = None
+    bounds: MapBounds | None = None
 
 
 class ShopProfile(ShopOut):

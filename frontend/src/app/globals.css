@@ -518,3 +518,11 @@
 .aas-hero .it1 .tag{opacity:1}
 .aas-hero .it1 .lid{transform:translate(0,-28px) rotate(-7deg)}
 .aas-hero .go{transition:none}}
+
+/* Full-screen Nearby map (spec 017): keep map controls clear of the phone bottom sheet. */
+@media (max-width: 1023px) {
+  [data-full-bleed] .maplibregl-ctrl-bottom-left,
+  [data-full-bleed] .maplibregl-ctrl-bottom-right {
+    bottom: 4.75rem;
+  }
+}

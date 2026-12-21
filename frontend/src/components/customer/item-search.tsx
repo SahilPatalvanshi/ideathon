@@ -14,6 +14,8 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { formatDistance, safeImage } from "@/lib/geo";
 import type { ItemSearchPage, ItemSearchResult } from "@/lib/types";
 
+import { SaveItemButton } from "@/components/saved/save-item-button";
+
 const EXAMPLES = ["kurti", "joota", "chappal", "haircut", "कुर्ती", "ચંપલ", "mithai"];
 
 function ResultCard({ item }: { item: ItemSearchResult }) {
@@ -47,6 +49,7 @@ function ResultCard({ item }: { item: ItemSearchResult }) {
           )}
         </span>
       </span>
+      <SaveItemButton itemId={item.id} name={item.name} initial={item.is_saved} className="-mr-2 -mt-2" />
     </Link>
   );
 }
