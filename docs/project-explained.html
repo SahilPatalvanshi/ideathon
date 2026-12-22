@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AasPass: poora project, shuru se ant tak</title>
+<style>
+:root {
+  --bg: #fbfaf8; --card: #ffffff; --ink: #1f1b2d; --soft: #5d566f; --line: #e2dded;
+  --brand: #5b34c4; --brand-bg: #efe9fd; --ai: #a63d00; --ai-bg: #fdeee3; --db: #0b6b58; --db-bg: #e2f4ef;
+  --code: #f4f1fa; --warn: #7a4b00; --warn-bg: #fff4d9;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15121d; --card: #1e1a29; --ink: #efecf7; --soft: #b1a9c6; --line: #393249;
+    --brand: #b79cff; --brand-bg: #2d2348; --ai: #ffab7a; --ai-bg: #40261a; --db: #74d6bf; --db-bg: #173a33;
+    --code: #262035; --warn: #ffd37a; --warn-bg: #3b2f14;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Segoe UI", system-ui, "Nirmala UI", sans-serif; }
+.page { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; max-width: 78rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+nav { position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: .9rem; }
+nav b { display: block; margin-bottom: .5rem; }
+nav ol { margin: 0; padding-left: 1.4rem; color: var(--soft); }
+nav a { display: block; padding: .22rem 0; color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--brand); text-decoration: underline; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .75rem; }
+h3 { font-size: 1.08rem; margin: 1.75rem 0 .4rem; }
+section { margin-top: 3.75rem; }
+p, ul, ol { max-width: 46rem; margin: 0 0 1rem; }
+li { margin-bottom: .35rem; }
+h4 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+.lead { font-size: 1.13rem; }
+.where { color: var(--soft); font-size: .88rem; margin-bottom: 1rem; }
+code { font: .87em/1.5 Consolas, "Cascadia Mono", monospace; background: var(--code); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; margin: 0 0 1rem; overflow-x: auto; font: .85rem/1.55 Consolas, "Cascadia Mono", monospace; }
+pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+.scroll { overflow-x: auto; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 38rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .85rem; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--soft); }
+.note { background: var(--warn-bg); color: var(--ink); padding: .85rem 1.1rem; border-radius: 10px; max-width: 46rem; margin: 0 0 1.25rem; }
+.note b { color: var(--warn); }
+
+/* map */
+svg { display: block; min-width: 46rem; width: 100%; height: auto; }
+svg text { fill: var(--ink); font: 14px "Segoe UI", system-ui, sans-serif; }
+svg .t { font-weight: 600; } svg .s { fill: var(--soft); font-size: 12px; }
+svg rect { stroke-width: 1.5; }
+.b-me { fill: var(--brand-bg); stroke: var(--brand); } .b-ai { fill: var(--ai-bg); stroke: var(--ai); }
+.b-db { fill: var(--db-bg); stroke: var(--db); } .b-in { fill: var(--card); stroke: var(--line); }
+.b-off { fill: none; stroke: var(--soft); stroke-dasharray: 5 4; }
+svg path { fill: none; stroke: var(--soft); stroke-width: 1.6; } svg marker path { fill: var(--soft); stroke: none; }
+
+/* sequence */
+.tools { display: flex; gap: .5rem; margin-bottom: .75rem; }
+button { font: inherit; font-size: .9rem; min-height: 2.5rem; padding: .3rem .9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--brand); }
+.seq { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: clip; }
+.lanes { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-weight: 600; font-size: .85rem; position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); z-index: 1; }
+.lanes span { padding: .65rem .15rem; }
+.lanes small { display: block; font-weight: 400; color: var(--soft); }
+.seq details { border-bottom: 1px solid var(--line); }
+.seq details:last-child { border-bottom: 0; }
+.seq summary { cursor: pointer; list-style: none; padding: .7rem 0 .35rem; }
+.seq summary::-webkit-details-marker { display: none; }
+.seq summary:hover .what { color: var(--brand); }
+.what { display: block; padding: 0 1rem; font-size: .95rem; }
+.what b { display: inline-block; min-width: 1.6rem; color: var(--brand); }
+.what::after { content: " +"; color: var(--soft); }
+details[open] .what::after { content: " \2212"; }
+.track { display: block; position: relative; height: 1.6rem; }
+.track i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.arrow { position: absolute; top: .75rem; height: 2px; background: var(--c); }
+.arrow::after { content: ""; position: absolute; top: -4px; border: 5px solid transparent; }
+.arrow.r::after { right: -2px; border-left-color: var(--c); border-right-width: 0; }
+.arrow.l::after { left: -2px; border-right-color: var(--c); border-left-width: 0; }
+.dot { position: absolute; top: .45rem; width: .7rem; height: .7rem; margin-left: -.35rem; border-radius: 50%; background: var(--c); }
+.body { padding: .5rem 1rem .4rem; border-top: 1px dashed var(--line); }
+.body p { margin-bottom: .7rem; }
+
+.flow { list-style: none; counter-reset: f; padding: 0; margin: 0 0 1.25rem; max-width: 46rem; }
+.flow > li { counter-increment: f; position: relative; padding: 0 0 1rem 2.75rem; margin: 0; }
+.flow > li::before { content: counter(f); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--brand-bg); color: var(--brand); font-weight: 600; font-size: .9rem; display: grid; place-items: center; }
+.flow > li:not(:last-child)::after { content: ""; position: absolute; left: .87rem; top: 2rem; bottom: .2rem; width: 2px; background: var(--line); }
+dl { max-width: 46rem; } dt { font-weight: 600; margin-top: .8rem; } dd { margin: 0; color: var(--soft); }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 1rem 4rem; }
+  nav { position: static; max-height: none; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; background: var(--card); }
+  nav a { padding: .4rem 0; }
+  .lanes { font-size: .72rem; }
+}
+@media print { nav, .tools { display: none; } .page { display: block; } }
+.stats { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin: 1.5rem 0 .75rem; } .stats b { display: block; font-size: 1.7rem; line-height: 1.2; color: var(--brand); }
+.stats div { color: var(--soft); font-size: .9rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-bottom: 1.25rem; } .cards.four { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.c { border: 1.5px solid; border-radius: 12px; padding: 1rem 1.1rem; } .c h3 { margin: 0 0 .2rem; } .c p { font-size: .92rem; margin-bottom: .5rem; } .c ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+.c.me { background: var(--brand-bg); border-color: var(--brand); } .c.ai { background: var(--ai-bg); border-color: var(--ai); } .c.db { background: var(--db-bg); border-color: var(--db); }
+svg circle { stroke-width: 1.5; } .p-me { fill: var(--brand); } .p-ok { fill: var(--db); } .p-no { fill: var(--card); stroke: var(--soft); }
+svg.small { min-width: 0; max-width: 22rem; } .split { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.tri { margin: 0 0 1rem; } .tri div { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; align-items: center; } .tri span { width: 4rem; font-weight: 600; }
+.tri i { font: .9rem Consolas, monospace; background: var(--db-bg); border: 1px solid var(--db); border-radius: 6px; padding: .2rem .5rem; } .tri i.no { background: none; border: 1px dashed var(--soft); color: var(--soft); }
+.try { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 1.1rem; max-width: 46rem; margin-bottom: .75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .try > :not(label) { grid-column: 1 / -1; margin: 0; }
+.try label { font-size: .9rem; color: var(--soft); } .try input { display: block; width: 100%; font: inherit; font-size: 1rem; min-height: 2.75rem; padding: .4rem .7rem; margin-top: .25rem; border: 1px solid var(--soft); border-radius: 8px; background: var(--bg); color: var(--ink); } .try input:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+.try .tools { flex-wrap: wrap; } .tools button { min-height: 2.75rem; }
+.meter { position: relative; height: 1rem; border-radius: 8px; background: var(--code); } .meter b { display: block; height: 100%; border-radius: 8px; background: var(--ai); transition: width .2s; } .meter b.ok { background: var(--db); } .meter i { position: absolute; left: 55%; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin-bottom: 1.25rem; } .steps div { background: var(--brand-bg); border-radius: 10px; padding: .8rem .9rem; font-size: .9rem; } .steps b { display: block; font-size: 1.05rem; color: var(--brand); }
+#qa details { border-bottom: 1px solid var(--line); max-width: 46rem; } #qa summary { cursor: pointer; font-weight: 600; padding: .8rem 0; } main a { color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .meter b { transition: none; } }
+@media (max-width: 700px) { .split, .try { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Is page me">
+  <b>Is page me</b>
+  <ol>
+    <li><a href="#short">Ek minute me project</a></li>
+    <li><a href="#problem">Problem aur solution</a></li>
+    <li><a href="#roles">Teen log, teen kaam</a></li>
+    <li><a href="#map">Poora naksha</a></li>
+    <li><a href="#story">Forest Salon ki kahani</a></li>
+    <li><a href="#click">Ek click ka safar</a></li>
+    <li><a href="#login">Login aur suraksha</a></li>
+    <li><a href="#search">Search: galat spelling bhi chale</a></li>
+    <li><a href="#tags">Hamara apna AI: tags</a></li>
+    <li><a href="#near">Paas ki dukaan</a></li>
+    <li><a href="#offers">Offers apne aap khatam</a></li>
+    <li><a href="#reels">Reels ka safar</a></li>
+    <li><a href="#chat">AI chatbot</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#db">Database</a></li>
+    <li><a href="#tech">Kaunsi technology, kyun</a></li>
+    <li><a href="#speckit">Kaise banaya: Spec Kit</a></li>
+    <li><a href="#demo">5 minute ka demo</a></li>
+    <li><a href="#qa">Judges ke sawal</a></li>
+    <li><a href="#gaps">Abhi kya nahi hai</a></li>
+    <li><a href="#words">Shabdon ka matlab</a></li>
+  </ol>
+</nav>
+<main>
+
+<header id="short">
+  <h1>AasPass: poora project, shuru se ant tak</h1>
+  <p class="lead">AasPass ek website aur mobile app hai jahan <b>paas ki dukaanon</b> ke products, offers aur videos ek hi jagah milte hain. Dukaandaar apni dukaan muft me online karta hai. Customer ghar se nikalne se pehle dekh leta hai ki kya milega, kitne me aur kitni door.</p>
+  <p>Agar sirf teen baatein yaad rakhni hon:</p>
+  <ul>
+    <li><b>Do taraf ke log hain.</b> Merchant jaankari daalta hai, customer use dhoondhta hai. Admin dono par nazar rakhta hai.</li>
+    <li><b>Beech me ek backend hai.</b> Website aur app dono usi se baat karte hain. Har niyam wahi check karta hai.</li>
+    <li><b>AI do jagah hai.</b> Ek search ke shabd banata hai, doosra customer ke sawal ka jawab deta hai.</li>
+  </ul>
+  <div class="stats">
+    <div><b>105</b> API kaam</div><div><b>19</b> database tables</div><div><b>84</b> dukaanein</div><div><b>418</b> products aur services</div><div><b>170</b> offers</div>
+  </div>
+  <p class="where">22 December 2026 ko hamare local database ki ginti. Zyadatar dukaanein aur log demo ke liye banaye gaye hain, asli users nahi hain.</p>
+</header>
+
+<section id="problem">
+  <h2>Problem aur solution</h2>
+  <p>Socho Priya ko aaj baal color karwane hain. Pehle use kya karna padta tha, aur ab kya:</p>
+  <div class="scroll"><svg viewBox="0 0 860 330" role="img" aria-label="Pehle Priya ko chaar jagah dekhna padta tha, ab sirf AasPass">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+    <text class="t" x="20" y="28">Pehle: chaar jagah bhatakna</text>
+    <circle class="b-me" cx="70" cy="165" r="34"/><text class="t" x="70" y="170" text-anchor="middle">Priya</text>
+    <path d="M106 150L188 76" marker-end="url(#a)"/><path d="M108 160L188 138" marker-end="url(#a)"/><path d="M108 172L188 200" marker-end="url(#a)"/><path d="M104 184L188 262" marker-end="url(#a)"/>
+    <rect class="b-off" x="192" y="48" width="200" height="50" rx="8"/><text class="t" x="204" y="69">Google</text><text class="s" x="204" y="87">pata hai, product nahi</text>
+    <rect class="b-off" x="192" y="112" width="200" height="50" rx="8"/><text class="t" x="204" y="133">Instagram</text><text class="s" x="204" y="151">offer kab ka khatam</text>
+    <rect class="b-off" x="192" y="176" width="200" height="50" rx="8"/><text class="t" x="204" y="197">Shop website</text><text class="s" x="204" y="215">hai hi nahi, ya purani</text>
+    <rect class="b-off" x="192" y="240" width="200" height="50" rx="8"/><text class="t" x="204" y="261">Khud jaana</text><text class="s" x="204" y="279">time aur petrol</text>
+    <path d="M430 30V300" stroke-dasharray="4 5"/>
+    <text class="t" x="465" y="28">Ab: ek jagah</text>
+    <circle class="b-me" cx="505" cy="165" r="34"/><text class="t" x="505" y="170" text-anchor="middle">Priya</text>
+    <path d="M541 165H586" marker-end="url(#a)"/>
+    <rect class="b-me" x="590" y="66" width="250" height="198" rx="14"/><text class="t" x="610" y="96">AasPass</text>
+    <text x="610" y="128">Hair colours, ₹3,000</text><text x="610" y="154">40% OFF, 31 Dec tak</text><text x="610" y="180">5.2 km door, Thaltej</text><text x="610" y="206">Reel me kaam dekho</text><text x="610" y="232">Maps me raasta kholo</text>
+  </svg></div>
+  <p>Dukaandaar ka fayda: website banwane ya influencer ko paise dene ki zaroorat nahi. Apna phone uthao, photo daalo, offer lagao.</p>
+</section>
+
+<section id="roles">
+  <h2>Teen log, teen kaam</h2>
+  <p>Har account ka ek hi role hota hai. Role se tay hota hai ki kaunse page khulenge.</p>
+  <div class="cards">
+    <div class="c me"><h3>Customer</h3><p>Priya, jo dhoondh rahi hai</p><ul><li>Search aur filter</li><li>Map par paas ki dukaanein</li><li>Reels dekhna, like, comment</li><li>Shop, product, offer save karna</li><li>Rating dena</li><li>AI chatbot se poochna</li></ul></div>
+    <div class="c ai"><h3>Merchant</h3><p>Forest Salon, jo bech raha hai</p><ul><li>Dukaan ki profile aur map par pin</li><li>Products ya services</li><li>16 tarah ke offers</li><li>Reels upload karna</li><li>Kisne dekha, uski report</li></ul></div>
+    <div class="c db"><h3>Admin</h3><p>Jo platform sambhalta hai</p><ul><li>Users ko on ya off karna</li><li>Report hui reels chhupana</li><li>Poore platform ke numbers</li><li>Kaunsa AI chalega, yeh chunna</li></ul></div>
+  </div>
+  <div class="note"><b>Example:</b> Customer agar address bar me <code>/merchant</code> likh de, to website use rok deti hai. Agar woh seedha API ko call kare, to backend bhi 403 (mana hai) bolta hai.</div>
+</section>
+
+<section id="map">
+  <h2>Poora naksha</h2>
+  <p>Restaurant ki tarah socho. Website aur app <b>menu aur table</b> hain, backend <b>kitchen</b> hai, database <b>store room</b> hai. Customer kabhi seedha store room me nahi jaata.</p>
+  <div class="scroll"><svg viewBox="0 0 900 470" role="img" aria-label="Website aur app backend se judte hain, backend database, files aur AI se">
+    <text class="s" x="20" y="24">JO USER DEKHTA HAI</text><text class="s" x="330" y="24">JO SOCHTA HAI</text><text class="s" x="640" y="24">JO YAAD RAKHTA YA MADAD KARTA HAI</text>
+    <rect class="b-me" x="20" y="60" width="210" height="92" rx="10"/><text class="t" x="36" y="88">Website</text><text class="s" x="36" y="110">Next.js 16, React 19</text><text class="s" x="36" y="130">port 3000</text>
+    <rect class="b-me" x="20" y="230" width="210" height="92" rx="10"/><text class="t" x="36" y="258">Mobile app</text><text class="s" x="36" y="280">Expo, React Native</text><text class="s" x="36" y="300">Android aur iPhone</text>
+    <path d="M232 106H326" marker-end="url(#a)"/><text class="s" x="244" y="96">/api/...</text>
+    <path d="M232 276H326" marker-end="url(#a)"/><text class="s" x="244" y="266">/api/...</text>
+    <rect class="b-ai" x="330" y="50" width="220" height="300" rx="12"/><text class="t" x="348" y="80">Backend</text><text class="s" x="348" y="100">FastAPI (Python), port 8000</text>
+    <rect class="b-in" x="348" y="118" width="184" height="36" rx="6"/><text x="360" y="141">1. Kaun ho? (login)</text>
+    <rect class="b-in" x="348" y="162" width="184" height="36" rx="6"/><text x="360" y="185">2. Ijazat hai? (role)</text>
+    <rect class="b-in" x="348" y="206" width="184" height="36" rx="6"/><text x="360" y="229">3. Data sahi hai?</text>
+    <rect class="b-in" x="348" y="250" width="184" height="36" rx="6"/><text x="360" y="273">4. Kaam karo</text>
+    <rect class="b-in" x="348" y="294" width="184" height="36" rx="6"/><text x="360" y="317">5. JSON me jawab</text>
+    <path d="M552 90H636" marker-end="url(#a)"/><path d="M552 170H636" marker-end="url(#a)"/><path d="M552 250H636" marker-end="url(#a)"/><path d="M552 325H594V338H636" marker-end="url(#a)"/><path d="M440 352V418H636" marker-end="url(#a)"/>
+    <rect class="b-db" x="640" y="56" width="240" height="66" rx="8"/><text class="t" x="654" y="82">PostgreSQL</text><text class="s" x="654" y="103">users, shops, offers, chats...</text>
+    <rect class="b-db" x="640" y="138" width="240" height="66" rx="8"/><text class="t" x="654" y="164">Media folder</text><text class="s" x="654" y="185">videos aur product photos</text>
+    <rect class="b-in" x="640" y="220" width="240" height="66" rx="8"/><text class="t" x="654" y="246">Groq, phir Gemini</text><text class="s" x="654" y="267">chatbot ka AI (internet par)</text>
+    <rect class="b-in" x="640" y="302" width="240" height="66" rx="8"/><text class="t" x="654" y="328">Ollama</text><text class="s" x="654" y="349">hamara tag AI (isi computer par)</text>
+    <rect class="b-in" x="640" y="384" width="240" height="66" rx="8"/><text class="t" x="654" y="410">OpenStreetMap</text><text class="s" x="654" y="431">jagah ka naam dhoondhna</text>
+  </svg></div>
+  <p>Website ka browser sirf port 3000 se baat karta hai. Next.js <code>/api</code> wali har request aage backend ko bhej deta hai. Mobile app seedha backend se baat karta hai. Map ki tasveer alag se OpenFreeMap se aati hai, jo muft hai.</p>
+</section>
+
+<section id="story">
+  <h2>Forest Salon ki kahani</h2>
+  <p>Yeh hamare database ka asli example hai. Isi ek kahani me lagbhag poora project aa jaata hai.</p>
+  <ol class="flow">
+    <li><b>Merchant signup karta hai.</b> "List your shop free" dabata hai, Merchant ka form bharta hai. <br><span class="where">users table me ek line judti hai, role = merchant</span></li>
+    <li><b>Dukaan banata hai.</b> Naam, Salon &amp; Beauty category, Thaltej, aur map par pin. <br><span class="where">shops table: latitude 23.0439, longitude 72.5067</span></li>
+    <li><b>Service jodta hai.</b> Hair colours, ₹5,500 ki jagah ₹3,000, teen photos. <br><span class="where">catalog_items table</span></li>
+    <li><b>Search ke shabd lagte hain.</b> salon, haircut, बाल कटिंग, વાળ કટિંગ, baal colour. Ab customer kisi bhi bhasha me dhoondh sakta hai. <br><span class="where">usi item ke tags</span></li>
+    <li><b>Offer lagata hai.</b> 40% off hair colours, 22 se 31 December. <br><span class="where">offers table</span></li>
+    <li><b>Reel daalta hai</b> aur usme wahi offer jod deta hai. <br><span class="where">reels table, video file media folder me</span></li>
+    <li><b>Priya "salon" search karti hai.</b> Forest Salon dikhta hai, doori aur rating ke saath. <br><span class="where">search kuch save nahi karta, sirf padhta hai</span></li>
+    <li><b>Offer kholti hai, save karti hai, Maps me raasta dekhti hai.</b> <br><span class="where">offer_views aur saves me ek-ek line</span></li>
+    <li><b>Merchant ko pata chalta hai</b> ki kitne logon ne dekha aur kis area se. Agla offer behtar banata hai. <br><span class="where">Insights page inhi lines ko ginta hai</span></li>
+  </ol>
+</section>
+
+<section id="click">
+  <h2>Ek click ka safar</h2>
+  <p>Priya search box me <b>haircut</b> likh kar Enter dabati hai. Andar yeh hota hai:</p>
+  <div class="scroll"><svg viewBox="0 0 860 440" role="img" aria-label="Search request browser se Next.js, backend, database tak jaati hai aur wapas aati hai">
+    <g class="t"><text x="80" y="26" text-anchor="middle">Browser</text><text x="310" y="26" text-anchor="middle">Next.js</text><text x="550" y="26" text-anchor="middle">FastAPI</text><text x="780" y="26" text-anchor="middle">PostgreSQL</text></g>
+    <path d="M80 40V425M310 40V425M550 40V425M780 40V425" stroke-dasharray="3 5"/>
+    <path d="M84 76H306" marker-end="url(#a)"/><text class="s" x="96" y="68">1. /api/customer/search/items</text>
+    <path d="M314 116H546" marker-end="url(#a)"/><text class="s" x="326" y="108">2. wahi request, cookie ke saath</text>
+    <rect class="b-ai" x="452" y="136" width="196" height="50" rx="6"/><text class="s" x="462" y="156">3. Cookie sahi? Customer hai?</text><text class="s" x="462" y="174">Kam se kam 2 letter hain?</text>
+    <path d="M554 216H776" marker-end="url(#a)"/><text class="s" x="566" y="208">4. SQL: milte-julte items do</text>
+    <path d="M776 256H554" marker-end="url(#a)"/><text class="s" x="566" y="248">5. 13 items mile</text>
+    <rect class="b-ai" x="452" y="276" width="196" height="50" rx="6"/><text class="s" x="462" y="296">6. Doori naapo, rating jodo,</text><text class="s" x="462" y="314">sahi order me lagao</text>
+    <path d="M546 356H314" marker-end="url(#a)"/><text class="s" x="326" y="348">7. JSON jawab</text>
+    <path d="M306 396H84" marker-end="url(#a)"/><text class="s" x="96" y="388">8. Cards ban kar dikhte hain</text>
+  </svg></div>
+  <p>Backend jo bhejta hai woh kuch aisa dikhta hai (chhota karke):</p>
+  <pre><code>{
+  "query": "haircut",
+  "total": 13,
+  "items": [
+    { "name": "Hair colours", "price_label": "₹3,000",
+      "shop": { "name": "Forest Salon", "area": "Thaltej" },
+      "distance_m": 5221, "shop_rating": 5.0 }
+  ]
+}</code></pre>
+  <p>Website ka kaam sirf itna hai ki is data ko sundar card bana de. Like, save, offer banana, sab isi raaste se chalta hai. Bas pata aur data badalta hai.</p>
+</section>
+
+<section id="login">
+  <h2>Login aur suraksha</h2>
+  <p>Movie hall socho. Login par do cheezein milti hain: ek <b>ticket</b> jo 15 minute chalta hai, aur ek <b>pass</b> jo 7 din chalta hai. Ticket khatam ho to pass dikha kar naya ticket aur naya pass milta hai. Purana pass usi waqt radd.</p>
+  <div class="scroll"><svg viewBox="0 0 860 200" role="img" aria-label="15 minute ke access token refresh token se naye hote rehte hain">
+    <text class="t" x="20" y="44">Ticket (access)</text><text class="t" x="20" y="118">Pass (refresh)</text>
+    <rect class="b-me" x="170" y="22" width="150" height="36" rx="6"/><text class="s" x="184" y="45">Ticket 1, 15 min</text>
+    <rect class="b-me" x="350" y="22" width="150" height="36" rx="6"/><text class="s" x="364" y="45">Ticket 2, 15 min</text>
+    <rect class="b-me" x="530" y="22" width="150" height="36" rx="6"/><text class="s" x="544" y="45">Ticket 3, 15 min</text>
+    <rect class="b-db" x="170" y="96" width="165" height="36" rx="6"/><text class="s" x="184" y="119">Pass A, phir radd</text>
+    <rect class="b-db" x="350" y="96" width="165" height="36" rx="6"/><text class="s" x="364" y="119">Pass B, phir radd</text>
+    <rect class="b-db" x="530" y="96" width="300" height="36" rx="6"/><text class="s" x="544" y="119">Pass C, 7 din tak kaam ka</text>
+    <path d="M325 96V74H380V60" marker-end="url(#a)"/><path d="M505 96V74H560V60" marker-end="url(#a)"/>
+    <text class="s" x="170" y="170">User ko yeh pata bhi nahi chalta, use dobara login nahi karna padta.</text>
+  </svg></div>
+  <div class="scroll"><table>
+    <tr><th>Khatra</th><th>Hum kya karte hain</th></tr>
+    <tr><td>Database chori ho jaye</td><td>Password seedha save nahi hota. Argon2 se uska hash banta hai, jise wapas password me badalna behad mushkil hai.</td></tr>
+    <tr><td>Koi chori ka pass chalaye</td><td>Radd ho chuka pass dobara aaya to us user ke saare session band.</td></tr>
+    <tr><td>Page ka script token churaye</td><td>Token <code>httpOnly</code> cookie me hai, JavaScript use padh nahi sakta.</td></tr>
+    <tr><td>Customer merchant ka kaam kare</td><td>Backend har request par database se role dekhta hai. Website ki rok sirf suvidha hai, asli taala backend me hai.</td></tr>
+    <tr><td>Koi khud admin ban jaye</td><td>Signup me admin chunna namumkin hai.</td></tr>
+  </table></div>
+</section>
+
+<section id="search">
+  <h2>Search: galat spelling bhi chale</h2>
+  <p>Computer ke liye "kurtii" aur "kurti" do alag shabd hain. Isliye PostgreSQL ka <b>pg_trgm</b> shabdon ko teen-teen akshar ke tukdon me todta hai aur dekhta hai kitne tukde milte hain.</p>
+  <div class="tri" aria-hidden="true"><div><span>kurti</span><i>··k</i><i>·ku</i><i>kur</i><i>urt</i><i>rti</i><i class="no">ti·</i></div><div><span>kurtii</span><i>··k</i><i>·ku</i><i>kur</i><i>urt</i><i>rti</i><i class="no">tii</i><i class="no">ii·</i></div></div>
+  <p>"kurtii" ke 7 me se 5 tukde mil gaye: 5 ÷ 7 = <b>0.71</b>. Hamari limit <b>0.55</b> hai, isliye result dikhega.</p>
+  <h3>Khud try karo</h3>
+  <div class="try">
+    <label>Customer ne likha <input id="q" value="haircutt" maxlength="40" autocomplete="off"></label>
+    <label>Item me likha hai <input id="t" value="women's haircut" maxlength="80" autocomplete="off"></label>
+    <div class="meter" aria-hidden="true"><b id="bar"></b><i></i></div>
+    <p id="out" role="status"></p>
+    <div class="tools"><button type="button" data-q="kurtii" data-t="cotton kurti">kurtii</button><button type="button" data-q="haircut" data-t="hair colours">haircut, bina tags</button><button type="button" data-q="haircut" data-t="hair colours salon haircut">haircut, tags ke saath</button><button type="button" data-q="pizza" data-t="hair colours">pizza</button></div>
+  </div>
+  <p class="where">Yeh samjhane ke liye aasan version hai. Asli hisaab PostgreSQL karta hai aur usme order, naam ka match aur doori bhi judti hai.</p>
+  <div class="note"><b>Asli kissa:</b> "haircut" aur "Hair colours" ka score 0.50 tha, limit se kam. Isliye Forest Salon nahi dikhta tha. Tags me "haircut" jodte hi dikhne laga. Upar ke do button dabakar farak dekho.</div>
+</section>
+
+<section id="tags">
+  <h2>Hamara apna AI: search ke shabd banana</h2>
+  <p>Ahmedabad me koi "haircut" likhta hai, koi "baal katwana", koi "વાળ કટિંગ". Dukaandaar itne shabd khud nahi likhega. Isliye humne <b>Gemma 3 4B</b> model ko apne data par train kiya.</p>
+  <div class="scroll"><svg viewBox="0 0 880 210" role="img" aria-label="Training data se model banta hai, model tags banata hai, merchant jaanch kar save karta hai">
+    <rect class="b-in" x="16" y="60" width="180" height="84" rx="8"/><text class="t" x="30" y="86">3,551 examples</text><text class="s" x="30" y="107">313 tarah ke product,</text><text class="s" x="30" y="125">5 bhashaon me shabd</text>
+    <path d="M198 102H232" marker-end="url(#a)"/>
+    <rect class="b-ai" x="236" y="60" width="180" height="84" rx="8"/><text class="t" x="250" y="86">Training</text><text class="s" x="250" y="107">Google Colab me</text><text class="s" x="250" y="125">Gemma 3 4B fine-tune</text>
+    <path d="M418 102H452" marker-end="url(#a)"/>
+    <rect class="b-ai" x="456" y="60" width="180" height="84" rx="8"/><text class="t" x="470" y="86">shop-tags-v2</text><text class="s" x="470" y="107">Ollama me, apne</text><text class="s" x="470" y="125">computer par, muft</text>
+    <path d="M638 102H672" marker-end="url(#a)"/>
+    <rect class="b-me" x="676" y="60" width="188" height="84" rx="8"/><text class="t" x="690" y="86">Merchant jaanchta hai</text><text class="s" x="690" y="107">galat shabd hatao,</text><text class="s" x="690" y="125">naya jodo, save</text>
+    <text class="s" x="456" y="176">"Generate tags" button dabane par yahan se shuru hota hai</text>
+  </svg></div>
+  <div class="scroll"><table>
+    <tr><th>Bhasha</th><th>Hair colours ke kuch asli tags</th></tr>
+    <tr><td>English</td><td>salon, haircut, hair dye, highlights</td></tr>
+    <tr><td>Hindi</td><td>सैलून, हेयर कलर, बाल कटिंग</td></tr>
+    <tr><td>Gujarati</td><td>સલૂન, હેર કલર, વાળ કટિંગ</td></tr>
+    <tr><td>Hinglish</td><td>baal colour, baal katwana, parlour</td></tr>
+    <tr><td>Gujlish</td><td>val kapva, val no colour, salun</td></tr>
+  </table></div>
+  <p>Forest Salon ke yeh tags haath se bhare gaye the. Demo dukaanon ke tags isi model se bane hain. AI band ho to bhi merchant khud shabd likh sakta hai aur search chalti rehti hai.</p>
+</section>
+
+<section id="near">
+  <h2>Paas ki dukaan kaise milti hai</h2>
+  <p>Phone customer ki jagah batata hai, har dukaan ka pin database me hai. Kaam do kadam me hota hai, taaki tez rahe.</p>
+  <div class="split">
+    <svg class="small" viewBox="0 0 360 320" role="img" aria-label="Pehle chaukor dabba, phir gol ghera">
+      <rect class="b-off" x="50" y="30" width="260" height="260"/><circle class="b-me" cx="180" cy="160" r="130"/>
+      <circle class="p-me" cx="180" cy="160" r="8"/><text class="t" x="180" y="146" text-anchor="middle">Priya</text>
+      <circle class="p-ok" cx="110" cy="110" r="7"/><circle class="p-ok" cx="230" cy="220" r="7"/><circle class="p-ok" cx="250" cy="120" r="7"/><circle class="p-ok" cx="130" cy="230" r="7"/>
+      <circle class="p-no" cx="70" cy="50" r="7"/><circle class="p-no" cx="292" cy="272" r="7"/><circle class="p-no" cx="336" cy="80" r="7"/><circle class="p-no" cx="24" cy="200" r="7"/>
+      <text class="s" x="180" y="308" text-anchor="middle">hara: dikhegi, khaali: nahi dikhegi</text>
+    </svg>
+    <ol class="flow">
+      <li><b>Chaukor dabba.</b> Database se sirf is dabbe ki dukaanein lo. Yeh bahut sasta sawal hai, baaki sheher dekhna hi nahi padta.</li>
+      <li><b>Gol ghera.</b> Bachi hui dukaanon ki seedhi doori naapo (haversine formula, jo dharti ki golai ginta hai). Kone wali dukaanein yahan hat jaati hain.</li>
+      <li><b>Paas wali pehle.</b> Doori ke hisaab se lagao aur map par pin dikhao.</li>
+    </ol>
+  </div>
+  <div class="note"><b>Example:</b> Ranip se Forest Salon tak hisaab 5,221 meter deta hai, screen par "5.2 km away" dikhta hai. Yeh seedhi doori hai, sadak ki doori thodi zyada hogi.</div>
+</section>
+
+<section id="offers">
+  <h2>Offers apne aap khatam</h2>
+  <p>Purane offers Instagram ki sabse badi dikkat hain. Hum kuch delete nahi karte. Har baar database se poochte hain: <b>kya aaj ki tareekh shuru aur aakhri din ke beech hai?</b></p>
+  <div class="scroll"><svg viewBox="0 0 860 200" role="img" aria-label="Forest Salon ke offers ki tareekhein">
+    <path d="M190 30V170M330 30V170M545 30V170" stroke-dasharray="3 5"/><text class="s" x="190" y="22" text-anchor="middle">22 Dec</text><text class="s" x="330" y="22" text-anchor="middle">31 Dec</text><text class="s" x="545" y="22" text-anchor="middle">15 Jan</text>
+    <text x="16" y="67">40% hair colours</text><rect class="b-ai" x="190" y="46" width="140" height="34" rx="6"/><text class="s" x="204" y="68">live</text><text class="s" x="344" y="68">1 Jan se chhup jaata hai</text>
+    <text x="16" y="127">20% first haircut</text><rect class="b-db" x="190" y="106" width="355" height="34" rx="6"/><text class="s" x="204" y="128">live</text><text class="s" x="560" y="128">16 Jan se chhup jaata hai</text>
+    <text class="s" x="190" y="188">Merchant ko apne purane offers dikhte rehte hain, sirf customer se chhupte hain.</text>
+  </svg></div>
+  <p>Offer 16 tarah ke hain. Har kism ke apne khaane hain, isliye card par sahi headline apne aap banti hai:</p>
+  <div class="scroll"><table>
+    <tr><th>Kism</th><th>Merchant kya bharta hai</th><th>Card par</th></tr>
+    <tr><td>Percentage</td><td>40, hair colours</td><td><b>40% OFF</b></td></tr>
+    <tr><td>Free gift</td><td>hair wash and styling, ₹3,000 ka bill</td><td><b>FREE GIFT</b></td></tr>
+    <tr><td>Voucher</td><td>agli visit, 15</td><td><b>15% OFF NEXT VISIT</b></td></tr>
+  </table></div>
+</section>
+
+<section id="reels">
+  <h2>Reels ka safar</h2>
+  <p>Phone ki video badi hoti hai. Use waise hi dikhayein to customer ka data aur time dono jaayega. Isliye hum use apne server par chhota karte hain.</p>
+  <div class="scroll"><svg viewBox="0 0 880 170" role="img" aria-label="Video upload, jaanch, compress, live, feed">
+    <rect class="b-me" x="16" y="40" width="150" height="80" rx="8"/><text class="t" x="28" y="66">Upload</text><text class="s" x="28" y="87">90 second aur</text><text class="s" x="28" y="104">50 MB tak</text>
+    <path d="M168 80H192" marker-end="url(#a)"/>
+    <rect class="b-ai" x="196" y="40" width="150" height="80" rx="8"/><text class="t" x="208" y="66">Jaanch</text><text class="s" x="208" y="87">sach me video</text><text class="s" x="208" y="104">hai ya nahi</text>
+    <path d="M348 80H372" marker-end="url(#a)"/>
+    <rect class="b-ai" x="376" y="40" width="150" height="80" rx="8"/><text class="t" x="388" y="66">ffmpeg</text><text class="s" x="388" y="87">720p MP4 aur</text><text class="s" x="388" y="104">cover photo</text>
+    <path d="M528 80H552" marker-end="url(#a)"/>
+    <rect class="b-db" x="556" y="40" width="150" height="80" rx="8"/><text class="t" x="568" y="66">Live</text><text class="s" x="568" y="87">original file</text><text class="s" x="568" y="104">hata di jaati hai</text>
+    <path d="M708 80H732" marker-end="url(#a)"/>
+    <rect class="b-me" x="736" y="40" width="128" height="80" rx="8"/><text class="t" x="748" y="66">Feed</text><text class="s" x="748" y="87">paas ki dukaan</text><text class="s" x="748" y="104">pehle</text>
+    <text class="s" x="196" y="150">Merchant ko rukna nahi padta, yeh kaam background me hota hai.</text>
+  </svg></div>
+  <p>Reel ke saath offer aur product jude hote hain, to video dekhte-dekhte seedha dukaan tak pahunch sakte ho. Galat reel ko koi bhi customer report kar sakta hai. Report se reel apne aap nahi hatti, faisla admin karta hai.</p>
+</section>
+
+<section id="chat">
+  <h2>AI chatbot</h2>
+  <p>Priya likhti hai: <b>"show all the women haircut with low to high price"</b>. AI ko hamari dukaanon ka kuch pata nahi. Isliye woh hamare backend se search karwata hai.</p>
+  <div class="scroll"><svg viewBox="0 0 880 250" role="img" aria-label="Sawal AI ke paas jaata hai, AI search maangta hai, backend result deta hai, AI jawab likhta hai">
+    <rect class="b-me" x="16" y="86" width="150" height="72" rx="10"/><text class="t" x="30" y="114">Priya</text><text class="s" x="30" y="136">sawal likhti hai</text>
+    <rect class="b-ai" x="300" y="66" width="190" height="112" rx="10"/><text class="t" x="316" y="96">Backend</text><text class="s" x="316" y="118">beech ka aadmi, sab</text><text class="s" x="316" y="136">kuch isi se guzarta hai</text>
+    <rect class="b-in" x="650" y="20" width="214" height="76" rx="10"/><text class="t" x="666" y="48">AI (Groq ya Gemini)</text><text class="s" x="666" y="70">samajhta aur likhta hai</text>
+    <rect class="b-db" x="650" y="160" width="214" height="76" rx="10"/><text class="t" x="666" y="188">Hamara database</text><text class="s" x="666" y="210">asli data yahin hai</text>
+    <path d="M168 110H296" marker-end="url(#a)"/><text class="s" x="182" y="102">1. sawal</text>
+    <path d="M296 142H168" marker-end="url(#a)"/><text class="s" x="176" y="162">6. jawab + cards</text>
+    <path d="M492 84L646 44" marker-end="url(#a)"/><text class="s" x="512" y="50">2. sawal</text>
+    <path d="M646 74L492 112" marker-end="url(#a)"/><text class="s" x="552" y="118">3. "yeh search karo"</text>
+    <path d="M492 146L646 192" marker-end="url(#a)" marker-start="url(#a)"/><text class="s" x="502" y="196">4. asli search</text>
+    <text class="s" x="300" y="206">5. result AI ko, woh jawab likhta hai</text>
+  </svg></div>
+  <p>Asli jawab yeh aaya: "6 women's haircuts found within 10 km", neeche 5 cards aur <b>See all 6 results</b> button.</p>
+  <ul>
+    <li><b>Paas se shuru:</b> 3 km, phir 5, phir 10, phir poora city. 5 results milte hi ruk jaata hai.</li>
+    <li><b>Jhooth ka khatra kam:</b> card par daam aur doori database se aati hai, AI ke text se nahi.</li>
+    <li><b>Backup:</b> Groq na chale to Gemini jawab deta hai.</li>
+  </ul>
+  <p>Chatbot ki poori gehrai, system prompt aur saare tools alag page me hain: <a href="chatbot-explained.html">chatbot-explained.html</a>.</p>
+</section>
+
+<section id="insights">
+  <h2>Insights: merchant ko kya pata chalta hai</h2>
+  <p>Priya ka har kaam ek chhoti line ban kar save hota hai. Insights page un lines ko gin kar chart banata hai.</p>
+  <div class="cards four">
+    <div class="c me"><h3>Offer khola</h3><p>10 minute me dobara kholna nahi ginta</p></div>
+    <div class="c me"><h3>Reel dekhi</h3><p>Ek customer, ek reel, ek hi ginti</p></div>
+    <div class="c me"><h3>Like kiya</h3><p>Reel pasand aayi</p></div>
+    <div class="c me"><h3>Save kiya</h3><p>Baad me aane ka irada</p></div>
+  </div>
+  <p>Merchant ko roz ke views, umar, gender aur area ke chart milte hain, 7, 30 ya 90 din ke. <b>5 se kam log hon to umar, gender aur area nahi dikhaye jaate</b>, warna kisi ek insaan ki pehchaan ho sakti hai.</p>
+</section>
+
+<section id="db">
+  <h2>Database: sab kuch kahan rakha hai</h2>
+  <p>Table ko Excel ki sheet samjho. Teer ka matlab hai "yeh uska hai". Jaise har offer kisi ek shop ka hai.</p>
+  <div class="scroll"><svg viewBox="0 0 880 430" role="img" aria-label="Mukhya tables aur unke rishte">
+    <rect class="b-me" x="40" y="180" width="160" height="62" rx="8"/><text class="t" x="54" y="206">users</text><text class="s" x="54" y="227">naam, email, role</text>
+    <rect class="b-ai" x="340" y="180" width="170" height="62" rx="8"/><text class="t" x="354" y="206">shops</text><text class="s" x="354" y="227">naam, jagah, category</text>
+    <rect class="b-in" x="340" y="40" width="170" height="54" rx="8"/><text class="t" x="354" y="63">categories</text><text class="s" x="354" y="82">5 kism</text>
+    <rect class="b-db" x="660" y="60" width="190" height="62" rx="8"/><text class="t" x="674" y="86">catalog_items</text><text class="s" x="674" y="107">product, daam, tags</text>
+    <rect class="b-db" x="660" y="180" width="190" height="62" rx="8"/><text class="t" x="674" y="206">offers</text><text class="s" x="674" y="227">kism, tareekh</text>
+    <rect class="b-db" x="660" y="300" width="190" height="62" rx="8"/><text class="t" x="674" y="326">reels</text><text class="s" x="674" y="347">video, caption, views</text>
+    <rect class="b-in" x="340" y="330" width="170" height="62" rx="8"/><text class="t" x="354" y="356">saves, likes, views</text><text class="s" x="354" y="377">kisne kya kiya</text>
+    <rect class="b-in" x="40" y="330" width="160" height="62" rx="8"/><text class="t" x="54" y="356">chats</text><text class="s" x="54" y="377">AI se hui baat</text>
+    <rect class="b-in" x="40" y="40" width="160" height="54" rx="8"/><text class="t" x="54" y="63">refresh_tokens</text><text class="s" x="54" y="82">login ke pass</text>
+    <path d="M338 211H204" marker-end="url(#a)"/><text class="s" x="240" y="203">maalik</text>
+    <path d="M425 178V98" marker-end="url(#a)"/>
+    <path d="M658 100L514 188" marker-end="url(#a)"/><path d="M658 211H514" marker-end="url(#a)"/><path d="M658 322L514 236" marker-end="url(#a)"/>
+    <path d="M755 298V246" marker-end="url(#a)"/><text class="s" x="765" y="276">juda offer</text>
+    <path d="M338 350L190 246" marker-end="url(#a)"/><path d="M120 328V246" marker-end="url(#a)"/><path d="M120 96V176" marker-end="url(#a)"/>
+    <path d="M512 361L656 345" marker-end="url(#a)"/>
+  </svg></div>
+  <p>Kul 19 tables hain, yahan mukhya wali dikhayi hain. Table ka dhaancha badalna ho to <b>Alembic</b> migration likhte hain, taaki har computer par ek jaisa badlaav ho.</p>
+</section>
+
+<section id="tech">
+  <h2>Kaunsi technology, kyun</h2>
+  <div class="scroll"><table>
+    <tr><th>Kaam</th><th>Kya use kiya</th><th>Kyun</th></tr>
+    <tr><td>Website</td><td>Next.js 16, React 19, Tailwind CSS 4</td><td>Tez pages, phone par pehle sahi dikhe, phone par app ki tarah install bhi ho</td></tr>
+    <tr><td>Mobile app</td><td>Expo, React Native</td><td>Ek code se Android aur iPhone dono</td></tr>
+    <tr><td>Backend</td><td>FastAPI (Python)</td><td>Data ki jaanch apne aap, API ki list <code>/api/docs</code> par khud banti hai</td></tr>
+    <tr><td>Database</td><td>PostgreSQL 17 aur pg_trgm</td><td>Data aur galat-spelling wali search ek hi jagah, alag search server nahi chahiye</td></tr>
+    <tr><td>Map</td><td>MapLibre, OpenFreeMap, OpenStreetMap</td><td>Muft, koi key nahi. Google Maps sirf raasta dikhane ke link ke liye</td></tr>
+    <tr><td>Video</td><td>ffmpeg</td><td>Apne server par, cloud ka kharcha nahi</td></tr>
+    <tr><td>Chatbot AI</td><td>Groq, backup Gemini</td><td>Tez jawab, aur ek band ho to doosra</td></tr>
+    <tr><td>Tag AI</td><td>Gemma 3 4B, Ollama</td><td>Hamare data par train kiya, apne computer par chalta hai</td></tr>
+  </table></div>
+</section>
+
+<section id="speckit">
+  <h2>Kaise banaya: Spec Kit</h2>
+  <p>Seedha code nahi likha. Har feature pehle kaagaz par bana, phir code hua.</p>
+  <div class="steps"><div><b>Spec</b>Kya chahiye aur kyun</div><div><b>Plan</b>Kaise banega</div><div><b>Tasks</b>Chhote-chhote kaam</div><div><b>Code</b>Kaam karo, tick lagao</div><div><b>Test</b>Backend ke 348 tests</div></div>
+  <p>Jaise login spec 001 hai, reels 006, chatbot 014. Sab <code>specs/</code> folder me hain, aur sab par lagu niyam <code>constitution.md</code> me.</p>
+</section>
+
+<section id="demo">
+  <h2>5 minute ka demo</h2>
+  <ol class="flow">
+    <li><b>Problem (30 second).</b> Priya ki kahani sunao: Google, Instagram, phir bhi pata nahi chalta.</li>
+    <li><b>Customer (1.5 minute).</b> "salon" search karo, phir "सैलून", phir galat spelling "haircutt". Forest Salon kholo, offers aur photos dikhao.</li>
+    <li><b>Map aur reel (45 second).</b> Paas ki dukaanein aur Forest Salon ki nayi reel.</li>
+    <li><b>Chatbot (45 second).</b> "show all the women haircut with low to high price" poocho aur "See all" dabao.</li>
+    <li><b>Merchant (1 minute).</b> Naya offer banao, live preview dikhao, phir Insights.</li>
+    <li><b>Ant (30 second).</b> Naksha dikhao aur bolo: "Dukaandaar ke liye muft, customer ke liye taaza."</li>
+  </ol>
+  <div class="note"><b>Shuru karne se pehle:</b> backend restart karo, internet dekho (chatbot aur map ko chahiye), aur demo isi computer se do. Photos aur Forest Salon ka data GitHub par nahi hai.</div>
+</section>
+
+<section id="qa">
+  <h2>Judges ke sawal</h2>
+  <details><summary>Google Maps se alag kya hai?</summary><p>Google dukaan batata hai. Hum batate hain ki andar kya milega, kitne me, aur aaj kaunsa offer chal raha hai.</p></details>
+  <details><summary>Offers purane nahi ho jaayenge?</summary><p>Har offer ki aakhri tareekh zaroori hai. Uske agle din woh customer ko dikhna band ho jaata hai, kisi ko kuch karna nahi padta.</p></details>
+  <details><summary>AI galat jawab de to?</summary><p>AI ka likha text galat ho sakta hai, isliye chat me iski chetavani hai. Par cards database se bante hain, to daam, dukaan aur doori sahi rehti hai.</p></details>
+  <details><summary>Dukaandaar ko computer nahi aata to?</summary><p>Mobile app hai, form chhote hain, aur tags AI bana deta hai. Bas photo, naam aur daam chahiye.</p></details>
+  <details><summary>Zyada log aa gaye to chalega?</summary><p>Abhi yeh ek computer par chalta hai aur bade load par test nahi hua. Aage videos ko alag storage par aur backend ki kai copies chalani hongi. Search index par chalti hai, jo is disha me madad karta hai.</p></details>
+  <details><summary>Paise kaise kamaoge?</summary><p>Yeh abhi project me bana nahi hai. Soch sakte ho: basic listing hamesha muft, aur offer ko upar dikhane ya zyada insights ke liye paid plan.</p></details>
+</section>
+
+<section id="gaps">
+  <h2>Abhi kya nahi hai</h2>
+  <p>Poochne par saaf bolna achha rehta hai:</p>
+  <ul>
+    <li>Sirf Ahmedabad ki dukaanein jud sakti hain.</li>
+    <li>Online payment, order aur dukaan se chat nahi hai. Yeh jaan-boojhkar MVP se bahar rakha.</li>
+    <li>Offers ko saath rakh kar compare karna aur search page par dukaan ke naam se search abhi plan me hain.</li>
+    <li>Abhi sab local computer par chalta hai, internet par host nahi hai.</li>
+    <li>"Generate tags" tabhi chalega jab is computer par Ollama chalu ho.</li>
+  </ul>
+</section>
+
+<section id="words">
+  <h2>Shabdon ka matlab</h2>
+  <dl>
+    <dt>API</dt><dd>Website aur backend ke beech baat karne ka tay tareeka. Jaise waiter ko order dena.</dd>
+    <dt>Backend</dt><dd>Woh program jo parde ke peeche niyam check karta aur data deta hai.</dd>
+    <dt>JSON</dt><dd>Data likhne ka saada format, jo upar "Ek click ka safar" me dikhaya hai.</dd>
+    <dt>Token</dt><dd>Login ka digital ticket.</dd>
+    <dt>Fine-tune</dt><dd>Bane-banaye AI ko apne examples dikha kar apne kaam ka banana.</dd>
+    <dt>Migration</dt><dd>Database ka dhaancha badalne ki likhi hui vidhi.</dd>
+    <dt>MVP</dt><dd>Product ka sabse chhota roop jo asli kaam kar sake.</dd>
+  </dl>
+</section>
+
+</main>
+</div>
+<script>
+const grams = s => { const g = new Set(); for (const w of s.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean)) { const p = "  " + w + " "; for (let i = 0; i < p.length - 2; i++) g.add(p.slice(i, i + 3)); } return g; };
+const q = document.getElementById("q"), t = document.getElementById("t"), out = document.getElementById("out"), bar = document.getElementById("bar");
+function run() {
+  const a = grams(q.value), b = grams(t.value);
+  if (!a.size) { out.textContent = "Kuch likho."; bar.style.width = 0; return; }
+  const hit = [...a].filter(x => b.has(x)).length, s = hit / a.size, ok = s >= 0.55;
+  bar.style.width = s * 100 + "%"; bar.className = ok ? "ok" : "";
+  out.textContent = `${a.size} me se ${hit} tukde mile, score ${s.toFixed(2)}. ${ok ? "Dikhega." : "Nahi dikhega, 0.55 se kam hai."}`;
+}
+q.oninput = t.oninput = run;
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { q.value = b.dataset.q; t.value = b.dataset.t; run(); });
+run();
+</script>
+</body>
+</html>
