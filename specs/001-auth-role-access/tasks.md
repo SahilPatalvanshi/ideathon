@@ -61,3 +61,4 @@
 - [X] T030 [P] Landing page in `frontend/src/app/page.tsx`
 - [X] T031 [P] Setup guide in `docs/SETUP.md`; project summary in `README.md`
 - [X] T032 Verify: `uv run pytest` (28 passed), `tsc`, `npm run lint`, `npm run build`, and an end-to-end check of login, role redirects and logout for all three roles
+- [X] T033 [US3] One signup form per role, with a line to switch, on the website and in the app

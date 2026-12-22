@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { Field, FormAlert, PasswordField, SelectField } from "@/components/auth/form-bits";
-import { SectionIcon, type SectionIconName } from "@/components/landing/section-icon";
 import { Button } from "@/components/ui/button";
 import { ApiError, post } from "@/lib/api";
 import { CITIES } from "@/lib/cities";
@@ -15,10 +14,10 @@ import { cn } from "@/lib/utils";
 
 type SignupRole = "customer" | "merchant";
 
-const ROLE_OPTIONS: { value: SignupRole; title: string; text: string; icon: SectionIconName }[] = [
-  { value: "customer", title: "I'm a Customer", text: "Find nearby shops, reels and live offers.", icon: "customer" },
-  { value: "merchant", title: "I'm a Merchant", text: "Put your shop, reels and offers online for free.", icon: "merchant" },
-];
+const ROLE_TEXT: Record<SignupRole, { name: string; text: string; other: SignupRole }> = {
+  customer: { name: "Customer", text: "Free for Customers. Find nearby shops, reels and live offers.", other: "merchant" },
+  merchant: { name: "Merchant", text: "Free for Merchants. Put your shop, reels and offers online.", other: "customer" },
+};
 
 interface FormState {
   full_name: string;
@@ -41,7 +40,9 @@ function passwordChecks(password: string) {
 
 export function SignupForm() {
   const params = useSearchParams();
-  const [role, setRole] = useState<SignupRole>(params.get("role") === "merchant" ? "merchant" : "customer");
+  // The link that opened the page chooses the form; without a role it is the customer's.
+  const role: SignupRole = params.get("role") === "merchant" ? "merchant" : "customer";
+  const { name: roleName, text: roleText, other } = ROLE_TEXT[role];
   const [form, setForm] = useState<FormState>(EMPTY);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -99,46 +100,11 @@ export function SignupForm() {
       <Link href="/" className="inline-flex items-center gap-1 rounded font-medium underline underline-offset-4">
         <ArrowLeft className="size-4" aria-hidden="true" /> Back
       </Link>
-      <h1 className="mt-3 text-[2rem] font-bold leading-tight tracking-tight">Create your account</h1>
-      <p className="mt-2 text-muted-foreground">It&apos;s free for Customers and Merchants.</p>
+      <h1 className="mt-3 text-[2rem] font-bold leading-tight tracking-tight">Create your {roleName} account</h1>
+      <p className="mt-2 text-muted-foreground">{roleText}</p>
 
       <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
         {formError && <FormAlert ref={alertRef} message={formError} />}
-
-        <fieldset>
-          <legend className="sr-only">Account type</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {ROLE_OPTIONS.map(({ value, title, text, icon }) => {
-              const checked = role === value;
-              return (
-                <label
-                  key={value}
-                  className={cn(
-                    "relative flex cursor-pointer flex-col gap-2 rounded-[1.125rem] border-2 bg-field p-4 transition-colors has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
-                    checked ? "border-(--go-bg)" : "border-(--search-line) hover:border-(--go-bg)/50",
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="role"
-                    value={value}
-                    checked={checked}
-                    onChange={() => setRole(value)}
-                    className="sr-only"
-                  />
-                  <SectionIcon name={icon} className="size-12" />
-                  <span className="font-bold">{title}</span>
-                  <span className="text-xs leading-snug text-muted-foreground">{text}</span>
-                  {checked && (
-                    <span className="absolute right-3 top-3 grid size-5 place-items-center rounded-full bg-(--go-bg) text-white">
-                      <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
-                    </span>
-                  )}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
 
         <Field
           label="Full name"
@@ -226,7 +192,7 @@ export function SignupForm() {
             </>
           ) : (
             <>
-              Create account <ArrowRight aria-hidden="true" />
+              Create {roleName} account <ArrowRight aria-hidden="true" />
             </>
           )}
         </Button>
@@ -236,6 +202,19 @@ export function SignupForm() {
         Already have an account?{" "}
         <Link href="/login" className="font-semibold text-foreground underline underline-offset-4 hover:underline">
           Log in
+        </Link>
+      </p>
+      <p className="mt-1 text-center text-sm text-muted-foreground">
+        <Link
+          href={`/signup?role=${other}`}
+          replace
+          onClick={() => {
+            setFieldErrors({});
+            setFormError(null);
+          }}
+          className="inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4"
+        >
+          Join as a {ROLE_TEXT[other].name} instead
         </Link>
       </p>
     </div>

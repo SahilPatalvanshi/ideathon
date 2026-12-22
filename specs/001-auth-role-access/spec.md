@@ -57,7 +57,9 @@ and is signed in straight away.
 
 **Acceptance Scenarios**:
 
-1. **Given** the signup form, **When** the user picks a role and submits valid details, **Then** the account is created and they are signed in.
+1. **Given** the signup form of one role, **When** the user submits valid details, **Then** the account is created and they are signed in.
+   The form shows only the role of the link that opened it (customer when the link names none). A line at the
+   end, "Join as a Merchant instead" or "Join as a Customer instead", switches the form and keeps what was typed.
 2. **Given** an email already in use (any letter case), **When** they sign up, **Then** they see "An account with this email already exists".
 3. **Given** a password without a letter or number, or shorter than 8, **When** they submit, **Then** the error shows next to the password field.
 4. **Given** any request that asks for the `admin` role, **When** it reaches the API, **Then** it is rejected.

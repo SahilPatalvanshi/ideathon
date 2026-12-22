@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { ArrowRight, Check, ShoppingBag, Store } from "lucide-react-native";
+import { ArrowRight, Check } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { SelectField } from "@/components/sheet";
@@ -77,51 +77,24 @@ export default function SignupScreen() {
   }
 
   const checks = passwordChecks(form.password);
+  const roleName = role === "customer" ? "Customer" : "Merchant";
+
+  function switchRole() {
+    setRole(role === "customer" ? "merchant" : "customer");
+    setFieldErrors({});
+    setFormError(null);
+  }
 
   return (
     <View>
       <Txt heading size={30} weight="800">
-        Create your account
+        Create your {roleName} account
       </Txt>
       <Txt muted style={{ marginTop: 8 }}>
         {role === "customer"
           ? "Free for Customers. Find nearby shops, reels and live offers."
           : "Free for Merchants. List your shop, post offers and reels, and see who views them."}
       </Txt>
-
-      <View style={{ marginTop: 22, flexDirection: "row", gap: 10 }} accessibilityRole="radiogroup">
-        {([
-          { value: "customer", label: "I'm a Customer", icon: ShoppingBag },
-          { value: "merchant", label: "I'm a Merchant", icon: Store },
-        ] as const).map(({ value, label, icon: Icon }) => {
-          const on = role === value;
-          return (
-            <Pressable
-              key={value}
-              onPress={() => setRole(value)}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: on }}
-              style={{
-                flex: 1,
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 8,
-                minHeight: 56,
-                borderRadius: 18,
-                borderWidth: 2,
-                borderColor: on ? colors.choice : colors.border,
-                backgroundColor: colors.field,
-              }}
-            >
-              <Icon size={20} color={on ? colors.choice : colors.mutedForeground} />
-              <Txt size={14} weight="700" color={colors.foreground}>
-                {label}
-              </Txt>
-            </Pressable>
-          );
-        })}
-      </View>
 
       <View style={{ marginTop: 22, gap: 18 }}>
         {formError ? <FormAlert message={formError} /> : null}
@@ -154,7 +127,7 @@ export default function SignupScreen() {
           </View>
         </View>
         <Button
-          title={submitting ? "Creating account…" : "Create account"}
+          title={submitting ? "Creating account…" : `Create ${roleName} account`}
           iconRight={submitting ? undefined : ArrowRight}
           size="lg"
           loading={submitting}
@@ -171,6 +144,16 @@ export default function SignupScreen() {
           </Txt>
         </Link>
       </Txt>
+      <Pressable
+        onPress={switchRole}
+        disabled={submitting}
+        accessibilityRole="button"
+        style={{ marginTop: 4, minHeight: 44, alignSelf: "center", justifyContent: "center", paddingHorizontal: 12 }}
+      >
+        <Txt size={14} weight="600" color={colors.primary}>
+          Join as a {role === "customer" ? "Merchant" : "Customer"} instead
+        </Txt>
+      </Pressable>
     </View>
   );
 }
