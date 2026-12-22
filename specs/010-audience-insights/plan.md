@@ -5,7 +5,7 @@
 ## Summary
 
 Add optional profile fields and a profile photo to users; add two aggregate endpoints
-(`/shopkeeper/insights`, `/admin/insights`); draw the charts with small hand-written SVG components
+(`/merchant/insights`, `/admin/insights`); draw the charts with small hand-written SVG components
 (no chart library); seed 150 extra demo customers and 90 days of activity.
 
 ## Technical Context
@@ -39,7 +39,7 @@ Add optional profile fields and a profile photo to users; add two aggregate endp
    `ChartCard` (title, description, Table toggle). Colours: validated reference slots
    blue `#257de0`/`#338ced` and orange `#f47230`/`#e76624` (light/dark, validated on `#ffffff` and
    `#261446`); light orange is under 3:1 so values are always printed and a table view exists.
-5. **Pages**: `ShopkeeperDashboard` gets an "Audience" section with range tabs; admin overview gets
+5. **Pages**: `MerchantDashboard` gets an "Audience" section with range tabs; admin overview gets
    a "Platform activity" section. Profile form gets the photo uploader, new fields and a meter.
 6. **Seed**: deterministic random (`random.Random(16)`), customers 7–156 with areas from the demo
    shop areas; each makes 5–40 events over 90 days, weighted towards shops in their interests.
@@ -55,7 +55,7 @@ backend/
 ├── app/insights.py                    # aggregate queries
 ├── app/api/routes/auth.py             # photo upload/remove
 ├── app/api/routes/users.py            # GET photo
-├── app/api/routes/insights.py         # shopkeeper + admin insights
+├── app/api/routes/insights.py         # merchant + admin insights
 ├── scripts/seed.py                    # rich demo customers + activity
 └── tests/test_profile_and_insights.py
 

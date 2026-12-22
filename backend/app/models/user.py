@@ -10,7 +10,7 @@ from app.db import Base
 
 class Role(enum.StrEnum):
     ADMIN = "admin"
-    SHOPKEEPER = "shopkeeper"
+    MERCHANT = "merchant"
     CUSTOMER = "customer"
 
 

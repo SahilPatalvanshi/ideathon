@@ -71,6 +71,11 @@ export function safeImage(url: string | null | undefined): string | null {
   return /^https?:\/\//i.test(url) || (url.startsWith("/") && !url.startsWith("//")) ? url : null;
 }
 
+/** The still picture the server makes for each product video: same name, .jpg. */
+export function videoPoster(url: string): string {
+  return url.replace(/\.mp4$/, ".jpg");
+}
+
 /** What a shop sells, in one line: "24 products · From ₹199". Null when it lists nothing. */
 export function catalogLine(shop: Pick<NearbyShop, "category" | "item_count" | "price_from">): string | null {
   if (!shop.item_count) return null;

@@ -2,9 +2,9 @@
 
 All routes under `/api`, session cookies as today.
 
-## Generate tags (shopkeeper)
+## Generate tags (merchant)
 
-`POST /shopkeeper/catalog/generate-tags`
+`POST /merchant/catalog/generate-tags`
 
 ```json
 { "name": "Cotton kurti", "description": "Pure cotton, daily wear" }
@@ -18,7 +18,7 @@ All routes under `/api`, session cookies as today.
   "model": "shop-tags-v2" }
 ```
 
-Category is taken from the shopkeeper's shop. Errors: 401/403 not a shopkeeper; 404 no shop yet;
+Category is taken from the merchant's shop. Errors: 401/403 not a merchant; 404 no shop yet;
 422 name shorter than 2 letters; 503 `{"detail": "Couldn't make tags right now. ..."}` when the
 generator is off, too slow (90 s) or returns nothing usable. Nothing is saved by this call.
 
@@ -28,7 +28,7 @@ generator is off, too slow (90 s) or returns nothing usable. Nothing is saved by
 `CatalogItemOut` gains `tags: TagSet` (all five keys, possibly empty). 422 with location
 `["body", "tags", "hi", 2]` for a tag in the wrong script.
 
-`GET /shopkeeper/catalog?q=joota` → same list filtered and ordered by match (hidden items included).
+`GET /merchant/catalog?q=joota` → same list filtered and ordered by match (hidden items included).
 `q` 2-60 chars; without `q` the order is unchanged.
 
 ## Item search (customer)

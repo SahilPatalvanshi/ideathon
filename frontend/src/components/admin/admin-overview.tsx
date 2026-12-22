@@ -37,7 +37,7 @@ function RoleSplit({ stats }: { stats: AdminStats }) {
   const share = (role: Role) => (total ? (stats.users_by_role[role] / total) * 100 : 0);
   const rows: { role: Role; color: string }[] = [
     { role: "customer", color: "bg-blue-600 dark:bg-blue-400" },
-    { role: "shopkeeper", color: "bg-pink-600 dark:bg-pink-400" },
+    { role: "merchant", color: "bg-pink-600 dark:bg-pink-400" },
     { role: "admin", color: "bg-purple-600 dark:bg-purple-400" },
   ];
   return (
@@ -103,7 +103,7 @@ export function AdminOverview() {
         <div className="grid grid-cols-1 gap-8">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard label="Customers" value={data.users_by_role.customer} icon={ShoppingBag} tone="blue" />
-            <StatCard label="Shopkeepers" value={data.users_by_role.shopkeeper} icon={Store} tone="orange" />
+            <StatCard label="Merchants" value={data.users_by_role.merchant} icon={Store} tone="orange" />
             <StatCard label="Admins" value={data.users_by_role.admin} icon={ShieldCheck} tone="purple" />
             <StatCard label="New this week" value={data.signups_last_7_days} icon={UserPlus} tone="green" hint="Sign-ups in the last 7 days" />
             <StatCard label="Shops" value={data.shops} icon={Store} tone="stone" />

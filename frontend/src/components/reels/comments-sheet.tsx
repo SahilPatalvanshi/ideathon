@@ -14,7 +14,7 @@ import { ApiError, del, post } from "@/lib/api";
 import type { ReelComment } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-type Mode = "customer" | "shopkeeper";
+type Mode = "customer" | "merchant";
 
 function CommentRow({
   comment,
@@ -29,7 +29,7 @@ function CommentRow({
   onDelete: (c: ReelComment) => void;
   nested?: boolean;
 }) {
-  const canDelete = mode === "shopkeeper" || comment.is_mine;
+  const canDelete = mode === "merchant" || comment.is_mine;
   return (
     <li className={cn("grid gap-1", nested && "ml-6 border-l-2 border-primary/30 pl-3")}>
       <div className="flex items-baseline gap-2">
@@ -45,7 +45,7 @@ function CommentRow({
       {/* Plain text only: React escapes it, so HTML in a comment shows as typed. */}
       <p className="whitespace-pre-line break-words text-sm">{comment.body}</p>
       <div className="flex gap-1">
-        {mode === "shopkeeper" && !nested && onReply && (
+        {mode === "merchant" && !nested && onReply && (
           <Button variant="ghost" size="sm" className="h-8 px-2 text-xs" onClick={() => onReply(comment)}>
             <Reply aria-hidden="true" /> Reply
           </Button>
@@ -85,7 +85,7 @@ export function CommentsPanel({
   onCountChange?: (delta: number) => void;
   className?: string;
 }) {
-  const base = mode === "customer" ? `/customer/reels/${reelId}/comments` : `/shopkeeper/reels/${reelId}/comments`;
+  const base = mode === "customer" ? `/customer/reels/${reelId}/comments` : `/merchant/reels/${reelId}/comments`;
   const { data, error, reload } = useApi<ReelComment[]>(base);
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<ReelComment | null>(null);

@@ -11,11 +11,11 @@
 - [x] T004 Frontend types; `UserAvatar` component used in header, menu and profile
 - [x] T005 Profile form: photo uploader, gender, date of birth, interests (≤5), language, bio, completeness meter
 
-## Phase 3: US2 Shopkeeper audience (P1)
+## Phase 3: US2 Merchant audience (P1)
 
-- [x] T006 `app/insights.py` shop queries; `GET /api/shopkeeper/insights`
+- [x] T006 `app/insights.py` shop queries; `GET /api/merchant/insights`
 - [x] T007 Chart components (`ChartCard`, `BarList`, `ColumnChart`, `LineChart`) with tooltips and table view
-- [x] T008 Audience section on the shopkeeper Insights page with range tabs
+- [x] T008 Audience section on the merchant Insights page with range tabs
 
 ## Phase 4: US3 Admin (P2)
 

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ApiError, del, post } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { SavedIcon } from "@/components/saved-icon";
+import { emitSaved, useSaved } from "@/hooks/use-saved";
 
 /** Save or unsave a product or service (spec 011), or something else with `path`. Flips at once and rolls back if the server says no. */
 export function SaveItemButton({
@@ -24,21 +25,21 @@ export function SaveItemButton({
   onChange?: (saved: boolean) => void;
   className?: string;
 }) {
-  const [saved, setSaved] = useState(initial);
+  const saved = useSaved(path, initial);
   const [busy, setBusy] = useState(false);
 
   async function toggle(event: React.MouseEvent) {
     event.preventDefault(); // cards can be links
     event.stopPropagation();
     const next = !saved;
-    setSaved(next);
+    emitSaved(path, next);
     setBusy(true);
     try {
       await (next ? post(path) : del(path));
       onChange?.(next);
       toast.success(next ? "Saved. Find it under Saved." : "Removed from Saved");
     } catch (err) {
-      setSaved(!next);
+      emitSaved(path, !next);
       toast.error(err instanceof ApiError ? err.message : "Couldn't update Saved");
     } finally {
       setBusy(false);

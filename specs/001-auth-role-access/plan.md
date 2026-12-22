@@ -33,7 +33,7 @@ screens and endpoints. PostgreSQL is set up by PowerShell scripts from one repo-
 
 | Principle | How this plan meets it |
 |---|---|
-| I. Two sides, three roles | Role enum on `users`; `/admin`, `/shopkeeper`, `/customer` areas |
+| I. Two sides, three roles | Role enum on `users`; `/admin`, `/merchant`, `/customer` areas |
 | II. Security on the server | `require_roles()` on every protected route; role read from DB; httpOnly cookies; Argon2; rotating refresh tokens |
 | III. Fresh information only | Offer "active" computed from dates in queries; expired reel offers hidden from customers |
 | IV. Tested | 28 backend tests on the test database; type-check, lint and build pass |
@@ -81,8 +81,8 @@ backend/
 frontend/src/
 ├── proxy.ts         page guard by role
 ├── lib/             api.ts (fetch + refresh), roles.ts, types.ts
-├── components/      app-shell, auth/, admin/, shopkeeper/, customer/, ui/
-└── app/             (auth)/login, (auth)/signup, admin, shopkeeper, customer, forbidden
+├── components/      app-shell, auth/, admin/, merchant/, customer/, ui/
+└── app/             (auth)/login, (auth)/signup, admin, merchant, customer, forbidden
 ```
 
 **Structure Decision**: Web application with `backend/` and `frontend/` folders, plus `database/`
@@ -92,13 +92,13 @@ for setup scripts.
 
 | Method | Path | Who |
 |---|---|---|
-| POST | `/api/auth/register` | public (customer or shopkeeper only) |
+| POST | `/api/auth/register` | public (customer or merchant only) |
 | POST | `/api/auth/login`, `/api/auth/refresh`, `/api/auth/logout` | public |
 | GET, PATCH | `/api/auth/me` | any signed-in user |
 | GET | `/api/admin/stats`, `/api/admin/users` | admin |
 | POST | `/api/admin/users` (new admin) | admin |
 | PATCH | `/api/admin/users/{id}` (active, role) | admin |
-| GET | `/api/shopkeeper/dashboard` | shopkeeper |
+| GET | `/api/merchant/dashboard` | merchant |
 | GET | `/api/customer/dashboard` | customer |
 | GET | `/api/categories`, `/api/health` | public |
 

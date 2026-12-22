@@ -3,6 +3,7 @@
 import { ArrowRight, Clock, MapPin, Navigation, TicketPercent, X } from "lucide-react";
 import Link from "next/link";
 import { CategoryIcon, endsLabel } from "@/components/dashboard-bits";
+import { Rating } from "@/components/shops/rating";
 import { Button } from "@/components/ui/button";
 import { catalogLine, formatDistance, safeImage } from "@/lib/geo";
 import type { NearbyShop } from "@/lib/types";
@@ -28,7 +29,7 @@ export function ShopLogo({
       )}
     >
       {src ? (
-        // Shop logos are external links set by the shopkeeper; next/image would need every host configured.
+        // Shop logos are external links set by the merchant; next/image would need every host configured.
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={`${name} logo`} className="size-full object-cover" loading="lazy" />
       ) : (
@@ -97,6 +98,7 @@ export function ShopPreview({ shop, onClose }: { shop: NearbyShop; onClose: () =
           </h2>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
             {shop.category && <span>{shop.category.name}</span>}
+            <Rating value={shop.rating} count={shop.rating_count} />
             {distance && (
               <span className="inline-flex items-center gap-1 font-semibold text-map">
                 <Navigation className="size-3.5" aria-hidden="true" />

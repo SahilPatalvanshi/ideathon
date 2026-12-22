@@ -30,10 +30,10 @@ def test_register_customer_logs_in_straight_away(client):
     assert client.get("/api/auth/me").json()["email"] == "new.customer@example.com"
 
 
-def test_register_shopkeeper(client):
-    res = _signup(client, email="shop@example.com", role="shopkeeper")
+def test_register_merchant(client):
+    res = _signup(client, email="shop@example.com", role="merchant")
     assert res.status_code == 201
-    assert res.json()["role"] == "shopkeeper"
+    assert res.json()["role"] == "merchant"
 
 
 def test_register_as_admin_is_rejected(client):

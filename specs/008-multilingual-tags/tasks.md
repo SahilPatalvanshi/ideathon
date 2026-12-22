@@ -17,9 +17,9 @@
 ## Phase 3: US1 Generate and edit tags (P1)
 
 - [x] T007 [US1] Ollama client `generate_tags(name, category, description)` in `backend/app/catalog/tags.py` (90 s timeout, `TagGeneratorError`)
-- [x] T008 [US1] `POST /shopkeeper/catalog/generate-tags` in `backend/app/api/routes/my_shop.py` (503 on failure)
+- [x] T008 [US1] `POST /merchant/catalog/generate-tags` in `backend/app/api/routes/my_shop.py` (503 on failure)
 - [x] T009 [P] [US1] Tests: cleaning, wrong-script 422, role checks, fake generator success, generator down → 503 and save still works, tags round-trip
-- [x] T010 [US1] `TagEditor` component (Generate button, progress, replace confirm, chips per language, add input) in `frontend/src/components/shopkeeper/tag-editor.tsx`
+- [x] T010 [US1] `TagEditor` component (Generate button, progress, replace confirm, chips per language, add input) in `frontend/src/components/merchant/tag-editor.tsx`
 - [x] T011 [US1] Use `TagEditor` in `catalog-item-form.tsx`; send `tags`; types in `frontend/src/lib/types.ts`
 
 ## Phase 4: US2 Customer search (P1)
@@ -29,10 +29,10 @@
 - [x] T014 [P] [US2] Tests: tag hit, typo hit, Devanagari/Gujarati hit, hidden/inactive excluded, distance order, short query 422
 - [x] T015 [US2] Customer search page `frontend/src/app/customer/search/page.tsx` + `components/customer/item-search.tsx`; Search link in customer navigation
 
-## Phase 5: US3 Shopkeeper catalog search (P2)
+## Phase 5: US3 Merchant catalog search (P2)
 
-- [x] T016 [US3] `?q=` on `GET /shopkeeper/catalog` + test
-- [x] T017 [US3] Search box in `frontend/src/components/shopkeeper/catalog-manager.tsx`
+- [x] T016 [US3] `?q=` on `GET /merchant/catalog` + test
+- [x] T017 [US3] Search box in `frontend/src/components/merchant/catalog-manager.tsx`
 
 ## Phase 6: Demo data and polish
 

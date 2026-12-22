@@ -22,6 +22,7 @@ import { SelectField } from "@/components/sheet";
 import { Button, ErrorState, IconButton, Skeleton, Txt } from "@/components/ui";
 import { useApi } from "@/hooks/use-api";
 import { locationMessage, useLocation } from "@/hooks/use-location";
+import { Rating } from "@/components/rating";
 import { DEFAULT_RADIUS, OFFER_FILTERS, RADIUS_OPTIONS, type OfferFilter } from "@/lib/constants";
 import { catalogLine, endsLabel, formatDistance } from "@/lib/format";
 import { useTheme } from "@/lib/theme";
@@ -65,11 +66,14 @@ function ShopRow({ shop, selected, onSelect }: { shop: NearbyShop; selected: boo
           </Txt>
         )}
       </View>
-      {distance ? (
-        <Txt size={14} weight="600" color={colors.map}>
-          {distance}
-        </Txt>
-      ) : null}
+      <View style={{ alignItems: "flex-end", gap: 4 }}>
+        {distance ? (
+          <Txt size={14} weight="600" color={colors.map}>
+            {distance}
+          </Txt>
+        ) : null}
+        {shop.rating !== null ? <Rating value={shop.rating} count={shop.rating_count} size={12} /> : null}
+      </View>
     </Pressable>
   );
 }
@@ -116,6 +120,7 @@ function ShopPreview({ shop, onClose }: { shop: NearbyShop; onClose: () => void 
                 {shop.category.name}
               </Txt>
             ) : null}
+            <Rating value={shop.rating} count={shop.rating_count} />
             {distance ? (
               <View style={styles.row}>
                 <Navigation size={13} color={colors.map} />

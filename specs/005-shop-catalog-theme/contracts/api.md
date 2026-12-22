@@ -15,30 +15,30 @@ All routes are under `/api`. Cookies carry the session as today. Errors use Fast
   "row_suggestions": ["Size", "Colour", "Material", "Brand"] }
 ```
 
-## Owner's shop (shopkeeper only)
+## Owner's shop (merchant only)
 
 | Method & path | Body | Success | Errors |
 |---|---|---|---|
-| `GET /shopkeeper/shop` | – | 200 `MyShop` | 404 no shop yet |
-| `POST /shopkeeper/shop` | `ShopIn` | 201 `MyShop` | 409 already has a shop; 422 invalid / outside Ahmedabad |
-| `PATCH /shopkeeper/shop` | partial `ShopIn` | 200 `MyShop` | 404; 422 |
+| `GET /merchant/shop` | – | 200 `MyShop` | 404 no shop yet |
+| `POST /merchant/shop` | `ShopIn` | 201 `MyShop` | 409 already has a shop; 422 invalid / outside Ahmedabad |
+| `PATCH /merchant/shop` | partial `ShopIn` | 200 `MyShop` | 404; 422 |
 
 `ShopIn`: `name, category_id, area, address, latitude, longitude, opening_hours?, phone?,
 description?, instagram_handle?, logo_url?, cover_url?`
 
 `MyShop` = `ShopOut` + `latitude, longitude, item_count`.
 
-Places for the pin picker (shopkeeper copy of the customer routes, same behaviour):
-`GET /shopkeeper/places/search?q=`, `GET /shopkeeper/places/reverse?lat=&lng=`.
+Places for the pin picker (merchant copy of the customer routes, same behaviour):
+`GET /merchant/places/search?q=`, `GET /merchant/places/reverse?lat=&lng=`.
 
-## Owner's catalog (shopkeeper only)
+## Owner's catalog (merchant only)
 
 | Method & path | Body | Success | Errors |
 |---|---|---|---|
-| `GET /shopkeeper/catalog` | – | 200 `CatalogItemOut[]` (hidden included) | 404 no shop |
-| `POST /shopkeeper/catalog` | `CatalogItemIn` | 201 `CatalogItemOut` | 404 no shop; 422 |
-| `PATCH /shopkeeper/catalog/{id}` | partial `CatalogItemIn` | 200 | 404 not found or not yours; 422 |
-| `DELETE /shopkeeper/catalog/{id}` | – | 204 | 404 |
+| `GET /merchant/catalog` | – | 200 `CatalogItemOut[]` (hidden included) | 404 no shop |
+| `POST /merchant/catalog` | `CatalogItemIn` | 201 `CatalogItemOut` | 404 no shop; 422 |
+| `PATCH /merchant/catalog/{id}` | partial `CatalogItemIn` | 200 | 404 not found or not yours; 422 |
+| `DELETE /merchant/catalog/{id}` | – | 204 | 404 |
 
 `CatalogItemIn`: `name, price_type ("fixed"|"from"|"on_request"), price (number|null),
 description?, image_url?, details: [{title, details}] (≤ 20), is_visible (default true)`

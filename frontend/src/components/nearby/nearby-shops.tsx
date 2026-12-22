@@ -26,6 +26,7 @@ import { useUser } from "@/components/user-provider";
 import { AreaPicker } from "@/components/nearby/area-picker";
 import { ShopLogo, ShopPreview } from "@/components/nearby/shop-preview";
 import { locationMessage, useLocation } from "@/components/nearby/use-location";
+import { Rating } from "@/components/shops/rating";
 import { PillSelect } from "@/components/pill-select";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -77,7 +78,10 @@ function ShopRow({ shop, selected, onSelect }: { shop: NearbyShop; selected: boo
           <span className="mt-1 block text-[11px] text-muted-foreground">{catalogLine(shop) ?? "No products listed yet"}</span>
         )}
       </span>
-      {distance && <span className="shrink-0 text-sm font-semibold tabular-nums text-map">{distance}</span>}
+      <span className="flex shrink-0 flex-col items-end gap-1">
+        {distance && <span className="text-sm font-semibold tabular-nums text-map">{distance}</span>}
+        {shop.rating !== null && <Rating value={shop.rating} count={shop.rating_count} className="text-xs" />}
+      </span>
     </button>
   );
 }
@@ -152,7 +156,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
   const list = error ? (
     <ErrorState message={error.message} onRetry={reload} />
   ) : !data ? (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-1 gap-2">
       {Array.from({ length: 5 }, (_, i) => (
         <Skeleton key={i} className="h-[76px] rounded-xl" />
       ))}
@@ -171,7 +175,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
       )}
     </div>
   ) : (
-    <ul className={cn("grid gap-2 pb-1", loading && "opacity-60")} aria-busy={loading}>
+    <ul className={cn("grid grid-cols-1 gap-2 pb-1", loading && "opacity-60")} aria-busy={loading}>
       {shops.map((shop) => (
         <li key={shop.id}>
           <ShopRow shop={shop} selected={shop.id === selectedId} onSelect={() => pickFromList(shop.id)} />
@@ -225,7 +229,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
 
   const panelBody =
     panel === "map" ? (
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         <p className="flex items-center gap-1.5 text-xs font-semibold text-map">
           <Navigation className="size-3.5" aria-hidden="true" />
           {listTitle}

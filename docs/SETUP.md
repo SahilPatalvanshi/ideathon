@@ -4,7 +4,7 @@ Every step to run the project on a Windows machine, from a fresh clone to loggin
 Starting on a brand-new computer with nothing installed (PostgreSQL, Node, Python)? Follow [NEW-DEVICE-SETUP.md](NEW-DEVICE-SETUP.md) first.
 
 **Stack:** PostgreSQL 17 · FastAPI (Python) · Next.js 16 (React, Tailwind CSS, shadcn/ui)
-**Roles:** `admin`, `shopkeeper`, `customer`
+**Roles:** `admin`, `merchant`, `customer`
 
 ---
 
@@ -81,13 +81,13 @@ uv run uvicorn app.main:app --reload --port 8000   # 4.4 start the API
 - Interactive API docs: http://localhost:8000/api/docs
 - Health check: http://localhost:8000/api/health
 
-The seed script can be run again at any time. It creates 80 invented demo shops (shopkeeper1 to shopkeeper80) over 40 Ahmedabad neighbourhoods, 16 in each of the five categories, each with 4 to 7 priced products or services. It resets the dummy accounts' passwords and moves the offer dates relative to today, so there are always live and expired offers to look at.
+The seed script can be run again at any time. It creates 80 invented demo shops (merchant1 to merchant80) over 40 Ahmedabad neighbourhoods, 16 in each of the five categories, each with 4 to 7 priced products or services. It resets the dummy accounts' passwords and moves the offer dates relative to today, so there are always live and expired offers to look at.
 
 ---
 
 **Reel videos (spec 006):** the seed also makes about 34 short demo videos with ffmpeg, which comes inside the `imageio-ffmpeg` Python package (nothing extra to install). They and every uploaded reel are stored in `backend/media/` (git-ignored); set `MEDIA_DIR` in `.env` to keep them elsewhere. The first seed takes about a minute longer for this; later runs skip videos that already exist.
 
-**Search tags (spec 008, optional):** the **Generate tags** button in the product form uses our fine-tuned tag model in [Ollama](https://ollama.com) on this computer. Install Ollama, put the GGUF file from Colab in `finetune/ollama/` and run `ollama create shop-tags-v2 -f Modelfile` in that folder (see [`finetune/RETRAIN-GUIDE.md`](../finetune/RETRAIN-GUIDE.md)). Change `OLLAMA_URL` / `TAG_MODEL` in `.env` only if yours differ. Without Ollama everything else works: shopkeepers type tags by hand, search works, and the seed uses the ready-made tags in `backend/scripts/demo_tags.json`.
+**Search tags (spec 008, optional):** the **Generate tags** button in the product form uses our fine-tuned tag model in [Ollama](https://ollama.com) on this computer. Install Ollama, put the GGUF file from Colab in `finetune/ollama/` and run `ollama create shop-tags-v2 -f Modelfile` in that folder (see [`finetune/RETRAIN-GUIDE.md`](../finetune/RETRAIN-GUIDE.md)). Change `OLLAMA_URL` / `TAG_MODEL` in `.env` only if yours differ. Without Ollama everything else works: merchants type tags by hand, search works, and the seed uses the ready-made tags in `backend/scripts/demo_tags.json`.
 
 **AI chat assistant (spec 014, optional):** put a key from [Groq](https://console.groq.com/keys) in `GROK_API_KEY` and/or one from [Google AI Studio](https://aistudio.google.com/apikey) in `GEMINI_API_KEY` in `.env`, then restart the backend. Groq is tried first, Gemini when Groq is busy or out of quota. The free plans are small (our Groq key allows 100 requests a day per model, and one question uses 2 or 3), so expect "the assistant is busy" on a heavy day. `GROQ_MODELS`, `GEMINI_MODELS` and `CHAT_DAILY_LIMIT` can be changed there too. Without keys the chat says it isn't set up; everything else works. Customers' messages go to these services; names, emails and exact positions don't.
 
@@ -137,12 +137,12 @@ Notes:
 | Role | Email | Password | Lands on |
 |---|---|---|---|
 | Admin | `admin@example.com` | `Test@1234` | `/admin` |
-| Shopkeeper | `shopkeeper1@example.com` … `shopkeeper80@example.com` | `Test@1234` | `/shopkeeper` |
+| Merchant | `merchant1@example.com` … `merchant80@example.com` | `Test@1234` | `/merchant` |
 | Customer | `customer1@example.com` … `customer6@example.com` | `Test@1234` | `/customer` |
 
-In development, the login page has **Admin / Shopkeeper / Customer** demo buttons that fill these in.
+In development, the login page has **Admin / Merchant / Customer** demo buttons that fill these in.
 
-The 80 demo shops are spread over 40 Ahmedabad neighbourhoods, 16 in each of the five categories (Food & Restaurants, Fashion & Footwear, Salon & Beauty, Car & Bike Service, Health & Fitness). Each has 4 to 7 products or services with prices. shopkeeper1 is StepUp Footwear in Satellite; the full list is in `backend/scripts/seed.py` and `backend/scripts/seed_ahmedabad.py`.
+The 80 demo shops are spread over 40 Ahmedabad neighbourhoods, 16 in each of the five categories (Food & Restaurants, Fashion & Footwear, Salon & Beauty, Car & Bike Service, Health & Fitness). Each has 4 to 7 products or services with prices. merchant1 is StepUp Footwear in Satellite; the full list is in `backend/scripts/seed.py` and `backend/scripts/seed_ahmedabad.py`.
 
 All shops, people and Instagram handles are invented (handles end in `.demo`); only the area names are real.
 Together they run a live offer of every one of the 16 offer types (see `specs/002-offer-types/spec.md`).
@@ -191,16 +191,16 @@ sequenceDiagram
     N->>F: forwarded (rewrite)
     F->>D: check email + Argon2 password hash
     F-->>B: Set-Cookie access_token (15 min) + refresh_token (7 days), both httpOnly
-    B->>N: GET /shopkeeper
+    B->>N: GET /merchant
     N->>N: verify access_token (JWT_SECRET), read role
     alt role matches the page
         N-->>B: page
     else other role
         N-->>B: redirect /forbidden
     else no valid session
-        N-->>B: redirect /login?next=/shopkeeper
+        N-->>B: redirect /login?next=/merchant
     end
-    B->>N: GET /api/shopkeeper/dashboard
+    B->>N: GET /api/merchant/dashboard
     N->>F: forwarded
     F->>D: load user, check role again
     F-->>B: data (or 401 / 403)
@@ -210,7 +210,7 @@ sequenceDiagram
 - **Tokens in httpOnly cookies.** JavaScript can't read them, which protects them from XSS. The browser only talks to `localhost:3000`, so the cookies are first-party.
 - **Refresh rotation.** Each refresh token works once. If an old one is used again, every session of that user is ended.
 - **Logout** revokes the refresh token in the database and clears both cookies.
-- **Signup** only allows `customer` or `shopkeeper`. Admins come from the seed script, or an admin creates them under **Users → New admin**.
+- **Signup** only allows `customer` or `merchant`. Admins come from the seed script, or an admin creates them under **Users → New admin**.
 - **No Django admin.** The backend is FastAPI. All admin screens are custom Next.js pages.
 
 ---
@@ -232,7 +232,7 @@ backend/
   tests/                pytest suite
 frontend/
   src/proxy.ts          route guard by role
-  src/app/              pages: /, /login, /signup, /admin, /shopkeeper, /customer, /forbidden
+  src/app/              pages: /, /login, /signup, /admin, /merchant, /customer, /forbidden
   src/components/       app shell, dashboards, forms, UI kit (shadcn/ui on Base UI)
   src/lib/api.ts        fetch wrapper with automatic token refresh
 docs/
@@ -244,17 +244,17 @@ docs/
 
 | Method | Path | Who |
 |---|---|---|
-| POST | `/api/auth/register` | anyone (customer or shopkeeper) |
+| POST | `/api/auth/register` | anyone (customer or merchant) |
 | POST | `/api/auth/login` · `/api/auth/refresh` · `/api/auth/logout` | anyone |
 | GET / PATCH | `/api/auth/me` | any logged-in user |
 | GET | `/api/admin/stats` · `/api/admin/users` | admin |
 | POST | `/api/admin/users` (create admin) | admin |
 | PATCH | `/api/admin/users/{id}` (activate, change role) | admin |
-| GET | `/api/shopkeeper/dashboard` | shopkeeper |
+| GET | `/api/merchant/dashboard` | merchant |
 | GET | `/api/customer/dashboard` | customer |
 | GET | `/api/categories` | public |
-| POST | `/api/shopkeeper/catalog/generate-tags` | shopkeeper |
-| GET | `/api/shopkeeper/catalog?q=` (search own items) | shopkeeper |
+| POST | `/api/merchant/catalog/generate-tags` | merchant |
+| GET | `/api/merchant/catalog?q=` (search own items) | merchant |
 | GET | `/api/customer/search/items?q=` (also `radius`, `category`, `min_price`, `max_price`, `sort`) | customer |
 | GET | `/api/customer/search/offers?q=` (also `radius`, `category`, `types`, `minimum_discount`, `sort`) | customer |
 | GET | `/api/customer/items/{id}` (product page) | customer |
@@ -281,13 +281,13 @@ docs/
 
 The database tables for all MVP features exist already. The next screens to build:
 
-1. Shopkeeper: create and edit the shop profile.
-2. Shopkeeper: upload, edit and delete reels, and attach an offer.
+1. Merchant: create and edit the shop profile.
+2. Merchant: upload, edit and delete reels, and attach an offer.
 3. Customer: search by product, shop, category, area or offer.
 4. Customer: reel feed, compare offers, shop page, Saved page.
 
 Offers of 16 types (create, edit, delete, preview, customer filters) are done: `specs/002-offer-types`.
-Offer view insights (admin **Offer insights** page, shopkeeper viewers, customer offer details) are done: `specs/003-offer-view-insights`. The seed adds demo views from customer1–6.
+Offer view insights (admin **Offer insights** page, merchant viewers, customer offer details) are done: `specs/003-offer-view-insights`. The seed adds demo views from customer1–6.
 The full roadmap is in `specs/README.md`.
 
 These are already shown as **Soon** in the navigation.

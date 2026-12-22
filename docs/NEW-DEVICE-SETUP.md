@@ -273,10 +273,10 @@ Open http://localhost:3000.
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@example.com` | `Test@1234` |
-| Shopkeeper | `shopkeeper1@example.com` … `shopkeeper80@example.com` | `Test@1234` |
+| Merchant | `merchant1@example.com` … `merchant80@example.com` | `Test@1234` |
 | Customer | `customer1@example.com` … `customer6@example.com` | `Test@1234` |
 
-The login page also has **Admin / Shopkeeper / Customer** demo buttons that fill these in.
+The login page also has **Admin / Merchant / Customer** demo buttons that fill these in.
 All shops, people, phone numbers and Instagram handles are invented; only the Ahmedabad area names are real.
 
 ---

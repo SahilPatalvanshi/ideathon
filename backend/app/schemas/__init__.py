@@ -30,7 +30,7 @@ class RegisterIn(BaseModel):
     area: str | None = Field(default=None, max_length=120)
     city: str = Field(max_length=60)
     # Admin can never be chosen at signup.
-    role: Literal["customer", "shopkeeper"]
+    role: Literal["customer", "merchant"]
 
     _strong = field_validator("password")(_check_password_strength)
 
@@ -178,9 +178,11 @@ class OfferOut(BaseModel):
     image_url: str | None = None
     # Whole-number discount derived from the type's details; None when the type has no percentage.
     discount_percent: int | None = None
-    # Filled only for shopkeepers (own offers) and admins.
+    # Filled only for merchants (own offers) and admins.
     views: int | None = None
     viewers: int | None = None
+    # Filled only for customers browsing offers; None means "don't show a Save button".
+    is_saved: bool | None = None
 
 
 class OfferShopInfo(BaseModel):
@@ -202,7 +204,7 @@ class ViewRecorded(BaseModel):
 
 
 class ShopViewerOut(BaseModel):
-    """What a shopkeeper may know about a viewer: no email or phone (spec FR-007)."""
+    """What a merchant may know about a viewer: no email or phone (spec FR-007)."""
 
     full_name: str
     area: str | None
@@ -277,7 +279,7 @@ def check_web_url(value: str | None) -> str | None:
     if not value:
         return None
     if _OWN_PHOTO.fullmatch(value):
-        return value  # a demo product photo (spec 011) or one a shopkeeper uploaded
+        return value  # a demo product photo (spec 011) or one a merchant uploaded
     if not value.lower().startswith(("https://", "http://")) or any(c.isspace() for c in value):
         raise ValueError("Enter a full web link starting with https://")
     return value
@@ -406,8 +408,10 @@ class AdminStats(BaseModel):
     recent_users: list[UserOut]
 
 
-class ShopkeeperDashboard(BaseModel):
+class MerchantDashboard(BaseModel):
     shop: ShopOut | None
+    rating: float | None = None  # one decimal; null until someone rates the shop
+    rating_count: int = 0
     totals: dict[str, int]
     reels: list[ReelOut]
     offers: list[OfferOut]
@@ -453,6 +457,9 @@ class NearbyShop(BaseModel):
     item_count: int = 0
     price_from: str | None = None  # e.g. "From ₹199"; null when no item has a price
     item_photos: list[ItemPhoto] = []
+    # Average stars from customers, one decimal; null until someone rates the shop.
+    rating: float | None = None
+    rating_count: int = 0
 
 
 class MapBounds(BaseModel):
@@ -481,6 +488,9 @@ class ShopProfile(ShopOut):
     is_saved: bool
     directions_url: str | None
     item_count: int = 0  # visible catalog items (spec 005)
+    # Average stars from customers, one decimal; null until someone rates the shop.
+    rating: float | None = None
+    rating_count: int = 0
 
 
 class SaveState(BaseModel):

@@ -1,4 +1,4 @@
-"""Shopkeeper shop setup and catalog, customer catalog view, categories (spec 005)."""
+"""Merchant shop setup and catalog, customer catalog view, categories (spec 005)."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -24,7 +24,7 @@ def cats():
 
 @pytest.fixture
 def keeper(make_user, login, client):
-    make_user(Role.SHOPKEEPER, "keeper@example.com")
+    make_user(Role.MERCHANT, "keeper@example.com")
     login(client, "keeper@example.com")
     return client
 
@@ -64,12 +64,12 @@ def test_categories_api_lists_five_with_details(client, cats):
 # ---------- shop setup ----------
 
 def test_no_shop_yet_is_404(keeper):
-    assert keeper.get("/api/shopkeeper/shop").status_code == 404
-    assert keeper.get("/api/shopkeeper/catalog").status_code == 404
+    assert keeper.get("/api/merchant/shop").status_code == 404
+    assert keeper.get("/api/merchant/catalog").status_code == 404
 
 
 def test_create_and_edit_shop(keeper, cats):
-    res = keeper.post("/api/shopkeeper/shop", json=_shop_body(cats, phone="98765 43210", instagram_handle="@bike.care"))
+    res = keeper.post("/api/merchant/shop", json=_shop_body(cats, phone="98765 43210", instagram_handle="@bike.care"))
     assert res.status_code == 201, res.text
     shop = res.json()
     assert shop["category"]["slug"] == "car-bike-service"
@@ -77,24 +77,24 @@ def test_create_and_edit_shop(keeper, cats):
     assert shop["phone"] == "9876543210"
     assert shop["instagram_handle"] == "bike.care"
 
-    res = keeper.patch("/api/shopkeeper/shop", json={"opening_hours": "9 AM - 8 PM", "category_id": cats["health-fitness"]})
+    res = keeper.patch("/api/merchant/shop", json={"opening_hours": "9 AM - 8 PM", "category_id": cats["health-fitness"]})
     assert res.status_code == 200
     assert res.json()["opening_hours"] == "9 AM - 8 PM"
     assert res.json()["category"]["slug"] == "health-fitness"
-    assert keeper.get("/api/shopkeeper/shop").json()["name"] == "Bopal Bike Care"
+    assert keeper.get("/api/merchant/shop").json()["name"] == "Bopal Bike Care"
 
 
 def test_second_shop_is_refused(keeper, cats):
-    assert keeper.post("/api/shopkeeper/shop", json=_shop_body(cats)).status_code == 201
-    assert keeper.post("/api/shopkeeper/shop", json=_shop_body(cats, name="Another")).status_code == 409
+    assert keeper.post("/api/merchant/shop", json=_shop_body(cats)).status_code == 201
+    assert keeper.post("/api/merchant/shop", json=_shop_body(cats, name="Another")).status_code == 409
 
 
 def test_outside_ahmedabad_is_refused(keeper, cats):
-    res = keeper.post("/api/shopkeeper/shop", json=_shop_body(cats, **VADODARA))
+    res = keeper.post("/api/merchant/shop", json=_shop_body(cats, **VADODARA))
     assert res.status_code == 422
     assert "Ahmedabad" in res.text
-    keeper.post("/api/shopkeeper/shop", json=_shop_body(cats))
-    assert keeper.patch("/api/shopkeeper/shop", json=VADODARA).status_code == 422
+    keeper.post("/api/merchant/shop", json=_shop_body(cats))
+    assert keeper.patch("/api/merchant/shop", json=VADODARA).status_code == 422
 
 
 @pytest.mark.parametrize("bad", [
@@ -105,20 +105,20 @@ def test_outside_ahmedabad_is_refused(keeper, cats):
     {"logo_url": "javascript:alert(1)"},
 ])
 def test_shop_validation(keeper, cats, bad):
-    assert keeper.post("/api/shopkeeper/shop", json=_shop_body(cats, **bad)).status_code == 422
+    assert keeper.post("/api/merchant/shop", json=_shop_body(cats, **bad)).status_code == 422
 
 
 def test_patch_needs_both_coordinates(keeper, cats):
-    keeper.post("/api/shopkeeper/shop", json=_shop_body(cats))
-    assert keeper.patch("/api/shopkeeper/shop", json={"latitude": 23.01}).status_code == 422
+    keeper.post("/api/merchant/shop", json=_shop_body(cats))
+    assert keeper.patch("/api/merchant/shop", json={"latitude": 23.01}).status_code == 422
 
 
 @pytest.mark.parametrize("role", [Role.CUSTOMER, Role.ADMIN])
-def test_only_shopkeepers_manage_shops(make_user, login, client, cats, role):
+def test_only_merchants_manage_shops(make_user, login, client, cats, role):
     make_user(role, f"{role.value}@example.com")
     login(client, f"{role.value}@example.com")
-    assert client.post("/api/shopkeeper/shop", json=_shop_body(cats)).status_code == 403
-    assert client.get("/api/shopkeeper/catalog").status_code == 403
+    assert client.post("/api/merchant/shop", json=_shop_body(cats)).status_code == 403
+    assert client.get("/api/merchant/catalog").status_code == 403
 
 
 # ---------- catalog ----------
@@ -130,41 +130,41 @@ SHOES = {
 
 
 @pytest.fixture
-def shop_keeper(keeper, cats):
-    keeper.post("/api/shopkeeper/shop", json=_shop_body(cats, category_id=cats["fashion-footwear"]))
+def merchant(keeper, cats):
+    keeper.post("/api/merchant/shop", json=_shop_body(cats, category_id=cats["fashion-footwear"]))
     return keeper
 
 
-def test_catalog_crud_keeps_row_order(shop_keeper):
-    res = shop_keeper.post("/api/shopkeeper/catalog", json=SHOES)
+def test_catalog_crud_keeps_row_order(merchant):
+    res = merchant.post("/api/merchant/catalog", json=SHOES)
     assert res.status_code == 201, res.text
     item = res.json()
     assert item["price_label"] == "₹1,999"
     assert [r["title"] for r in item["details"]] == ["Size", "Colour"]
 
     rows = [{"title": "Colour", "details": "Black, Tan"}, {"title": "Size", "details": "6-10"}]
-    res = shop_keeper.patch(f"/api/shopkeeper/catalog/{item['id']}", json={"details": rows, "price_type": "from"})
+    res = merchant.patch(f"/api/merchant/catalog/{item['id']}", json={"details": rows, "price_type": "from"})
     assert res.status_code == 200
     assert res.json()["details"] == rows
     assert res.json()["price_label"] == "From ₹1,999"
 
-    second = shop_keeper.post("/api/shopkeeper/catalog", json={"name": "Socks", "price": 0}).json()
+    second = merchant.post("/api/merchant/catalog", json={"name": "Socks", "price": 0}).json()
     assert second["price_label"] == "Free"
-    assert [i["name"] for i in shop_keeper.get("/api/shopkeeper/catalog").json()] == ["Running shoes", "Socks"]
+    assert [i["name"] for i in merchant.get("/api/merchant/catalog").json()] == ["Running shoes", "Socks"]
 
-    assert shop_keeper.delete(f"/api/shopkeeper/catalog/{item['id']}").status_code == 204
-    assert [i["name"] for i in shop_keeper.get("/api/shopkeeper/catalog").json()] == ["Socks"]
+    assert merchant.delete(f"/api/merchant/catalog/{item['id']}").status_code == 204
+    assert [i["name"] for i in merchant.get("/api/merchant/catalog").json()] == ["Socks"]
 
 
-def test_price_on_request_needs_no_price(shop_keeper):
-    res = shop_keeper.post("/api/shopkeeper/catalog", json={"name": "Bridal lehenga", "price_type": "on_request",
+def test_price_on_request_needs_no_price(merchant):
+    res = merchant.post("/api/merchant/catalog", json={"name": "Bridal lehenga", "price_type": "on_request",
                                                            "price": 5000})
     assert res.status_code == 201
     assert res.json()["price"] is None
     assert res.json()["price_label"] == "Price on request"
     item_id = res.json()["id"]
     # Switching back to a fixed price needs a price.
-    assert shop_keeper.patch(f"/api/shopkeeper/catalog/{item_id}", json={"price_type": "fixed"}).status_code == 422
+    assert merchant.patch(f"/api/merchant/catalog/{item_id}", json={"price_type": "fixed"}).status_code == 422
 
 
 @pytest.mark.parametrize("bad", [
@@ -175,34 +175,34 @@ def test_price_on_request_needs_no_price(shop_keeper):
     {"name": "Shoes", "price": 10, "details": [{"title": "x" * 41, "details": "7"}]},
     {"name": "Shoes", "price": 10, "details": [{"title": "Row", "details": "d"}] * 21},
 ])
-def test_catalog_validation(shop_keeper, bad):
-    assert shop_keeper.post("/api/shopkeeper/catalog", json=bad).status_code == 422
+def test_catalog_validation(merchant, bad):
+    assert merchant.post("/api/merchant/catalog", json=bad).status_code == 422
 
 
-def test_half_filled_row_error_points_at_the_row(shop_keeper):
+def test_half_filled_row_error_points_at_the_row(merchant):
     rows = [{"title": "Size", "details": "7"}, {"title": "", "details": "Black"}]
-    res = shop_keeper.post("/api/shopkeeper/catalog", json={"name": "Shoes", "price": 10, "details": rows})
+    res = merchant.post("/api/merchant/catalog", json={"name": "Shoes", "price": 10, "details": rows})
     assert res.status_code == 422
     assert res.json()["detail"][0]["loc"][:3] == ["body", "details", 1]
 
 
-def test_other_shopkeepers_items_are_hidden(shop_keeper, make_user, login, cats):
-    item_id = shop_keeper.post("/api/shopkeeper/catalog", json=SHOES).json()["id"]
-    make_user(Role.SHOPKEEPER, "rival@example.com")
+def test_other_merchants_items_are_hidden(merchant, make_user, login, cats):
+    item_id = merchant.post("/api/merchant/catalog", json=SHOES).json()["id"]
+    make_user(Role.MERCHANT, "rival@example.com")
     rival = _other_client()
     login(rival, "rival@example.com")
-    rival.post("/api/shopkeeper/shop", json=_shop_body(cats, name="Rival"))
-    assert rival.patch(f"/api/shopkeeper/catalog/{item_id}", json={"name": "Mine"}).status_code == 404
-    assert rival.delete(f"/api/shopkeeper/catalog/{item_id}").status_code == 404
-    assert rival.get("/api/shopkeeper/catalog").json() == []
+    rival.post("/api/merchant/shop", json=_shop_body(cats, name="Rival"))
+    assert rival.patch(f"/api/merchant/catalog/{item_id}", json={"name": "Mine"}).status_code == 404
+    assert rival.delete(f"/api/merchant/catalog/{item_id}").status_code == 404
+    assert rival.get("/api/merchant/catalog").json() == []
 
 
 # ---------- customer view ----------
 
-def test_customer_sees_only_visible_items(shop_keeper, make_user, login):
-    shop_id = shop_keeper.get("/api/shopkeeper/shop").json()["id"]
-    shop_keeper.post("/api/shopkeeper/catalog", json=SHOES)
-    shop_keeper.post("/api/shopkeeper/catalog", json={"name": "Old stock", "price": 99, "is_visible": False})
+def test_customer_sees_only_visible_items(merchant, make_user, login):
+    shop_id = merchant.get("/api/merchant/shop").json()["id"]
+    merchant.post("/api/merchant/catalog", json=SHOES)
+    merchant.post("/api/merchant/catalog", json={"name": "Old stock", "price": 99, "is_visible": False})
 
     make_user(Role.CUSTOMER, "priya@example.com")
     customer = _other_client()
@@ -213,5 +213,5 @@ def test_customer_sees_only_visible_items(shop_keeper, make_user, login):
     assert data["items"][0]["details"][0] == {"title": "Size", "details": "7, 8, 9"}
     assert customer.get(f"/api/customer/shops/{shop_id}").json()["item_count"] == 1
     assert customer.get("/api/customer/shops/9999/catalog").status_code == 404
-    # Shopkeepers can't use the customer route.
-    assert shop_keeper.get(f"/api/customer/shops/{shop_id}/catalog").status_code == 403
+    # Merchants can't use the customer route.
+    assert merchant.get(f"/api/customer/shops/{shop_id}/catalog").status_code == 403

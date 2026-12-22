@@ -161,7 +161,7 @@ after visiting another page and coming back.
 - **FR-001**: Customers MUST have a **Nearby** page with an interactive OpenStreetMap map occupying most of the screen, reachable from the customer navigation.
 - **FR-001a**: Next to the map (below it on phones) a compact list MUST show the same shops, nearest first, so every shop is reachable without the map (keyboard and screen-reader users, overlapping pins).
 - **FR-002**: The page MUST ask for the browser location; when granted, show a blue marker at it and an outline of the search radius.
-- **FR-003**: The map MUST show every registered shop (a shop row owned by an active shopkeeper account) that has coordinates in the database and matches the filters. No shop data is hardcoded in the frontend.
+- **FR-003**: The map MUST show every registered shop (a shop row owned by an active merchant account) that has coordinates in the database and matches the filters. No shop data is hardcoded in the frontend.
 - **FR-004**: Distances MUST be the great-circle distance between the customer and the shop's stored coordinates (haversine), never screen or pixel distance. Shown as metres under 1 km, else km with one decimal.
 - **FR-005**: Filters: category (All + every category in the database), distance (500 m, 1, 3, 5, 10 km; default 5 km), offer (All, With active offers, ≥10%, ≥20%, ≥50%). All filters MUST apply together on the server.
 - **FR-006**: An offer is **live** only when start date ≤ today ≤ end date, computed when the request is made. Only live offers count anywhere in this feature.
@@ -173,7 +173,7 @@ after visiting another page and coming back.
 - **FR-011**: "Open in Google Maps" MUST use the shop's own Google Maps link if set, otherwise a free Google Maps directions link built from the shop's coordinates (no API key). If neither exists, the button is hidden.
 - **FR-012**: Save shop MUST be stored per customer, toggleable, and reflected in the customer's saved count.
 - **FR-013**: Reels with a live offer MUST show the offer badge; reels whose offer is not live MUST NOT expose the offer.
-- **FR-014**: Shopkeepers MAY add a logo, cover image and offer images; when missing, the UI MUST show a tasteful fallback (category icon, gradient).
+- **FR-014**: Merchants MAY add a logo, cover image and offer images; when missing, the UI MUST show a tasteful fallback (category icon, gradient).
 - **FR-015**: All endpoints of this feature are for the **customer** role and checked on the server.
 - **FR-016**: Loading, empty and error states MUST exist for the map results, the preview and every profile section.
 - **FR-017**: The Nearby page MUST show the name of the area searched from (area and city) and let the customer change it by searching for a place or going back to their current location. Place names come from OpenStreetMap's free service through our server, which caches answers and sends at most one request per second (the service's usage policy); coordinates sent for naming are rounded to about 100 m.
@@ -199,7 +199,7 @@ after visiting another page and coming back.
 ## Assumptions
 
 - The in-app map uses OpenStreetMap tiles; attribution is shown as required. No paid map APIs.
-- Only customers use the Nearby and Shop profile pages in this feature (admins and shopkeepers have their own areas). The constitution puts customer APIs under `/api/customer/*`, so the requested `/api/shops/...` endpoints live at `/api/customer/shops/...`.
+- Only customers use the Nearby and Shop profile pages in this feature (admins and merchants have their own areas). The constitution puts customer APIs under `/api/customer/*`, so the requested `/api/shops/...` endpoints live at `/api/customer/shops/...`.
 - Logo, cover and offer images are URLs for now; the upload form arrives with the shop profile editor (roadmap 012). The demo seed leaves them empty so the fallbacks show.
 - Demo reels point at placeholder video paths; the player shows "Video not available yet" for them.
 - A shop whose owner account is deactivated is not "registered" for customers and is hidden.

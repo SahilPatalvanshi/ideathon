@@ -16,9 +16,9 @@ interface AuthValue {
 
 const AuthContext = createContext<AuthValue | null>(null);
 
-/** Where each role starts: customers on "/", shopkeepers (merchants) and admins on their own tabs. */
-export function homeFor(role: User["role"] | undefined): "/" | "/shopkeeper" | "/admin" {
-  return role === "shopkeeper" ? "/shopkeeper" : role === "admin" ? "/admin" : "/";
+/** Where each role starts: customers on "/", merchants and admins on their own tabs. */
+export function homeFor(role: User["role"] | undefined): "/" | "/merchant" | "/admin" {
+  return role === "merchant" ? "/merchant" : role === "admin" ? "/admin" : "/";
 }
 
 /** Check the saved session once per app start (also under React's double effects in dev). */

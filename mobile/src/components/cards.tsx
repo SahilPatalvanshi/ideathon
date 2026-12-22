@@ -7,6 +7,7 @@ import { daysLeft, endsLabel, formatDay, formatDistance, inr } from "@/lib/forma
 import { useTheme } from "@/lib/theme";
 import type { Offer, Reel } from "@/lib/types";
 import { OfferTypeIcon, RemoteImage } from "./brand";
+import { SaveButton } from "./save-button";
 import { useToast } from "./toast";
 import { Badge, Button, Txt } from "./ui";
 
@@ -65,6 +66,9 @@ export function OfferCard({ offer, showShop = true, onOpen }: { offer: Offer; sh
             border={offer.status === "scheduled" ? colors.map + "55" : colors.border}
             color={offer.status === "scheduled" ? colors.map : colors.mutedForeground}
           />
+        ) : null}
+        {typeof offer.is_saved === "boolean" ? (
+          <SaveButton path={`/customer/offers/${offer.id}/save`} name={offer.title} initial={offer.is_saved} style={{ marginTop: -8, marginRight: -10, marginBottom: -8 }} />
         ) : null}
       </View>
 

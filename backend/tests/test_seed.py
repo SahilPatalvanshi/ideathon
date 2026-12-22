@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from app.db import SessionLocal
 from app.models import Offer, OfferView, Reel, Save, Shop, User
 from app.offers.types import OfferType
-from scripts.seed import SHOPKEEPERS, seed
+from scripts.seed import MERCHANTS, seed
 
 
 def _counts(db) -> dict[str, int]:
@@ -30,7 +30,7 @@ def test_seed_has_a_live_offer_of_every_type_and_is_repeatable():
 
 
 def test_demo_handles_are_marked_demo():
-    assert all(sk["shop"]["instagram"].endswith(".demo") for sk in SHOPKEEPERS)
+    assert all(sk["shop"]["instagram"].endswith(".demo") for sk in MERCHANTS)
 
 
 def test_seed_covers_ahmedabad_with_catalogs():
@@ -63,24 +63,24 @@ def test_seed_covers_ahmedabad_with_catalogs():
 
 
 def test_generated_names_are_unique():
-    names = [sk["shop"]["name"] for sk in SHOPKEEPERS]
+    names = [sk["shop"]["name"] for sk in MERCHANTS]
     assert len(names) == len(set(names))
-    handles = [sk["shop"]["instagram"] for sk in SHOPKEEPERS]
+    handles = [sk["shop"]["instagram"] for sk in MERCHANTS]
     assert len(handles) == len(set(handles))
 
 
-def test_seed_removes_demo_shopkeepers_it_no_longer_defines(make_user):
-    """FR-023: a demo shopkeeper beyond the defined list is removed with their shop."""
+def test_seed_removes_demo_merchants_it_no_longer_defines(make_user):
+    """FR-023: a demo merchant beyond the defined list is removed with their shop."""
     from app.models import Category, Role
 
-    retired = make_user(Role.SHOPKEEPER, "shopkeeper999@example.com")
+    retired = make_user(Role.MERCHANT, "merchant999@example.com")
     with SessionLocal() as db:
         cat = Category(name="Old", slug="old-cat", icon="store")
         db.add(cat)
         db.add(Shop(owner_id=retired.id, name="Old shop", address="Somewhere", category=cat))
         db.commit()
         seed(db)
-        assert db.scalar(select(User).where(User.email == "shopkeeper999@example.com")) is None
+        assert db.scalar(select(User).where(User.email == "merchant999@example.com")) is None
         assert db.scalar(select(Shop).where(Shop.name == "Old shop")) is None
         assert db.scalar(select(Category).where(Category.slug == "old-cat")) is None
 

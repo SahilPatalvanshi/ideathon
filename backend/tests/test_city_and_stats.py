@@ -63,11 +63,11 @@ def test_stats_need_no_login_and_count_only_active_shops(client, make_user, logi
 
     for n, area in ((1, "Bopal"), (2, "bopal "), (3, "Satellite")):
         keeper = _client()
-        make_user(Role.SHOPKEEPER, f"k{n}@example.com")
+        make_user(Role.MERCHANT, f"k{n}@example.com")
         login(keeper, f"k{n}@example.com")
-        assert keeper.post("/api/shopkeeper/shop", json=_shop_body(cats, name=f"Shop {n}", area=area)).status_code == 201
-        keeper.post("/api/shopkeeper/catalog", json={"name": "Visible", "price": 10})
-        keeper.post("/api/shopkeeper/catalog", json={"name": "Hidden", "price": 10, "is_visible": False})
+        assert keeper.post("/api/merchant/shop", json=_shop_body(cats, name=f"Shop {n}", area=area)).status_code == 201
+        keeper.post("/api/merchant/catalog", json={"name": "Visible", "price": 10})
+        keeper.post("/api/merchant/catalog", json={"name": "Hidden", "price": 10, "is_visible": False})
 
     today = date.today()
     with SessionLocal() as db:
@@ -87,9 +87,9 @@ def test_stats_need_no_login_and_count_only_active_shops(client, make_user, logi
 def test_get_one_catalog_item_only_for_its_owner(make_user, login, cats):  # noqa: F811
     owner, other = _client(), _client()
     for c, email in ((owner, "own@example.com"), (other, "oth@example.com")):
-        make_user(Role.SHOPKEEPER, email)
+        make_user(Role.MERCHANT, email)
         login(c, email)
-        assert c.post("/api/shopkeeper/shop", json=_shop_body(cats, name=email)).status_code == 201
-    item = owner.post("/api/shopkeeper/catalog", json={"name": "Kurti", "price": 499}).json()
-    assert owner.get(f"/api/shopkeeper/catalog/{item['id']}").json()["name"] == "Kurti"
-    assert other.get(f"/api/shopkeeper/catalog/{item['id']}").status_code == 404
+        assert c.post("/api/merchant/shop", json=_shop_body(cats, name=email)).status_code == 201
+    item = owner.post("/api/merchant/catalog", json={"name": "Kurti", "price": 499}).json()
+    assert owner.get(f"/api/merchant/catalog/{item['id']}").json()["name"] == "Kurti"
+    assert other.get(f"/api/merchant/catalog/{item['id']}").status_code == 404

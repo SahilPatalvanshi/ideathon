@@ -1,9 +1,12 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import { CalendarDays, Clapperboard, Clock, ImageOff, MapPin, Navigation, Package, Phone, Store, TicketPercent } from "lucide-react-native";
+import { Rating } from "@/components/rating";
+import { ShopReviews } from "@/components/shop-reviews";
+import { SaveButton } from "@/components/save-button";
 import { SavedIcon } from "@/components/saved-icon";
 import { useMemo, useState } from "react";
-import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { Linking, Platform, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/app-header";
 import { ChatButton } from "@/components/chat-button";
@@ -25,7 +28,8 @@ function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) 
   return (
     <Pressable
       onPress={onOpen}
-      accessibilityRole="button"
+      // The card holds the Save button; a <button> inside a <button> is invalid HTML on web.
+      accessibilityRole={Platform.OS === "web" ? undefined : "button"}
       style={({ pressed }) => [styles.offerCard, { backgroundColor: colors.card, borderColor: pressed ? colors.primary + "66" : colors.border }]}
     >
       <LinearGradient colors={colors.cover} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.offerCover}>
@@ -42,7 +46,12 @@ function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) 
         </View>
       </LinearGradient>
       <View style={{ padding: 16, gap: 4 }}>
-        <Txt weight="600">{offer.title}</Txt>
+        <View style={styles.row}>
+          <Txt weight="600" style={{ flex: 1 }}>
+            {offer.title}
+          </Txt>
+          <SaveButton path={`/customer/offers/${offer.id}/save`} name={offer.title} initial={Boolean(offer.is_saved)} style={{ marginVertical: -10, marginRight: -10 }} />
+        </View>
         {offer.description || offer.summary ? (
           <Txt size={14} muted numberOfLines={2}>
             {offer.description || offer.summary}
@@ -198,6 +207,7 @@ export default function ShopScreen() {
               </Txt>
               <View style={[styles.row, { flexWrap: "wrap", columnGap: 12, rowGap: 4, marginTop: 6 }]}>
                 {shop.category ? <Badge label={shop.category.name} /> : null}
+                <Rating value={shop.rating} count={shop.rating_count} />
                 {distance ? (
                   <View style={styles.row}>
                     <Navigation size={14} color={colors.map} />
@@ -300,6 +310,11 @@ export default function ShopScreen() {
             </View>
           )}
         </View>
+
+        <ShopReviews
+          shopId={shop.id}
+          onChange={(rating, count) => profile.setData((p) => (p ? { ...p, rating, rating_count: count } : p))}
+        />
       </View>
     );
   }

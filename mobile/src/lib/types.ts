@@ -1,4 +1,4 @@
-export type Role = "admin" | "shopkeeper" | "customer";
+export type Role = "admin" | "merchant" | "customer";
 
 export interface User {
   id: number;
@@ -81,7 +81,7 @@ export interface PlatformInsights {
   totals: InsightTotals;
   previous: InsightTotals;
   daily: DayPoint[];
-  signups: { day: string; customers: number; shopkeepers: number }[];
+  signups: { day: string; customers: number; merchants: number }[];
   customers: number;
   breakdowns: Breakdowns;
   cities: Bucket[];
@@ -172,9 +172,11 @@ export interface Offer {
   end_date: string;
   status: OfferStatus;
   is_active: boolean;
-  /** Only for shopkeepers (own offers) and admins. */
+  /** Only for merchants (own offers) and admins. */
   views?: number | null;
   viewers?: number | null;
+  /** Only for customers browsing offers; missing means no Save button. */
+  is_saved?: boolean | null;
   /** Only in search results, when the location is known (spec 013). */
   distance_m?: number | null;
 }
@@ -191,7 +193,7 @@ export interface OfferDetail extends Offer {
   };
 }
 
-/** What a shopkeeper may see about a viewer (no email or phone). */
+/** What a merchant may see about a viewer (no email or phone). */
 export interface ShopViewer {
   full_name: string;
   area: string | null;
@@ -411,8 +413,11 @@ export interface UserPage {
   page_size: number;
 }
 
-export interface ShopkeeperDashboard {
+export interface MerchantDashboard {
   shop: Shop | null;
+  /** Null until someone rates the shop. */
+  rating: number | null;
+  rating_count: number;
   totals: Record<
     | "reels"
     | "views"
@@ -474,6 +479,9 @@ export interface NearbyShop {
   price_from: string | null;
   /** Up to three product photos. */
   item_photos: ItemPhoto[];
+  /** Average stars from customers, one decimal; null until someone rates the shop. */
+  rating: number | null;
+  rating_count: number;
 }
 
 export interface NearbyShopPage {
@@ -494,9 +502,31 @@ export interface ShopProfile extends Shop {
   directions_url: string | null;
   /** Visible products or services (spec 005). */
   item_count: number;
+  /** Average stars from customers, one decimal; null until someone rates the shop. */
+  rating: number | null;
+  rating_count: number;
 }
 
-// ---------- Shopkeeper's own shop and catalog (spec 005) ----------
+export interface ShopReview {
+  id: number;
+  stars: number;
+  body: string | null;
+  author_name: string;
+  is_mine: boolean;
+  updated_at: string;
+}
+
+export interface ShopReviews {
+  average: number | null;
+  count: number;
+  /** Stars (1 to 5) to how many people gave them. */
+  breakdown: Record<number, number>;
+  mine: ShopReview | null;
+  /** Newest first, at most 50. */
+  items: ShopReview[];
+}
+
+// ---------- Merchant's own shop and catalog (spec 005) ----------
 
 export interface MyShop extends Shop {
   latitude: number | null;
@@ -532,6 +562,9 @@ export interface CatalogItem {
   price_label: string;
   description: string | null;
   image_url: string | null;
+  image_urls: string[];
+  /** Uploaded videos, shown after the photos. */
+  video_urls: string[];
   details: DetailRow[];
   is_visible: boolean;
   position: number;
@@ -545,7 +578,9 @@ export interface CatalogItemInput {
   price_type: PriceType;
   price: number | null;
   description: string | null;
-  image_url: string | null;
+  /** Left out when unchanged: sending it replaces every photo with this one. */
+  image_url?: string | null;
+  video_urls: string[];
   details: DetailRow[];
   is_visible: boolean;
   tags: TagSet;
@@ -600,6 +635,9 @@ export interface ItemDetail {
   price_label: string;
   description: string | null;
   image_url: string | null;
+  image_urls: string[];
+  /** Uploaded videos, shown after the photos. */
+  video_urls: string[];
   kind: CategoryKind;
   details: DetailRow[];
   is_saved: boolean;

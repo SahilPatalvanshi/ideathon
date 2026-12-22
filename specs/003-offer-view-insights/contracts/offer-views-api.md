@@ -18,13 +18,13 @@ exist or aren't visible to the caller.
             "instagram_handle": "kapdabazaar.demo", "google_maps_url": "https://www.google.com/maps/…" } }
 ```
 
-## Shopkeeper
+## Merchant
 
 | Method | Path | Response |
 |---|---|---|
-| GET | `/shopkeeper/offers` | `Offer[]`, each now with `views` and `viewers` |
-| GET | `/shopkeeper/offers/{id}/viewers` | `{"views": 12, "viewers": 5, "items": ShopViewerOut[]}` (max 100, most recent first) |
-| GET | `/shopkeeper/dashboard` | `totals` gains `offer_views`, `offer_viewers`; offers gain `views`, `viewers` |
+| GET | `/merchant/offers` | `Offer[]`, each now with `views` and `viewers` |
+| GET | `/merchant/offers/{id}/viewers` | `{"views": 12, "viewers": 5, "items": ShopViewerOut[]}` (max 100, most recent first) |
+| GET | `/merchant/dashboard` | `totals` gains `offer_views`, `offer_viewers`; offers gain `views`, `viewers` |
 
 `ShopViewerOut`: `{"full_name": "Priya Shah", "area": "Satellite", "views": 3, "last_viewed": "2026-12-16T18:20:00Z"}`.
 No email or phone.

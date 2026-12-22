@@ -6,11 +6,11 @@
 
 **Status**: Implemented
 
-**Input**: User description: "On the insights pages, show who viewed which offer: how many people in total viewed each offer, and which users they were, with their details." Decisions: the admin sees full customer details; shopkeepers see only name and area; a view counts when a customer taps an offer to open it.
+**Input**: User description: "On the insights pages, show who viewed which offer: how many people in total viewed each offer, and which users they were, with their details." Decisions: the admin sees full customer details; merchants see only name and area; a view counts when a customer taps an offer to open it.
 
 ## Context
 
-Shopkeepers want to know if their offers work, and the platform admin wants to see which offers
+Merchants want to know if their offers work, and the platform admin wants to see which offers
 and shops attract customers. Today offers have no view tracking at all. This feature records when a
 customer opens an offer, and shows totals and viewer lists, with personal details limited by role.
 
@@ -58,20 +58,20 @@ viewers with full contact details.
 
 ---
 
-### User Story 3 - Shopkeeper sees views on their own offers (Priority: P2)
+### User Story 3 - Merchant sees views on their own offers (Priority: P2)
 
-On the Insights dashboard and the Offers page, each of the shopkeeper's offers shows total views
+On the Insights dashboard and the Offers page, each of the merchant's offers shows total views
 and unique viewers. Opening "Viewers" lists who viewed it with **name and area only**, view count
 and last viewed time. The Insights dashboard shows total offer views and unique viewers.
 
-**Independent Test**: As `shopkeeper5`, open the viewers of "Any 3 T-shirts for ₹999"; names and
+**Independent Test**: As `merchant5`, open the viewers of "Any 3 T-shirts for ₹999"; names and
 areas appear, emails and phone numbers don't.
 
 **Acceptance Scenarios**:
 
-1. **Given** a shopkeeper's offer, **Then** its card shows views and unique viewers.
-2. **Given** the viewers list, **Then** no email or phone number is included anywhere in what the shopkeeper receives.
-3. **Given** another shop's offer, **When** a shopkeeper asks for its viewers, **Then** it's refused as not found.
+1. **Given** a merchant's offer, **Then** its card shows views and unique viewers.
+2. **Given** the viewers list, **Then** no email or phone number is included anywhere in what the merchant receives.
+3. **Given** another shop's offer, **When** a merchant asks for its viewers, **Then** it's refused as not found.
 
 ---
 
@@ -80,19 +80,19 @@ areas appear, emails and phone numbers don't.
 *Added after review:* "The shop owner should also see who viewed their offers: names only, no
 phone or email, and which area they viewed from."
 
-On the shopkeeper **Insights** page, a "Who viewed your offers" section lists the most recent
+On the merchant **Insights** page, a "Who viewed your offers" section lists the most recent
 viewers across all of the shop's offers (name, area, which offer, number of views, when), and a
 "Views by area" breakdown shows how many views and people came from each area. The per-offer
 viewers list also shows the area breakdown.
 
-**Independent Test**: As `shopkeeper5`, open Insights; viewers appear with name and area, areas are
+**Independent Test**: As `merchant5`, open Insights; viewers appear with name and area, areas are
 ranked by views, and no email or phone number appears anywhere in the page's data.
 
 **Acceptance Scenarios**:
 
 1. **Given** customers viewed the shop's offers, **Then** Insights lists the 20 most recent viewers with name, area, offer and last viewed time.
 2. **Given** viewers from several areas, **Then** "Views by area" lists each area with views and people, highest first; customers without an area are grouped as "Area not given".
-3. **Given** any of these lists, **Then** no customer email or phone number is sent to the shopkeeper.
+3. **Given** any of these lists, **Then** no customer email or phone number is sent to the merchant.
 4. **Given** another shop's views, **Then** they never appear in this shop's lists.
 
 ---
@@ -100,13 +100,13 @@ ranked by views, and no email or phone number appears anywhere in the page's dat
 ### User Story 4 - Totals on the dashboards (Priority: P3)
 
 The admin overview shows total offer views and unique viewers across the platform; the
-shopkeeper Insights shows the same for their shop.
+merchant Insights shows the same for their shop.
 
 ### Edge Cases
 
 - A customer whose account is later deactivated: their past views still count and they still appear (marked inactive) for the admin.
 - An offer is deleted: its views are deleted with it.
-- Admins and shopkeepers opening offers never count as views; only customers do.
+- Admins and merchants opening offers never count as views; only customers do.
 - An offer with no views shows 0 and an empty-state message instead of a blank list.
 - Many views: viewer lists show the 100 most recent viewers, with the total stated.
 
@@ -119,12 +119,12 @@ shopkeeper Insights shows the same for their shop.
 - **FR-003**: Only customers' views are recorded; a customer can only record views as themselves.
 - **FR-004**: The admin MUST see, for every offer, total views and unique viewers, with search and sorting.
 - **FR-005**: The admin MUST see each viewer's name, email, phone, area, active status, view count, and first and last viewed time.
-- **FR-006**: Shopkeepers MUST see total views and unique viewers for their own offers only.
-- **FR-007**: Shopkeepers' viewer lists MUST contain only name, area, view count and last viewed time, never email or phone.
-- **FR-008**: The admin overview and the shopkeeper Insights MUST show total offer views and unique viewers.
+- **FR-006**: Merchants MUST see total views and unique viewers for their own offers only.
+- **FR-007**: Merchants' viewer lists MUST contain only name, area, view count and last viewed time, never email or phone.
+- **FR-008**: The admin overview and the merchant Insights MUST show total offer views and unique viewers.
 - **FR-009**: The offer details MUST tell customers that the shop and the platform can see that they viewed the offer.
 - **FR-010**: Demo data MUST include views from the dummy customers spread over several days.
-- **FR-011**: The shopkeeper Insights MUST show the most recent viewers across all their offers (name, area, offer, views, last viewed) and a views-by-area breakdown (views and people per area), without email or phone.
+- **FR-011**: The merchant Insights MUST show the most recent viewers across all their offers (name, area, offer, views, last viewed) and a views-by-area breakdown (views and people per area), without email or phone.
 
 ### Key Entities
 
@@ -137,7 +137,7 @@ shopkeeper Insights shows the same for their shop.
 
 - **SC-001**: The admin can find who viewed any offer in under 30 seconds from the overview.
 - **SC-002**: Opening the same offer 5 times within 10 minutes increases its views by exactly 1.
-- **SC-003**: No shopkeeper response contains a customer's email or phone number (verified by tests).
+- **SC-003**: No merchant response contains a customer's email or phone number (verified by tests).
 - **SC-004**: After seeding, at least 10 offers have views and the admin page shows them.
 
 ## Assumptions

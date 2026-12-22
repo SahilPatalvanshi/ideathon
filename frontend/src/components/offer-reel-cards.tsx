@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { daysLeft, endsLabel, formatDay } from "@/components/dashboard-bits";
 import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
+import { SaveItemButton } from "@/components/saved/save-item-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -97,6 +98,14 @@ export function OfferCard({
           <Badge variant="outline" className={cn("shrink-0", STATUS_BADGE[offer.status].className)}>
             {STATUS_BADGE[offer.status].label}
           </Badge>
+        )}
+        {typeof offer.is_saved === "boolean" && (
+          <SaveItemButton
+            path={`/customer/offers/${offer.id}/save`}
+            name={offer.title}
+            initial={offer.is_saved}
+            className="relative z-10 -mr-2 -mt-2"
+          />
         )}
       </div>
 

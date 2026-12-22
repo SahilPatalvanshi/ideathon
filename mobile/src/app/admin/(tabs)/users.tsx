@@ -18,7 +18,7 @@ import type { Role, User, UserPage } from "@/lib/types";
 const ROLES: { value: Role | "all"; label: string }[] = [
   { value: "all", label: "Everyone" },
   { value: "customer", label: "Customers" },
-  { value: "shopkeeper", label: "Shopkeepers" },
+  { value: "merchant", label: "Merchants" },
   { value: "admin", label: "Admins" },
 ];
 
@@ -131,7 +131,7 @@ export default function AdminUsers() {
             </Txt>
             <Txt size={14} weight="600">Role</Txt>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-              {(["customer", "shopkeeper", "admin"] as Role[]).map((r) => (
+              {(["customer", "merchant", "admin"] as Role[]).map((r) => (
                 <Chip key={r} label={r} on={open.role === r} onPress={() => open.role !== r && open.id !== me?.id && void update(open, { role: r })} dim={open.id === me?.id} />
               ))}
             </View>

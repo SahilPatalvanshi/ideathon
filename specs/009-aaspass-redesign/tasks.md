@@ -42,7 +42,7 @@
 ## Phase 8: US9 Add-product page (P1)
 
 - [x] T017 `catalog-item-editor.tsx` sectioned page with `item-preview.tsx` and sticky save bar
-- [x] T018 Routes `/shopkeeper/catalog/new` and `/shopkeeper/catalog/[id]`; catalog list links there; saved toast
+- [x] T018 Routes `/merchant/catalog/new` and `/merchant/catalog/[id]`; catalog list links there; saved toast
 
 ## Phase 9: Polish
 

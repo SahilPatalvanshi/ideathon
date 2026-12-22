@@ -76,7 +76,7 @@ A list of past chats, newest first; open one to go on, or delete it.
 - **FR-005**: Keys stay on the server, in `.env`.
 - **FR-006**: Models are tried in order; one that is out of quota is skipped until it may be used again.
 - **FR-007**: Limits: 500 characters a message, 8 messages a minute and 60 a day per customer.
-- **FR-008**: The assistant MUST NOT be reachable by shopkeepers, admins or logged-out visitors.
+- **FR-008**: The assistant MUST NOT be reachable by merchants, admins or logged-out visitors.
 - **FR-009**: 375 px first, light and dark, targets ≥ 44 px, new answers announced to screen readers.
 - **FR-010**: Only an **admin** may read or change the AI settings (`GET|PUT /api/admin/ai-settings`), checked on the server.
 - **FR-011**: The settings name each of Groq, Gemini and Ollama once, with on/off and 1-5 model names
@@ -92,5 +92,5 @@ A list of past chats, newest first; open one to go on, or delete it.
 - **SC-002**: No card ever shows a price, shop or offer that differs from its own page.
 
 ## Out of scope
-Voice, pictures, ordering, booking, comparing prices outside AasPass, a bot for shopkeepers.
+Voice, pictures, ordering, booking, comparing prices outside AasPass, a bot for merchants.
 AI settings in the mobile app (admins set them on the website).

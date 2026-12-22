@@ -28,19 +28,19 @@ Customers never get `offer` unless it is live today, and never get a reel whose 
 | GET | `/reels/{id}/video` | any logged-in | 206 with `Range`; customer only if visible; owner and admin always |
 | GET | `/reels/{id}/thumbnail` | any logged-in | JPEG |
 
-## Shopkeeper
+## Merchant
 
 | Method | Path | Body | Result |
 |---|---|---|---|
-| GET | `/shopkeeper/reels` | | `ReelOut[]` newest first, all statuses |
-| POST | `/shopkeeper/reels` | multipart: `video` (file), `caption?`, `offer_id?`, `product_ids?` (comma list) | 202 `ReelOut` (status processing). 400 no shop; 413 > 50 MB; 415 not a video; 422 too long / bad offer / bad products |
-| GET | `/shopkeeper/reels/{id}` | | `ReelOut` (404 if not own) |
-| PATCH | `/shopkeeper/reels/{id}` | `{caption?, offer_id?, product_ids?}` (null clears offer) | `ReelOut` |
-| DELETE | `/shopkeeper/reels/{id}` | | 204, files removed |
-| GET | `/shopkeeper/reels/{id}/comments` | | `CommentOut[]` |
-| POST | `/shopkeeper/reels/{id}/comments/{cid}/replies` | `{body}` | 201 `CommentOut` (is_shop = true) |
-| DELETE | `/shopkeeper/reels/{id}/comments/{cid}` | | 204 (with replies) |
-| GET | `/shopkeeper/reel-options` | | `{offers: live offers, products: visible items}` for the form |
+| GET | `/merchant/reels` | | `ReelOut[]` newest first, all statuses |
+| POST | `/merchant/reels` | multipart: `video` (file), `caption?`, `offer_id?`, `product_ids?` (comma list) | 202 `ReelOut` (status processing). 400 no shop; 413 > 50 MB; 415 not a video; 422 too long / bad offer / bad products |
+| GET | `/merchant/reels/{id}` | | `ReelOut` (404 if not own) |
+| PATCH | `/merchant/reels/{id}` | `{caption?, offer_id?, product_ids?}` (null clears offer) | `ReelOut` |
+| DELETE | `/merchant/reels/{id}` | | 204, files removed |
+| GET | `/merchant/reels/{id}/comments` | | `CommentOut[]` |
+| POST | `/merchant/reels/{id}/comments/{cid}/replies` | `{body}` | 201 `CommentOut` (is_shop = true) |
+| DELETE | `/merchant/reels/{id}/comments/{cid}` | | 204 (with replies) |
+| GET | `/merchant/reel-options` | | `{offers: live offers, products: visible items}` for the form |
 
 ## Customer
 

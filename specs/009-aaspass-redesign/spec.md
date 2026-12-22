@@ -8,13 +8,13 @@
 
 **Input**: User description (phase 1 of 3): "Use this UI (AasPass reference landing page) for the app
 and make it work well on every device, phone included. Remove the development login box so it looks
-like a professional product. Give every demo account (admin, shopkeepers, customers) one password,
+like a professional product. Give every demo account (admin, merchants, customers) one password,
 Test@1234. Add city to signup, area optional. The main index page should describe the product
 properly and show in numbers what the product improves. The sidebar should collapse and expand with
 a button. Keep the Instagram-style reels. Name the product AasPass. The map is good and so are its
 pins, but it must follow night and day mode. Remove labels like 'Customer space · Ahmedabad' and make
 it fully professional. In My shop, show the shop details first and allow editing only after Edit is
-clicked. The shopkeeper's add-product page must be excellent."
+clicked. The merchant's add-product page must be excellent."
 
 Later phases (separate specs): **010** customer profile details (gender, date of birth, interests,
 language, photo) and charts on the insights pages; **011** city filter and saved panel on the map,
@@ -27,11 +27,11 @@ product photos.
 Someone opens the home page on a phone or laptop. They see the AasPass name and logo, the animated
 shop scene from the reference design (gift boxes ride a belt into the shop), the line "Know before
 you go", and a search box for an area, landmark or offer. Below that, the page explains the problem,
-how AasPass works for customers and for shopkeepers, and shows numbers: live counts from the
+how AasPass works for customers and for merchants, and shows numbers: live counts from the
 platform (shops, products and services, live offers, areas) and the fixed facts of the product (5
 search languages, ₹0 to list a shop). A theme button switches day and night.
 
-**Why this priority**: The landing page is the first thing judges, shoppers and shopkeepers see.
+**Why this priority**: The landing page is the first thing judges, shoppers and merchants see.
 
 **Independent Test**: Open `/` at 360 px, 768 px and 1440 px wide, in light and dark: no sideways
 scroll, the scene and text do not overlap, the numbers come from the database.
@@ -63,7 +63,7 @@ Jakarta Sans for text.
 
 ### User Story 3 - The app works on every screen (Priority: P1)
 
-Every logged-in page (customer, shopkeeper, admin) works on a 360 px phone, a tablet and a desktop:
+Every logged-in page (customer, merchant, admin) works on a 360 px phone, a tablet and a desktop:
 nothing is cut off, nothing scrolls sideways, buttons are at least 44 px to tap, tables become cards
 on small screens and the phone keeps its bottom tab bar.
 
@@ -89,12 +89,12 @@ on that device. The header shows the current page's name instead of "Customer sp
 ### User Story 5 - A clean login and one demo password (Priority: P1)
 
 The login page has no "Demo accounts (development only)" box. Every seeded account (admin,
-shopkeepers, customers) uses the password **Test@1234**. The setup docs say so.
+merchants, customers) uses the password **Test@1234**. The setup docs say so.
 
 **Acceptance Scenarios**:
 
 1. **Given** the login page, **When** it loads in development or production, **Then** no demo account list is shown.
-2. **Given** a fresh seed, **When** admin@…, shopkeeper1@… or customer1@… log in with Test@1234, **Then** they get in.
+2. **Given** a fresh seed, **When** admin@…, merchant1@… or customer1@… log in with Test@1234, **Then** they get in.
 
 ---
 
@@ -113,7 +113,7 @@ Surat, Rajkot, Gandhinagar) and the **area** (optional). The profile page shows 
 
 ### User Story 7 - Maps follow day and night (Priority: P2)
 
-The customer's Nearby map and the shopkeeper's location map use a light street map in day mode and
+The customer's Nearby map and the merchant's location map use a light street map in day mode and
 a dark street map in night mode, switching at once when the theme changes. Pins, labels and the
 "you are here" dot stay readable on both.
 
@@ -125,13 +125,13 @@ a dark street map in night mode, switching at once when the theme changes. Pins,
 
 ### User Story 8 - My shop shows details first (Priority: P2)
 
-A shopkeeper opening **My shop** sees their shop as a profile: name, category, description, address,
+A merchant opening **My shop** sees their shop as a profile: name, category, description, address,
 area, phone, Instagram, Google Maps link, location on a small map and an **Edit shop** button. Only
 after Edit does the form appear; Save or Cancel returns to the details view.
 
 **Acceptance Scenarios**:
 
-1. **Given** a shop exists, **When** the shopkeeper opens My shop, **Then** they see the details view, not a form.
+1. **Given** a shop exists, **When** the merchant opens My shop, **Then** they see the details view, not a form.
 2. **Given** the form after Edit, **When** they click Cancel, **Then** nothing is saved and the details view returns.
 3. **Given** the form after Edit, **When** they save, **Then** the details view shows the new values and a "Shop updated" message.
 
@@ -146,10 +146,10 @@ how customers will see the item. A sticky bar at the bottom holds Cancel and Sav
 
 **Acceptance Scenarios**:
 
-1. **Given** the catalog, **When** the shopkeeper taps Add product, **Then** `/shopkeeper/catalog/new` opens with the sectioned form and an empty preview.
+1. **Given** the catalog, **When** the merchant taps Add product, **Then** `/merchant/catalog/new` opens with the sectioned form and an empty preview.
 2. **Given** they type the name and price, **When** they look at the preview, **Then** it shows the name and price as customers will see them.
 3. **Given** they save, **When** it succeeds, **Then** they return to the catalog with the new item on top and a success message.
-4. **Given** an existing item, **When** they tap Edit, **Then** `/shopkeeper/catalog/{id}` opens filled in.
+4. **Given** an existing item, **When** they tap Edit, **Then** `/merchant/catalog/{id}` opens filled in.
 
 ### Edge Cases
 
@@ -157,7 +157,7 @@ how customers will see the item. A sticky bar at the bottom holds Cancel and Sav
 - A browser without WebGL: the map shows its existing fallback message in both themes.
 - A very long shop or product name: text wraps, never pushes the layout sideways.
 - The sidebar setting in local storage is broken: the sidebar opens expanded.
-- A shopkeeper opens `/shopkeeper/catalog/999` that is not theirs: they see "Not found" with a link back.
+- A merchant opens `/merchant/catalog/999` that is not theirs: they see "Not found" with a link back.
 
 ## Requirements *(mandatory)*
 

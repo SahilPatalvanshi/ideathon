@@ -52,16 +52,16 @@ The 16 types in display order.
 Field `kind`: `text`, `textarea`, `int`, `money`, `percent`, `date`, `choice` (with `options:
 [{"value","label"}]`), `bool`. A field may have `show_when: {"field": "mode", "equals": "package"}`.
 
-## Shopkeeper (role `shopkeeper`)
+## Merchant (role `merchant`)
 
 | Method | Path | Body | Response |
 |---|---|---|---|
-| GET | `/shopkeeper/offers` | — | `Offer[]`, live first, then scheduled, then ended |
-| GET | `/shopkeeper/offers/{id}` | — | `Offer`; 404 if not this shopkeeper's |
-| POST | `/shopkeeper/offers` | `OfferIn` | 201 `Offer`; 409 if the shopkeeper has no shop |
-| PATCH | `/shopkeeper/offers/{id}` | `OfferIn` (full replace) | `Offer`; 404 if not theirs |
-| DELETE | `/shopkeeper/offers/{id}` | — | 204; reels pointing to it get `offer_id = null` |
-| POST | `/shopkeeper/offers/preview` | `OfferIn` (dates optional) | `{headline, summary, title}` or 422 |
+| GET | `/merchant/offers` | — | `Offer[]`, live first, then scheduled, then ended |
+| GET | `/merchant/offers/{id}` | — | `Offer`; 404 if not this merchant's |
+| POST | `/merchant/offers` | `OfferIn` | 201 `Offer`; 409 if the merchant has no shop |
+| PATCH | `/merchant/offers/{id}` | `OfferIn` (full replace) | `Offer`; 404 if not theirs |
+| DELETE | `/merchant/offers/{id}` | — | 204; reels pointing to it get `offer_id = null` |
+| POST | `/merchant/offers/preview` | `OfferIn` (dates optional) | `{headline, summary, title}` or 422 |
 
 `OfferIn`:
 
@@ -101,5 +101,5 @@ so filter chips can show their numbers. Unknown type keys → 422.
 exists for every type).
 
 ## Unchanged
-`/admin/stats` counts active and expired offers across all types. `/shopkeeper/dashboard` offers
+`/admin/stats` counts active and expired offers across all types. `/merchant/dashboard` offers
 gain the new fields.

@@ -23,14 +23,14 @@
 - **Rationale**: Covers Gota/Chandkheda to Vatva/Narol and Bopal/Shela to Naroda/Vastral (AUDA area) simply. Adding a city later means adding a box.
 - **Alternatives**: Reverse geocoding the city name on save (slow, network-dependent, fails offline).
 
-## 5. Sending a shopkeeper without a shop to setup
+## 5. Sending a merchant without a shop to setup
 
-- **Decision**: A client guard in the shopkeeper layout calls `GET /api/shopkeeper/shop`; on 404 it replaces the URL with `/shopkeeper/setup`. The setup page sends a shopkeeper who already has a shop to `/shopkeeper/shop`.
+- **Decision**: A client guard in the merchant layout calls `GET /api/merchant/shop`; on 404 it replaces the URL with `/merchant/setup`. The setup page sends a merchant who already has a shop to `/merchant/shop`.
 - **Rationale**: The proxy only knows the role from the JWT and must stay fast; adding shop state to the token would go stale. The server still refuses a second shop (409).
 
 ## 6. Map pin on the setup form
 
-- **Decision**: A small MapLibre map (same OpenFreeMap style as Nearby) with a draggable marker, an address search using the existing places search (exposed to shopkeepers too), and "Use my location".
+- **Decision**: A small MapLibre map (same OpenFreeMap style as Nearby) with a draggable marker, an address search using the existing places search (exposed to merchants too), and "Use my location".
 - **Rationale**: Reuses the installed library and geocoder; no new dependency.
 
 ## 7. Theme
@@ -41,6 +41,6 @@
 
 ## 8. Demo data generation
 
-- **Decision**: Keep the hand-written demo shops that fit the new categories (with their reels and offers), rewrite the three that fit no new category (electronics → car care, gaming → fitness club, home store → family clothing) so every offer type keeps a live demo offer, and generate the rest from per-category templates (name parts, catalog item pools with price ranges and detail rows, offer ideas) with a fixed random seed over 40 neighbourhoods with real centre coordinates. Shopkeeper accounts `shopkeeper1…shopkeeperN`.
+- **Decision**: Keep the hand-written demo shops that fit the new categories (with their reels and offers), rewrite the three that fit no new category (electronics → car care, gaming → fitness club, home store → family clothing) so every offer type keeps a live demo offer, and generate the rest from per-category templates (name parts, catalog item pools with price ranges and detail rows, offer ideas) with a fixed random seed over 40 neighbourhoods with real centre coordinates. Merchant accounts `merchant1…merchantN`.
 - **Rationale**: About 80 shops by hand is error-prone; a fixed seed keeps runs identical, so the seed stays idempotent.
 - **Data honesty**: All shop names, owners, phones (98xxxxxxxx test range already used) and `.demo` handles are invented; owners use `example.com` emails.

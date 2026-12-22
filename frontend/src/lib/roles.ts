@@ -3,18 +3,18 @@ import type { Role } from "./types";
 /** Where each role lands after login, and the URL prefix only that role may open. */
 export const ROLE_HOME: Record<Role, string> = {
   admin: "/admin",
-  shopkeeper: "/shopkeeper",
+  merchant: "/merchant",
   customer: "/customer",
 };
 
 export const ROLE_LABEL: Record<Role, string> = {
   admin: "Admin",
-  shopkeeper: "Shopkeeper",
+  merchant: "Merchant",
   customer: "Customer",
 };
 
 export function isRole(value: unknown): value is Role {
-  return value === "admin" || value === "shopkeeper" || value === "customer";
+  return value === "admin" || value === "merchant" || value === "customer";
 }
 
 /** The role that owns a path, or null for public paths. */

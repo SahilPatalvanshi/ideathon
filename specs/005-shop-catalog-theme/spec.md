@@ -14,38 +14,38 @@
 
 - Q: How much demo data, and is it real? → A: About 80 **invented** shops (names, people, phones and prices made up and marked demo) spread over about 40 real Ahmedabad neighbourhoods. No real business is listed without its permission.
 - Q: What happens to the old nine categories? → A: Only the five new ones stay. Old demo shops move to the nearest new category. The three demo shops that fit none (electronics, gaming, home store) were rewritten as a car-care shop, a fitness club and a family clothing store, so their reels and every offer type stay in the demo.
-- Q: When does a shopkeeper create the shop? → A: On a "Set up your shop" page right after signup, editable later.
+- Q: When does a merchant create the shop? → A: On a "Set up your shop" page right after signup, editable later.
 - Q: Do customers see the products and services? → A: Yes, on the shop profile.
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Shopkeeper sets up their shop (Priority: P1)
+### User Story 1 - Merchant sets up their shop (Priority: P1)
 
-A new shopkeeper signs up. Before anything else they are asked to set up their shop: shop name,
+A new merchant signs up. Before anything else they are asked to set up their shop: shop name,
 category (one of the five), Ahmedabad area, full address, a pin on the map, opening hours, phone,
 a short description and an optional Instagram handle. After saving they land on their dashboard,
 and the shop appears to customers on the Nearby map and in search. Later they can open
 "My shop" and change any of these details.
 
-**Why this priority**: Today a shopkeeper cannot create or edit a shop at all; shops only exist in
-demo data. Without this, no real shopkeeper can use the product.
+**Why this priority**: Today a merchant cannot create or edit a shop at all; shops only exist in
+demo data. Without this, no real merchant can use the product.
 
-**Independent Test**: Sign up as a new shopkeeper, complete the setup form, then sign in as a
+**Independent Test**: Sign up as a new merchant, complete the setup form, then sign in as a
 customer near that pin and find the shop on the Nearby map.
 
 **Acceptance Scenarios**:
 
-1. **Given** a shopkeeper with no shop, **When** they open any shopkeeper page, **Then** they are taken to "Set up your shop".
+1. **Given** a merchant with no shop, **When** they open any merchant page, **Then** they are taken to "Set up your shop".
 2. **Given** the setup form, **When** they submit it with a name, category, area, address and a pin inside Ahmedabad, **Then** the shop is saved and they see their dashboard.
 3. **Given** a pin outside the Ahmedabad service area, **When** they submit, **Then** the form says the app is only open in Ahmedabad for now and nothing is saved.
-4. **Given** a shopkeeper with a shop, **When** they change the hours on "My shop" and save, **Then** customers see the new hours on the shop profile.
-5. **Given** a shopkeeper who already has a shop, **When** they try to create a second one, **Then** it is refused (one shop per shopkeeper).
+4. **Given** a merchant with a shop, **When** they change the hours on "My shop" and save, **Then** customers see the new hours on the shop profile.
+5. **Given** a merchant who already has a shop, **When** they try to create a second one, **Then** it is refused (one shop per merchant).
 
 ---
 
-### User Story 2 - Shopkeeper lists products or services with prices and details (Priority: P1)
+### User Story 2 - Merchant lists products or services with prices and details (Priority: P1)
 
-On "My catalog" a shopkeeper adds what they sell. A Food or Fashion shop adds **products**; a
+On "My catalog" a merchant adds what they sell. A Food or Fashion shop adds **products**; a
 Salon, Car & Bike or Fitness shop adds **services**. Each item has a name, a price in rupees, an
 optional "starting from" marker or "price on request", a short description and an optional photo
 link. Below that is a small table of detail rows: they press **Add row** to get a new row with a
@@ -57,16 +57,16 @@ be edited, hidden from customers, or deleted.
 **Why this priority**: The core ask: customers should know what a shop has and what it costs,
 not only its offers.
 
-**Independent Test**: As a shopkeeper add a "Running shoes" product at ₹1,999 with rows
+**Independent Test**: As a merchant add a "Running shoes" product at ₹1,999 with rows
 Size → "7, 8, 9" and Colour → "Black", then see it in the list; hide it and confirm it is marked hidden.
 
 **Acceptance Scenarios**:
 
-1. **Given** the add-item form, **When** the shopkeeper presses Add row twice and fills both rows, **Then** both rows are saved with the item in the order shown.
+1. **Given** the add-item form, **When** the merchant presses Add row twice and fills both rows, **Then** both rows are saved with the item in the order shown.
 2. **Given** a row with a title but no details (or details but no title), **When** they save, **Then** the form points at that row and asks to fill or remove it.
 3. **Given** an item, **When** they choose "Price on request", **Then** no price is required and customers see "Price on request".
-4. **Given** an item, **When** they hide it, **Then** customers no longer see it but the shopkeeper still does.
-5. **Given** another shopkeeper's item, **When** a shopkeeper tries to change or delete it, **Then** it is refused.
+4. **Given** an item, **When** they hide it, **Then** customers no longer see it but the merchant still does.
+5. **Given** another merchant's item, **When** a merchant tries to change or delete it, **Then** it is refused.
 
 ---
 
@@ -76,7 +76,7 @@ On a shop profile the customer sees a **Products** tab (Food, Fashion) or **Serv
 (Salon, Car & Bike, Fitness) next to Offers and Reels. Each item shows its name, price, photo if
 any, description, and its detail rows as a neat list.
 
-**Why this priority**: The shopkeeper's catalog has no value unless customers can see it.
+**Why this priority**: The merchant's catalog has no value unless customers can see it.
 
 **Independent Test**: Open a demo Fashion shop's profile as a customer and read the sizes and
 price of one product.
@@ -116,8 +116,8 @@ the city and check that each shows shops within 3 km.
 
 Wherever a category is picked or shown (shop setup, customer filters, category tiles on the
 customer home), each of the five categories shows its icon, whether it sells products or
-services, and a few example items, so a shopkeeper knows which to pick and a customer knows what
-to expect. When a shopkeeper creates an offer, offer ideas common for their category are suggested.
+services, and a few example items, so a merchant knows which to pick and a customer knows what
+to expect. When a merchant creates an offer, offer ideas common for their category are suggested.
 
 **Why this priority**: Helps people choose correctly, but the app works without it.
 
@@ -127,13 +127,13 @@ to expect. When a shopkeeper creates an offer, offer ideas common for their cate
 **Acceptance Scenarios**:
 
 1. **Given** the category picker, **Then** each category shows its type (Products or Services) and 3 to 5 example items.
-2. **Given** a salon shopkeeper opens "New offer", **Then** ideas like "Bridal package" and "First-visit discount" are offered as one-tap starting points.
+2. **Given** a salon merchant opens "New offer", **Then** ideas like "Bridal package" and "First-visit discount" are offered as one-tap starting points.
 
 ---
 
 ### User Story 6 - New look across the whole app (Priority: P2)
 
-The whole app (sign in, customer, shopkeeper and admin areas) takes a new look inspired by
+The whole app (sign in, customer, merchant and admin areas) takes a new look inspired by
 popular local-savings apps: a deep indigo-purple header and hero band, a hot pink accent for
 offers and highlights, a light grey-lavender page background, white rounded cards, bold rounded
 headings and colourful category tiles. The ShopNear name and logo stay; nothing is copied from
@@ -141,7 +141,7 @@ another brand's name, logo or artwork. Dark mode keeps working and text stays re
 
 **Why this priority**: Makes the demo look polished and familiar; no feature depends on it.
 
-**Independent Test**: Open the customer home, a shop profile, the shopkeeper dashboard and the
+**Independent Test**: Open the customer home, a shop profile, the merchant dashboard and the
 admin users page in light and dark mode and check colours, headings and readability.
 
 **Acceptance Scenarios**:
@@ -154,8 +154,8 @@ admin users page in light and dark mode and check colours, headings and readabil
 
 ### Edge Cases
 
-- A shopkeeper leaves the setup page half-filled: nothing is saved; next time they return to the setup page.
-- A shopkeeper changes the category from Fashion (products) to Salon (services): existing items are kept and simply shown under the new tab name; the shopkeeper is warned before saving.
+- A merchant leaves the setup page half-filled: nothing is saved; next time they return to the setup page.
+- A merchant changes the category from Fashion (products) to Salon (services): existing items are kept and simply shown under the new tab name; the merchant is warned before saving.
 - An item with 30 detail rows: allowed up to a sensible limit (20 rows); beyond that the form says the limit.
 - Very long row details (e.g. a full size chart): limited to 300 characters per row.
 - Price of ₹0: treated as "Free" and shown as "Free".
@@ -175,15 +175,15 @@ admin users page in light and dark mode and check colours, headings and readabil
 
 **Shop setup**
 
-- **FR-004**: A shopkeeper with no shop MUST be sent to "Set up your shop" before other shopkeeper pages.
+- **FR-004**: A merchant with no shop MUST be sent to "Set up your shop" before other merchant pages.
 - **FR-005**: The setup form MUST collect name, category, area, address and map location (required) plus opening hours, phone, description and Instagram handle (optional).
 - **FR-006**: The map location MUST lie inside the Ahmedabad service area; otherwise the form refuses it with a clear message.
-- **FR-007**: A shopkeeper MUST be able to edit all their shop details later; changes show to customers straight away.
-- **FR-008**: Each shopkeeper owns at most one shop; only that shopkeeper can change it.
+- **FR-007**: A merchant MUST be able to edit all their shop details later; changes show to customers straight away.
+- **FR-008**: Each merchant owns at most one shop; only that merchant can change it.
 
 **Catalog**
 
-- **FR-009**: A shopkeeper MUST be able to add, edit, hide/show and delete catalog items for their own shop.
+- **FR-009**: A merchant MUST be able to add, edit, hide/show and delete catalog items for their own shop.
 - **FR-010**: Each item MUST have a name and a pricing choice: a fixed price, a "starting from" price, or "price on request". Prices are whole or decimal rupees, not negative.
 - **FR-011**: Each item MAY have a description (up to 500 characters) and a photo link.
 - **FR-012**: Each item MAY have up to 20 detail rows, each a title (up to 40 characters) and details (up to 300 characters). "Add row" adds an empty row; rows can be removed and reordered; the order is kept.
@@ -199,7 +199,7 @@ admin users page in light and dark mode and check colours, headings and readabil
 
 **Offer ideas**
 
-- **FR-019**: When creating an offer, a shopkeeper MUST see their category's common offer ideas as optional starting points that prefill the offer form.
+- **FR-019**: When creating an offer, a merchant MUST see their category's common offer ideas as optional starting points that prefill the offer form.
 
 **Demo data**
 
@@ -226,8 +226,8 @@ admin users page in light and dark mode and check colours, headings and readabil
 
 ### Measurable Outcomes
 
-- **SC-001**: A new shopkeeper can go from signup to a shop visible on the customer map in under 3 minutes.
-- **SC-002**: A shopkeeper can add a product with price and three detail rows in under 1 minute.
+- **SC-001**: A new merchant can go from signup to a shop visible on the customer map in under 3 minutes.
+- **SC-002**: A merchant can add a product with price and three detail rows in under 1 minute.
 - **SC-003**: From any of 10 test neighbourhoods across Ahmedabad, a customer finds at least 5 shops within 3 km.
 - **SC-004**: Every demo shop shows at least 4 priced items and at least 1 offer that fits its category.
 - **SC-005**: 100% of checked text/background pairs meet WCAG AA in both light and dark mode.
@@ -239,6 +239,6 @@ admin users page in light and dark mode and check colours, headings and readabil
 - Photos are links only (no upload) for now, as with shop and offer images today.
 - Prices are in Indian rupees; no tax, stock or ordering: this is a showcase, not a shop cart (constitution: no payments or orders).
 - One category per shop.
-- Demo seed replaces the old demo shops; the demo login accounts keep working (shopkeeper accounts may be reassigned to new shops).
+- Demo seed replaces the old demo shops; the demo login accounts keep working (merchant accounts may be reassigned to new shops).
 - The theme change updates the constitution's visual-direction note (orange + blue, Plus Jakarta Sans) to the new indigo + pink look.
 - Admins are not given new catalog tools in this feature; they keep their existing pages.

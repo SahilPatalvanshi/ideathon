@@ -1,6 +1,6 @@
 """Multilingual search tags for catalog items (spec 008).
 
-Tags come from the fine-tuned `shop-tags` model in a local Ollama, or are typed by the shopkeeper.
+Tags come from the fine-tuned `shop-tags` model in a local Ollama, or are typed by the merchant.
 Both go through the same cleaning rules (research.md §2). `search_text` joins the item's name,
 description and tags into one lower-case string that PostgreSQL's pg_trgm searches with typos.
 """

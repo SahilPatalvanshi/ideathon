@@ -77,7 +77,7 @@ def test_input_checks_and_roles(customer, fake_service, make_user, login, client
     from fastapi.testclient import TestClient
 
     keeper = TestClient(client.app)
-    make_user(Role.SHOPKEEPER, "keeper@example.com")
+    make_user(Role.MERCHANT, "keeper@example.com")
     login(keeper, "keeper@example.com")
     assert keeper.get("/api/customer/places/search", params={"q": "satellite"}).status_code == 403
     assert TestClient(client.app).get("/api/customer/places/search", params={"q": "satellite"}).status_code == 401

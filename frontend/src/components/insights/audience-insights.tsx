@@ -119,10 +119,10 @@ function LoadingBlock() {
   );
 }
 
-/** The shopkeeper's audience: who engaged with their shop, offers and reels (spec 010 US2). */
+/** The merchant's audience: who engaged with their shop, offers and reels (spec 010 US2). */
 export function ShopAudienceInsights() {
   const [days, setDays] = useState(30);
-  const { data, error, loading, reload } = useApi<ShopInsights>(`/shopkeeper/insights?days=${days}`);
+  const { data, error, loading, reload } = useApi<ShopInsights>(`/merchant/insights?days=${days}`);
 
   return (
     <section aria-labelledby="audience-title" className="grid gap-5">
@@ -166,7 +166,7 @@ const top = (items: { id: number; title: string; views: number }[]): Bucket[] =>
 
 const SIGNUP_SERIES: LineSeries[] = [
   { key: "customers", label: "Customers", color: "var(--viz-1)" },
-  { key: "shopkeepers", label: "Shopkeepers", color: "var(--viz-2)" },
+  { key: "merchants", label: "Merchants", color: "var(--viz-2)" },
 ];
 
 /** Platform-wide activity and customer mix for admins (spec 010 US3). */
@@ -195,15 +195,15 @@ export function PlatformAudienceInsights() {
             </ChartCard>
             <ChartCard
               title="New signups per day"
-              description="Customers and shopkeepers who joined."
+              description="Customers and merchants who joined."
               table={{
-                columns: ["Day", "Customers", "Shopkeepers"],
-                rows: data.signups.map((s) => [dayLabels(s.day).full, s.customers, s.shopkeepers]),
+                columns: ["Day", "Customers", "Merchants"],
+                rows: data.signups.map((s) => [dayLabels(s.day).full, s.customers, s.merchants]),
               }}
             >
-              {data.signups.some((s) => s.customers + s.shopkeepers) ? (
+              {data.signups.some((s) => s.customers + s.merchants) ? (
                 <LineChart
-                  points={data.signups.map((s) => ({ ...dayLabels(s.day), values: { customers: s.customers, shopkeepers: s.shopkeepers } }))}
+                  points={data.signups.map((s) => ({ ...dayLabels(s.day), values: { customers: s.customers, merchants: s.merchants } }))}
                   series={SIGNUP_SERIES}
                 />
               ) : (

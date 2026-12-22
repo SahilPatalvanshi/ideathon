@@ -1,11 +1,11 @@
-"""Audience insights with charts (spec 010): a shopkeeper's own shop, and the whole platform for admins."""
+"""Audience insights with charts (spec 010): a merchant's own shop, and the whole platform for admins."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 
-from app.api.deps import AdminUser, DbSession, ShopkeeperUser
+from app.api.deps import AdminUser, DbSession, MerchantUser
 from app.insights import PlatformInsights, ShopInsights, platform_insights, shop_insights
 from app.models import Shop
 
@@ -23,8 +23,8 @@ def _days(days: Annotated[int, Query(description="How many days back, today incl
 Days = Annotated[int, Depends(_days)]
 
 
-@router.get("/shopkeeper/insights", response_model=ShopInsights)
-def my_shop_insights(user: ShopkeeperUser, db: DbSession, days: Days) -> ShopInsights:
+@router.get("/merchant/insights", response_model=ShopInsights)
+def my_shop_insights(user: MerchantUser, db: DbSession, days: Days) -> ShopInsights:
     shop_id = db.scalar(select(Shop.id).where(Shop.owner_id == user.id))
     if shop_id is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Set up your shop first")

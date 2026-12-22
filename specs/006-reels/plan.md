@@ -4,13 +4,13 @@
 
 ## Summary
 
-Shopkeepers upload short videos (≤ 90 s, ≤ 50 MB) that our own backend checks, compresses to a
+Merchants upload short videos (≤ 90 s, ≤ 50 MB) that our own backend checks, compresses to a
 phone-friendly MP4 (≤ 720 px wide portrait, H.264 + AAC, fast-start) and gives a JPEG cover, using
 an ffmpeg binary that ships inside a Python package (no system install, no cloud). Files live in a
 git-ignored `backend/media/` folder (`MEDIA_DIR` in `.env`) and are streamed by FastAPI with HTTP
 Range support, only to logged-in users and only when the caller may see the reel. Customers get a
 full-screen vertical swipe feed (nearest shops first, then newest) with like, save, share, comments
-and report. Shopkeepers attach one live offer and up to 5 catalog products, reply to and delete
+and report. Merchants attach one live offer and up to 5 catalog products, reply to and delete
 comments, and see per-reel insights. Admins get a Reports queue to hide, restore or dismiss. The
 seed generates 24+ demo videos locally with ffmpeg.
 
@@ -31,7 +31,7 @@ seed generates 24+ demo videos locally with ffmpeg.
 
 | Principle | How this plan complies |
 |---|---|
-| I. Two sides, three roles | Shopkeeper routes `/api/shopkeeper/reels*`, customer `/api/customer/reels*`, admin `/api/admin/reports*`, pages under each role's area |
+| I. Two sides, three roles | Merchant routes `/api/merchant/reels*`, customer `/api/customer/reels*`, admin `/api/admin/reports*`, pages under each role's area |
 | II. Security on the server | Every route uses `require_roles`; ownership checked per reel/comment/product/offer; media served only after the same visibility check; uploads validated by content (magic bytes + ffmpeg probe), size capped while streaming |
 | III. Fresh information only | Attached offer shown only while `start_date <= today <= end_date`; offer must be live when attached |
 | IV. Tested before merged | New `tests/test_reels.py` covers roles, ownership, limits, visibility, likes/views uniqueness, comments, reports |
@@ -51,7 +51,7 @@ backend/
 │   ├── reels/feed.py             # distance bands + ordering
 │   ├── schemas/reels.py          # request/response models
 │   └── api/routes/
-│       ├── reels_shopkeeper.py   # upload, list, edit, delete, comments reply/delete
+│       ├── reels_merchant.py   # upload, list, edit, delete, comments reply/delete
 │       ├── reels_customer.py     # feed, single reel, like/save/view/share, comments, report
 │       ├── reels_admin.py        # reports queue, hide/restore/dismiss
 │       └── reels_media.py        # GET video / thumbnail with Range
@@ -60,10 +60,10 @@ backend/
 └── tests/test_reels.py
 frontend/src/
 ├── app/customer/reels/page.tsx
-├── app/shopkeeper/reels/page.tsx, new/page.tsx, [id]/page.tsx
+├── app/merchant/reels/page.tsx, new/page.tsx, [id]/page.tsx
 ├── app/admin/reports/page.tsx
 └── components/reels/  (reel-feed, reel-player, reel-actions, comments-sheet, report-dialog,
-                        reel-form, shopkeeper-reels, admin-reports, reel-grid)
+                        reel-form, merchant-reels, admin-reports, reel-grid)
 ```
 
 **Structure Decision**: extend the existing backend/frontend split; reel code gets its own

@@ -20,7 +20,7 @@ from app.api.routes import (
     reels_admin,
     reels_customer,
     reels_media,
-    reels_shopkeeper,
+    reels_merchant,
     saved,
     search,
     shops,
@@ -60,9 +60,9 @@ def create_app() -> FastAPI:
     )
 
     for router in (auth.router, admin.router, dashboards.router, offers.router, shops.router, places.router,
-                   places.shopkeeper_router, my_shop.router, reels_shopkeeper.router, reels_customer.router,
+                   places.merchant_router, my_shop.router, reels_merchant.router, reels_customer.router,
                    reels_admin.router, reels_media.router, search.router, items.router, public.router, users.router,
-                   my_shop.photos_router, images.router,
+                   my_shop.photos_router, my_shop.videos_router, images.router,
                    insights.router, saved.router, chat.router, ai_settings.router):
         app.include_router(router, prefix="/api")
 

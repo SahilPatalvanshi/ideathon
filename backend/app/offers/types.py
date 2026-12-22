@@ -1,8 +1,8 @@
 """The 16 offer types.
 
-Each type is defined once here: its name, example, icon, the form fields the shopkeeper fills in,
+Each type is defined once here: its name, example, icon, the form fields the merchant fills in,
 a strict Pydantic model that validates those details, and the rules that turn the details into a
-headline badge ("3 FOR ₹999") and a one-line summary. The API, the shopkeeper form and the tests
+headline badge ("3 FOR ₹999") and a one-line summary. The API, the merchant form and the tests
 all read from this registry. See specs/002-offer-types/data-model.md.
 """
 

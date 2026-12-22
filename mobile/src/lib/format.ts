@@ -104,3 +104,8 @@ export function catalogLine(shop: Pick<NearbyShop, "category" | "item_count" | "
   const count = `${shop.item_count} ${word}${shop.item_count === 1 ? "" : "s"}`;
   return shop.price_from ? `${count} · ${shop.price_from}` : count;
 }
+
+/** The still picture the server makes for each product video: same name, .jpg. */
+export function videoPoster(url: string): string {
+  return url.replace(/\.mp4$/, ".jpg");
+}

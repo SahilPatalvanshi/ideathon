@@ -18,13 +18,18 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
+import { useSavedEvents } from "@/hooks/use-saved";
 import type { CustomerDashboard as Dashboard } from "@/lib/types";
 import { SavedIcon } from "@/components/saved-icon";
 
 export function CustomerDashboard() {
   const { user } = useUser();
-  const { data, error, loading, reload } = useApi<Dashboard>("/customer/dashboard");
+  const { data, setData, error, loading, reload } = useApi<Dashboard>("/customer/dashboard");
   const [openId, setOpenId] = useState<number | null>(null);
+  useSavedEvents((path, saved) => {
+    if (!path.startsWith("/customer/offers/")) return;
+    setData((d) => d && { ...d, saved_counts: { ...d.saved_counts, offers: Math.max(0, d.saved_counts.offers + (saved ? 1 : -1)) } });
+  });
 
   return (
     <>

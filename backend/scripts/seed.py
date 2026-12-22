@@ -29,15 +29,16 @@ from app.db import SessionLocal
 from app.models import CatalogItem, Category, Offer, OfferView, Reel, ReelComment, ReelProduct, Role, Save, Shop, User
 from app.offers.types import OfferType as T
 from app.offers.types import validate_details
-from scripts.seed_ahmedabad import HAND_WRITTEN_POOL, catalog_for, generated_shopkeepers
+from scripts.seed_ahmedabad import HAND_WRITTEN_POOL, catalog_for, generated_merchants
 from scripts.catalog_photos import photo_url_for
+from scripts.seed_reviews import seed_reviews
 from scripts.seed_audience import GENERATED_COUNT, apply_hand_written, generated_customers, seed_activity
 
 DEMO_SECONDS = 12.0  # length of each generated demo clip (scripts/demo_videos.py)
 DOMAIN = "example.com"  # reserved for examples; .local is rejected by email validation
 # One password for every demo account (spec 009 FR-009).
 DEMO_PASSWORD = "Test@1234"
-PASSWORDS = {Role.ADMIN: DEMO_PASSWORD, Role.SHOPKEEPER: DEMO_PASSWORD, Role.CUSTOMER: DEMO_PASSWORD}
+PASSWORDS = {Role.ADMIN: DEMO_PASSWORD, Role.MERCHANT: DEMO_PASSWORD, Role.CUSTOMER: DEMO_PASSWORD}
 
 
 ADMINS = [("admin", "Aarav Mehta", "9800000001", "Navrangpura")]
@@ -61,10 +62,10 @@ def offer(
             "terms": terms, "badge": badge, "description": description}
 
 
-# Each shopkeeper owns one shop. Reels: (caption, views, likes, index into that shop's offers or None).
-SHOPKEEPERS: list[dict[str, Any]] = [
+# Each merchant owns one shop. Reels: (caption, views, likes, index into that shop's offers or None).
+MERCHANTS: list[dict[str, Any]] = [
     {
-        "key": "shopkeeper1", "name": "Rakesh Agarwal", "phone": "9820000001",
+        "key": "merchant1", "name": "Rakesh Agarwal", "phone": "9820000001",
         "shop": {
             "name": "StepUp Footwear", "category": "fashion-footwear", "area": "Satellite",
             "address": "12, Shivalik Arcade, Satellite Road, Ahmedabad 380015",
@@ -86,7 +87,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         ],
     },
     {
-        "key": "shopkeeper2", "name": "Meera Iyer", "phone": "9820000002",
+        "key": "merchant2", "name": "Meera Iyer", "phone": "9820000002",
         "shop": {
             "name": "Threads & Co.", "category": "fashion-footwear", "area": "Vastrapur",
             "address": "G-4, Lake View Plaza, Vastrapur, Ahmedabad 380054",
@@ -106,7 +107,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         ],
     },
     {
-        "key": "shopkeeper3", "name": "Imran Sheikh", "phone": "9820000003",
+        "key": "merchant3", "name": "Imran Sheikh", "phone": "9820000003",
         "shop": {
             "name": "Speedline Car Care", "category": "car-bike-service", "area": "Navrangpura",
             "address": "Behind CG Square, Navrangpura, Ahmedabad 380009",
@@ -124,7 +125,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         ],
     },
     {
-        "key": "shopkeeper4", "name": "Nisha Kapoor", "phone": "9820000004",
+        "key": "merchant4", "name": "Nisha Kapoor", "phone": "9820000004",
         "shop": {
             "name": "Glam Corner", "category": "fashion-footwear", "area": "Maninagar",
             "address": "8, Kankaria Road, Maninagar, Ahmedabad 380008",
@@ -143,7 +144,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         ],
     },
     {
-        "key": "shopkeeper5", "name": "Harsh Thakkar", "phone": "9820000005",
+        "key": "merchant5", "name": "Harsh Thakkar", "phone": "9820000005",
         "shop": {
             "name": "Kapda Bazaar Menswear", "category": "fashion-footwear", "area": "CG Road",
             "address": "14, Super Mall Lane, C.G. Road, Ahmedabad 380009",
@@ -165,7 +166,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         ],
     },
     {
-        "key": "shopkeeper6", "name": "Kavya Mehta", "phone": "9820000006",
+        "key": "merchant6", "name": "Kavya Mehta", "phone": "9820000006",
         "shop": {
             "name": "Rang Kurti House", "category": "fashion-footwear", "area": "Law Garden",
             "address": "Stall 22, Law Garden Night Market, Ellisbridge, Ahmedabad 380006",
@@ -181,7 +182,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         "reels": [("New block-print kurtas at Law Garden", 1760, 240, 0)],
     },
     {
-        "key": "shopkeeper7", "name": "Yash Pandya", "phone": "9820000007",
+        "key": "merchant7", "name": "Yash Pandya", "phone": "9820000007",
         "shop": {
             "name": "Chai Adda Café", "category": "food-restaurants", "area": "Prahlad Nagar",
             "address": "3, Corporate Road, Prahlad Nagar, Ahmedabad 380015",
@@ -198,7 +199,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         "reels": [("₹99 cold coffee hits different", 5230, 801, 1)],
     },
     {
-        "key": "shopkeeper8", "name": "Aditya Rao", "phone": "9820000008",
+        "key": "merchant8", "name": "Aditya Rao", "phone": "9820000008",
         "shop": {
             "name": "Slice Street Pizzeria", "category": "food-restaurants", "area": "Bodakdev",
             "address": "11, Judges Bungalow Road, Bodakdev, Ahmedabad 380054",
@@ -216,7 +217,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         "reels": [("BOGO pizza night!", 3890, 455, 0)],
     },
     {
-        "key": "shopkeeper9", "name": "Bhavna Solanki", "phone": "9820000009",
+        "key": "merchant9", "name": "Bhavna Solanki", "phone": "9820000009",
         "shop": {
             "name": "Thali Ghar", "category": "food-restaurants", "area": "Navrangpura",
             "address": "Near Stadium Cross Road, Navrangpura, Ahmedabad 380009",
@@ -233,7 +234,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         "reels": [("Unlimited thali refill after refill", 2650, 389, 0)],
     },
     {
-        "key": "shopkeeper10", "name": "Rahul Chauhan", "phone": "9820000010",
+        "key": "merchant10", "name": "Rahul Chauhan", "phone": "9820000010",
         "shop": {
             "name": "Level Up Fitness Club", "category": "health-fitness", "area": "SG Highway",
             "address": "2nd floor, Iscon Arcade, S.G. Highway, Ahmedabad 380054",
@@ -252,7 +253,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         "reels": [("Leg day with the squad", 3340, 420, 0), ("Couple workout ideas", 2210, 365, 1)],
     },
     {
-        "key": "shopkeeper11", "name": "Tanvi Parikh", "phone": "9820000011",
+        "key": "merchant11", "name": "Tanvi Parikh", "phone": "9820000011",
         "shop": {
             "name": "Glow Studio Salon", "category": "salon-beauty", "area": "Satellite",
             "address": "5, Ratnam Complex, Satellite, Ahmedabad 380015",
@@ -269,7 +270,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         "reels": [("Bridal makeup before and after", 1980, 330, None)],
     },
     {
-        "key": "shopkeeper12", "name": "Neel Desai", "phone": "9820000012",
+        "key": "merchant12", "name": "Neel Desai", "phone": "9820000012",
         "shop": {
             "name": "Rooftop Nine", "category": "food-restaurants", "area": "SG Highway",
             "address": "Terrace, Titanium Square, Thaltej, S.G. Highway, Ahmedabad 380059",
@@ -287,7 +288,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
         "reels": [("Live music Saturdays on the rooftop", 4120, 610, 1)],
     },
     {
-        "key": "shopkeeper13", "name": "Pooja Shah", "phone": "9820000013",
+        "key": "merchant13", "name": "Pooja Shah", "phone": "9820000013",
         "shop": {
             "name": "Shopping Square Maninagar", "category": "fashion-footwear", "area": "Maninagar",
             "address": "Opp. Railway Station, Maninagar, Ahmedabad 380008",
@@ -305,7 +306,7 @@ SHOPKEEPERS: list[dict[str, Any]] = [
     },
 ]
 
-SHOPKEEPERS += generated_shopkeepers(first_number=len(SHOPKEEPERS) + 1)
+MERCHANTS += generated_merchants(first_number=len(MERCHANTS) + 1)
 
 # Every fifth generated shop also gets a demo reel, so the feed has reels all over the city (spec 006).
 GENERATED_REEL_CAPTIONS = {
@@ -315,7 +316,7 @@ GENERATED_REEL_CAPTIONS = {
     "car-bike-service": "Service done right, every time",
     "health-fitness": "Join the morning batch",
 }
-for _n, _sk in enumerate(SHOPKEEPERS[13:]):
+for _n, _sk in enumerate(MERCHANTS[13:]):
     if _n % 5 == 0 and not _sk["reels"]:
         _sk["reels"] = [(GENERATED_REEL_CAPTIONS[_sk["shop"]["category"]], 300 + 37 * _n, 25 + _n,
                          0 if _sk["offers"] else None)]
@@ -399,10 +400,10 @@ def sync_catalog(db: Session, shop: Shop, wanted: list[dict[str, Any]]) -> int:
     return len(wanted)
 
 
-def remove_retired_shopkeepers(db: Session) -> None:
-    """Delete demo shopkeeper accounts (and their shops) this script no longer defines."""
-    keep = {f"{sk['key']}@{DOMAIN}" for sk in SHOPKEEPERS}
-    for user in db.scalars(select(User).where(User.email.like(f"shopkeeper%@{DOMAIN}"))):
+def remove_retired_merchants(db: Session) -> None:
+    """Delete demo merchant accounts (and their shops) this script no longer defines."""
+    keep = {f"{sk['key']}@{DOMAIN}" for sk in MERCHANTS}
+    for user in db.scalars(select(User).where(User.email.like(f"merchant%@{DOMAIN}"))):
         if user.email not in keep:
             db.delete(user)
     db.flush()
@@ -459,7 +460,7 @@ def seed(db: Session) -> dict[str, int]:
     db.flush()
     # Old categories from before spec 005: their demo shops are reassigned below.
     db.execute(delete(Category).where(Category.slug.not_in(list(categories))))
-    remove_retired_shopkeepers(db)
+    remove_retired_merchants(db)
 
     for key, name, phone, area in ADMINS:
         upsert_user(db, key, name, phone, area, Role.ADMIN)
@@ -471,9 +472,9 @@ def seed(db: Session) -> dict[str, int]:
     all_offers: list[Offer] = []
     items = 0
     catalog_rng = random.Random(5)
-    for sk in SHOPKEEPERS:
+    for sk in MERCHANTS:
         info = sk["shop"]
-        owner = upsert_user(db, sk["key"], sk["name"], sk["phone"], info["area"], Role.SHOPKEEPER)
+        owner = upsert_user(db, sk["key"], sk["name"], sk["phone"], info["area"], Role.MERCHANT)
 
         shop = db.scalar(select(Shop).where(Shop.owner_id == owner.id)) or Shop(owner_id=owner.id)
         shop.name = info["name"]
@@ -541,12 +542,13 @@ def seed(db: Session) -> dict[str, int]:
     areas = sorted({s.area for s in all_shops if s.area})
     generated = generated_customers(db, areas, DOMAIN, PASSWORDS[Role.CUSTOMER], today)
     activity = seed_activity(db, customers, generated, all_shops)
+    reviews = seed_reviews(db, [*customers, *generated], all_shops)
     db.commit()
     live_types = {o.offer_type for o in all_offers if o.is_active_on(today)}
     return {
         "categories": len(categories),
         "admins": len(ADMINS),
-        "shopkeepers": len(SHOPKEEPERS),
+        "merchants": len(MERCHANTS),
         "customers": len(customers) + len(generated),
         "shops": len(all_shops),
         "offers": len(all_offers),
@@ -558,6 +560,7 @@ def seed(db: Session) -> dict[str, int]:
         "reel views": activity["reel_view"],
         "reel likes": activity["like"],
         "saves": activity["save"],
+        "shop reviews": reviews,
     }
 
 
@@ -576,7 +579,7 @@ def main() -> None:
     print(f"Demo reel videos ready ({made} new).")
     rows = [
         ("Admin", f"admin@{DOMAIN}", PASSWORDS[Role.ADMIN]),
-        ("Shopkeeper", f"shopkeeper1..{len(SHOPKEEPERS)}@{DOMAIN}", PASSWORDS[Role.SHOPKEEPER]),
+        ("Merchant", f"merchant1..{len(MERCHANTS)}@{DOMAIN}", PASSWORDS[Role.MERCHANT]),
         ("Customer", f"customer1..{len(CUSTOMERS) + GENERATED_COUNT}@{DOMAIN}", PASSWORDS[Role.CUSTOMER]),
     ]
     print("\nDev logins:")

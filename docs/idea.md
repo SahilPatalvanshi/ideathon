@@ -21,9 +21,9 @@ When someone wants to buy something locally (for example, shoes), they have to j
 | 4 | **Time-consuming search** | People switch between Google, Instagram and websites to make one decision. |
 | 5 | **Hard to discover local shops** | People don't know which nearby shop sells what they need. |
 
-**For shopkeepers:** small shops have no easy, cheap way to show their products online. Paying influencers is expensive, and building a website is hard.
+**For merchants:** small shops have no easy, cheap way to show their products online. Paying influencers is expensive, and building a website is hard.
 
-**Our answer:** one web app where shopkeepers promote their own shop, reels and offers for free, and customers find everything in one place.
+**Our answer:** one web app where merchants promote their own shop, reels and offers for free, and customers find everything in one place.
 
 ---
 
@@ -31,21 +31,21 @@ When someone wants to buy something locally (for example, shoes), they have to j
 
 The web app has two sides:
 
-- **Shopkeepers** put their shop online, upload reels and run offers.
+- **Merchants** put their shop online, upload reels and run offers.
 - **Customers** browse, search, watch reels, find offers and save what they like.
 
 ```mermaid
 flowchart LR
-    SK["Shopkeeper<br/>Shop profile, reels, offers, insights"] --> APP[["Web App"]]
+    SK["Merchant<br/>Shop profile, reels, offers, insights"] --> APP[["Web App"]]
     APP --> CU["Customer<br/>Profile, categories, search, reels, offers, location, save"]
 ```
 
 ---
 
-## 1. Shopkeeper Side (MVP)
+## 1. Merchant Side (MVP)
 
 ### Shop profile
-The shopkeeper adds and edits their shop details:
+The merchant adds and edits their shop details:
 
 - Shop name
 - Shop details (short description, opening hours)
@@ -67,7 +67,7 @@ The shopkeeper adds and edits their shop details:
 - An offer **expires automatically** after its end date and is no longer shown to customers.
 
 ### Insights page
-One dashboard where the shopkeeper sees everything and manages it directly:
+One dashboard where the merchant sees everything and manages it directly:
 
 - Views, likes and saves for each reel
 - Active and expired offers
@@ -94,7 +94,7 @@ Search in different ways:
 - By **shop name**
 - By **category**
 - By **area / near me**
-- By **offer** (shows active offers that shopkeepers have created, for example "50% off shoes")
+- By **offer** (shows active offers that merchants have created, for example "50% off shoes")
 
 ### Reels section
 - A scrolling feed of reels from shops.
@@ -103,7 +103,7 @@ Search in different ways:
 - **Tap to open the shop:** when someone finds an offer reel, one tap opens that shop's details page directly, showing the offer, the shop's details, its other reels, phone, Instagram, the **Open in Google Maps** button and the **Save** button.
 
 ### Offers
-- Offers are created by shopkeepers from their side of the app.
+- Offers are created by merchants from their side of the app.
 - Only **active** offers are shown.
 - Each offer shows its end date.
 
@@ -121,11 +121,11 @@ Search in different ways:
 
 | Side | Page | What it shows |
 |---|---|---|
-| Shopkeeper | Sign up / Login | Create an account or log in |
-| Shopkeeper | Shop profile | Name, details, category, location, phone, Instagram, Google Maps link |
-| Shopkeeper | Reels | Upload, edit and delete reels; attach an offer to a reel |
-| Shopkeeper | Offers | Add, edit and delete offers |
-| Shopkeeper | Insights | Reel views, likes, saves, offer status, quick actions |
+| Merchant | Sign up / Login | Create an account or log in |
+| Merchant | Shop profile | Name, details, category, location, phone, Instagram, Google Maps link |
+| Merchant | Reels | Upload, edit and delete reels; attach an offer to a reel |
+| Merchant | Offers | Add, edit and delete offers |
+| Merchant | Insights | Reel views, likes, saves, offer status, quick actions |
 | Customer | Sign up / Login | Create an account or log in |
 | Customer | Profile | Name, phone or email, area, edit details |
 | Customer | Home | Categories, featured reels and offers |
@@ -140,7 +140,7 @@ Search in different ways:
 
 ## 4. How It Works
 
-### Shopkeeper flow
+### Merchant flow
 
 ```mermaid
 flowchart LR
@@ -177,7 +177,7 @@ flowchart LR
 ## 5. Not in the MVP (Later)
 
 - Reviews and ratings
-- Chat between customers and shopkeepers
+- Chat between customers and merchants
 - Online orders and payments
 - AI recommendations
 - Product catalogue with stock

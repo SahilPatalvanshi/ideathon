@@ -24,7 +24,7 @@ These were decided while writing the spec (no open questions were left for the u
 - Q: Push notifications ("new offer near you")? → A: Not in this feature. They need a backend
   subscription store and VAPID keys; a later feature can add them on top of this one.
 - Q: Where is the install button? → A: In the top bar of the landing page and of every signed-in
-  space (admin, shopkeeper, customer), next to the dark-mode toggle. It only shows when the phone
+  space (admin, merchant, customer), next to the dark-mode toggle. It only shows when the phone
   or browser can actually install the app.
 - Q: Which number? → A: 007 (first numbered 013; the specs were renumbered in build order on
   2026-12-21).

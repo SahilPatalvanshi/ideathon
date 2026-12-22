@@ -25,8 +25,8 @@ def customer(make_user, login, client):
 @pytest.fixture
 def stocked(make_user, cats):  # noqa: F811
     """A near food shop and a far fashion shop, with offers and items."""
-    pizza_owner = make_user(Role.SHOPKEEPER, "pizza@example.com").id
-    shoe_owner = make_user(Role.SHOPKEEPER, "shoes@example.com").id
+    pizza_owner = make_user(Role.MERCHANT, "pizza@example.com").id
+    shoe_owner = make_user(Role.MERCHANT, "shoes@example.com").id
 
     def offer(shop, title, kind, details, start=-1, end=10, **kw):
         return Offer(shop_id=shop.id, title=title, offer_type=kind, details=details,
@@ -170,6 +170,30 @@ def test_bad_input_is_refused(customer, path, params):
 def test_only_customers_search_offers(make_user, login, client):
     url = "/api/customer/search/offers?q=pizza"
     assert TestClient(client.app).get(url).status_code == 401
-    make_user(Role.SHOPKEEPER, "keeper@example.com")
+    make_user(Role.MERCHANT, "keeper@example.com")
     login(client, "keeper@example.com")
     assert client.get(url).status_code == 403
+
+
+def test_saving_an_offer_shows_wherever_the_offer_does(customer, stocked):
+    offers = customer.get("/api/customer/offers").json()["items"]
+    assert offers and all(o["is_saved"] is False for o in offers)
+    picked = next(o for o in offers if o["title"] == "Pizza party 20% off")
+    path = f"/api/customer/offers/{picked['id']}"
+
+    def flags():
+        lists = [
+            customer.get("/api/customer/offers").json()["items"],
+            customer.get("/api/customer/dashboard").json()["featured_offers"],
+            customer.get(f"/api/customer/shops/{picked['shop_id']}/offers").json(),
+            customer.get("/api/customer/search/offers", params={"q": "pizza"}).json()["items"],
+        ]
+        saved = [{o["id"] for o in items if o["is_saved"]} for items in lists]
+        return [*saved, {picked["id"]} if customer.get(path).json()["is_saved"] else set()]
+
+    assert customer.post(f"{path}/save").status_code == 201
+    assert flags() == [{picked["id"]}] * 5
+    assert [o["id"] for o in customer.get("/api/customer/saved").json()["offers"]] == [picked["id"]]
+
+    assert customer.delete(f"{path}/save").json() == {"saved": False}
+    assert flags() == [set()] * 5

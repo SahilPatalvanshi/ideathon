@@ -63,7 +63,7 @@ function Root() {
   const role = user?.role;
 
   // Send people to their own home after login or a cold start. Left alone, the router picks the first
-  // unlocked screen by name, which for shopkeepers is /settings. Links to a real screen are kept.
+  // unlocked screen by name, which for merchants is /settings. Links to a real screen are kept.
   const entry = useRef<string | null>(null);
   useEffect(() => {
     if (!role) {
@@ -100,9 +100,9 @@ function Root() {
           <Stack.Screen name="items/[id]" />
           <Stack.Screen name="chat" />
         </Stack.Protected>
-        {/* Shopkeepers (merchants): their shop, offers, catalog, reels and insights. */}
-        <Stack.Protected guard={role === "shopkeeper"}>
-          <Stack.Screen name="shopkeeper" />
+        {/* Merchants: their shop, offers, catalog, reels and insights. */}
+        <Stack.Protected guard={role === "merchant"}>
+          <Stack.Screen name="merchant" />
         </Stack.Protected>
         <Stack.Protected guard={role === "admin"}>
           <Stack.Screen name="admin" />

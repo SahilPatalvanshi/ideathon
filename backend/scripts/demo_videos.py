@@ -38,7 +38,7 @@ FONT_CANDIDATES = [
 
 @dataclass
 class DemoClip:
-    base: str  # file name without extension, e.g. demo-shopkeeper1-1
+    base: str  # file name without extension, e.g. demo-merchant1-1
     shop: str
     caption: str
     offer: str | None

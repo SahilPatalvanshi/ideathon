@@ -128,7 +128,7 @@
   --sidebar-accent-foreground: #3b1f73;
   --sidebar-border: #ebdcd2;
   --sidebar-ring: #c8420c;
-  /* Floating top bar, logo coin, covers and offer accents. */
+  /* Floating top bar, logo colours, covers and offer accents. */
   --nav: rgb(255 255 255 / 0.96);
   --field: #ffffff;
   --nav-shadow: rgb(180 80 30 / 0.14);
@@ -138,8 +138,10 @@
   --spark-from: #ff8a3d;
   --spark-to: #c8420c;
   --offer-ink: #c8420c;
-  --coin: #e2561a;
-  --coin-eye: #e2561a;
+  --mark-tile-from: #6a35c4;
+  --mark-tile-to: #3b1f73;
+  --mark-glow-from: #ffa04d;
+  --mark-glow-to: #e2561a;
   /* Landing, login and signup pages. */
   --page: #efd2bd;
   --page-ink: #3b1f73;
@@ -199,8 +201,10 @@
   --nav: rgb(44 24 84 / 0.94);
   --field: #2c1858;
   --nav-shadow: rgb(0 0 0 / 0.4);
-  --coin: #7c4ae8;
-  --coin-eye: #7c4ae8;
+  --mark-tile-from: #9a6bff;
+  --mark-tile-to: #5a2aa0;
+  --mark-glow-from: #ffb05e;
+  --mark-glow-to: #f2641c;
   --page: #1a0d2e;
   --page-ink: #ff9a5c;
   --page-muted: #f2b890;
@@ -267,8 +271,10 @@
   --spark-from: #ff5c9b;
   --spark-to: #d6145f;
   --offer-ink: #d6145f;
-  --coin: #431cc9;
-  --coin-eye: #d6145f;
+  --mark-tile-from: #6d4aff;
+  --mark-tile-to: #2d1287;
+  --mark-glow-from: #ff6fa8;
+  --mark-glow-to: #d6145f;
   --page: #e7e2fb;
   --page-ink: #2d1287;
   --page-muted: #57536b;
@@ -328,7 +334,10 @@
   --nav: rgb(26 20 51 / 0.94);
   --field: #221a40;
   --nav-shadow: rgb(0 0 0 / 0.35);
-  --coin: #6d4aff;
+  --mark-tile-from: #8f78ff;
+  --mark-tile-to: #431cc9;
+  --mark-glow-from: #ff7fb2;
+  --mark-glow-to: #e0236f;
   --page: #0f0b1f;
   --page-ink: #ded7ff;
   --page-muted: #a9a3c4;

@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 
 from app import images
-from app.api.deps import DbSession, ShopkeeperUser
+from app.api.deps import DbSession, MerchantUser
 from app.models import StoredImage
 
 router = APIRouter(tags=["images"])
@@ -17,11 +17,11 @@ class ImageOut(BaseModel):
     url: str
 
 
-@router.post("/shopkeeper/images", response_model=ImageOut, status_code=status.HTTP_201_CREATED)
+@router.post("/merchant/images", response_model=ImageOut, status_code=status.HTTP_201_CREATED)
 async def upload_image(
     file: Annotated[UploadFile, File(description="JPEG, PNG or WebP, at most 8 MB")],
     kind: Annotated[Literal["shop_logo", "shop_cover", "offer"], Form()],
-    user: ShopkeeperUser,
+    user: MerchantUser,
     db: DbSession,
 ) -> ImageOut:
     """Store one photo and return its URL, to put in the shop's logo_url / cover_url or the offer's

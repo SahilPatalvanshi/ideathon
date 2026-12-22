@@ -38,7 +38,7 @@ def admin(make_user, login, client):
     return client
 
 
-@pytest.mark.parametrize("role", [Role.CUSTOMER, Role.SHOPKEEPER])
+@pytest.mark.parametrize("role", [Role.CUSTOMER, Role.MERCHANT])
 def test_only_admins(role, make_user, login, client):
     assert client.get(URL).status_code == 401
     make_user(role)

@@ -1,4 +1,4 @@
-"""Product and service photos uploaded by shopkeepers, stored on our own server.
+"""Product and service photos uploaded by merchants, stored on our own server.
 
 Like profile photos (app/users/photos.py) the upload is checked by its first bytes (JPEG, PNG or
 WebP) and re-encoded by ffmpeg to a fresh JPEG with all metadata (camera, GPS) dropped. Product

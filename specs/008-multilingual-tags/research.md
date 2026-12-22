@@ -21,7 +21,7 @@
 ## 3. Timeouts and failures
 
 - **Decision**: 90 s timeout on the Ollama request; any connection error, timeout or bad JSON → HTTP 503
-  with a plain message. The frontend lets the shopkeeper type tags by hand and save.
+  with a plain message. The frontend lets the merchant type tags by hand and save.
 - **Rationale**: The Next.js proxy gives up at 120 s (`proxyTimeout`), so the backend must answer first.
 
 ## 4. Fuzzy search engine

@@ -50,6 +50,7 @@ def item_detail(
         description=item.description,
         image_url=item.image_url,
         image_urls=photos_of(item.image_url, item.image_urls),
+        video_urls=item.video_urls or [],
         kind=shop.category.kind if shop.category else "product",
         details=[DetailRow.model_validate(row) for row in item.details or []],
         is_saved=item.id in saved_item_ids(db, user.id, [item.id]),

@@ -30,7 +30,7 @@
 ## Phase 3: US1 + US3 + US4 - Login, signup, logout (P1) 🎯 MVP
 
 - [X] T013 [US1] `/api/auth/login`, `/refresh`, `/logout`, `/me` in `backend/app/api/routes/auth.py`
-- [X] T014 [US3] `/api/auth/register` (customer or shopkeeper only)
+- [X] T014 [US3] `/api/auth/register` (customer or merchant only)
 - [X] T015 [P] [US1] Login page with demo-account shortcuts in `frontend/src/components/auth/login-form.tsx`
 - [X] T016 [P] [US3] Signup page with role cards in `frontend/src/components/auth/signup-form.tsx`
 - [X] T017 [US4] Logout from sidebar and account menu in `frontend/src/components/app-shell.tsx`
@@ -50,14 +50,14 @@
 
 ## Phase 6: US6 - Role dashboards and profile (P2)
 
-- [X] T025 [US6] Shopkeeper and customer dashboard APIs in `backend/app/api/routes/dashboards.py`
-- [X] T026 [P] [US6] Shopkeeper insights in `frontend/src/components/shopkeeper/shopkeeper-dashboard.tsx`
+- [X] T025 [US6] Merchant and customer dashboard APIs in `backend/app/api/routes/dashboards.py`
+- [X] T026 [P] [US6] Merchant insights in `frontend/src/components/merchant/merchant-dashboard.tsx`
 - [X] T027 [P] [US6] Customer home in `frontend/src/components/customer/customer-dashboard.tsx`
 - [X] T028 [P] [US6] Profile page for all roles in `frontend/src/components/profile-form.tsx`
 
 ## Phase 7: Polish
 
-- [X] T029 Dummy data (1 admin, 4 shopkeepers with shops, 6 customers) in `backend/scripts/seed.py`
+- [X] T029 Dummy data (1 admin, 4 merchants with shops, 6 customers) in `backend/scripts/seed.py`
 - [X] T030 [P] Landing page in `frontend/src/app/page.tsx`
 - [X] T031 [P] Setup guide in `docs/SETUP.md`; project summary in `README.md`
 - [X] T032 Verify: `uv run pytest` (28 passed), `tsc`, `npm run lint`, `npm run build`, and an end-to-end check of login, role redirects and logout for all three roles

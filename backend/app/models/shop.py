@@ -161,6 +161,8 @@ class CatalogItem(Base):
     image_url: Mapped[str | None] = mapped_column(String(500))
     # Every photo in order (uploaded to our server or a web link); the first is the cover.
     image_urls: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
+    # Uploaded videos in order (app/catalog/videos.py), shown after the photos. Never the cover.
+    video_urls: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
     # Ordered list of {"title": ..., "details": ...}, e.g. Size → "7, 8, 9".
     details: Mapped[list[dict[str, str]]] = mapped_column(JSONB, default=list, server_default="[]")
     is_visible: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")

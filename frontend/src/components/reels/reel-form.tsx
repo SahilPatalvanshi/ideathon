@@ -55,7 +55,7 @@ function errorMessage(status: number, body: string): string {
 function uploadWithProgress(form: FormData, onProgress: (pct: number) => void, retry = true): Promise<Reel> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/shopkeeper/reels");
+    xhr.open("POST", "/api/merchant/reels");
     xhr.withCredentials = true;
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
     xhr.onload = async () => {
@@ -103,7 +103,7 @@ function OfferAndProducts({
         {offers.length === 0 ? (
           <p className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">
             No live offers right now.{" "}
-            <Link href="/shopkeeper/offers/new" className="font-semibold text-primary underline-offset-2 hover:underline">
+            <Link href="/merchant/offers/new" className="font-semibold text-primary underline-offset-2 hover:underline">
               Create an offer
             </Link>
           </p>
@@ -148,7 +148,7 @@ function OfferAndProducts({
         {options.products.length === 0 ? (
           <p className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">
             Your catalog is empty.{" "}
-            <Link href="/shopkeeper/catalog" className="font-semibold text-primary underline-offset-2 hover:underline">
+            <Link href="/merchant/catalog" className="font-semibold text-primary underline-offset-2 hover:underline">
               Add products
             </Link>
           </p>
@@ -182,7 +182,7 @@ function OfferAndProducts({
 }
 
 function useOptions() {
-  return useApi<ReelOptions>("/shopkeeper/reel-options");
+  return useApi<ReelOptions>("/merchant/reel-options");
 }
 
 /** New reel: pick a video, caption, offer and products, then upload with progress. */
@@ -234,7 +234,7 @@ export function NewReelForm() {
     try {
       const reel = await uploadWithProgress(form, setProgress);
       toast.success("Uploaded! Your reel goes live after a short processing step.");
-      router.push(`/shopkeeper/reels/${reel.id}`);
+      router.push(`/merchant/reels/${reel.id}`);
     } catch (err) {
       setFormError(err instanceof Error ? err.message : "Upload failed.");
       setProgress(null);
@@ -343,7 +343,7 @@ export function NewReelForm() {
         )}
 
         <div className="flex flex-wrap justify-end gap-2">
-          <Button type="button" variant="outline" className="h-11" render={<Link href="/shopkeeper/reels" />} nativeButton={false}>
+          <Button type="button" variant="outline" className="h-11" render={<Link href="/merchant/reels" />} nativeButton={false}>
             Cancel
           </Button>
           <Button type="submit" className="h-11" disabled={uploading || !file}>
@@ -369,7 +369,7 @@ export function EditReelDetails({ reel, onSaved }: { reel: Reel; onSaved: (r: Re
     setSaving(true);
     setError(null);
     try {
-      const updated = await patch<Reel>(`/shopkeeper/reels/${reel.id}`, { caption: caption.trim(), offer_id: offerId, product_ids: productIds });
+      const updated = await patch<Reel>(`/merchant/reels/${reel.id}`, { caption: caption.trim(), offer_id: offerId, product_ids: productIds });
       onSaved(updated);
       toast.success("Reel updated");
     } catch (err) {

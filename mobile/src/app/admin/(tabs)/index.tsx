@@ -34,7 +34,7 @@ export default function AdminOverview() {
         <View style={{ gap: 24 }}>
           <TileGrid>
             <StatTile label="Customers" value={s.users_by_role.customer} icon={Users} />
-            <StatTile label="Shopkeepers" value={s.users_by_role.shopkeeper} icon={Store} />
+            <StatTile label="Merchants" value={s.users_by_role.merchant} icon={Store} />
             <StatTile label="Shops" value={s.shops} icon={Store} />
             <StatTile label="Live offers" value={s.active_offers} icon={TicketPercent} />
             <StatTile label="Reels" value={s.reels} icon={Clapperboard} />
@@ -66,7 +66,7 @@ export default function AdminOverview() {
                 </Card>
                 <Card style={{ gap: 12 }}>
                   <Txt weight="700">Signups per day</Txt>
-                  <DayChart points={insights.data.signups.map((p) => ({ day: p.day, value: p.customers + p.shopkeepers }))} />
+                  <DayChart points={insights.data.signups.map((p) => ({ day: p.day, value: p.customers + p.merchants }))} />
                 </Card>
                 <Card style={{ gap: 10 }}>
                   <Txt weight="700">Cities</Txt>

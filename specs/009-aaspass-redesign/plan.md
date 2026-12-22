@@ -38,7 +38,7 @@ an Edit mode; and move the catalog item form to its own sectioned page with a li
    `.aas-hero`, keyed on `.dark` instead of `data-theme`. `preserveAspectRatio` switches to
    `xMidYMin slice` under 820 px, as in the reference script, via a tiny client component.
 3. **Landing stats.** `GET /api/public/stats` (no auth) returns `{shops, items, live_offers, areas}`
-   counted over active shopkeepers' shops. The landing page is a server component and fetches it
+   counted over active merchants' shops. The landing page is a server component and fetches it
    from the backend with a 5-minute revalidate; on failure the numbers section is left out.
 4. **Hero search.** The form posts to `/customer/search?q=…`. The existing proxy already sends
    logged-out visitors to `/login?next=…`, so they land on the results after logging in.
@@ -55,7 +55,7 @@ an Edit mode; and move the catalog item form to its own sectioned page with a li
    users get city Ahmedabad. `LoginForm` loses the demo block. Docs updated.
 9. **My shop.** `MyShopPage` gets a `mode` state: `view` renders `ShopDetails` (cards plus the
    read-only `LocationMap`) with an Edit button; `edit` renders the existing `ShopForm` with Cancel.
-10. **Catalog item page.** New routes `/shopkeeper/catalog/new` and `/shopkeeper/catalog/[id]`
+10. **Catalog item page.** New routes `/merchant/catalog/new` and `/merchant/catalog/[id]`
     render `CatalogItemEditor`: the existing form logic regrouped into section cards, plus an
     `ItemPreview` card (sticky on `lg`), and a sticky action bar. The catalog list links to these
     pages instead of opening the dialog. After save it goes back with `?saved=<id>` for the toast.
@@ -91,8 +91,8 @@ frontend/src/
 ├── components/landing/*                    # hero scene, stats, sections
 ├── components/brand.tsx, app-shell.tsx
 ├── components/auth/login-form.tsx, signup-form.tsx, profile-form.tsx
-├── components/nearby/shops-map.tsx, components/shopkeeper/location-map.tsx, lib/map-style.ts
-├── components/shopkeeper/shop-pages.tsx, shop-details.tsx (new)
-├── app/shopkeeper/catalog/new/page.tsx, app/shopkeeper/catalog/[id]/page.tsx (new)
-└── components/shopkeeper/catalog-item-editor.tsx, item-preview.tsx (new)
+├── components/nearby/shops-map.tsx, components/merchant/location-map.tsx, lib/map-style.ts
+├── components/merchant/shop-pages.tsx, shop-details.tsx (new)
+├── app/merchant/catalog/new/page.tsx, app/merchant/catalog/[id]/page.tsx (new)
+└── components/merchant/catalog-item-editor.tsx, item-preview.tsx (new)
 ```

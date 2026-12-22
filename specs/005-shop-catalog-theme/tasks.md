@@ -13,16 +13,16 @@
 
 ## Phase 2: US1 Shop setup (P1)
 
-- [x] T006 [US1] `backend/app/api/routes/my_shop.py`: `GET/POST/PATCH /shopkeeper/shop` with ownership, 409 on second shop, Ahmedabad check, `google_maps_url` cleared on move
-- [x] T007 [US1] Shopkeeper copies of places search/reverse in `places.py`
+- [x] T006 [US1] `backend/app/api/routes/my_shop.py`: `GET/POST/PATCH /merchant/shop` with ownership, 409 on second shop, Ahmedabad check, `google_maps_url` cleared on move
+- [x] T007 [US1] Merchant copies of places search/reverse in `places.py`
 - [x] T008 [US1] Tests `backend/tests/test_my_shop.py` (create, edit, second shop 409, outside Ahmedabad 422, customer/admin refused, bad phone/handle)
-- [x] T009 [US1] Frontend: `MyShopProvider` guard in shopkeeper layout (404 → `/shopkeeper/setup`), `LocationMap` (MapLibre, draggable pin, search, use my location), `ShopForm`, pages `/shopkeeper/setup` and `/shopkeeper/shop`, nav link "My shop"
+- [x] T009 [US1] Frontend: `MyShopProvider` guard in merchant layout (404 → `/merchant/setup`), `LocationMap` (MapLibre, draggable pin, search, use my location), `ShopForm`, pages `/merchant/setup` and `/merchant/shop`, nav link "My shop"
 
 ## Phase 3: US2 Catalog management (P1)
 
 - [x] T010 [US2] Catalog routes in `my_shop.py`: list, create, patch, delete; 404 for other owners' items
 - [x] T011 [US2] Tests in `backend/tests/test_my_shop.py` (CRUD, rows order kept, half-filled row 422, > 20 rows 422, on_request without price, negative price 422, other owner 404, hidden item)
-- [x] T012 [US2] Frontend `CatalogManager` + `CatalogItemForm` (Add row, remove, move up/down, suggested titles as chips, price type select, hide toggle, delete confirm), page `/shopkeeper/catalog`, nav link "Catalog" (page title says My products / My services)
+- [x] T012 [US2] Frontend `CatalogManager` + `CatalogItemForm` (Add row, remove, move up/down, suggested titles as chips, price type select, hide toggle, delete confirm), page `/merchant/catalog`, nav link "Catalog" (page title says My products / My services)
 
 ## Phase 4: US3 Customer catalog (P1)
 
@@ -48,4 +48,4 @@
 
 - [x] T021 Docs: README feature list, `docs/SETUP.md` seed note; mark old spec 004 colour mentions as history where needed
 - [x] T022 Run pytest, tsc, lint, build; browser check of quickstart steps 2–7
-- [x] T023 Deleting a user deletes their shop through the ORM too (found while cleaning up test data); test that the seed removes retired demo shopkeepers
+- [x] T023 Deleting a user deletes their shop through the ORM too (found while cleaning up test data); test that the seed removes retired demo merchants

@@ -9,8 +9,8 @@ import { Field, FormAlert } from "@/components/auth/form-bits";
 import { ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
 import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
-import { ImageUpload } from "@/components/shopkeeper/image-upload";
-import { useMyShop } from "@/components/shopkeeper/my-shop-provider";
+import { ImageUpload } from "@/components/merchant/image-upload";
+import { useMyShop } from "@/components/merchant/my-shop-provider";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -310,7 +310,7 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
   useEffect(() => {
     if (!previewBody) return;
     const id = setTimeout(() => {
-      post<OfferPreview>("/shopkeeper/offers/preview", JSON.parse(previewBody))
+      post<OfferPreview>("/merchant/offers/preview", JSON.parse(previewBody))
         .then((p) => {
           setPreview(p);
           setPreviewKey(previewBody);
@@ -366,10 +366,10 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
     };
     try {
       const saved = existing
-        ? await patch<Offer>(`/shopkeeper/offers/${existing.id}`, body)
-        : await post<Offer>("/shopkeeper/offers", body);
+        ? await patch<Offer>(`/merchant/offers/${existing.id}`, body)
+        : await post<Offer>("/merchant/offers", body);
       toast.success(existing ? "Offer updated" : `Offer published: ${saved.headline}`);
-      router.push("/shopkeeper/offers");
+      router.push("/merchant/offers");
     } catch (err) {
       const apiError = err instanceof ApiError ? err : new ApiError(0, "Network error. Is the backend running?");
       setErrors(apiError.fieldErrors);
@@ -410,7 +410,7 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
         title={existing ? "Edit offer" : "Add an offer"}
         description="Pick the kind of offer, fill in the details and check the preview. Customers see it until the end date."
         actions={
-          <Button variant="ghost" render={<Link href="/shopkeeper/offers" />} nativeButton={false}>
+          <Button variant="ghost" render={<Link href="/merchant/offers" />} nativeButton={false}>
             <ArrowLeft aria-hidden="true" /> All offers
           </Button>
         }
@@ -566,7 +566,7 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
 
 export function OfferForm({ offerId }: { offerId?: number }) {
   const typesQuery = useApi<OfferType[]>("/offer-types");
-  const offerQuery = useApi<Offer>(offerId ? `/shopkeeper/offers/${offerId}` : null);
+  const offerQuery = useApi<Offer>(offerId ? `/merchant/offers/${offerId}` : null);
 
   const error = typesQuery.error ?? offerQuery.error;
   if (error) {

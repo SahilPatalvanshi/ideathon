@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ChevronLeft, ChevronRight, MapPin, PackageX } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, MapPin, PackageX, Play } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -11,62 +11,72 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
-import { formatDistance, lastLocation, safeImage } from "@/lib/geo";
+import { formatDistance, lastLocation, safeImage, videoPoster } from "@/lib/geo";
 import type { ItemDetail } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/** Every photo of the item: a large one with arrows, and a row of thumbnails to pick from. */
+/** Every photo, then every video, of the item: a large one with arrows, and a row of thumbnails to pick from. */
 function Gallery({ item }: { item: ItemDetail }) {
-  const photos = useMemo(
-    () => (item.image_urls?.length ? item.image_urls : item.image_url ? [item.image_url] : []).map(safeImage).filter((u): u is string => !!u),
-    [item.image_urls, item.image_url],
-  );
+  const media = useMemo(() => {
+    const photos = (item.image_urls?.length ? item.image_urls : item.image_url ? [item.image_url] : []).map(safeImage).filter((u): u is string => !!u);
+    return [
+      ...photos.map((url) => ({ url, thumb: url, kind: "photo" as const })),
+      ...(item.video_urls ?? []).map((url) => ({ url, thumb: videoPoster(url), kind: "video" as const })),
+    ];
+  }, [item.image_urls, item.image_url, item.video_urls]);
   const [index, setIndex] = useState(0);
-  const current = photos[Math.min(index, photos.length - 1)];
-  const many = photos.length > 1;
-  const go = (by: number) => setIndex((i) => (i + by + photos.length) % photos.length);
+  const current = media[Math.min(index, media.length - 1)];
+  const many = media.length > 1;
+  const go = (by: number) => setIndex((i) => (i + by + media.length) % media.length);
 
   return (
     <div className="grid min-w-0 content-start gap-3">
       <div
         className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-gradient-to-br from-secondary to-hot-soft text-secondary-foreground"
       >
-        {current ? (
+        {current?.kind === "video" ? (
+          <video key={current.url} src={current.url} poster={current.thumb} controls playsInline preload="metadata" aria-label={`${item.name}, video`} className="size-full bg-black object-contain" />
+        ) : current ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={current} alt={many ? `${item.name}, photo ${index + 1} of ${photos.length}` : item.name} className="size-full object-cover" />
+          <img src={current.url} alt={many ? `${item.name}, photo ${index + 1} of ${media.length}` : item.name} className="size-full object-cover" />
         ) : (
           <CategoryIcon name={item.shop.category?.icon ?? ""} className="size-20 opacity-60" />
         )}
         {many && (
           <>
-            <Button type="button" variant="secondary" size="icon" className="absolute left-3 top-1/2 size-10 -translate-y-1/2 rounded-full bg-background/85 shadow" onClick={() => go(-1)} aria-label="Previous photo">
+            <Button type="button" variant="secondary" size="icon" className="absolute left-3 top-1/2 size-10 -translate-y-1/2 rounded-full bg-background/85 shadow" onClick={() => go(-1)} aria-label="Previous">
               <ChevronLeft aria-hidden="true" />
             </Button>
-            <Button type="button" variant="secondary" size="icon" className="absolute right-3 top-1/2 size-10 -translate-y-1/2 rounded-full bg-background/85 shadow" onClick={() => go(1)} aria-label="Next photo">
+            <Button type="button" variant="secondary" size="icon" className="absolute right-3 top-1/2 size-10 -translate-y-1/2 rounded-full bg-background/85 shadow" onClick={() => go(1)} aria-label="Next">
               <ChevronRight aria-hidden="true" />
             </Button>
-            <span className="absolute bottom-3 right-3 rounded-full bg-black/65 px-2.5 py-1 text-xs font-semibold text-white" aria-hidden="true">
-              {index + 1} / {photos.length}
+            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/65 px-2.5 py-1 text-xs font-semibold text-white" aria-hidden="true">
+              {index + 1} / {media.length}
             </span>
           </>
         )}
       </div>
       {many && (
-        <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="All photos">
-          {photos.map((url, i) => (
-            <li key={url} className="shrink-0">
+        <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="All photos and videos">
+          {media.map((m, i) => (
+            <li key={m.url} className="shrink-0">
               <button
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`Show photo ${i + 1}`}
+                aria-label={`Show ${m.kind} ${i + 1}`}
                 aria-current={i === index ? "true" : undefined}
                 className={cn(
-                  "block size-16 overflow-hidden rounded-xl border-2 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-20",
+                  "relative block size-16 overflow-hidden rounded-xl border-2 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-20",
                   i === index ? "border-primary" : "border-transparent opacity-70 hover:opacity-100",
                 )}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={url} alt="" className="size-full object-cover" />
+                <img src={m.thumb} alt="" className="size-full object-cover" />
+                {m.kind === "video" && (
+                  <span className="absolute inset-0 grid place-items-center bg-black/30 text-white" aria-hidden="true">
+                    <Play className="size-6 fill-current" />
+                  </span>
+                )}
               </button>
             </li>
           ))}

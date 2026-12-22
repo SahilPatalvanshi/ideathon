@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Clarified with the user on 2026-12-20: no settings UI (model set in `.env` only); search for both shopkeeper and customer; fuzzy matching inside the database (no model call at search time).
+- Clarified with the user on 2026-12-20: no settings UI (model set in `.env` only); search for both merchant and customer; fuzzy matching inside the database (no model call at search time).
 - The fine-tuned model name appears only in Assumptions, as a dependency, not in requirements.

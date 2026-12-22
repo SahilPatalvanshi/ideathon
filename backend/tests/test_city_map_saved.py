@@ -13,13 +13,13 @@ def _client() -> TestClient:
 
 
 def _shops(make_user, login, cats, spots):  # noqa: F811
-    """One shop per (name, lat, lng); returns the shopkeeper clients."""
+    """One shop per (name, lat, lng); returns the merchant clients."""
     keepers = []
     for n, (name, lat, lng) in enumerate(spots):
         c = _client()
-        make_user(Role.SHOPKEEPER, f"k{n}@example.com")
+        make_user(Role.MERCHANT, f"k{n}@example.com")
         login(c, f"k{n}@example.com")
-        assert c.post("/api/shopkeeper/shop", json=_shop_body(cats, name=name, latitude=lat, longitude=lng)).status_code == 201
+        assert c.post("/api/merchant/shop", json=_shop_body(cats, name=name, latitude=lat, longitude=lng)).status_code == 201
         keepers.append(c)
     return keepers
 
@@ -45,8 +45,8 @@ def test_in_the_city_returns_every_city_shop_and_its_bounds(client, make_user, l
 
 def test_save_items_and_list_everything_saved(client, make_user, login, cats):  # noqa: F811
     keeper, = _shops(make_user, login, cats, [("Kurti House", 23.03, 72.517)])
-    shown = keeper.post("/api/shopkeeper/catalog", json={"name": "Cotton kurti", "price": 499}).json()
-    hidden = keeper.post("/api/shopkeeper/catalog", json={"name": "Old stock", "price": 99, "is_visible": False}).json()
+    shown = keeper.post("/api/merchant/catalog", json={"name": "Cotton kurti", "price": 499}).json()
+    hidden = keeper.post("/api/merchant/catalog", json={"name": "Old stock", "price": 99, "is_visible": False}).json()
 
     make_user(Role.CUSTOMER, "c@example.com")
     login(client, "c@example.com")
@@ -69,7 +69,7 @@ def test_save_items_and_list_everything_saved(client, make_user, login, cats):  
     assert saved["reels"] == [] and saved["offers"] == []
 
     # Hiding the item or deactivating the shop takes it off the list.
-    keeper.patch(f"/api/shopkeeper/catalog/{shown['id']}", json={"is_visible": False})
+    keeper.patch(f"/api/merchant/catalog/{shown['id']}", json={"is_visible": False})
     assert client.get("/api/customer/saved").json()["items"] == []
     with SessionLocal() as db:
         db.query(User).filter_by(email="k0@example.com").one().is_active = False
@@ -80,7 +80,7 @@ def test_save_items_and_list_everything_saved(client, make_user, login, cats):  
 
 
 def test_saved_is_for_customers_only(client, make_user, login):
-    make_user(Role.SHOPKEEPER, "k@example.com")
+    make_user(Role.MERCHANT, "k@example.com")
     login(client, "k@example.com")
     assert client.get("/api/customer/saved").status_code == 403
     assert client.post("/api/customer/items/1/save").status_code == 403
@@ -88,7 +88,7 @@ def test_saved_is_for_customers_only(client, make_user, login):
 
 def test_items_can_keep_a_demo_photo_path(make_user, login, cats):  # noqa: F811
     keeper, = _shops(make_user, login, cats, [("Thali Ghar", 23.03, 72.517)])
-    item = keeper.post("/api/shopkeeper/catalog", json={"name": "Thali", "price": 199, "image_url": "/catalog/thali.jpg"})
+    item = keeper.post("/api/merchant/catalog", json={"name": "Thali", "price": 199, "image_url": "/catalog/thali.jpg"})
     assert item.status_code == 201 and item.json()["image_url"] == "/catalog/thali.jpg"
-    bad = keeper.patch(f"/api/shopkeeper/catalog/{item.json()['id']}", json={"image_url": "/catalog/../secret.jpg"})
+    bad = keeper.patch(f"/api/merchant/catalog/{item.json()['id']}", json={"image_url": "/catalog/../secret.jpg"})
     assert bad.status_code == 422

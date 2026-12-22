@@ -13,11 +13,11 @@ import { ROLE_HOME } from "@/lib/roles";
 import type { User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-type SignupRole = "customer" | "shopkeeper";
+type SignupRole = "customer" | "merchant";
 
 const ROLE_OPTIONS: { value: SignupRole; title: string; text: string; icon: SectionIconName }[] = [
   { value: "customer", title: "I'm a Customer", text: "Find nearby shops, reels and live offers.", icon: "customer" },
-  { value: "shopkeeper", title: "I'm a Merchant", text: "Put your shop, reels and offers online for free.", icon: "merchant" },
+  { value: "merchant", title: "I'm a Merchant", text: "Put your shop, reels and offers online for free.", icon: "merchant" },
 ];
 
 interface FormState {
@@ -41,7 +41,7 @@ function passwordChecks(password: string) {
 
 export function SignupForm() {
   const params = useSearchParams();
-  const [role, setRole] = useState<SignupRole>(params.get("role") === "shopkeeper" ? "shopkeeper" : "customer");
+  const [role, setRole] = useState<SignupRole>(params.get("role") === "merchant" ? "merchant" : "customer");
   const [form, setForm] = useState<FormState>(EMPTY);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);

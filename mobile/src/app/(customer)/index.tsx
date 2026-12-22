@@ -9,6 +9,7 @@ import { OfferDetailSheet } from "@/components/offer-detail-sheet";
 import { Screen } from "@/components/screen";
 import { Button, Card, EmptyState, ErrorState, PageHeader, SectionTitle, Skeleton, Txt } from "@/components/ui";
 import { useApi } from "@/hooks/use-api";
+import { useSavedEvents } from "@/hooks/use-saved";
 import { useUser } from "@/lib/auth";
 import { CATEGORY_TILES, useTheme } from "@/lib/theme";
 import type { CustomerDashboard } from "@/lib/types";
@@ -16,8 +17,12 @@ import type { CustomerDashboard } from "@/lib/types";
 export default function HomeScreen() {
   const { colors, dark } = useTheme();
   const user = useUser();
-  const { data, error, loading, reload } = useApi<CustomerDashboard>("/customer/dashboard");
+  const { data, setData, error, loading, reload } = useApi<CustomerDashboard>("/customer/dashboard");
   const [openId, setOpenId] = useState<number | null>(null);
+  useSavedEvents((path, saved) => {
+    if (!path.startsWith("/customer/offers/")) return;
+    setData((d) => d && { ...d, saved_counts: { ...d.saved_counts, offers: Math.max(0, d.saved_counts.offers + (saved ? 1 : -1)) } });
+  });
 
   return (
     <Screen refreshing={loading && Boolean(data)} onRefresh={reload}>

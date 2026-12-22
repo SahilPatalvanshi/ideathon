@@ -1,4 +1,4 @@
-"""Turning catalog rows into API output (shared by the shopkeeper and customer routes)."""
+"""Turning catalog rows into API output (shared by the merchant and customer routes)."""
 
 from app.catalog.tags import full_tags
 from app.models import CatalogItem
@@ -19,6 +19,7 @@ def item_out(item: CatalogItem) -> CatalogItemOut:
         description=item.description,
         image_url=item.image_url,
         image_urls=photos_of(item.image_url, item.image_urls),
+        video_urls=item.video_urls or [],
         details=[DetailRow.model_validate(row) for row in item.details or []],
         is_visible=item.is_visible,
         position=item.position,

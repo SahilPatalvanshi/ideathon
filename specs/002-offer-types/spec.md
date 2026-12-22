@@ -6,18 +6,18 @@
 
 **Status**: Implemented
 
-**Input**: User description: "Offers can be many kinds, not only a percentage discount, matching how Ahmedabad local shops actually promote on Instagram reels, stories and posts (3 T-shirts ₹999, Buy 2 Get 1, couple entry ₹999, spend ₹2,000 get a ₹500 voucher, show this reel and get 50% off…). Support 16 offer types including a fully custom one, a clear headline badge for every offer, type filters for customers, create and edit screens for shopkeepers, and realistic-looking (fictional) Ahmedabad shops showing every type."
+**Input**: User description: "Offers can be many kinds, not only a percentage discount, matching how Ahmedabad local shops actually promote on Instagram reels, stories and posts (3 T-shirts ₹999, Buy 2 Get 1, couple entry ₹999, spend ₹2,000 get a ₹500 voucher, show this reel and get 50% off…). Support 16 offer types including a fully custom one, a clear headline badge for every offer, type filters for customers, create and edit screens for merchants, and realistic-looking (fictional) Ahmedabad shops showing every type."
 
 ## Context
 
 Today an offer can only be "N% off". Local shops in Ahmedabad promote very differently: quantity
 deals, group and couple packages, vouchers, Instagram-only offers, lucky draws. If the app can't
-express these, shopkeepers won't use it and customers won't trust it. This feature lets a
-shopkeeper describe almost any real promotion, and lets customers read and compare them at a glance.
+express these, merchants won't use it and customers won't trust it. This feature lets a
+merchant describe almost any real promotion, and lets customers read and compare them at a glance.
 
 ## Offer types
 
-| # | Type | Real-world examples | Details the shopkeeper gives | Headline badge (examples) |
+| # | Type | Real-world examples | Details the merchant gives | Headline badge (examples) |
 |---|---|---|---|---|
 | 1 | Percentage discount | 20% off all sneakers | Discount % | `20% OFF` |
 | 2 | Flat discount | ₹100 off on ₹999+ | Amount off; optional minimum bill | `₹100 OFF` |
@@ -34,7 +34,7 @@ shopkeeper describe almost any real promotion, and lets customers read and compa
 | 13 | Cashback & voucher | Spend ₹2,000 get ₹500 voucher; 20% off on next visit | Spend amount + voucher value, or next-visit discount % | `SPEND ₹2,000 GET ₹500`, `20% OFF NEXT VISIT` |
 | 14 | Social media & Instagram | Show this reel get 50% off; follow and get a gift; coupon code | Action the customer takes; reward; optional coupon code | `SHOW REEL · 50% OFF`, `CODE REEL50` |
 | 15 | Lucky draw & reward | Lucky draw on every ₹1,000 bill | Prize; optional minimum bill; optional draw date | `LUCKY DRAW` |
-| 16 | Other (custom) | "Bring 5 friends, your entry is free" | Any title, description and conditions; own short badge text | Shopkeeper's own text, or `SPECIAL OFFER` |
+| 16 | Other (custom) | "Bring 5 friends, your entry is free" | Any title, description and conditions; own short badge text | Merchant's own text, or `SPECIAL OFFER` |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -60,41 +60,41 @@ different types each show a correct, readable badge.
 
 ---
 
-### User Story 2 - Shopkeeper creates an offer of any type (Priority: P1)
+### User Story 2 - Merchant creates an offer of any type (Priority: P1)
 
-A shopkeeper opens "Add offer", picks a type from a visual list of the 16 types (each with a short
+A merchant opens "Add offer", picks a type from a visual list of the 16 types (each with a short
 example), fills in only the fields that type needs, sees a live preview of how customers will see
 the offer, and publishes it.
 
 **Why this priority**: Without a way to create typed offers the feature has no content.
 
-**Independent Test**: As `shopkeeper1`, create one offer of type "Buy X Get Y" and one "Other
-(custom)"; both appear on the shopkeeper's dashboard and on the customer home.
+**Independent Test**: As `merchant1`, create one offer of type "Buy X Get Y" and one "Other
+(custom)"; both appear on the merchant's dashboard and on the customer home.
 
 **Acceptance Scenarios**:
 
-1. **Given** the offer form, **When** the shopkeeper picks a type, **Then** only that type's fields plus the common fields (title, description, conditions, start date, end date) are shown.
-2. **Given** a type is picked, **When** the shopkeeper fills its fields, **Then** a live preview shows the badge and card exactly as customers will see it.
+1. **Given** the offer form, **When** the merchant picks a type, **Then** only that type's fields plus the common fields (title, description, conditions, start date, end date) are shown.
+2. **Given** a type is picked, **When** the merchant fills its fields, **Then** a live preview shows the badge and card exactly as customers will see it.
 3. **Given** required fields are missing or impossible (get quantity 0, end date before start date, discount above 100%), **When** they submit, **Then** each problem is shown next to its field and nothing is saved.
-4. **Given** the "Other (custom)" type, **When** the shopkeeper enters any title, description, conditions and an optional short badge text, **Then** the offer is saved without any other required fields.
-5. **Given** the shopkeeper doesn't type a title, **When** they save, **Then** a sensible title is suggested from the type's details (for example "Buy 2 Get 1 Free on kurtas"), which they can change.
+4. **Given** the "Other (custom)" type, **When** the merchant enters any title, description, conditions and an optional short badge text, **Then** the offer is saved without any other required fields.
+5. **Given** the merchant doesn't type a title, **When** they save, **Then** a sensible title is suggested from the type's details (for example "Buy 2 Get 1 Free on kurtas"), which they can change.
 
 ---
 
-### User Story 3 - Shopkeeper edits and removes offers (Priority: P1)
+### User Story 3 - Merchant edits and removes offers (Priority: P1)
 
-A shopkeeper sees all their offers with their type and status (live, scheduled, ended), and can
+A merchant sees all their offers with their type and status (live, scheduled, ended), and can
 edit or delete any of them, including changing the type.
 
-**Independent Test**: As `shopkeeper1`, change an offer's end date, then delete another; the
+**Independent Test**: As `merchant1`, change an offer's end date, then delete another; the
 customer view reflects both changes.
 
 **Acceptance Scenarios**:
 
-1. **Given** the shopkeeper dashboard, **Then** each offer shows its type, badge and status.
-2. **Given** an offer, **When** the shopkeeper edits it and saves, **Then** customers see the new version.
-3. **Given** an offer, **When** the shopkeeper deletes it and confirms, **Then** it disappears everywhere, and reels that showed it no longer show an offer badge.
-4. **Given** another shopkeeper's offer, **When** a shopkeeper tries to edit or delete it, **Then** it is refused.
+1. **Given** the merchant dashboard, **Then** each offer shows its type, badge and status.
+2. **Given** an offer, **When** the merchant edits it and saves, **Then** customers see the new version.
+3. **Given** an offer, **When** the merchant deletes it and confirms, **Then** it disappears everywhere, and reels that showed it no longer show an offer badge.
+4. **Given** another merchant's offer, **When** a merchant tries to edit or delete it, **Then** it is refused.
 
 ---
 
@@ -133,10 +133,10 @@ for all 16 types.
 
 ### Edge Cases
 
-- A shopkeeper changes an offer's type: details that belong only to the old type are discarded, and the badge is rebuilt.
+- A merchant changes an offer's type: details that belong only to the old type are discarded, and the badge is rebuilt.
 - Very long custom badge text is refused (limit 24 characters) so cards stay readable.
 - Prices are whole rupees; amounts like ₹1,499 and ₹2,00,000 display with Indian digit grouping.
-- An offer that starts in the future is shown to the shopkeeper as "Scheduled" and hidden from customers until it starts.
+- An offer that starts in the future is shown to the merchant as "Scheduled" and hidden from customers until it starts.
 - Existing percentage offers created before this feature keep working and appear as type "Percentage discount".
 - A "Free" food & experience package shows "FREE" instead of "₹0".
 - Group offers where everyone pays (pay-for equal to group size) are refused as not an offer.
@@ -147,14 +147,14 @@ for all 16 types.
 
 - **FR-001**: The system MUST support exactly the 16 offer types listed above, each with a name, a short example and an icon.
 - **FR-002**: Every offer MUST have a type, a title, start and end dates, and MAY have a description and conditions (terms).
-- **FR-003**: Each type MUST require and validate only its own details, as listed in the "Details the shopkeeper gives" column.
-- **FR-004**: The system MUST build a headline badge for every offer from its type and details, following the examples in the table; for "Other (custom)" it MUST use the shopkeeper's badge text (max 24 characters) or "SPECIAL OFFER".
-- **FR-005**: Shopkeepers MUST be able to create, edit and delete only their own shop's offers.
+- **FR-003**: Each type MUST require and validate only its own details, as listed in the "Details the merchant gives" column.
+- **FR-004**: The system MUST build a headline badge for every offer from its type and details, following the examples in the table; for "Other (custom)" it MUST use the merchant's badge text (max 24 characters) or "SPECIAL OFFER".
+- **FR-005**: Merchants MUST be able to create, edit and delete only their own shop's offers.
 - **FR-006**: The offer form MUST show a live preview of the customer-facing card before saving.
 - **FR-007**: Customers MUST only see offers that have started and not yet ended (end date included).
 - **FR-008**: Customers MUST be able to filter live offers by one or more types and see a count per type.
 - **FR-009**: Coupon codes on social media offers MUST be shown clearly and be copyable in one tap.
-- **FR-010**: The shopkeeper dashboard MUST show each offer's type, badge and status (live, scheduled, ended).
+- **FR-010**: The merchant dashboard MUST show each offer's type, badge and status (live, scheduled, ended).
 - **FR-011**: Deleting an offer MUST detach it from any reel, which then shows no offer badge.
 - **FR-012**: Existing percentage offers MUST be kept and shown as "Percentage discount" offers.
 - **FR-013**: The demo data MUST contain fictional Ahmedabad shops in the listed areas and categories, with at least one live offer of every type, and MUST NOT use real business names or handles.
@@ -171,7 +171,7 @@ for all 16 types.
 ### Measurable Outcomes
 
 - **SC-001**: All 11 real promotion formats from the research (3 T-shirts ₹1,000; 7 shirts ₹1,000; Buy 1 Get 1; Buy 2 Get 1 Free; spend-and-get voucher; ₹99 drink; show-the-reel discount; ₹390 main course; free candlelight dinner; ₹399–₹599 kurtas; lucky draw) can be entered without using "Other (custom)", except where noted in Assumptions.
-- **SC-002**: A shopkeeper can publish a new offer of any type in under 90 seconds.
+- **SC-002**: A merchant can publish a new offer of any type in under 90 seconds.
 - **SC-003**: In a hallway test, 9 out of 10 people correctly say what a deal is from its badge alone.
 - **SC-004**: After seeding, all 16 types have at least one live offer visible to customers.
 - **SC-005**: No customer ever sees an offer whose end date has passed or whose start date hasn't come.
@@ -183,4 +183,4 @@ for all 16 types.
 - **Comparing offers side by side** is feature 014; this feature only provides badges and type filters.
 - Demo shop names, people and handles are invented. Areas are real Ahmedabad neighbourhoods so the demo feels local.
 - Amounts are in Indian rupees, whole numbers only.
-- One shop per shopkeeper still applies. Editing the shop profile is a separate roadmap feature; the new demo shops come from the seed.
+- One shop per merchant still applies. Editing the shop profile is a separate roadmap feature; the new demo shops come from the seed.

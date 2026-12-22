@@ -50,9 +50,9 @@ def _client(login, email: str) -> TestClient:
 @pytest.fixture
 def world(make_user, login):
     """Two shops (near and far from HERE), a customer and an admin."""
-    near_owner = make_user(Role.SHOPKEEPER, "near@example.com")
-    far_owner = make_user(Role.SHOPKEEPER, "far@example.com")
-    make_user(Role.SHOPKEEPER, "noshop@example.com")
+    near_owner = make_user(Role.MERCHANT, "near@example.com")
+    far_owner = make_user(Role.MERCHANT, "far@example.com")
+    make_user(Role.MERCHANT, "noshop@example.com")
     make_user(Role.CUSTOMER, "priya@example.com")
     make_user(Role.CUSTOMER, "rohan@example.com")
     make_user(Role.ADMIN, "admin@example.com")
@@ -92,7 +92,7 @@ def world(make_user, login):
 
 def _upload(client: TestClient, path: Path, **fields):
     with path.open("rb") as f:
-        return client.post("/api/shopkeeper/reels", files={"video": (path.name, f, "video/mp4")}, data=fields)
+        return client.post("/api/merchant/reels", files={"video": (path.name, f, "video/mp4")}, data=fields)
 
 
 def _db_reel(shop_id: int, caption: str, status: str = "live", **kw) -> int:
@@ -103,7 +103,7 @@ def _db_reel(shop_id: int, caption: str, status: str = "live", **kw) -> int:
         return reel.id
 
 
-# ---------- US1: shopkeeper uploads ----------
+# ---------- US1: merchant uploads ----------
 
 def test_upload_processes_to_live_with_offer_and_products(world, clips):
     res = _upload(world["keeper"], clips["short"], caption="  New kicks  ", offer_id=world["live"],
@@ -111,7 +111,7 @@ def test_upload_processes_to_live_with_offer_and_products(world, clips):
     assert res.status_code == 202, res.text
     reel_id = res.json()["id"]
     # TestClient runs background tasks before returning, so processing is already done.
-    reel = world["keeper"].get(f"/api/shopkeeper/reels/{reel_id}").json()
+    reel = world["keeper"].get(f"/api/merchant/reels/{reel_id}").json()
     assert reel["status"] == "live", reel
     assert reel["caption"] == "New kicks"
     assert reel["offer"]["title"] == "20 off"
@@ -130,10 +130,10 @@ def test_upload_limits(world, clips):
     assert fake.status_code == 415 and "not a supported video" in fake.json()["detail"]
     long = _upload(keeper, clips["long"])
     assert long.status_code == 422 and "90 seconds" in long.json()["detail"]
-    big = keeper.post("/api/shopkeeper/reels", files={"video": ("big.mp4", b"x", "video/mp4")},
+    big = keeper.post("/api/merchant/reels", files={"video": ("big.mp4", b"x", "video/mp4")},
                       headers={"content-length": str(60 * 1024 * 1024)})
     assert big.status_code in (400, 413)
-    assert keeper.get("/api/shopkeeper/reels").json() == []
+    assert keeper.get("/api/merchant/reels").json() == []
 
 
 def test_upload_rejects_foreign_or_ended_offer_and_products(world, clips):
@@ -145,7 +145,7 @@ def test_upload_rejects_foreign_or_ended_offer_and_products(world, clips):
     assert _upload(keeper, clips["short"], product_ids=six).status_code == 422
 
 
-def test_only_shopkeepers_with_a_shop_upload(world, clips, login):
+def test_only_merchants_with_a_shop_upload(world, clips, login):
     assert _upload(world["customer"], clips["short"]).status_code == 403
     assert _upload(world["admin"], clips["short"]).status_code == 403
     assert _upload(_client(login, "noshop@example.com"), clips["short"]).status_code == 400
@@ -153,7 +153,7 @@ def test_only_shopkeepers_with_a_shop_upload(world, clips, login):
 
 def test_edit_and_delete_own_reel_only(world, clips):
     reel_id = _upload(world["keeper"], clips["short"]).json()["id"]
-    url = f"/api/shopkeeper/reels/{reel_id}"
+    url = f"/api/merchant/reels/{reel_id}"
     res = world["keeper"].patch(url, json={"caption": "Edited", "offer_id": world["live"],
                                            "product_ids": [world["items"][3]]})
     assert res.status_code == 200, res.text
@@ -209,7 +209,7 @@ def test_customer_never_sees_ended_offer_or_hidden_reel_media(world):
     assert customer.get(f"/api/customer/reels/{hidden}").status_code == 404
     assert customer.get(f"/api/reels/{hidden}/video").status_code == 404
     # The owner still sees it in their list, offer included.
-    mine = {r["caption"]: r for r in world["keeper"].get("/api/shopkeeper/reels").json()}
+    mine = {r["caption"]: r for r in world["keeper"].get("/api/merchant/reels").json()}
     assert mine["hidden"]["status"] == "hidden" and mine["ended offer"]["offer"]["title"] == "Old"
 
 
@@ -254,7 +254,7 @@ def test_comments_and_shop_replies(world):
     first = c.post(base, json={"body": "<b>Nice</b> shoes!"}).json()
     second = c2.post(base, json={"body": "Price?"}).json()
 
-    reply = keeper.post(f"/api/shopkeeper/reels/{reel}/comments/{second['id']}/replies", json={"body": "₹999"})
+    reply = keeper.post(f"/api/merchant/reels/{reel}/comments/{second['id']}/replies", json={"body": "₹999"})
     assert reply.status_code == 201 and reply.json()["is_shop"] is True
 
     listed = c.get(base).json()
@@ -264,10 +264,10 @@ def test_comments_and_shop_replies(world):
 
     # Customers delete only their own; the other shop can't touch these comments.
     assert c.delete(f"{base}/{second['id']}").status_code == 404
-    assert world["far_keeper"].delete(f"/api/shopkeeper/reels/{reel}/comments/{first['id']}").status_code == 404
+    assert world["far_keeper"].delete(f"/api/merchant/reels/{reel}/comments/{first['id']}").status_code == 404
     assert c.delete(f"{base}/{first['id']}").status_code == 204
     # The shop deletes a comment with its reply.
-    assert keeper.delete(f"/api/shopkeeper/reels/{reel}/comments/{second['id']}").status_code == 204
+    assert keeper.delete(f"/api/merchant/reels/{reel}/comments/{second['id']}").status_code == 204
     assert c.get(base).json() == []
     assert c.get(f"/api/customer/reels/{reel}").json()["comments"] == 0
 
@@ -314,7 +314,7 @@ def test_dismiss_keeps_reel_live(world):
 
 # ---------- US5: insights ----------
 
-def test_shopkeeper_dashboard_counts(world):
+def test_merchant_dashboard_counts(world):
     reel = _db_reel(world["near"], "r")
     c = world["customer"]
     c.post(f"/api/customer/reels/{reel}/like")
@@ -322,7 +322,7 @@ def test_shopkeeper_dashboard_counts(world):
     c.post(f"/api/customer/reels/{reel}/save")
     c.post(f"/api/customer/reels/{reel}/share")
     c.post(f"/api/customer/reels/{reel}/comments", json={"body": "hi"})
-    totals = world["keeper"].get("/api/shopkeeper/dashboard").json()["totals"]
+    totals = world["keeper"].get("/api/merchant/dashboard").json()["totals"]
     assert {k: totals[k] for k in ("reels", "views", "likes", "reel_saves", "reel_comments", "reel_shares")} == {
         "reels": 1, "views": 1, "likes": 1, "reel_saves": 1, "reel_comments": 1, "reel_shares": 1,
     }

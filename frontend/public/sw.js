@@ -11,7 +11,7 @@
  *
  * Bump VERSION when these rules or the pre-cached files change; old caches are deleted on activate.
  */
-const VERSION = "v1";
+const VERSION = "v3";
 const CACHE = `shopnear-static-${VERSION}`;
 const OFFLINE_URL = "/offline";
 const PRECACHE = [

@@ -8,12 +8,13 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Response, status
 from sqlalchemy import delete, func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import joinedload
 
 from app.api.deps import CustomerUser, DbSession
 from app.reels.serialize import customer_reels_out, reel_load_options, visible_to_customers
 from app.geo import bounding_box, haversine_m
-from app.models import CatalogItem, Category, Offer, Reel, Save, Shop, User
+from app.models import CatalogItem, Category, Offer, Reel, Save, Shop, ShopReview, User
 from app.offers.serialize import offer_out
 from app.offers.types import discount_percent, headline_for
 from app.schemas import (
@@ -29,8 +30,10 @@ from app.schemas import (
     ShopProfile,
 )
 from app.schemas.catalog import CustomerCatalog, price_label
+from app.schemas.reviews import ReviewIn, ShopReviews
+from app.reviews import ratings_for, shop_reviews
 from app.catalog.items import item_out
-from app.catalog.saves import saved_item_ids
+from app.catalog.saves import mark_saved_offers, saved_item_ids
 from app.core.cities import CITY_BOUNDS, check_city
 
 PREVIEW_PHOTOS = 3
@@ -164,6 +167,7 @@ def nearby_shops(
             live_by_shop.setdefault(offer.shop_id, []).append(offer)
 
     facts = _catalog_facts(db, [s.id for s, _ in candidates])
+    ratings = ratings_for(db, [s.id for s, _ in candidates])
     items: list[NearbyShop] = []
     for shop, distance in candidates:
         live = sorted(live_by_shop.get(shop.id, []), key=_best_key)
@@ -194,6 +198,7 @@ def nearby_shops(
                     end_date=best.end_date,
                 ) if best else None,
                 **facts.get(shop.id, {}),
+                **ratings.get(shop.id, {}),
             )
         )
 
@@ -237,12 +242,39 @@ def shop_profile(
         item_count=db.scalar(
             select(func.count(CatalogItem.id)).where(CatalogItem.shop_id == shop.id, CatalogItem.is_visible)
         ) or 0,
+        **ratings_for(db, [shop.id]).get(shop.id, {}),
     )
+
+
+@router.get("/{shop_id}/reviews", response_model=ShopReviews)
+def list_reviews(shop_id: int, user: CustomerUser, db: DbSession) -> ShopReviews:
+    return shop_reviews(db, _shop_or_404(db, shop_id).id, user.id)
+
+
+@router.put("/{shop_id}/reviews/mine", response_model=ShopReviews)
+def rate_shop(shop_id: int, data: ReviewIn, user: CustomerUser, db: DbSession) -> ShopReviews:
+    """Give stars and an optional message; rating the same shop again replaces the earlier review."""
+    shop = _shop_or_404(db, shop_id)
+    review = insert(ShopReview).values(shop_id=shop.id, user_id=user.id, **data.model_dump())
+    db.execute(review.on_conflict_do_update(
+        constraint="uq_shop_review_user",
+        set_={"stars": review.excluded.stars, "body": review.excluded.body, "updated_at": func.now()},
+    ))
+    db.commit()
+    return shop_reviews(db, shop.id, user.id)
+
+
+@router.delete("/{shop_id}/reviews/mine", response_model=ShopReviews)
+def remove_review(shop_id: int, user: CustomerUser, db: DbSession) -> ShopReviews:
+    shop = _shop_or_404(db, shop_id)
+    db.execute(delete(ShopReview).where(ShopReview.shop_id == shop.id, ShopReview.user_id == user.id))
+    db.commit()
+    return shop_reviews(db, shop.id, user.id)
 
 
 @router.get("/{shop_id}/catalog", response_model=CustomerCatalog)
 def shop_catalog(shop_id: int, user: CustomerUser, db: DbSession) -> CustomerCatalog:
-    """The shop's visible products or services, in the shopkeeper's order (spec 005 FR-016, FR-017)."""
+    """The shop's visible products or services, in the merchant's order (spec 005 FR-016, FR-017)."""
     shop = _shop_or_404(db, shop_id)
     items = db.scalars(
         select(CatalogItem)
@@ -258,13 +290,13 @@ def shop_catalog(shop_id: int, user: CustomerUser, db: DbSession) -> CustomerCat
 
 
 @router.get("/{shop_id}/offers", response_model=list[OfferOut])
-def shop_offers(shop_id: int, _: CustomerUser, db: DbSession) -> list[OfferOut]:
+def shop_offers(shop_id: int, user: CustomerUser, db: DbSession) -> list[OfferOut]:
     shop = _shop_or_404(db, shop_id)
     today = date.today()
     offers = db.scalars(
         select(Offer).where(Offer.shop_id == shop.id, *_live(today)).options(joinedload(Offer.shop))
     ).all()
-    return [offer_out(o, today) for o in sorted(offers, key=_best_key)]
+    return mark_saved_offers(db, user.id, [offer_out(o, today) for o in sorted(offers, key=_best_key)])
 
 
 @router.get("/{shop_id}/reels", response_model=list[ReelOut])

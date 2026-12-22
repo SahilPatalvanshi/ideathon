@@ -3,7 +3,7 @@
 # plus simple spelling-mistake rules. Some product names get typos so the model learns to
 # handle messy input.
 #
-# Product names also appear in Hinglish, Gujlish, Hindi and Gujarati script (shopkeepers type
+# Product names also appear in Hinglish, Gujlish, Hindi and Gujarati script (merchants type
 # them that way). A few product types are held out completely (test-unseen.jsonl) to check
 # that the model works on products it never saw.
 #
@@ -215,7 +215,7 @@ function Get-Name($item, $nameBase, $color, $mat, $person) {
     return $n.Substring(0, 1).ToUpper() + $n.Substring(1)
 }
 
-# Product name the way a shopkeeper might type it: "bachchon ke kale chamde ke joote",
+# Product name the way a merchant might type it: "bachchon ke kale chamde ke joote",
 # "balko mate kala chamda na boot", or in Hindi / Gujarati script.
 function Get-NativeName($item, $color, $mat, $person, [string]$lang) {
     $g = if ($lang -in @("hi", "hinglish")) { $item.hi_g } else { $item.gu_g }

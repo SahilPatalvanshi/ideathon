@@ -15,11 +15,11 @@
 - [x] T006 backend/app/reels/serialize.py + backend/app/schemas/reels.py: ReelOut / CommentOut / report shapes
 - [x] T007 backend/app/api/routes/reels_media.py: video + thumbnail with Range and visibility check
 
-## Phase 3: US1 Shopkeeper uploads a reel (P1)
+## Phase 3: US1 Merchant uploads a reel (P1)
 
-- [x] T008 [US1] backend/app/api/routes/reels_shopkeeper.py: options, upload (202 + background processing), list, get, patch, delete
+- [x] T008 [US1] backend/app/api/routes/reels_merchant.py: options, upload (202 + background processing), list, get, patch, delete
 - [x] T009 [US1] Tests: upload ok → live, too big, not a video, too long, foreign offer/product, ended offer, edit, delete removes files
-- [x] T010 [P] [US1] frontend: types + `components/reels/reel-form.tsx` (upload with progress), `shopkeeper-reels.tsx`; pages `/shopkeeper/reels`, `/new`, `/[id]`
+- [x] T010 [P] [US1] frontend: types + `components/reels/reel-form.tsx` (upload with progress), `merchant-reels.tsx`; pages `/merchant/reels`, `/new`, `/[id]`
 
 ## Phase 4: US2 Customer feed (P1)
 
@@ -39,11 +39,11 @@
 - [x] T018 [US4] Tests: report once, admin only, hide removes from feed, restore, dismiss, no auto-hide
 - [x] T019 [P] [US4] frontend `report-dialog.tsx`, `admin-reports.tsx`, page `/admin/reports`, nav item
 
-## Phase 7: US5 Shopkeeper comments + insights (P3)
+## Phase 7: US5 Merchant comments + insights (P3)
 
-- [x] T020 [US5] Shopkeeper comment list / reply / delete endpoints; dashboard totals add comments and shares
+- [x] T020 [US5] Merchant comment list / reply / delete endpoints; dashboard totals add comments and shares
 - [x] T021 [US5] Tests: reply marked shop, cannot touch other shop's comments
-- [x] T022 [P] [US5] frontend comments management on `/shopkeeper/reels/[id]`, insights counts
+- [x] T022 [P] [US5] frontend comments management on `/merchant/reels/[id]`, insights counts
 
 ## Phase 8: US6 Demo reels (P3)
 
@@ -52,6 +52,6 @@
 
 ## Phase 9: Polish
 
-- [x] T025 Nav: enable Reels for customer/shopkeeper, Reports for admin
+- [x] T025 Nav: enable Reels for customer/merchant, Reports for admin
 - [x] T026 Run `uv run pytest`, `npx tsc --noEmit`, `npm run lint`, `npm run build`
 - [x] T027 Update specs/README.md roadmap, README, docs/SETUP.md (media folder, ffmpeg bundled)

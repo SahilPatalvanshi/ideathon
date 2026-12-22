@@ -1,16 +1,16 @@
 # ShopNear Constitution
 
 ShopNear (working name) is a local shop discovery web app: **the right product, at the right
-nearby shop, with the right offer, in one place.** Shopkeepers promote their own shop, reels and
+nearby shop, with the right offer, in one place.** Merchants promote their own shop, reels and
 offers for free; customers find everything without jumping between Google, Instagram and shops.
 The full product idea is in [`docs/idea.md`](../../docs/idea.md).
 
 ## Core Principles
 
 ### I. Two sides, three roles
-The product serves **customers** and **shopkeepers**, run by **admins**. Every feature names the
-role it is for. Each role has its own area (`/customer`, `/shopkeeper`, `/admin`) and its own API
-routes (`/api/customer/*`, `/api/shopkeeper/*`, `/api/admin/*`). A user has exactly one role.
+The product serves **customers** and **merchants**, run by **admins**. Every feature names the
+role it is for. Each role has its own area (`/customer`, `/merchant`, `/admin`) and its own API
+routes (`/api/customer/*`, `/api/merchant/*`, `/api/admin/*`). A user has exactly one role.
 
 ### II. Security is checked on the server (NON-NEGOTIABLE)
 - The FastAPI backend checks the role on **every** protected API call with `require_roles(...)`.

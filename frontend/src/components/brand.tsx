@@ -1,17 +1,31 @@
 import Link from "next/link";
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-/** The AasPass mark: a pin inside a coin of the theme colour, with a small notification dot. */
+/**
+ * The AasPass mark: a white "A" standing like a shop's roof on a tile of the theme colour, lit up inside, with
+ * a dot at the door. scripts/generate-icons.mjs draws the same shapes for the app icons.
+ */
 export function BrandMark({ className }: { className?: string }) {
+  const id = useId();
   return (
-    <svg viewBox="0 0 44 44" aria-hidden="true" className={cn("size-9 shrink-0 drop-shadow-sm", className)}>
-      <circle cx="22" cy="23" r="19" className="fill-(--coin)" />
-      <circle cx="22" cy="23" r="19" fill="#fff" fillOpacity=".14" stroke="#fff" strokeOpacity=".45" strokeWidth="1.5" />
-      <g transform="translate(11 10) scale(.92)">
-        <path fill="#fff" d="M12 29C5 20 2 16 2 11a10 10 0 0120 0c0 5-3 9-10 18z" />
-        <circle cx="12" cy="11" r="4" className="fill-(--coin-eye)" />
+    <svg viewBox="0 0 100 100" aria-hidden="true" className={cn("size-9 shrink-0", className)}>
+      <defs>
+        <linearGradient id={`${id}tile`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--mark-tile-from)" />
+          <stop offset="1" stopColor="var(--mark-tile-to)" />
+        </linearGradient>
+        <linearGradient id={`${id}glow`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--mark-glow-from)" />
+          <stop offset="1" stopColor="var(--mark-glow-to)" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="26" fill={`url(#${id}tile)`} />
+      <g transform="translate(17 15) scale(.66)">
+        <path d="M50 11.8 91.9 88.3V96.3H8.1V88.3Z" fill={`url(#${id}glow)`} />
+        <path d="M8.1 88.3 50 11.8 91.9 88.3" fill="none" stroke="#fff" strokeWidth="16.1" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="50" cy="73" r="13" fill="#fff" />
       </g>
-      <circle cx="35" cy="8" r="5.5" fill="#ff3b5c" strokeWidth="2.2" className="stroke-nav" />
     </svg>
   );
 }

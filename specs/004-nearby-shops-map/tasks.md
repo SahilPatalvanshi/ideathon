@@ -44,7 +44,7 @@ US1 map · US2 filters · US3 preview · US4 profile · US5 reels
 
 ## Phase 6: Polish
 
-- [X] T018 Optional offer image URL field in the shopkeeper offer form
+- [X] T018 Optional offer image URL field in the merchant offer form
 - [X] T019 `uv run pytest`, `npx tsc --noEmit`, `npm run lint`, `npm run build` pass; roadmap in `specs/README.md` and `README.md` updated
 
 ## Phase 7: Review fixes and US6 Your area (added 2026-12-17)

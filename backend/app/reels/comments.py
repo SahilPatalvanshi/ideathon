@@ -18,7 +18,7 @@ def comments_for(db: Session, reel: Reel, viewer: User) -> list[CommentOut]:
     shop_name = reel.shop.name
 
     def out(c: ReelComment) -> CommentOut:
-        is_shop = c.user_id == owner_id and c.user.role == Role.SHOPKEEPER
+        is_shop = c.user_id == owner_id and c.user.role == Role.MERCHANT
         return CommentOut(
             id=c.id, body=c.body, created_at=c.created_at,
             author_name=shop_name if is_shop else c.user.full_name,

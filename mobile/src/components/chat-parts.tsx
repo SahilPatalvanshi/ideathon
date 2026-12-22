@@ -3,12 +3,12 @@ import { Clapperboard, MapPin, MessagesSquare, TicketPercent, Trash2 } from "luc
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useApi } from "@/hooks/use-api";
-import { ApiError, del, post } from "@/lib/api";
+import { ApiError, del } from "@/lib/api";
 import { formatDistance } from "@/lib/format";
 import { useTheme } from "@/lib/theme";
 import type { ChatCard, ChatSummary } from "@/lib/types";
 import { CategoryIcon, RemoteImage } from "./brand";
-import { SavedIcon } from "./saved-icon";
+import { SaveButton } from "./save-button";
 import { useToast } from "./toast";
 import { Button, EmptyState, ErrorState, IconButton, Skeleton, Txt } from "./ui";
 
@@ -23,28 +23,9 @@ function openCard(card: ChatCard, onOffer: (id: number) => void) {
 
 function Card({ card, onOffer }: { card: ChatCard; onOffer: (id: number) => void }) {
   const { colors } = useTheme();
-  const toast = useToast();
-  const [saved, setSaved] = useState(card.is_saved);
-  const [busy, setBusy] = useState(false);
   const distance = formatDistance(card.distance_m);
   const where = [distance && `${distance} away`, card.detail].filter(Boolean).join(" · ");
   const Icon = card.kind === "reel" ? Clapperboard : TicketPercent;
-
-  async function toggle() {
-    const next = !saved;
-    const path = `/customer/${PATH[card.kind]}/${card.id}/save`;
-    setSaved(next);
-    setBusy(true);
-    try {
-      await (next ? post(path) : del(path));
-      toast.success(next ? "Saved" : "Removed from saved");
-    } catch (err) {
-      setSaved(!next);
-      toast.error(err instanceof ApiError ? err.message : "Couldn't update Saved");
-    } finally {
-      setBusy(false);
-    }
-  }
 
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -91,16 +72,7 @@ function Card({ card, onOffer }: { card: ChatCard; onOffer: (id: number) => void
           ) : null}
         </View>
       </Pressable>
-      <Pressable
-        onPress={() => void toggle()}
-        disabled={busy}
-        accessibilityRole="button"
-        accessibilityState={{ selected: saved }}
-        accessibilityLabel={saved ? `Remove ${card.title} from Saved` : `Save ${card.title}`}
-        style={styles.save}
-      >
-        <SavedIcon size={20} color={saved ? colors.brand : colors.mutedForeground} fill={saved ? colors.brand : "transparent"} />
-      </Pressable>
+      <SaveButton path={`/customer/${PATH[card.kind]}/${card.id}/save`} name={card.title} initial={card.is_saved} style={styles.save} />
     </View>
   );
 }

@@ -129,9 +129,9 @@ def test_breakdowns_group_people_and_hide_small_audiences():
 def test_shop_insights_count_this_shop_only(make_user, login, cats):  # noqa: F811
     keeper, other = _client(), _client()
     for c, email in ((keeper, "k1@example.com"), (other, "k2@example.com")):
-        make_user(Role.SHOPKEEPER, email)
+        make_user(Role.MERCHANT, email)
         login(c, email)
-        assert c.post("/api/shopkeeper/shop", json=_shop_body(cats, name=email)).status_code == 201
+        assert c.post("/api/merchant/shop", json=_shop_body(cats, name=email)).status_code == 201
 
     customers = [make_user(Role.CUSTOMER, f"c{n}@example.com") for n in range(6)]
     now = datetime.now(UTC)
@@ -154,7 +154,7 @@ def test_shop_insights_count_this_shop_only(make_user, login, cats):  # noqa: F8
         db.get(User, customers[5].id).is_active = False  # their activity counts, but not as a person
         db.commit()
 
-    data = keeper.get("/api/shopkeeper/insights?days=30").json()
+    data = keeper.get("/api/merchant/insights?days=30").json()
     assert data["totals"]["offer_views"] == 6 and data["totals"]["people"] == 5
     assert data["previous"]["offer_views"] == 1
     assert len(data["daily"]) == 30 and sum(d["offer_views"] for d in data["daily"]) == 6
@@ -162,21 +162,21 @@ def test_shop_insights_count_this_shop_only(make_user, login, cats):  # noqa: F8
     assert {b["key"]: b["count"] for b in data["audience"]["gender"]}["male"] == 3
     assert data["top_offers"][0]["views"] == 6
 
-    week = keeper.get("/api/shopkeeper/insights?days=7").json()
+    week = keeper.get("/api/merchant/insights?days=7").json()
     assert len(week["daily"]) == 7
-    assert keeper.get("/api/shopkeeper/insights?days=12").status_code == 422
+    assert keeper.get("/api/merchant/insights?days=12").status_code == 422
 
 
 def test_insights_role_checks(client, make_user, login):
     make_user(Role.CUSTOMER, "c@example.com")
     login(client, "c@example.com")
-    assert client.get("/api/shopkeeper/insights").status_code == 403
+    assert client.get("/api/merchant/insights").status_code == 403
     assert client.get("/api/admin/insights").status_code == 403
 
     keeper = _client()
-    make_user(Role.SHOPKEEPER, "k@example.com")
+    make_user(Role.MERCHANT, "k@example.com")
     login(keeper, "k@example.com")
-    assert keeper.get("/api/shopkeeper/insights").status_code == 404  # no shop yet
+    assert keeper.get("/api/merchant/insights").status_code == 404  # no shop yet
     assert keeper.get("/api/admin/insights").status_code == 403
 
 

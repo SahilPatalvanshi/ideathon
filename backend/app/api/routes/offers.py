@@ -1,4 +1,4 @@
-"""Offer types (public), shopkeeper offer management and the customer offer list."""
+"""Offer types (public), merchant offer management and the customer offer list."""
 
 from dataclasses import asdict
 from datetime import date
@@ -9,7 +9,8 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import joinedload
 
 from app import images
-from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
+from app.api.deps import CustomerUser, DbSession, MerchantUser
+from app.catalog.saves import mark_saved_offers
 from app.models import Offer, Reel, Shop, User
 from app.offers.serialize import clean_offer_input, offer_out, suggested_title, with_counts
 from app.offers.views import recent_viewers, record_view, viewer_summaries, viewers_by_area
@@ -44,7 +45,7 @@ def offer_types() -> list[OfferTypeOut]:
     ]
 
 
-# ---------- shopkeeper ----------
+# ---------- merchant ----------
 
 def _own_shop(db: DbSession, user: User) -> Shop:
     shop = db.scalar(select(Shop).where(Shop.owner_id == user.id))
@@ -78,8 +79,8 @@ def _apply(offer: Offer, data: OfferIn) -> None:
     offer.end_date = data.end_date  # type: ignore[assignment]
 
 
-@router.get("/shopkeeper/offers", response_model=list[OfferOut])
-def my_offers(user: ShopkeeperUser, db: DbSession) -> list[OfferOut]:
+@router.get("/merchant/offers", response_model=list[OfferOut])
+def my_offers(user: MerchantUser, db: DbSession) -> list[OfferOut]:
     today = date.today()
     offers = db.scalars(
         select(Offer).join(Shop).where(Shop.owner_id == user.id).options(joinedload(Offer.shop))
@@ -88,12 +89,12 @@ def my_offers(user: ShopkeeperUser, db: DbSession) -> list[OfferOut]:
     return with_counts(db, [offer_out(o, today) for o in offers])
 
 
-@router.get("/shopkeeper/offers/{offer_id}/viewers", response_model=ShopViewerPage)
-def my_offer_viewers(offer_id: int, user: ShopkeeperUser, db: DbSession) -> ShopViewerPage:
+@router.get("/merchant/offers/{offer_id}/viewers", response_model=ShopViewerPage)
+def my_offer_viewers(offer_id: int, user: MerchantUser, db: DbSession) -> ShopViewerPage:
     offer = _own_offer(db, user, offer_id)
     [counted] = with_counts(db, [offer_out(offer, date.today())])
     items = [
-        # Name and area only: shopkeepers never receive a customer's email or phone.
+        # Name and area only: merchants never receive a customer's email or phone.
         ShopViewerOut(full_name=v.user.full_name, area=v.user.area, views=v.views, last_viewed=v.last_viewed)
         for v in viewer_summaries(db, offer.id)
     ]
@@ -101,8 +102,8 @@ def my_offer_viewers(offer_id: int, user: ShopkeeperUser, db: DbSession) -> Shop
     return ShopViewerPage(views=counted.views or 0, viewers=counted.viewers or 0, items=items, by_area=by_area)
 
 
-@router.get("/shopkeeper/offer-viewers", response_model=ShopAudience)
-def my_offer_audience(user: ShopkeeperUser, db: DbSession) -> ShopAudience:
+@router.get("/merchant/offer-viewers", response_model=ShopAudience)
+def my_offer_audience(user: MerchantUser, db: DbSession) -> ShopAudience:
     """Who viewed this shop's offers and from which areas. Names and areas only, never contact details."""
     shop = db.scalar(select(Shop).where(Shop.owner_id == user.id))
     if shop is None:
@@ -124,8 +125,8 @@ def my_offer_audience(user: ShopkeeperUser, db: DbSession) -> ShopAudience:
     )
 
 
-@router.post("/shopkeeper/offers/preview", response_model=OfferPreview)
-def preview_offer(data: OfferIn, user: ShopkeeperUser) -> OfferPreview:
+@router.post("/merchant/offers/preview", response_model=OfferPreview)
+def preview_offer(data: OfferIn, user: MerchantUser) -> OfferPreview:
     data = clean_offer_input(data, require_dates=False)
     return OfferPreview(
         headline=headline_for(data.offer_type, data.details, data.badge_text),
@@ -134,8 +135,8 @@ def preview_offer(data: OfferIn, user: ShopkeeperUser) -> OfferPreview:
     )
 
 
-@router.post("/shopkeeper/offers", response_model=OfferOut, status_code=status.HTTP_201_CREATED)
-def create_offer(data: OfferIn, user: ShopkeeperUser, db: DbSession) -> OfferOut:
+@router.post("/merchant/offers", response_model=OfferOut, status_code=status.HTTP_201_CREATED)
+def create_offer(data: OfferIn, user: MerchantUser, db: DbSession) -> OfferOut:
     shop = _own_shop(db, user)
     data = clean_offer_input(data, require_dates=True)
     offer = Offer(shop_id=shop.id)
@@ -146,13 +147,13 @@ def create_offer(data: OfferIn, user: ShopkeeperUser, db: DbSession) -> OfferOut
     return offer_out(offer, date.today())
 
 
-@router.get("/shopkeeper/offers/{offer_id}", response_model=OfferOut)
-def get_offer(offer_id: int, user: ShopkeeperUser, db: DbSession) -> OfferOut:
+@router.get("/merchant/offers/{offer_id}", response_model=OfferOut)
+def get_offer(offer_id: int, user: MerchantUser, db: DbSession) -> OfferOut:
     return offer_out(_own_offer(db, user, offer_id), date.today())
 
 
-@router.patch("/shopkeeper/offers/{offer_id}", response_model=OfferOut)
-def update_offer(offer_id: int, data: OfferIn, user: ShopkeeperUser, db: DbSession) -> OfferOut:
+@router.patch("/merchant/offers/{offer_id}", response_model=OfferOut)
+def update_offer(offer_id: int, data: OfferIn, user: MerchantUser, db: DbSession) -> OfferOut:
     offer = _own_offer(db, user, offer_id)
     data = clean_offer_input(data, require_dates=True)
     old_image = offer.image_url
@@ -163,8 +164,8 @@ def update_offer(offer_id: int, data: OfferIn, user: ShopkeeperUser, db: DbSessi
     return offer_out(offer, date.today())
 
 
-@router.delete("/shopkeeper/offers/{offer_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_offer(offer_id: int, user: ShopkeeperUser, db: DbSession) -> Response:
+@router.delete("/merchant/offers/{offer_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_offer(offer_id: int, user: MerchantUser, db: DbSession) -> Response:
     offer = _own_offer(db, user, offer_id)
     db.execute(update(Reel).where(Reel.offer_id == offer.id).values(offer_id=None))
     images.delete_unused(db, user.id, [offer.image_url])
@@ -203,10 +204,10 @@ def _live_offer(db: DbSession, offer_id: int) -> Offer:
 
 
 @router.get("/customer/offers/{offer_id}", response_model=OfferDetail)
-def customer_offer_detail(offer_id: int, _: CustomerUser, db: DbSession) -> OfferDetail:
+def customer_offer_detail(offer_id: int, user: CustomerUser, db: DbSession) -> OfferDetail:
     offer = _live_offer(db, offer_id)
     shop = offer.shop
-    return OfferDetail(
+    detail = OfferDetail(
         **offer_out(offer, date.today()).model_dump(),
         shop=OfferShopInfo(
             name=shop.name, area=shop.area, address=shop.address, phone=shop.phone,
@@ -214,6 +215,8 @@ def customer_offer_detail(offer_id: int, _: CustomerUser, db: DbSession) -> Offe
             google_maps_url=shop.google_maps_url,
         ),
     )
+    mark_saved_offers(db, user.id, [detail])
+    return detail
 
 
 @router.post("/customer/offers/{offer_id}/views", response_model=ViewRecorded)
@@ -226,7 +229,7 @@ def customer_view_offer(offer_id: int, user: CustomerUser, db: DbSession, respon
 
 @router.get("/customer/offers", response_model=CustomerOfferPage)
 def customer_offers(
-    _: CustomerUser,
+    user: CustomerUser,
     db: DbSession,
     types: Annotated[str | None, Query(description="Comma-separated offer type keys", max_length=400)] = None,
 ) -> CustomerOfferPage:
@@ -241,5 +244,5 @@ def customer_offers(
     query = select(Offer).where(*live).options(joinedload(Offer.shop)).order_by(Offer.end_date, Offer.id)
     if wanted:
         query = query.where(Offer.offer_type.in_(wanted))
-    items = [offer_out(o, today) for o in db.scalars(query)]
+    items = mark_saved_offers(db, user.id, [offer_out(o, today) for o in db.scalars(query)])
     return CustomerOfferPage(items=items, counts=counts, total=sum(counts.values()))

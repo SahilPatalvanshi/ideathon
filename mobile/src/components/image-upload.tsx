@@ -63,7 +63,7 @@ export function ImageUpload({
     body.append("kind", kind);
     setBusy(true);
     try {
-      const { url } = await api<{ url: string }>("/shopkeeper/images", { method: "POST", body });
+      const { url } = await api<{ url: string }>("/merchant/images", { method: "POST", body });
       onChange(url);
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Couldn't upload the photo");

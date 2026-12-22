@@ -66,14 +66,14 @@ const NAV: Record<Role, NavItem[]> = {
     { label: "AI assistant", short: "AI", href: "/admin/ai", icon: Bot },
     { label: "Profile", href: "/admin/profile", icon: UserRound, desktopOnly: true },
   ],
-  shopkeeper: [
-    { label: "Insights", href: "/shopkeeper", icon: ChartColumn },
-    { label: "Offer insights", short: "Viewers", href: "/shopkeeper/offer-insights", icon: Eye, desktopOnly: true },
-    { label: "My shop", href: "/shopkeeper/shop", icon: Store },
-    { label: "Catalog", href: "/shopkeeper/catalog", icon: Package },
-    { label: "Reels", href: "/shopkeeper/reels", icon: Clapperboard },
-    { label: "Offers", href: "/shopkeeper/offers", icon: TicketPercent },
-    { label: "Profile", href: "/shopkeeper/profile", icon: UserRound, desktopOnly: true },
+  merchant: [
+    { label: "Insights", href: "/merchant", icon: ChartColumn },
+    { label: "Offer insights", short: "Viewers", href: "/merchant/offer-insights", icon: Eye, desktopOnly: true },
+    { label: "My shop", href: "/merchant/shop", icon: Store },
+    { label: "Catalog", href: "/merchant/catalog", icon: Package },
+    { label: "Reels", href: "/merchant/reels", icon: Clapperboard },
+    { label: "Offers", href: "/merchant/offers", icon: TicketPercent },
+    { label: "Profile", href: "/merchant/profile", icon: UserRound, desktopOnly: true },
   ],
   customer: [
     { label: "Home", href: "/customer", icon: Home },

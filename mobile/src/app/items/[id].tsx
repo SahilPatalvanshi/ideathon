@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import { ChevronRight, MapPin, PackageX } from "lucide-react-native";
 import { useMemo, useState } from "react";
@@ -6,7 +5,8 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/app-header";
 import { ChatButton } from "@/components/chat-button";
-import { CategoryIcon, RemoteImage, ShopLogo } from "@/components/brand";
+import { ShopLogo } from "@/components/brand";
+import { ItemGallery } from "@/components/item-gallery";
 import { SavedIcon } from "@/components/saved-icon";
 import { Screen } from "@/components/screen";
 import { useToast } from "@/components/toast";
@@ -101,13 +101,7 @@ export default function ItemScreen() {
     body = (
       <View style={{ gap: 32 }}>
         <View style={{ gap: 16 }}>
-          <LinearGradient colors={[colors.secondary, colors.muted]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.photo}>
-            <RemoteImage
-              url={item.image_url}
-              style={StyleSheet.absoluteFill}
-              fallback={<CategoryIcon name={item.shop.category?.icon} size={72} color={colors.secondaryForeground} />}
-            />
-          </LinearGradient>
+          <ItemGallery item={item} />
           <Badge label={item.kind === "service" ? "Service" : "Product"} />
           <View style={{ gap: 4 }}>
             <Txt heading size={26} weight="700" accessibilityRole="header">
@@ -164,6 +158,5 @@ export default function ItemScreen() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 4 },
-  photo: { aspectRatio: 4 / 3, maxHeight: 420, borderRadius: 24, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   shop: { flexDirection: "row", alignItems: "center", gap: 14, borderWidth: 1, borderRadius: 20, padding: 16 },
 });

@@ -6,7 +6,7 @@ import type { Role } from "@/lib/types";
 
 /**
  * Route guard. Runs before every page render:
- *  - /admin, /shopkeeper, /customer need a valid session with the matching role
+ *  - /admin, /merchant, /customer need a valid session with the matching role
  *  - /login and /signup send signed-in users to their own dashboard
  * The FastAPI backend checks the role again on every API call; this guard is for
  * a smooth experience (no flash of a page the user can't use).
@@ -98,5 +98,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Only pages: never API calls, Next.js internals or static files.
-  matcher: ["/admin/:path*", "/shopkeeper/:path*", "/customer/:path*", "/login", "/signup"],
+  matcher: ["/admin/:path*", "/merchant/:path*", "/customer/:path*", "/login", "/signup"],
 };

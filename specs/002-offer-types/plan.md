@@ -6,7 +6,7 @@
 
 Turn the single "N% off" offer into 16 typed offers. Each type is defined once on the backend
 (fields, validation, headline and summary rules) in a registry; the API serves that registry so the
-shopkeeper form renders fields generically and previews the badge from the server. Customers get a
+merchant form renders fields generically and previews the badge from the server. Customers get a
 filterable Offers page with counts per type. The seed adds 9 fictional Ahmedabad shops so every type
 has a live demo offer.
 
@@ -34,7 +34,7 @@ has a live demo offer.
 
 | Principle | Status |
 |---|---|
-| I. Two sides, three roles | ✅ Shopkeeper CRUD under `/api/shopkeeper/offers`; customer list under `/api/customer/offers`; type list public |
+| I. Two sides, three roles | ✅ Merchant CRUD under `/api/merchant/offers`; customer list under `/api/customer/offers`; type list public |
 | II. Security on the server | ✅ `require_roles` on every route; offers looked up by owner (404 otherwise); strict per-type validation, unknown detail keys rejected |
 | III. Fresh information only | ✅ Customers only get `live` offers; status computed from dates; scheduled offers hidden |
 | IV. Tested | ✅ Tests for all 16 badge rules, validation, ownership, filters, status; quality gates in [quickstart.md](./quickstart.md) |
@@ -71,7 +71,7 @@ backend/
 ├── app/models/shop.py    # Offer: offer_type, details, terms, badge_text; status helper
 ├── app/schemas/          # OfferIn, OfferOut (+headline, summary, status), OfferTypeOut, CustomerOfferPage
 ├── app/api/routes/
-│   ├── offers.py         # NEW: /offer-types, /shopkeeper/offers CRUD + preview, /customer/offers
+│   ├── offers.py         # NEW: /offer-types, /merchant/offers CRUD + preview, /customer/offers
 │   └── dashboards.py     # uses the new OfferOut builder
 ├── alembic/versions/     # NEW migration: typed offers
 ├── scripts/seed.py       # 13 shops, offers of all 16 types
@@ -83,11 +83,11 @@ frontend/src/
 ├── components/offer-reel-cards.tsx      # OfferCard shows headline, type, coupon copy, terms
 ├── components/offers/offer-type-icon.tsx        # NEW
 ├── components/offers/offer-form.tsx             # NEW: type picker, generic fields, live preview
-├── components/offers/shopkeeper-offers.tsx      # NEW: list with status, edit, delete
+├── components/offers/merchant-offers.tsx      # NEW: list with status, edit, delete
 ├── components/offers/customer-offers.tsx        # NEW: filter chips with counts
-├── app/shopkeeper/offers/page.tsx, new/page.tsx, [id]/page.tsx   # NEW
+├── app/merchant/offers/page.tsx, new/page.tsx, [id]/page.tsx   # NEW
 ├── app/customer/offers/page.tsx                 # NEW
-└── components/app-shell.tsx             # "Offers" nav enabled for shopkeeper and customer
+└── components/app-shell.tsx             # "Offers" nav enabled for merchant and customer
 ```
 
 **Structure Decision**: Same web-app layout as feature 001; the offer type registry gets its own

@@ -3,7 +3,7 @@
 import { Eye, MapPin, Users } from "lucide-react";
 import { initials } from "@/components/app-shell";
 import { EmptyState, ErrorState } from "@/components/dashboard-bits";
-import { AreaBars } from "@/components/shopkeeper/offer-audience";
+import { AreaBars } from "@/components/merchant/offer-audience";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -12,9 +12,9 @@ import type { Offer, ShopViewer, ViewerPage } from "@/lib/types";
 
 const when = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
-/** Who opened one of the shopkeeper's offers: name and area only (no contact details). */
+/** Who opened one of the merchant's offers: name and area only (no contact details). */
 export function ViewersDialog({ offer, onClose }: { offer: Offer | null; onClose: () => void }) {
-  const { data, error } = useApi<ViewerPage<ShopViewer>>(offer ? `/shopkeeper/offers/${offer.id}/viewers` : null);
+  const { data, error } = useApi<ViewerPage<ShopViewer>>(offer ? `/merchant/offers/${offer.id}/viewers` : null);
 
   return (
     <Dialog open={offer !== null} onOpenChange={(open) => !open && onClose()}>

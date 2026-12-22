@@ -8,7 +8,7 @@ import { useTheme } from "@/lib/theme";
 import type { OfferStatus, ReelStatus } from "@/lib/types";
 import { Badge, Card, Txt } from "./ui";
 
-/** Shared pieces of the shopkeeper (merchant) and admin screens. */
+/** Shared pieces of the merchant and admin screens. */
 
 /** Ask before something that can't be undone. Alert buttons don't work on web, so use confirm() there. */
 export function confirmAction(title: string, message: string, confirmLabel = "Delete"): Promise<boolean> {

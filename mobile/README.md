@@ -6,10 +6,10 @@ the website; after login each role lands on its own tabs:
 | Role | Tabs |
 | --- | --- |
 | **Customer** | Home, Search, Nearby (map), Reels, Offers, shop pages, Profile |
-| **Shopkeeper (merchant)** | Dashboard (stats + insights), Offers (create/edit any offer type, live preview, who viewed), Catalog (products/services, detail rows, AI search tags), Reels (upload video, attach offer/products, reply to comments), My shop (set up / edit, pin by GPS or area search) |
+| **Merchant** | Dashboard (stats + insights), Offers (create/edit any offer type, live preview, who viewed), Catalog (products/services, detail rows, AI search tags), Reels (upload video, attach offer/products, reply to comments), My shop (set up / edit, pin by GPS or area search) |
 | **Admin** | Overview (platform stats + charts), Users (search, change role, activate/deactivate), Offers, Reports (hide / restore / dismiss reported reels) |
 
-Signup lets you pick *I shop* (customer) or *I own a shop* (shopkeeper).
+Signup lets you pick *I shop* (customer) or *I own a shop* (merchant).
 
 ## Run it
 
@@ -24,7 +24,7 @@ Everything runs from the **localhost** app, project *ShopNear (Ideathon)*:
 ### In the browser
 
 Start `backend` and `mobile`, then open <http://localhost:8081>.
-Demo logins (password `Test@1234`): `customer1@example.com`, `shopkeeper1@example.com`, `admin@example.com`.
+Demo logins (password `Test@1234`): `customer1@example.com`, `merchant1@example.com`, `admin@example.com`.
 
 ### On a phone (Expo Go)
 
@@ -51,7 +51,7 @@ The backend has to be running (`uv run uvicorn app.main:app --reload --host 0.0.
 ## How it fits together
 
 - `src/app/` - screens (expo-router). `(auth)` is login/signup, `(customer)` the customer tabs, `shops/[id]` the shop page,
-  `shopkeeper/` the merchant tabs and forms, `admin/` the admin tabs. The root layout picks the group by role.
+  `merchant/` the merchant tabs and forms, `admin/` the admin tabs. The root layout picks the group by role.
 - `src/lib/api.ts` - fetch wrapper with the same cookie auth as the website. Refresh is single-flight
   because the backend logs out every session when a refresh token is reused. On phones the access token
   is also sent as a `Cookie` header for videos and images, which are behind login.

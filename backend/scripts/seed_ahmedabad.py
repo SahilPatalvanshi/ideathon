@@ -337,8 +337,8 @@ def catalog_for(pool: str, rng: random.Random) -> list[dict[str, Any]]:
     return out
 
 
-def generated_shopkeepers(first_number: int) -> list[dict[str, Any]]:
-    """Shopkeeper + shop dicts in the same shape as SHOPKEEPERS in scripts/seed.py."""
+def generated_merchants(first_number: int) -> list[dict[str, Any]]:
+    """Merchant + shop dicts in the same shape as MERCHANTS in scripts/seed.py."""
     rng = random.Random(2026)
     areas = AREAS[:]
     rng.shuffle(areas)
@@ -354,7 +354,7 @@ def generated_shopkeepers(first_number: int) -> list[dict[str, Any]]:
         address = (f"{rng.choice(PLACES)}{rng.randint(1, 40)}, {rng.choice(['Shivam', 'Shreeji', 'Sahjanand', 'Gokul', 'Akshar', 'Shivalik', 'Maruti'])} "
                    f"Complex, {area} {rng.choice(STREETS)}, Ahmedabad")
         out.append({
-            "key": f"shopkeeper{number}", "name": owner, "phone": f"98200{number:05d}",
+            "key": f"merchant{number}", "name": owner, "phone": f"98200{number:05d}",
             "shop": {
                 "name": name, "category": category, "area": area, "address": address,
                 "lat": round(lat, 6), "lng": round(lng, 6), "hours": rng.choice(HOURS[category]),

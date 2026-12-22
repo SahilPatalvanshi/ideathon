@@ -25,7 +25,7 @@ FFMPEG_TIMEOUT = 300  # seconds
 
 
 class VideoError(Exception):
-    """A video we cannot use; the message is shown to the shopkeeper."""
+    """A video we cannot use; the message is shown to the merchant."""
 
 
 def reels_dir() -> Path:
@@ -112,16 +112,16 @@ def probe(path: Path) -> Probe:
     return Probe(duration=duration, has_audio=" Audio:" in info)
 
 
-def check_upload(path: Path) -> Probe:
-    """Raise a 415 / 422 for anything that isn't a usable video of at most 90 seconds."""
+def check_upload(path: Path, max_seconds: int = MAX_SECONDS, what: str = "Reels") -> Probe:
+    """Raise a 415 / 422 for anything that isn't a usable video of at most `max_seconds`."""
     try:
         info = probe(path)
     except VideoError as e:
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, str(e)) from None
-    if info.duration > MAX_SECONDS + 0.5:
+    if info.duration > max_seconds + 0.5:
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT,
-            f"The video is {round(info.duration)} seconds long. Reels can be at most {MAX_SECONDS} seconds.",
+            f"The video is {round(info.duration)} seconds long. {what} can be at most {max_seconds} seconds.",
         )
     if info.duration < 1:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "The video is shorter than 1 second.")
@@ -147,10 +147,10 @@ def make_thumbnail(video: Path, target: Path, duration: float) -> None:
     _run(["-ss", at, "-i", str(video), "-frames:v", "1", "-vf", "scale=480:-2", "-q:v", "4", str(target)])
 
 
-def compress(source: Path, base_name: str) -> tuple[str, str, float]:
-    """Make the phone-friendly MP4 and its JPEG cover in MEDIA_DIR/reels. Returns (video, cover, seconds)."""
+def compress(source: Path, base_name: str, folder: Path | None = None) -> tuple[str, str, float]:
+    """Make the phone-friendly MP4 and its JPEG cover in `folder` (MEDIA_DIR/reels by default). Returns (video, cover, seconds)."""
     info = probe(source)
-    folder = reels_dir()
+    folder = folder or reels_dir()
     video_name, cover_name = f"{base_name}.mp4", f"{base_name}.jpg"
     video, cover = folder / video_name, folder / cover_name
     partial = folder / f"{base_name}.part.mp4"

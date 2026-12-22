@@ -1,4 +1,4 @@
-"""Shopkeeper's own shop and catalog (spec 005, contracts/api.md)."""
+"""Merchant's own shop and catalog (spec 005, contracts/api.md)."""
 
 import re
 from datetime import datetime
@@ -24,6 +24,7 @@ PriceType = Literal["fixed", "from", "on_request"]
 
 MAX_ROWS = 20
 MAX_PHOTOS = 8
+MAX_VIDEOS = 3
 MRP_MESSAGE = "The original price (MRP) must be more than the selling price"
 _PHONE = re.compile(r"^(?:\+?91)?[6-9]\d{9}$")
 _HANDLE = re.compile(r"^[A-Za-z0-9._]{1,30}$")
@@ -89,7 +90,7 @@ class GenerateTagsOut(BaseModel):
 # ---------- Shop ----------
 
 class ShopIn(BaseModel):
-    """Create the shopkeeper's shop. PATCH uses ShopUpdateIn (every field optional)."""
+    """Create the merchant's shop. PATCH uses ShopUpdateIn (every field optional)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -183,6 +184,11 @@ _Amount = Annotated[float, Field(ge=0, le=10_000_000)]
 _PhotoUrl = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
 
 
+# Videos are only ever our own uploads (app/catalog/videos.py), never outside links.
+_VideoUrl = Annotated[str, StringConstraints(pattern=r"^/api/catalog-videos/[0-9a-f]{32}\.mp4$")]
+_VideoUrls = Annotated[list[_VideoUrl], Field(max_length=MAX_VIDEOS), AfterValidator(_unique)]
+
+
 def _clean_photos(urls: list[str] | None) -> list[str] | None:
     """Drop blanks and repeats, and allow only http(s) links or our own photo URLs."""
     if urls is None:
@@ -211,6 +217,7 @@ class CatalogItemIn(BaseModel):
     image_url: _opt(500) = None
     # Every photo in order; the first is the cover. image_url is set from it.
     image_urls: Annotated[list[_PhotoUrl], Field(max_length=MAX_PHOTOS)] | None = None
+    video_urls: _VideoUrls = Field(default_factory=list)
     details: Annotated[list[DetailRow], Field(max_length=MAX_ROWS)] = Field(default_factory=list)
     is_visible: bool = True
     tags: TagSet = Field(default_factory=TagSet)
@@ -260,6 +267,7 @@ class CatalogItemUpdateIn(BaseModel):
     description: _opt(500) = None
     image_url: _opt(500) = None
     image_urls: Annotated[list[_PhotoUrl], Field(max_length=MAX_PHOTOS)] | None = None
+    video_urls: _VideoUrls | None = None
     details: Annotated[list[DetailRow], Field(max_length=MAX_ROWS)] | None = None
     is_visible: bool | None = None
     tags: TagSet | None = None
@@ -279,6 +287,10 @@ class CatalogPhotoOut(BaseModel):
     url: str
 
 
+class CatalogVideoOut(BaseModel):
+    url: str
+
+
 class CatalogItemOut(ORMModel):
     id: int
     name: str
@@ -292,6 +304,7 @@ class CatalogItemOut(ORMModel):
     description: str | None
     image_url: str | None
     image_urls: list[str] = Field(default_factory=list)
+    video_urls: list[str] = Field(default_factory=list)
     details: list[DetailRow]
     is_visible: bool
     position: int
@@ -365,6 +378,7 @@ class ItemDetail(BaseModel):
     description: str | None
     image_url: str | None
     image_urls: list[str] = Field(default_factory=list)
+    video_urls: list[str] = Field(default_factory=list)
     kind: Literal["product", "service"]
     details: list[DetailRow]
     is_saved: bool

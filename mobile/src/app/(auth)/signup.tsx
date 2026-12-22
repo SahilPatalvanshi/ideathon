@@ -30,12 +30,12 @@ function passwordChecks(password: string) {
   ];
 }
 
-/** Signup for customers and shopkeepers (merchants). Admins are made by an admin. */
+/** Signup for customers and merchants. Admins are made by an admin. */
 export default function SignupScreen() {
   const { colors } = useTheme();
   const { register } = useAuth();
   const [form, setForm] = useState<FormState>(EMPTY);
-  const [role, setRole] = useState<"customer" | "shopkeeper">("customer");
+  const [role, setRole] = useState<"customer" | "merchant">("customer");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -92,7 +92,7 @@ export default function SignupScreen() {
       <View style={{ marginTop: 22, flexDirection: "row", gap: 10 }} accessibilityRole="radiogroup">
         {([
           { value: "customer", label: "I'm a Customer", icon: ShoppingBag },
-          { value: "shopkeeper", label: "I'm a Merchant", icon: Store },
+          { value: "merchant", label: "I'm a Merchant", icon: Store },
         ] as const).map(({ value, label, icon: Icon }) => {
           const on = role === value;
           return (

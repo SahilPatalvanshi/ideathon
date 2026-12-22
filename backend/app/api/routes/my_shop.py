@@ -1,6 +1,6 @@
-"""A shopkeeper's own shop and its catalog of products or services (spec 005, contracts/api.md).
+"""A merchant's own shop and its catalog of products or services (spec 005, contracts/api.md).
 
-Everything here works only on the signed-in shopkeeper's shop. Another shopkeeper's item looks
+Everything here works only on the signed-in merchant's shop. Another merchant's item looks
 exactly like a missing one (404), so ids don't leak.
 """
 
@@ -13,20 +13,23 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload
 
 from app import images
-from app.api.deps import DbSession, ShopkeeperUser
-from app.catalog import photos
+from app.api.deps import DbSession, MerchantUser
+from app.catalog import photos, videos
 from app.catalog.items import item_out
 from app.catalog.search import match
 from app.catalog.tags import TagGeneratorError, generate_tags
 from app.core.config import get_settings
 from app.catalog.service_area import SERVICE_AREA_MESSAGE, in_service_area
 from app.models import CatalogItem, Category, Shop, User
+from app.reels.media import VideoError
+from app.reviews import shop_reviews
 from app.schemas import ShopOut
 from app.schemas.catalog import (
     CatalogItemIn,
     CatalogItemOut,
     CatalogItemUpdateIn,
     CatalogPhotoOut,
+    CatalogVideoOut,
     GenerateTagsIn,
     GenerateTagsOut,
     MyShop,
@@ -34,11 +37,13 @@ from app.schemas.catalog import (
     ShopUpdateIn,
     check_mrp,
 )
+from app.schemas.reviews import ShopReviews
 
-router = APIRouter(prefix="/shopkeeper", tags=["my shop"])
-# Product photos are public, like the links shopkeepers could already paste: <img> tags, the
+router = APIRouter(prefix="/merchant", tags=["my shop"])
+# Product photos are public, like the links merchants could already paste: <img> tags, the
 # mobile app and shared product pages load them without extra headers.
 photos_router = APIRouter(prefix="/catalog-photos", tags=["my shop"])
+videos_router = APIRouter(prefix="/catalog-videos", tags=["my shop"])  # public for the same reason
 log = logging.getLogger(__name__)
 
 _no_shop = HTTPException(status.HTTP_404_NOT_FOUND, "You haven't set up your shop yet")
@@ -81,15 +86,24 @@ def _check_location(latitude: float, longitude: float) -> None:
 # ---------- Shop ----------
 
 @router.get("/shop", response_model=MyShop)
-def get_my_shop(user: ShopkeeperUser, db: DbSession) -> MyShop:
+def get_my_shop(user: MerchantUser, db: DbSession) -> MyShop:
     shop = _my_shop(db, user)
     if shop is None:
         raise _no_shop
     return _out(db, shop)
 
 
+@router.get("/shop/reviews", response_model=ShopReviews)
+def my_shop_reviews(user: MerchantUser, db: DbSession) -> ShopReviews:
+    """What customers said about the merchant's shop. Read-only: merchants can't change reviews."""
+    shop = _my_shop(db, user)
+    if shop is None:
+        raise _no_shop
+    return shop_reviews(db, shop.id, user.id)
+
+
 @router.post("/shop", response_model=MyShop, status_code=status.HTTP_201_CREATED)
-def create_my_shop(body: ShopIn, user: ShopkeeperUser, db: DbSession) -> MyShop:
+def create_my_shop(body: ShopIn, user: MerchantUser, db: DbSession) -> MyShop:
     if _my_shop(db, user) is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, "You already have a shop. Edit it instead.")
     _check_category(db, body.category_id)
@@ -101,7 +115,7 @@ def create_my_shop(body: ShopIn, user: ShopkeeperUser, db: DbSession) -> MyShop:
 
 
 @router.patch("/shop", response_model=MyShop)
-def update_my_shop(body: ShopUpdateIn, user: ShopkeeperUser, db: DbSession) -> MyShop:
+def update_my_shop(body: ShopUpdateIn, user: MerchantUser, db: DbSession) -> MyShop:
     shop = _my_shop(db, user)
     if shop is None:
         raise _no_shop
@@ -144,7 +158,7 @@ def _item_or_404(db: DbSession, user: User, item_id: int) -> CatalogItem:
 
 @router.get("/catalog", response_model=list[CatalogItemOut])
 def list_my_catalog(
-    user: ShopkeeperUser,
+    user: MerchantUser,
     db: DbSession,
     q: Annotated[str | None, Query(min_length=2, max_length=60, description="Search by name, description or tags")] = None,
 ) -> list[CatalogItemOut]:
@@ -159,7 +173,7 @@ def list_my_catalog(
 
 
 @router.post("/catalog/generate-tags", response_model=GenerateTagsOut)
-def generate_item_tags(body: GenerateTagsIn, user: ShopkeeperUser, db: DbSession) -> GenerateTagsOut:
+def generate_item_tags(body: GenerateTagsIn, user: MerchantUser, db: DbSession) -> GenerateTagsOut:
     """Suggest search tags in five languages from the local tag model (spec 008). Saves nothing."""
     shop = _my_shop(db, user)
     if shop is None:
@@ -177,7 +191,7 @@ def generate_item_tags(body: GenerateTagsIn, user: ShopkeeperUser, db: DbSession
 
 
 @router.post("/catalog", response_model=CatalogItemOut, status_code=status.HTTP_201_CREATED)
-def create_catalog_item(body: CatalogItemIn, user: ShopkeeperUser, db: DbSession) -> CatalogItemOut:
+def create_catalog_item(body: CatalogItemIn, user: MerchantUser, db: DbSession) -> CatalogItemOut:
     shop_id = _shop_id_or_404(db, user)
     last = db.scalar(select(func.max(CatalogItem.position)).where(CatalogItem.shop_id == shop_id))
     data = body.model_dump()
@@ -191,7 +205,7 @@ def create_catalog_item(body: CatalogItemIn, user: ShopkeeperUser, db: DbSession
 @router.post("/catalog/photos", response_model=CatalogPhotoOut, status_code=status.HTTP_201_CREATED)
 async def upload_catalog_photo(
     file: Annotated[UploadFile, File(description="JPEG, PNG or WebP, at most 8 MB")],
-    user: ShopkeeperUser,
+    user: MerchantUser,
     db: DbSession,
 ) -> CatalogPhotoOut:
     """Store one product photo and return its URL, to put in the item's image_urls on save."""
@@ -212,15 +226,41 @@ def catalog_photo(name: str) -> FileResponse:
     return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=31536000, immutable"})
 
 
+@router.post("/catalog/videos", response_model=CatalogVideoOut, status_code=status.HTTP_201_CREATED)
+async def upload_catalog_video(
+    file: Annotated[UploadFile, File(description="MP4, MOV or WebM, at most 50 MB and 60 seconds")],
+    user: MerchantUser,
+    db: DbSession,
+) -> CatalogVideoOut:
+    """Compress and store one product video and return its URL, to put in the item's video_urls on save."""
+    _shop_id_or_404(db, user)
+    db.rollback()  # give the connection back while ffmpeg works
+    try:
+        url = await videos.save_video(file)
+    except VideoError as exc:
+        raise _invalid(["file"], str(exc)) from exc
+    return CatalogVideoOut(url=url)
+
+
+@videos_router.get("/{name}")
+def catalog_video(name: str) -> FileResponse:
+    """The MP4 or its poster. FileResponse answers Range requests, so phones can start early and seek."""
+    path = videos.video_path(name)
+    if path is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No video")
+    media_type = "video/mp4" if path.suffix == ".mp4" else "image/jpeg"
+    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+
 @router.get("/catalog/{item_id}", response_model=CatalogItemOut)
-def get_catalog_item(item_id: int, user: ShopkeeperUser, db: DbSession) -> CatalogItemOut:
+def get_catalog_item(item_id: int, user: MerchantUser, db: DbSession) -> CatalogItemOut:
     """One of my items, for the edit page (spec 009 US9)."""
     return item_out(_item_or_404(db, user, item_id))
 
 
 @router.patch("/catalog/{item_id}", response_model=CatalogItemOut)
 def update_catalog_item(
-    item_id: int, body: CatalogItemUpdateIn, user: ShopkeeperUser, db: DbSession
+    item_id: int, body: CatalogItemUpdateIn, user: MerchantUser, db: DbSession
 ) -> CatalogItemOut:
     item = _item_or_404(db, user, item_id)
     changes = body.model_dump(exclude_unset=True)
@@ -247,6 +287,9 @@ def update_catalog_item(
         changes["image_urls"] = [changes["image_url"]] if changes["image_url"] else []
     if "image_urls" in changes:
         changes["image_url"] = changes["image_urls"][0] if changes["image_urls"] else None
+    old_videos = list(item.video_urls or [])
+    if "video_urls" in changes:
+        changes["video_urls"] = changes["video_urls"] or []
     if changes.get("details") is None:
         changes.pop("details", None)
     if "is_visible" in changes and changes["is_visible"] is None:
@@ -260,14 +303,17 @@ def update_catalog_item(
     db.refresh(item)
     if "image_urls" in changes:
         photos.delete_unused(old_photos, item.image_urls)
+    if "video_urls" in changes:
+        videos.delete_unused(db, old_videos, item.video_urls)
     return item_out(item)
 
 
 @router.delete("/catalog/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_catalog_item(item_id: int, user: ShopkeeperUser, db: DbSession) -> Response:
+def delete_catalog_item(item_id: int, user: MerchantUser, db: DbSession) -> Response:
     item = _item_or_404(db, user, item_id)
-    old_photos = list(item.image_urls or [])
+    old_photos, old_videos = list(item.image_urls or []), list(item.video_urls or [])
     db.delete(item)
     db.commit()
     photos.delete_unused(old_photos)
+    videos.delete_unused(db, old_videos)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

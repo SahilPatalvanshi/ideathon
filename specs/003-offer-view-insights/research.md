@@ -24,8 +24,8 @@
 ## 4. Privacy by role
 
 - **Decision**: Separate response models: `ShopViewerOut` (name, area, views, last viewed) for
-  shopkeepers and `AdminViewerOut` (adds email, phone, active, first viewed) for admins.
-  Tests assert that shopkeeper responses contain no `email` or `phone` keys.
+  merchants and `AdminViewerOut` (adds email, phone, active, first viewed) for admins.
+  Tests assert that merchant responses contain no `email` or `phone` keys.
 - **Rationale**: Constitution II: enforced on the server; the frontend can't leak what it never receives.
 
 ## 5. Opening an offer in the UI

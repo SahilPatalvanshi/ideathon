@@ -107,9 +107,9 @@ def update_user(user_id: int, data: AdminUserUpdateIn, admin: AdminUser, db: DbS
         raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
     if user.id == admin.id and (data.is_active is False or (data.role and data.role != Role.ADMIN)):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "You can't deactivate or demote your own account")
-    if user.role == Role.SHOPKEEPER and data.role and data.role != Role.SHOPKEEPER and user.shop:
+    if user.role == Role.MERCHANT and data.role and data.role != Role.MERCHANT and user.shop:
         raise HTTPException(
-            status.HTTP_400_BAD_REQUEST, "This shopkeeper still owns a shop. Remove the shop before changing the role."
+            status.HTTP_400_BAD_REQUEST, "This merchant still owns a shop. Remove the shop before changing the role."
         )
 
     role_changed = data.role is not None and data.role != user.role

@@ -29,7 +29,7 @@ class ReelOptionProduct(BaseModel):
 
 
 class ReelOptions(BaseModel):
-    """What a shopkeeper can attach: their live offers and visible catalog items."""
+    """What a merchant can attach: their live offers and visible catalog items."""
 
     offers: list[OfferOut]
     products: list[ReelOptionProduct]

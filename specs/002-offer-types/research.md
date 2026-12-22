@@ -27,8 +27,8 @@ the design decisions and why.
 ## 3. Where the headline badge is built
 
 - **Decision**: On the server only. Every offer response includes `headline` (for example
-  `3 FOR ₹999`) and a `summary` line. The shopkeeper form's live preview calls
-  `POST /api/shopkeeper/offers/preview`, debounced 300 ms.
+  `3 FOR ₹999`) and a `summary` line. The merchant form's live preview calls
+  `POST /api/merchant/offers/preview`, debounced 300 ms.
 - **Rationale**: One implementation of 16 badge rules, tested once, so the preview can never differ
   from what customers see.
 - **Alternatives**: Duplicating badge rules in TypeScript (two copies drift; rejected).
@@ -49,8 +49,8 @@ the design decisions and why.
 
 ## 6. Ownership checks
 
-- **Decision**: Shopkeeper offer routes look up offers with `shop.owner_id == current user`;
-  someone else's offer returns 404, and a shopkeeper with no shop gets 409 "Set up your shop first".
+- **Decision**: Merchant offer routes look up offers with `shop.owner_id == current user`;
+  someone else's offer returns 404, and a merchant with no shop gets 409 "Set up your shop first".
 - **Rationale**: 404 avoids revealing other shops' offer ids.
 
 ## 7. Money formatting
@@ -60,7 +60,7 @@ the design decisions and why.
 
 ## 8. Demo data
 
-- **Decision**: Add 9 fictional shops (shopkeeper5–13) in CG Road, Law Garden, Prahlad Nagar,
+- **Decision**: Add 9 fictional shops (merchant5–13) in CG Road, Law Garden, Prahlad Nagar,
   Bodakdev, SG Highway, Navrangpura, Maninagar and Satellite; add categories "Food & Cafes",
   "Gaming & Fun" and "Salon & Spa". The seed syncs each demo shop's offers (adds, updates, and
   removes demo offers no longer listed) and guarantees at least one live offer per type.
@@ -69,7 +69,7 @@ the design decisions and why.
 
 ## 9. Routing for the edit page under Cache Components
 
-- **Decision**: `/shopkeeper/offers/new` and `/shopkeeper/offers/[id]` render a client form that
+- **Decision**: `/merchant/offers/new` and `/merchant/offers/[id]` render a client form that
   reads the id with `useParams()` inside `<Suspense>`.
 - **Rationale**: Next 16 with `cacheComponents` needs request-time data under a Suspense boundary;
   the data itself is fetched client-side like the other dashboards.

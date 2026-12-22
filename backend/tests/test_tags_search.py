@@ -28,9 +28,9 @@ def _client() -> TestClient:
 @pytest.fixture
 def keeper(make_user, login, cats):  # noqa: F811
     client = _client()
-    make_user(Role.SHOPKEEPER, "keeper@example.com")
+    make_user(Role.MERCHANT, "keeper@example.com")
     login(client, "keeper@example.com")
-    assert client.post("/api/shopkeeper/shop", json=_shop_body(cats, category_id=cats["fashion-footwear"])).status_code == 201
+    assert client.post("/api/merchant/shop", json=_shop_body(cats, category_id=cats["fashion-footwear"])).status_code == 201
     return client
 
 
@@ -46,7 +46,7 @@ def _add(client, name, tags=None, **kw):
     body = {"name": name, "price": 499, **kw}
     if tags is not None:
         body["tags"] = tags
-    res = client.post("/api/shopkeeper/catalog", json=body)
+    res = client.post("/api/merchant/catalog", json=body)
     assert res.status_code == 201, res.text
     return res.json()
 
@@ -82,7 +82,7 @@ def test_generate_tags_uses_model_and_shop_category(keeper, monkeypatch):
         return clean_tags(KURTI_TAGS)
 
     monkeypatch.setattr(my_shop, "generate_tags", fake)
-    res = keeper.post("/api/shopkeeper/catalog/generate-tags", json={"name": "Cotton kurti", "description": "Daily wear"})
+    res = keeper.post("/api/merchant/catalog/generate-tags", json={"name": "Cotton kurti", "description": "Daily wear"})
     assert res.status_code == 200, res.text
     assert res.json()["tags"]["gujlish"] == ["sutrau kurti", "kurtie"]
     assert seen == {"name": "Cotton kurti", "category": "Fashion & Footwear", "description": "Daily wear"}
@@ -93,30 +93,30 @@ def test_generator_down_gives_503_but_saving_still_works(keeper, monkeypatch):
         raise TagGeneratorError("connection refused")
 
     monkeypatch.setattr(my_shop, "generate_tags", down)
-    res = keeper.post("/api/shopkeeper/catalog/generate-tags", json={"name": "Cotton kurti"})
+    res = keeper.post("/api/merchant/catalog/generate-tags", json={"name": "Cotton kurti"})
     assert res.status_code == 503
     assert "type your own tags" in res.json()["detail"]
     item = _add(keeper, "Cotton kurti", {"hinglish": ["kurta"]})
     assert item["tags"]["hinglish"] == ["kurta"]
 
 
-def test_generate_tags_needs_name_and_shopkeeper(keeper, customer):
-    assert keeper.post("/api/shopkeeper/catalog/generate-tags", json={"name": "k"}).status_code == 422
-    assert customer.post("/api/shopkeeper/catalog/generate-tags", json={"name": "Kurti"}).status_code == 403
-    assert _client().post("/api/shopkeeper/catalog/generate-tags", json={"name": "Kurti"}).status_code == 401
+def test_generate_tags_needs_name_and_merchant(keeper, customer):
+    assert keeper.post("/api/merchant/catalog/generate-tags", json={"name": "k"}).status_code == 422
+    assert customer.post("/api/merchant/catalog/generate-tags", json={"name": "Kurti"}).status_code == 403
+    assert _client().post("/api/merchant/catalog/generate-tags", json={"name": "Kurti"}).status_code == 401
 
 
 def test_tags_round_trip_and_patch(keeper):
     item = _add(keeper, "Cotton kurti", {"en": ["Kurti", "kurti"], "hi": ["कुर्ती"]})
     assert item["tags"] == {"en": ["kurti"], "hi": ["कुर्ती"], "gu": [], "hinglish": [], "gujlish": []}
-    res = keeper.patch(f"/api/shopkeeper/catalog/{item['id']}", json={"price": 599})
+    res = keeper.patch(f"/api/merchant/catalog/{item['id']}", json={"price": 599})
     assert res.json()["tags"]["hi"] == ["कुर्ती"]  # unchanged when not sent
-    res = keeper.patch(f"/api/shopkeeper/catalog/{item['id']}", json={"tags": {"gujlish": ["kurti"]}})
+    res = keeper.patch(f"/api/merchant/catalog/{item['id']}", json={"tags": {"gujlish": ["kurti"]}})
     assert res.json()["tags"] == {"en": [], "hi": [], "gu": [], "hinglish": [], "gujlish": ["kurti"]}
 
 
 def test_wrong_script_tag_is_rejected_with_location(keeper):
-    res = keeper.post("/api/shopkeeper/catalog", json={"name": "Kurti", "price": 1, "tags": {"hi": ["कुर्ती", "kurti"]}})
+    res = keeper.post("/api/merchant/catalog", json={"name": "Kurti", "price": 1, "tags": {"hi": ["कुर्ती", "kurti"]}})
     assert res.status_code == 422
     issue = res.json()["detail"][0]
     assert issue["loc"] == ["body", "tags", "hi", 1]
@@ -128,16 +128,16 @@ def test_old_items_without_tags_have_all_keys(keeper):
     assert item["tags"] == {"en": [], "hi": [], "gu": [], "hinglish": [], "gujlish": []}
 
 
-# ---------- US3: shopkeeper searches own catalog ----------
+# ---------- US3: merchant searches own catalog ----------
 
-def test_shopkeeper_catalog_search(keeper):
+def test_merchant_catalog_search(keeper):
     _add(keeper, "Cotton kurti", KURTI_TAGS)
     _add(keeper, "Running shoes", {"hinglish": ["joote"]}, is_visible=False)
     _add(keeper, "Leather belt")
-    assert _names(keeper.get("/api/shopkeeper/catalog?q=kurtee")) == ["Cotton kurti"]
-    assert _names(keeper.get("/api/shopkeeper/catalog?q=joote")) == ["Running shoes"]  # hidden included
-    assert _names(keeper.get("/api/shopkeeper/catalog?q=nothing-like-this")) == []
-    assert len(_names(keeper.get("/api/shopkeeper/catalog"))) == 3
+    assert _names(keeper.get("/api/merchant/catalog?q=kurtee")) == ["Cotton kurti"]
+    assert _names(keeper.get("/api/merchant/catalog?q=joote")) == ["Running shoes"]  # hidden included
+    assert _names(keeper.get("/api/merchant/catalog?q=nothing-like-this")) == []
+    assert len(_names(keeper.get("/api/merchant/catalog"))) == 3
 
 
 # ---------- US2: customer search ----------
@@ -189,10 +189,10 @@ def test_result_shape_and_distance(stocked, customer):
 
 def test_nearer_shop_first_for_equal_match(stocked, customer, make_user, login, cats):  # noqa: F811
     other = _client()
-    make_user(Role.SHOPKEEPER, "near@example.com")
+    make_user(Role.MERCHANT, "near@example.com")
     login(other, "near@example.com")
     near = {"latitude": 23.0400, "longitude": 72.5300}
-    assert other.post("/api/shopkeeper/shop", json=_shop_body(cats, name="Near Kurti House", **near)).status_code == 201
+    assert other.post("/api/merchant/shop", json=_shop_body(cats, name="Near Kurti House", **near)).status_code == 201
     _add(other, "Cotton kurti", KURTI_TAGS)
     res = customer.get("/api/customer/search/items", params={"q": "cotton kurti", **near})
     assert [i["shop"]["name"] for i in res.json()["items"]] == ["Near Kurti House", "Bopal Bike Care"]

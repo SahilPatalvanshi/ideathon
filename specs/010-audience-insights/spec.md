@@ -7,7 +7,7 @@
 **Status**: Draft
 
 **Input**: User description (phase 2 of 3): "The insights pages need graphs and charts, the
-shopkeeper insights page too, with every detail: which gender views more, age groups and so on, in
+merchant insights page too, with every detail: which gender views more, age groups and so on, in
 detail. Customers get the option to add these details. Customers can change their profile photo and
 add many details. Add dummy data for all of it."
 
@@ -37,20 +37,20 @@ reads 100%.
 
 ---
 
-### User Story 2 - A shopkeeper sees who their audience is (Priority: P1)
+### User Story 2 - A merchant sees who their audience is (Priority: P1)
 
-The shopkeeper's **Insights** page leads with a date range (7, 30, 90 days) and shows, for that
+The merchant's **Insights** page leads with a date range (7, 30, 90 days) and shows, for that
 range: headline numbers (people reached, offer views, reel views, likes, saves) with change against
 the previous period; a line chart of offer views and reel views per day; bar charts of the audience
 by gender, age group (18–24, 25–34, 35–44, 45–54, 55+, Not said), area (top 8), interests and
 preferred language; and the top offers and reels by views. Every chart has a table view.
 
-**Independent Test**: Seed data, log in as shopkeeper1, open Insights: every chart has data; switch
+**Independent Test**: Seed data, log in as merchant1, open Insights: every chart has data; switch
 to 7 days: all numbers and charts change together.
 
 **Acceptance Scenarios**:
 
-1. **Given** a range, **When** the shopkeeper changes it, **Then** all numbers and charts on the page use the same range.
+1. **Given** a range, **When** the merchant changes it, **Then** all numbers and charts on the page use the same range.
 2. **Given** fewer than 5 people reached in the range, **When** the page loads, **Then** the audience breakdowns say "Not enough people yet to show a breakdown" (protects individuals), while totals and the daily chart still show.
 3. **Given** a chart, **When** the user hovers or focuses a bar or day, **Then** a tooltip gives the exact value; **When** they press "Table", **Then** the same numbers show as a table.
 4. **Given** dark mode, **When** the page loads, **Then** charts use their dark colours and stay readable.
@@ -91,7 +91,7 @@ offer views, reel views, likes and saves over the last 90 days, so every shop's 
 - **FR-001**: Users MUST be able to set optional gender, date of birth, interests (≤ 5 category slugs), preferred language (en, hi, gu) and bio (≤ 160 characters).
 - **FR-002**: Users MUST be able to upload (JPEG/PNG/WebP, ≤ 3 MB), replace and remove a profile photo; the server MUST re-encode it to a 512 px square JPEG without metadata.
 - **FR-003**: Profile photos MUST be served only to logged-in users.
-- **FR-004**: `GET /api/shopkeeper/insights?days=7|30|90` MUST return totals, previous-period totals, a daily series and audience breakdowns (gender, age group, area, interests, language) for the caller's shop only, plus top offers and reels.
+- **FR-004**: `GET /api/merchant/insights?days=7|30|90` MUST return totals, previous-period totals, a daily series and audience breakdowns (gender, age group, area, interests, language) for the caller's shop only, plus top offers and reels.
 - **FR-005**: The audience is the distinct active customers who viewed an offer, viewed a reel, liked a reel or saved the shop, a reel or an offer of the shop in the range.
 - **FR-006**: Breakdowns MUST be withheld (`enough: false`) when the audience is under 5 people.
 - **FR-007**: `GET /api/admin/insights?days=…` MUST return platform-wide signups per day by role, activity per day and customer breakdowns (gender, age group, city, interests).
@@ -114,5 +114,5 @@ offer views, reel views, likes and saves over the last 90 days, so every shop's 
 
 - Age groups follow common marketing bands; under-18 users (13–17) are folded into "Under 18".
 - Photos are stored on our own server in the media folder, like reels.
-- Shopkeepers already see viewer names and areas (spec 003); the new breakdowns add counts only, never names with gender or age.
+- Merchants already see viewer names and areas (spec 003); the new breakdowns add counts only, never names with gender or age.
 - Demo customers get details but no face photos (we don't use pictures of real people); they show colourful initials avatars.

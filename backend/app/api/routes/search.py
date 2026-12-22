@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session, contains_eager
 
 from app.api.deps import CustomerUser, DbSession
 from app.api.routes.offers import parse_types
-from app.catalog.saves import saved_item_ids
+from app.catalog.saves import mark_saved_offers, saved_item_ids
 from app.catalog.search import match, offer_match
 from app.geo import bounding_box, haversine_m
 from app.models import CatalogItem, Category, Offer, Shop, User
@@ -146,7 +146,7 @@ def search_items(
 
 @router.get("/offers", response_model=OfferSearchPage)
 def search_offers(
-    _: CustomerUser,
+    user: CustomerUser,
     db: DbSession,
     q: SearchText,
     latitude: Latitude = None,
@@ -159,7 +159,9 @@ def search_offers(
 ) -> OfferSearchPage:
     located = _check(q, latitude, longitude)
     wanted = parse_types(types)
-    return find_offers(db, q, latitude, longitude, radius, category, wanted, minimum_discount, sort, located)
+    page = find_offers(db, q, latitude, longitude, radius, category, wanted, minimum_discount, sort, located)
+    mark_saved_offers(db, user.id, page.items)
+    return page
 
 
 def find_offers(

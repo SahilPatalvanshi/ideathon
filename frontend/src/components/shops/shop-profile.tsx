@@ -8,6 +8,9 @@ import { toast } from "sonner";
 import { EmptyState, ErrorState, formatDay, endsLabel, SectionTitle } from "@/components/dashboard-bits";
 import { ShopLogo } from "@/components/nearby/shop-preview";
 import { ReelCard } from "@/components/offer-reel-cards";
+import { SaveItemButton } from "@/components/saved/save-item-button";
+import { Rating } from "@/components/shops/rating";
+import { ShopReviews } from "@/components/shops/shop-reviews";
 import { CatalogList } from "@/components/shops/catalog-list";
 import { OfferDetailSheet } from "@/components/offers/offer-detail-sheet";
 import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
@@ -23,34 +26,43 @@ import { SavedIcon } from "@/components/saved-icon";
 function ShopOfferCard({ offer, onOpen }: { offer: Offer; onOpen: () => void }) {
   const img = safeImage(offer.image_url);
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-    >
-      <span className="relative grid aspect-[16/9] w-full place-items-center bg-gradient-to-br from-cover-via via-[#7c3aed] to-cover-to text-white">
-        {img ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
-        ) : (
-          <OfferTypeIcon name={offer.type_icon} className="size-10 opacity-80" />
-        )}
-        <span className="absolute left-3 top-3 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-offer-ink shadow">
-          {offer.discount_percent ? `${offer.discount_percent}% OFF` : offer.headline}
+    <div className="relative h-full">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <span className="relative grid aspect-[16/9] w-full place-items-center bg-gradient-to-br from-cover-via via-[#7c3aed] to-cover-to text-white">
+          {img ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={img} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
+          ) : (
+            <OfferTypeIcon name={offer.type_icon} className="size-10 opacity-80" />
+          )}
+          <span className="absolute left-3 top-3 rounded-lg bg-white px-2.5 py-1 text-sm font-extrabold text-offer-ink shadow">
+            {offer.discount_percent ? `${offer.discount_percent}% OFF` : offer.headline}
+          </span>
+          <Badge className="absolute right-3 top-3 bg-green-600 text-white">Active offer</Badge>
         </span>
-        <Badge className="absolute right-3 top-3 bg-green-600 text-white">Active offer</Badge>
-      </span>
-      <span className="flex flex-1 flex-col gap-1 p-4">
-        <span className="font-semibold leading-snug">{offer.title}</span>
-        {(offer.description || offer.summary) && (
-          <span className="line-clamp-2 text-sm text-muted-foreground">{offer.description || offer.summary}</span>
-        )}
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-xs text-muted-foreground">
-          <CalendarDays className="size-3.5" aria-hidden="true" />
-          {formatDay(offer.start_date)} – {formatDay(offer.end_date)} · {endsLabel(offer.end_date)}
+        <span className="flex flex-1 flex-col gap-1 p-4">
+          <span className="font-semibold leading-snug">{offer.title}</span>
+          {(offer.description || offer.summary) && (
+            <span className="line-clamp-2 text-sm text-muted-foreground">{offer.description || offer.summary}</span>
+          )}
+          <span className="mt-auto inline-flex items-center gap-1.5 pr-10 pt-2 text-xs text-muted-foreground">
+            <CalendarDays className="size-3.5" aria-hidden="true" />
+            {formatDay(offer.start_date)} – {formatDay(offer.end_date)} · {endsLabel(offer.end_date)}
+          </span>
         </span>
-      </span>
-    </button>
+      </button>
+      {/* Next to the card's button, not inside it: a button can't hold another one. */}
+      <SaveItemButton
+        path={`/customer/offers/${offer.id}/save`}
+        name={offer.title}
+        initial={Boolean(offer.is_saved)}
+        className="absolute bottom-1.5 right-1.5"
+      />
+    </div>
   );
 }
 
@@ -116,6 +128,9 @@ export function ShopProfilePage() {
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{shop.name}</h1>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               {shop.category && <Badge variant="secondary">{shop.category.name}</Badge>}
+              <a href="#reviews" className="rounded hover:underline focus-visible:outline-2 focus-visible:outline-ring">
+                <Rating value={shop.rating} count={shop.rating_count} />
+              </a>
               {distance && (
                 <span className="inline-flex items-center gap-1 font-semibold text-map">
                   <Navigation className="size-3.5" aria-hidden="true" /> {distance} away
@@ -190,6 +205,11 @@ export function ShopProfilePage() {
           </ul>
         )}
       </section>
+
+      <ShopReviews
+        shopId={shop.id}
+        onChange={(rating, count) => profile.setData((p) => p && { ...p, rating, rating_count: count })}
+      />
 
       <OfferDetailSheet offerId={openOffer} onClose={() => setOpenOffer(null)} />
     </div>

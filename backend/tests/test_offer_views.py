@@ -1,4 +1,4 @@
-"""Offer view insights: recording rule, customer detail, admin and shopkeeper views, privacy."""
+"""Offer view insights: recording rule, customer detail, admin and merchant views, privacy."""
 
 from datetime import UTC, date, datetime, timedelta
 
@@ -35,9 +35,9 @@ def _shop(owner_id: int, name: str) -> int:
 
 @pytest.fixture
 def world(make_user, login, client):
-    """Two shops with one live offer each, a customer, a shopkeeper and an admin, each with a client."""
-    owner = make_user(Role.SHOPKEEPER, "owner@example.com")
-    other_owner = make_user(Role.SHOPKEEPER, "other.owner@example.com")
+    """Two shops with one live offer each, a customer, a merchant and an admin, each with a client."""
+    owner = make_user(Role.MERCHANT, "owner@example.com")
+    other_owner = make_user(Role.MERCHANT, "other.owner@example.com")
     customer = make_user(Role.CUSTOMER, "priya@example.com")
     make_user(Role.ADMIN, "admin@example.com")
     with SessionLocal() as db:
@@ -133,33 +133,33 @@ def test_non_admins_cannot_see_admin_offer_insights(world):
         assert world[name].get(f"/api/admin/offers/{world['offer']}/viewers").status_code == 403
 
 
-# ---------- US3 + US4: shopkeeper ----------
+# ---------- US3 + US4: merchant ----------
 
-def test_shopkeeper_sees_counts_and_viewers_without_contact_details(world):
+def test_merchant_sees_counts_and_viewers_without_contact_details(world):
     world["customer"].post(f"/api/customer/offers/{world['offer']}/views")
     owner = world["owner"]
 
-    offers = {o["id"]: o for o in owner.get("/api/shopkeeper/offers").json()}
+    offers = {o["id"]: o for o in owner.get("/api/merchant/offers").json()}
     assert (offers[world["offer"]]["views"], offers[world["offer"]]["viewers"]) == (1, 1)
 
-    res = owner.get(f"/api/shopkeeper/offers/{world['offer']}/viewers")
+    res = owner.get(f"/api/merchant/offers/{world['offer']}/viewers")
     assert res.status_code == 200
     [v] = res.json()["items"]
     assert v == {"full_name": "Priya Shah", "area": "Satellite", "views": 1, "last_viewed": v["last_viewed"]}
     assert "priya@example.com" not in res.text and "9811111111" not in res.text
 
-    dash = owner.get("/api/shopkeeper/dashboard").json()
+    dash = owner.get("/api/merchant/dashboard").json()
     assert (dash["totals"]["offer_views"], dash["totals"]["offer_viewers"]) == (1, 1)
-    assert "priya@example.com" not in owner.get("/api/shopkeeper/dashboard").text
+    assert "priya@example.com" not in owner.get("/api/merchant/dashboard").text
 
 
-def test_shopkeeper_cannot_see_other_shops_viewers(world):
-    assert world["owner"].get(f"/api/shopkeeper/offers/{world['other_offer']}/viewers").status_code == 404
+def test_merchant_cannot_see_other_shops_viewers(world):
+    assert world["owner"].get(f"/api/merchant/offers/{world['other_offer']}/viewers").status_code == 404
 
 
 def test_deleting_an_offer_deletes_its_views(world):
     world["customer"].post(f"/api/customer/offers/{world['offer']}/views")
-    assert world["owner"].delete(f"/api/shopkeeper/offers/{world['offer']}").status_code == 204
+    assert world["owner"].delete(f"/api/merchant/offers/{world['offer']}").status_code == 204
     with SessionLocal() as db:
         assert db.query(OfferView).count() == 0
 
@@ -189,7 +189,7 @@ def test_shop_audience_lists_names_and_areas_only(world, make_user, login):
                          viewed_at=datetime.now(UTC) - timedelta(days=1)))
         db.commit()
 
-    res = world["owner"].get("/api/shopkeeper/offer-viewers")
+    res = world["owner"].get("/api/merchant/offer-viewers")
     assert res.status_code == 200
     data = res.json()
     assert (data["views"], data["viewers"]) == (4, 3)
@@ -204,12 +204,12 @@ def test_shop_audience_lists_names_and_areas_only(world, make_user, login):
     for secret in ("@example.com", "9811111111", "9822222222"):
         assert secret not in res.text
 
-    per_offer = world["owner"].get(f"/api/shopkeeper/offers/{world['offer']}/viewers").json()
+    per_offer = world["owner"].get(f"/api/merchant/offers/{world['offer']}/viewers").json()
     assert per_offer["by_area"][0] == {"area": "Satellite", "views": 2, "viewers": 1}
 
 
 def test_shop_audience_is_empty_without_shop_and_refused_for_customers(world, client, make_user, login):
-    make_user(Role.SHOPKEEPER, "noshop@example.com")
+    make_user(Role.MERCHANT, "noshop@example.com")
     login(client, "noshop@example.com")
-    assert client.get("/api/shopkeeper/offer-viewers").json() == {"views": 0, "viewers": 0, "by_area": [], "recent": []}
-    assert world["customer"].get("/api/shopkeeper/offer-viewers").status_code == 403
+    assert client.get("/api/merchant/offer-viewers").json() == {"views": 0, "viewers": 0, "by_area": [], "recent": []}
+    assert world["customer"].get("/api/merchant/offer-viewers").status_code == 403

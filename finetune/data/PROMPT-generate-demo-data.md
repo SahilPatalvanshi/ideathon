@@ -54,7 +54,7 @@ Each item has EXACTLY these 13 fields:
 Rules for the fields:
 - id: lowercase snake_case, unique, not in the list above.
 - category: exactly the TARGET CATEGORY ("Food", "Salon", "Vehicle Service", "Fitness"), or for "Fashion extra" one of "Clothing", "Footwear", "Accessories".
-- names: 2 to 4 English names a shopkeeper would write on the menu, price list or product card (singular, lowercase).
+- names: 2 to 4 English names a merchant would write on the menu, price list or product card (singular, lowercase).
 - hi_g: grammatical gender of the main Hindi word: "m", "mp" (masculine plural), or "f".
 - gu_g: grammatical gender of the main Gujarati word: "m", "f", "n", "mp", or "np".
 - colors: true only for physical products that come in colours (clothes, bags, helmets). false for food and every service.

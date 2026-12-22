@@ -4,7 +4,7 @@ from app.models import Role
 
 ROLE_ENDPOINTS = {
     Role.ADMIN: ["/api/admin/stats", "/api/admin/users"],
-    Role.SHOPKEEPER: ["/api/shopkeeper/dashboard"],
+    Role.MERCHANT: ["/api/merchant/dashboard"],
     Role.CUSTOMER: ["/api/customer/dashboard"],
 }
 
@@ -29,10 +29,10 @@ def test_categories_are_public(client):
     assert client.get("/api/categories").status_code == 200
 
 
-def test_shopkeeper_without_shop_gets_empty_dashboard(client, make_user, login):
-    make_user(Role.SHOPKEEPER)
-    login(client, "shopkeeper@example.com")
-    data = client.get("/api/shopkeeper/dashboard").json()
+def test_merchant_without_shop_gets_empty_dashboard(client, make_user, login):
+    make_user(Role.MERCHANT)
+    login(client, "merchant@example.com")
+    data = client.get("/api/merchant/dashboard").json()
     assert data["shop"] is None
     assert data["totals"]["reels"] == 0
 
@@ -72,10 +72,10 @@ def test_role_change_applies_immediately(client, make_user, login):
     login(client, customer.email)
     login(admin_client, "admin@example.com")
 
-    admin_client.patch(f"/api/admin/users/{customer.id}", json={"role": "shopkeeper"})
+    admin_client.patch(f"/api/admin/users/{customer.id}", json={"role": "merchant"})
     # The old access token still says "customer", but the role is read from the database.
     assert client.get("/api/customer/dashboard").status_code == 403
-    assert client.get("/api/shopkeeper/dashboard").status_code == 200
+    assert client.get("/api/merchant/dashboard").status_code == 200
 
 
 def test_admin_cannot_demote_or_deactivate_self(client, make_user, login):

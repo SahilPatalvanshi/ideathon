@@ -42,7 +42,7 @@ import { cn } from "@/lib/utils";
 const FILTERS: { value: Role | "all"; label: string }[] = [
   { value: "all", label: "All" },
   { value: "customer", label: "Customers" },
-  { value: "shopkeeper", label: "Shopkeepers" },
+  { value: "merchant", label: "Merchants" },
   { value: "admin", label: "Admins" },
 ];
 
@@ -94,7 +94,7 @@ function UserActions({ user, isSelf, onChange }: { user: User; isSelf: boolean; 
                 if (role !== user.role) void update({ role }, `${user.full_name} is now ${ROLE_LABEL[role]}`);
               }}
             >
-              {(["customer", "shopkeeper", "admin"] as Role[]).map((role) => (
+              {(["customer", "merchant", "admin"] as Role[]).map((role) => (
                 <DropdownMenuRadioItem key={role} value={role} className="min-h-10">
                   {ROLE_LABEL[role]}
                 </DropdownMenuRadioItem>

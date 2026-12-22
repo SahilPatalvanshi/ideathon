@@ -40,7 +40,7 @@ export function ThemeButtons() {
   );
 }
 
-const ROLE_LABEL = { customer: "Customer", shopkeeper: "Shopkeeper", admin: "Admin" } as const;
+const ROLE_LABEL = { customer: "Customer", merchant: "Merchant", admin: "Admin" } as const;
 
 /** The floating brand bar at the top of every signed-in screen, with search (customers) and the account menu, where the theme is. */
 export function AppHeader({ back }: { back?: () => void }) {

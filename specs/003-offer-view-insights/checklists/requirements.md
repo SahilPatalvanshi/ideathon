@@ -32,5 +32,5 @@
 ## Notes
 
 - The three open decisions (who sees details, what counts as a view, process) were answered by the user before writing the spec.
-- Privacy: FR-007 and FR-009 were added so shopkeepers never receive contact details and customers know views are visible.
+- Privacy: FR-007 and FR-009 were added so merchants never receive contact details and customers know views are visible.
 - Ready for `/speckit-plan`.

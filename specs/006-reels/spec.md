@@ -1,4 +1,4 @@
-# Feature Specification: Reels (shopkeeper upload, customer feed, comments, reports)
+# Feature Specification: Reels (merchant upload, customer feed, comments, reports)
 
 **Feature Branch**: `012-reels`
 
@@ -6,49 +6,49 @@
 
 **Status**: Implemented
 
-**Input**: User description: "Instagram-style reels. Shopkeepers upload reels and attach an offer and products. Customers only explore (no customer uploads for now): like, save, share and comment. Report option on reels. Videos stored and managed on our own server (no Cloudinary or other cloud media service). Dummy reels for the demo."
+**Input**: User description: "Instagram-style reels. Merchants upload reels and attach an offer and products. Customers only explore (no customer uploads for now): like, save, share and comment. Report option on reels. Videos stored and managed on our own server (no Cloudinary or other cloud media service). Dummy reels for the demo."
 
 ## Clarifications
 
 ### Session 2026-12-18
 
-- Q: Can customers post reels? → A: No. For now customers only explore reels; only shopkeepers post.
+- Q: Can customers post reels? → A: No. For now customers only explore reels; only merchants post.
 - Q: Video limits? → A: Small files but longer length for the demo: up to 90 seconds and 50 MB per upload.
 - Q: Processing after upload? → A: The server compresses every video to a phone-friendly size and makes a cover picture automatically.
 - Q: Feed look? → A: Full-screen vertical swipe, auto-play, action buttons on the side (like Instagram).
 - Q: Customer actions? → A: Like, Save, Share and Comment.
 - Q: Report flow? → A: Reports go to an admin queue only; no auto-hide. Admin decides.
-- Q: What can a shopkeeper attach? → A: At most one live offer and several products from their own catalog.
+- Q: What can a merchant attach? → A: At most one live offer and several products from their own catalog.
 - Q: Dummy reels? → A: Generated on our own machine by the seed (no downloads).
 - Q: Feed order? → A: Nearby shops first, then newest, with a category filter.
-- Q: Comment rules? → A: Shopkeeper can delete comments on their reels and reply to them (reply shows the shop name).
+- Q: Comment rules? → A: Merchant can delete comments on their reels and reply to them (reply shows the shop name).
 - Q: Storage? → A: A git-ignored media folder inside the backend, path changeable in settings.
-- Q: Shopkeeper insights? → A: Per-reel and total views (one customer = one view), likes, saves, comments and shares.
+- Q: Merchant insights? → A: Per-reel and total views (one customer = one view), likes, saves, comments and shares.
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Shopkeeper uploads a reel with an offer and products (Priority: P1)
+### User Story 1 - Merchant uploads a reel with an offer and products (Priority: P1)
 
-A shopkeeper opens **Reels → New reel**, picks a short video from their phone, writes a caption,
+A merchant opens **Reels → New reel**, picks a short video from their phone, writes a caption,
 optionally attaches one of their live offers and up to 5 products from their catalog, and posts it.
 They see "Processing…" for a moment, then the reel is live and appears in their reel list with a
 cover picture.
 
 **Why this priority**: Without reels there is nothing for customers to watch. This is the core of
-the feature and of the shopkeeper's free promotion.
+the feature and of the merchant's free promotion.
 
-**Independent Test**: Log in as a shopkeeper, upload a 20-second phone video with a caption, an
+**Independent Test**: Log in as a merchant, upload a 20-second phone video with a caption, an
 offer and two products; the reel shows in "My reels" as live with a cover picture and the attached
 offer and products.
 
 **Acceptance Scenarios**:
 
-1. **Given** a shopkeeper with a set-up shop, **When** they upload a 40-second, 30 MB video with a caption, **Then** the reel is saved, shows "Processing", and becomes "Live" with a cover picture once ready.
+1. **Given** a merchant with a set-up shop, **When** they upload a 40-second, 30 MB video with a caption, **Then** the reel is saved, shows "Processing", and becomes "Live" with a cover picture once ready.
 2. **Given** an upload of 2 minutes or 80 MB, **When** they post, **Then** it is refused with a clear message stating the limit (90 seconds, 50 MB) and nothing is stored.
 3. **Given** a file that is not a video (for example a PDF renamed to .mp4), **When** they post, **Then** it is refused with "This file is not a supported video".
-4. **Given** the shopkeeper has two live offers and one ended offer, **When** they choose an offer to attach, **Then** only the two live offers are offered.
+4. **Given** the merchant has two live offers and one ended offer, **When** they choose an offer to attach, **Then** only the two live offers are offered.
 5. **Given** a product from another shop, **When** a request tries to attach it, **Then** the server refuses it.
-6. **Given** a live reel, **When** the shopkeeper edits the caption, offer or products, **Then** the change shows at once; **When** they delete the reel, **Then** it disappears everywhere and its video and cover files are removed from the server.
+6. **Given** a live reel, **When** the merchant edits the caption, offer or products, **Then** the change shows at once; **When** they delete the reel, **Then** it disappears everywhere and its video and cover files are removed from the server.
 
 ---
 
@@ -83,7 +83,7 @@ right details.
 On any reel the customer can tap Like (heart), Save, Share (phone share sheet or copy link) and
 Comments. In comments they read others' comments and shop replies, and add their own.
 
-**Why this priority**: Engagement makes the feed useful and gives shopkeepers feedback, but the feed
+**Why this priority**: Engagement makes the feed useful and gives merchants feedback, but the feed
 works without it.
 
 **Independent Test**: As a customer, like, save and share a reel and post a comment; counts go up
@@ -116,29 +116,29 @@ the reason and reporter, hide the reel; the reel disappears from the customer fe
 1. **Given** a customer, **When** they report a reel with a reason, **Then** the report is stored and they see "Thanks, our team will review this".
 2. **Given** the same customer reports the same reel again, **Then** they are told they have already reported it.
 3. **Given** open reports, **When** the admin opens Reports, **Then** they see each reported reel with its report count, reasons, reporters and dates, open reports first.
-4. **Given** the admin hides a reel, **Then** it disappears from customer views at once, all its open reports are marked resolved, and the shopkeeper sees it as "Hidden by admin".
+4. **Given** the admin hides a reel, **Then** it disappears from customer views at once, all its open reports are marked resolved, and the merchant sees it as "Hidden by admin".
 5. **Given** the admin dismisses the reports, **Then** the reel stays live and its reports are marked dismissed.
 6. **Given** a hidden reel, **When** the admin restores it, **Then** it is live again.
 7. Reporting never hides a reel automatically; only an admin can hide it.
 
 ---
 
-### User Story 5 - Shopkeeper manages comments and sees reel insights (Priority: P3)
+### User Story 5 - Merchant manages comments and sees reel insights (Priority: P3)
 
-The shopkeeper opens a reel's comments, replies to a customer (reply shows the shop name and
+The merchant opens a reel's comments, replies to a customer (reply shows the shop name and
 "Shop" label) or deletes an unwanted comment. On Insights they see, per reel and in total, views,
 likes, saves, comments and shares.
 
-**Why this priority**: Useful for the shopkeeper, but the reel feature works without it.
+**Why this priority**: Useful for the merchant, but the reel feature works without it.
 
-**Independent Test**: As a shopkeeper reply to one comment and delete another; as the customer see
+**Independent Test**: As a merchant reply to one comment and delete another; as the customer see
 the reply and not the deleted comment; Insights counts match the actions done.
 
 **Acceptance Scenarios**:
 
-1. **Given** a customer comment on the shopkeeper's reel, **When** the shopkeeper replies, **Then** the reply appears under that comment marked as the shop.
-2. **Given** a comment on their reel, **When** the shopkeeper deletes it, **Then** it and its replies are removed.
-3. **Given** a comment on another shop's reel, **When** a shopkeeper tries to delete it, **Then** the server refuses.
+1. **Given** a customer comment on the merchant's reel, **When** the merchant replies, **Then** the reply appears under that comment marked as the shop.
+2. **Given** a comment on their reel, **When** the merchant deletes it, **Then** it and its replies are removed.
+3. **Given** a comment on another shop's reel, **When** a merchant tries to delete it, **Then** the server refuses.
 4. **Given** one customer watched a reel 5 times, **Then** views counts 1 for that customer.
 
 ---
@@ -161,8 +161,8 @@ reels from different shops play.
 
 ### Edge Cases
 
-- Upload interrupted or the server fails while processing → the reel is marked "Failed" with a message; the shopkeeper can delete it and try again; no half files stay on the server.
-- Shopkeeper deletes an attached offer or product → the reel stays live without it.
+- Upload interrupted or the server fails while processing → the reel is marked "Failed" with a message; the merchant can delete it and try again; no half files stay on the server.
+- Merchant deletes an attached offer or product → the reel stays live without it.
 - A shop's owner is deactivated → its reels no longer appear to customers.
 - Two quick taps on Like → counted once.
 - Very slow network → cover picture shows while the video loads; the next reel's video is loaded ahead.
@@ -176,16 +176,16 @@ reels from different shops play.
 
 ### Functional Requirements
 
-**Upload and manage (shopkeeper)**
+**Upload and manage (merchant)**
 
-- **FR-001**: Only a shopkeeper with a set-up shop MUST be able to create reels, and only for their own shop. Customers and admins cannot upload.
+- **FR-001**: Only a merchant with a set-up shop MUST be able to create reels, and only for their own shop. Customers and admins cannot upload.
 - **FR-002**: The system MUST accept MP4, MOV and WebM videos up to 50 MB and up to 90 seconds, and refuse anything else with a clear message, checking the real file content, not only its name.
 - **FR-003**: The system MUST compress every accepted video to a phone-friendly format (at most 720p) and create a cover picture, on our own server; the original upload is deleted after processing.
 - **FR-004**: A reel MUST have a status: Processing, Live, Failed, or Hidden by admin. Only Live reels are shown to customers.
 - **FR-005**: A reel MUST have an optional caption of up to 300 characters.
 - **FR-006**: A reel MAY have at most one attached offer, which MUST belong to the same shop and be live when attached; customers see the offer only while it is live.
 - **FR-007**: A reel MAY have up to 5 attached products, all from the same shop's catalog.
-- **FR-008**: The shopkeeper MUST be able to list, edit (caption, offer, products) and delete their reels; deleting removes the video and cover files from the server.
+- **FR-008**: The merchant MUST be able to list, edit (caption, offer, products) and delete their reels; deleting removes the video and cover files from the server.
 - **FR-009**: Video and cover files MUST be stored in a server folder whose location is a setting, kept out of version control, and MUST never be sent to an outside media service.
 
 **Feed (customer)**
@@ -205,7 +205,7 @@ reels from different shops play.
 - **FR-019**: Sharing MUST use the device share sheet when available, otherwise copy the link, and each share is counted.
 - **FR-020**: A view MUST be counted once per customer per reel.
 - **FR-021**: Customers MUST be able to post comments of 1–300 characters and delete their own; comments show author name and time, newest first, and are always shown as plain text.
-- **FR-022**: A shopkeeper MUST be able to reply to comments on their own reels (marked as the shop) and delete any comment on their own reels.
+- **FR-022**: A merchant MUST be able to reply to comments on their own reels (marked as the shop) and delete any comment on their own reels.
 
 **Reports and moderation**
 
@@ -217,7 +217,7 @@ reels from different shops play.
 
 **Insights and demo data**
 
-- **FR-028**: Shopkeeper Insights MUST show per-reel and total views, likes, saves, comments and shares.
+- **FR-028**: Merchant Insights MUST show per-reel and total views, likes, saves, comments and shares.
 - **FR-029**: The seed MUST create at least 20 demo reels across at least 10 demo shops with videos and cover pictures generated locally, plus demo likes, saves and comments, and MUST not duplicate them when run again.
 
 ### Key Entities
@@ -234,7 +234,7 @@ reels from different shops play.
 
 ### Measurable Outcomes
 
-- **SC-001**: A shopkeeper can post a reel with an offer and two products in under 2 minutes from opening "New reel".
+- **SC-001**: A merchant can post a reel with an offer and two products in under 2 minutes from opening "New reel".
 - **SC-002**: A 60-second, 40 MB phone video is live within 1 minute of upload on the demo laptop, and its stored size is at most half the uploaded size.
 - **SC-003**: On a phone over home Wi-Fi, a reel starts playing within 2 seconds of swiping to it.
 - **SC-004**: 100% of refused uploads (too long, too big, not a video) show a message explaining why.
@@ -244,7 +244,7 @@ reels from different shops play.
 
 ## Assumptions
 
-- Only shopkeepers post reels in this version; customer-posted reels are out of scope.
+- Only merchants post reels in this version; customer-posted reels are out of scope.
 - Reels never expire on their own; only the attached offer badge disappears when the offer ends.
 - Comment reports, auto-hide, turning comments off, music, filters, editing or trimming video in the app, and viewer lists are out of scope.
 - The customer's location comes from the existing nearby shops map feature (spec 004).

@@ -1,5 +1,5 @@
 """Area names: the customer's current area on the Nearby map, search to pick another one, and the
-same lookups for a shopkeeper placing their shop on the map (spec 005)."""
+same lookups for a merchant placing their shop on the map (spec 005)."""
 
 from dataclasses import asdict
 from typing import Annotated
@@ -7,11 +7,11 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query, status
 
 from app import places
-from app.api.deps import CustomerUser, ShopkeeperUser
+from app.api.deps import CustomerUser, MerchantUser
 from app.schemas import PlaceOut
 
 router = APIRouter(prefix="/customer/places", tags=["places"])
-shopkeeper_router = APIRouter(prefix="/shopkeeper/places", tags=["places"])
+merchant_router = APIRouter(prefix="/merchant/places", tags=["places"])
 
 _unavailable = HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Couldn't look up places right now. Try again.")
 
@@ -45,18 +45,18 @@ def search_places(
         raise _unavailable from None
 
 
-@shopkeeper_router.get("/reverse", response_model=PlaceOut)
-def shopkeeper_reverse_place(
-    _: ShopkeeperUser,
+@merchant_router.get("/reverse", response_model=PlaceOut)
+def merchant_reverse_place(
+    _: MerchantUser,
     latitude: Annotated[float, Query(ge=-90, le=90)],
     longitude: Annotated[float, Query(ge=-180, le=180)],
 ) -> PlaceOut:
     return reverse_place(None, latitude, longitude)  # type: ignore[arg-type]
 
 
-@shopkeeper_router.get("/search", response_model=list[PlaceOut])
-def shopkeeper_search_places(
-    _: ShopkeeperUser,
+@merchant_router.get("/search", response_model=list[PlaceOut])
+def merchant_search_places(
+    _: MerchantUser,
     q: Annotated[str, Query(min_length=2, max_length=100)],
 ) -> list[PlaceOut]:
     return search_places(None, q)  # type: ignore[arg-type]

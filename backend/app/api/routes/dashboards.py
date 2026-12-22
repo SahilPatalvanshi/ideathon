@@ -1,4 +1,4 @@
-"""Read-only dashboard data for shopkeepers and customers, plus public categories."""
+"""Read-only dashboard data for merchants and customers, plus public categories."""
 
 from datetime import date
 
@@ -7,18 +7,20 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload, selectinload
 
 from app.catalog.categories import BY_SLUG as CATEGORY_INFO
-from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
+from app.catalog.saves import mark_saved_offers
+from app.api.deps import CustomerUser, DbSession, MerchantUser
 from app.models import Category, Offer, Reel, Save, Shop
 from app.offers.serialize import offer_out as _offer_out
 from app.offers.serialize import with_counts
 from app.offers.views import totals as view_totals
 from app.reels.serialize import customer_reels_out, owner_reels_out, reel_load_options, visible_to_customers
+from app.reviews import ratings_for
 from app.schemas import (
     CategoryOut,
     OfferIdeaOut,
     CategoryWithCount,
     CustomerDashboard,
-    ShopkeeperDashboard,
+    MerchantDashboard,
     ShopOut,
 )
 
@@ -43,8 +45,8 @@ def categories(db: DbSession) -> list[CategoryOut]:
     return out
 
 
-@router.get("/shopkeeper/dashboard", response_model=ShopkeeperDashboard)
-def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashboard:
+@router.get("/merchant/dashboard", response_model=MerchantDashboard)
+def merchant_dashboard(user: MerchantUser, db: DbSession) -> MerchantDashboard:
     today = date.today()
     shop = db.scalar(
         select(Shop)
@@ -60,7 +62,7 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
              "active_offers", "expired_offers", "offer_views", "offer_viewers"],
             0,
         )
-        return ShopkeeperDashboard(shop=None, totals=zeros, reels=[], offers=[])
+        return MerchantDashboard(shop=None, totals=zeros, reels=[], offers=[])
 
     reels = db.scalars(
         select(Reel).where(Reel.shop_id == shop.id).options(*reel_load_options())
@@ -73,7 +75,8 @@ def shopkeeper_dashboard(user: ShopkeeperUser, db: DbSession) -> ShopkeeperDashb
     offers = sorted(shop.offers, key=lambda o: (status_order[o.status_on(today)], o.end_date))
     active = sum(o.is_active_on(today) for o in shop.offers)
 
-    return ShopkeeperDashboard(
+    return MerchantDashboard(
+        **ratings_for(db, [shop.id]).get(shop.id, {}),
         shop=ShopOut.model_validate(shop),
         totals={
             "reels": len(reels),
@@ -128,7 +131,7 @@ def customer_dashboard(user: CustomerUser, db: DbSession) -> CustomerDashboard:
         categories=[
             CategoryWithCount(**CategoryOut.model_validate(c).model_dump(), shop_count=n) for c, n in cat_rows
         ],
-        featured_offers=[_offer_out(o, today) for o in offers],
+        featured_offers=mark_saved_offers(db, user.id, [_offer_out(o, today) for o in offers]),
         # Live reels only; an attached offer is dropped once it has ended (constitution III).
         recent_reels=customer_reels_out(db, user.id, reels, today),
         saved_counts=saved,

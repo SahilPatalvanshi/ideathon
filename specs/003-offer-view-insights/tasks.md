@@ -8,7 +8,7 @@
 
 ## Format: `[ID] [P?] [Story] Description`
 
-US1 customer opens an offer · US2 admin insights · US3 shopkeeper views · US4 dashboard totals
+US1 customer opens an offer · US2 admin insights · US3 merchant views · US4 dashboard totals
 
 ## Phase 1: Foundational
 
@@ -30,16 +30,16 @@ US1 customer opens an offer · US2 admin insights · US3 shopkeeper views · US4
 - [X] T010 [P] [US2] Tests: counts and sorting, search, viewer details include email and phone, non-admins refused, in `backend/tests/test_offer_views.py`
 - [X] T011 [US2] Admin page with totals, search, sort, table/cards and a viewers sheet with full details in `frontend/src/components/admin/offer-insights.tsx` and `frontend/src/app/admin/offers/page.tsx`; nav item in `frontend/src/components/app-shell.tsx`
 
-## Phase 4: US3 - Shopkeeper views (P2)
+## Phase 4: US3 - Merchant views (P2)
 
-- [X] T012 [US3] Counts on `GET /api/shopkeeper/offers`; `GET /api/shopkeeper/offers/{id}/viewers` in `backend/app/api/routes/offers.py`
+- [X] T012 [US3] Counts on `GET /api/merchant/offers`; `GET /api/merchant/offers/{id}/viewers` in `backend/app/api/routes/offers.py`
 - [X] T013 [P] [US3] Tests: own offers only (404 otherwise), response has no `email` or `phone` keys, in `backend/tests/test_offer_views.py`
-- [X] T014 [US3] Viewers dialog (name, area, views, last viewed) in `frontend/src/components/offers/viewers-dialog.tsx`; show counts and a Viewers button in `frontend/src/components/offers/shopkeeper-offers.tsx`
+- [X] T014 [US3] Viewers dialog (name, area, views, last viewed) in `frontend/src/components/offers/viewers-dialog.tsx`; show counts and a Viewers button in `frontend/src/components/offers/merchant-offers.tsx`
 
 ## Phase 5: US4 - Dashboard totals (P3)
 
-- [X] T015 [US4] Totals in `/api/admin/stats` (`backend/app/api/routes/admin.py`) and `/api/shopkeeper/dashboard` with per-offer counts (`backend/app/api/routes/dashboards.py`)
-- [X] T016 [US4] Stat cards and offer counts in `frontend/src/components/admin/admin-overview.tsx` and `frontend/src/components/shopkeeper/shopkeeper-dashboard.tsx`; frontend types in `frontend/src/lib/types.ts`
+- [X] T015 [US4] Totals in `/api/admin/stats` (`backend/app/api/routes/admin.py`) and `/api/merchant/dashboard` with per-offer counts (`backend/app/api/routes/dashboards.py`)
+- [X] T016 [US4] Stat cards and offer counts in `frontend/src/components/admin/admin-overview.tsx` and `frontend/src/components/merchant/merchant-dashboard.tsx`; frontend types in `frontend/src/lib/types.ts`
 
 ## Phase 6: Demo data and polish
 
@@ -50,11 +50,11 @@ US1 customer opens an offer · US2 admin insights · US3 shopkeeper views · US4
 ## Phase 7: US5 - Shop owner sees viewers by name and area (P2, added after review)
 
 - [X] T020 [US5] `viewers_by_area(offer_ids)` and `recent_viewers(shop_id, limit=20)` in `backend/app/offers/views.py`
-- [X] T021 [US5] `GET /api/shopkeeper/offer-viewers` (`by_area`, `recent`) and `by_area` on `GET /api/shopkeeper/offers/{id}/viewers`, in `backend/app/api/routes/offers.py` and schemas in `backend/app/schemas/__init__.py`
+- [X] T021 [US5] `GET /api/merchant/offer-viewers` (`by_area`, `recent`) and `by_area` on `GET /api/merchant/offers/{id}/viewers`, in `backend/app/api/routes/offers.py` and schemas in `backend/app/schemas/__init__.py`
 - [X] T022 [P] [US5] Tests: area grouping and order, recent list scoped to own shop, no email or phone in the response, in `backend/tests/test_offer_views.py`
-- [X] T023 [US5] "Who viewed your offers" and "Views by area" on the shopkeeper Insights in `frontend/src/components/shopkeeper/offer-audience.tsx` and `frontend/src/components/shopkeeper/shopkeeper-dashboard.tsx`; area chips in `frontend/src/components/offers/viewers-dialog.tsx`
+- [X] T023 [US5] "Who viewed your offers" and "Views by area" on the merchant Insights in `frontend/src/components/merchant/offer-audience.tsx` and `frontend/src/components/merchant/merchant-dashboard.tsx`; area chips in `frontend/src/components/offers/viewers-dialog.tsx`
 - [X] T024 Quality gates and commit
-- [X] T025 [US5] Move "Who viewed your offers" to its own shopkeeper page "Offer insights" (`/shopkeeper/offer-insights`, nav item under Insights): totals, views by area, recent viewers, views per offer with a "See who viewed" dialog; the Insights dashboard keeps a link card. Files: frontend/src/components/shopkeeper/shop-offer-insights.tsx, frontend/src/app/shopkeeper/offer-insights/page.tsx, frontend/src/components/app-shell.tsx, frontend/src/components/shopkeeper/shopkeeper-dashboard.tsx
+- [X] T025 [US5] Move "Who viewed your offers" to its own merchant page "Offer insights" (`/merchant/offer-insights`, nav item under Insights): totals, views by area, recent viewers, views per offer with a "See who viewed" dialog; the Insights dashboard keeps a link card. Files: frontend/src/components/merchant/shop-offer-insights.tsx, frontend/src/app/merchant/offer-insights/page.tsx, frontend/src/components/app-shell.tsx, frontend/src/components/merchant/merchant-dashboard.tsx
 
 ## Dependencies
 

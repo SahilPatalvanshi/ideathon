@@ -1,7 +1,7 @@
 import { ApiError } from "./api";
 import { API_URL } from "./config";
 
-/** Helpers for the shopkeeper and admin forms. */
+/** Helpers for the merchant and admin forms. */
 
 export function isoDay(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

@@ -4,12 +4,12 @@
 
 ## Summary
 
-Shopkeepers tap **Generate tags** in the product/service form. The backend sends the item name,
+Merchants tap **Generate tags** in the product/service form. The backend sends the item name,
 shop category and description to the fine-tuned `shop-tags-v2` model in a local Ollama, cleans the
-JSON it returns (five language groups) and hands it back as suggestions. The shopkeeper edits the
+JSON it returns (five language groups) and hands it back as suggestions. The merchant edits the
 chips and saves; tags are stored on the catalog item as JSONB. A plain `search_text` column
 (name + description + all tags, lower-case) is kept up to date on every save and indexed with
-PostgreSQL `pg_trgm`, so customers and shopkeepers get typo-tolerant search in Latin, Devanagari
+PostgreSQL `pg_trgm`, so customers and merchants get typo-tolerant search in Latin, Devanagari
 and Gujarati script without calling the model at search time.
 
 ## Technical Context
@@ -38,7 +38,7 @@ generation must never block saving an item
 
 | Principle | Check |
 |---|---|
-| I. Two sides, three roles | Generate tags + own-catalog search under `/api/shopkeeper/*`; item search under `/api/customer/*` ✅ |
+| I. Two sides, three roles | Generate tags + own-catalog search under `/api/merchant/*`; item search under `/api/customer/*` ✅ |
 | II. Security on the server | `require_roles` on every new route; tags only changed through the owner's item routes ✅ |
 | III. Fresh information | Search only shows visible items of active shop owners; no offer data cached ✅ |
 | IV. Tested | New `tests/test_tags_search.py` covers cleaning, roles, generator failure and search ✅ |
@@ -71,14 +71,14 @@ backend/
 ├── app/catalog/search.py        # trigram match + ranking shared by both roles
 ├── app/models/shop.py           # CatalogItem.tags, .search_text (+ before save hook)
 ├── app/schemas/catalog.py       # TagSet, tags on item in/out, search result schemas
-├── app/api/routes/my_shop.py    # POST /shopkeeper/catalog/generate-tags, ?q= on GET /catalog
+├── app/api/routes/my_shop.py    # POST /merchant/catalog/generate-tags, ?q= on GET /catalog
 ├── app/api/routes/search.py     # GET /customer/search/items
 ├── scripts/generate_demo_tags.py, scripts/demo_tags.json   # tags for the seed, made once
 └── tests/test_tags_search.py
 frontend/src/
-├── components/shopkeeper/tag-editor.tsx       # Generate button + editable chips per language
-├── components/shopkeeper/catalog-item-form.tsx (uses TagEditor)
-├── components/shopkeeper/catalog-manager.tsx  (search box)
+├── components/merchant/tag-editor.tsx       # Generate button + editable chips per language
+├── components/merchant/catalog-item-form.tsx (uses TagEditor)
+├── components/merchant/catalog-manager.tsx  (search box)
 ├── components/customer/item-search.tsx + app/customer/search/page.tsx
 └── lib/types.ts
 ```

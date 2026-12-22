@@ -19,7 +19,7 @@ explore. The theme buttons leave the top bar; search takes their place.
 **Acceptance**: 1) On a computer the box is always visible; from two letters on it lists the best
 matches with price and shop. 2) On a phone and in the app a search icon,
 where the theme icons were, opens it. 3) Enter shows all
-results. 4) It works with the keyboard alone (arrows, Enter, Escape). 5) Shopkeepers and admins don't
+results. 4) It works with the keyboard alone (arrows, Enter, Escape). 5) Merchants and admins don't
 see it. 6) Before typing it shows recent searches (this device only, can be cleared), search ideas and
 categories; a category opens the map filtered to it.
 

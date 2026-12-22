@@ -25,10 +25,10 @@ def _offer(db, shop: Shop, offer_type: T, details: dict, title: str, start: int 
 @pytest.fixture
 def world(make_user, login, client):
     """Shops placed at known distances from HERE (Satellite, Ahmedabad)."""
-    owners = {k: make_user(Role.SHOPKEEPER, f"{k}@example.com") for k in ("a", "b", "c", "d", "e")}
-    inactive = make_user(Role.SHOPKEEPER, "gone@example.com", is_active=False)
+    owners = {k: make_user(Role.MERCHANT, f"{k}@example.com") for k in ("a", "b", "c", "d", "e")}
+    inactive = make_user(Role.MERCHANT, "gone@example.com", is_active=False)
     make_user(Role.CUSTOMER, "priya@example.com")
-    make_user(Role.SHOPKEEPER, "keeper@example.com")
+    make_user(Role.MERCHANT, "keeper@example.com")
 
     with SessionLocal() as db:
         shoes = Category(name="Shoes", slug="shoes", icon="footprints")
@@ -235,15 +235,15 @@ def test_only_customers(world, login):
 
 
 def test_offer_image_url_must_be_a_web_link(make_user, login, client):
-    owner = make_user(Role.SHOPKEEPER, "owner@example.com")
+    owner = make_user(Role.MERCHANT, "owner@example.com")
     with SessionLocal() as db:
         db.add(Shop(owner_id=owner.id, name="Pics", address="1 Road"))
         db.commit()
     login(client, "owner@example.com")
     body = {"offer_type": "percentage", "details": {"percent": 10}, "start_date": str(TODAY), "end_date": str(TODAY)}
-    bad = client.post("/api/shopkeeper/offers", json={**body, "image_url": "javascript:alert(1)"})
+    bad = client.post("/api/merchant/offers", json={**body, "image_url": "javascript:alert(1)"})
     assert bad.status_code == 422
-    good = client.post("/api/shopkeeper/offers", json={**body, "image_url": "https://img.example/a.jpg"})
+    good = client.post("/api/merchant/offers", json={**body, "image_url": "https://img.example/a.jpg"})
     assert good.status_code == 201 and good.json()["image_url"] == "https://img.example/a.jpg"
 
 

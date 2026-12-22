@@ -79,7 +79,7 @@ class ShopInsights(BaseModel):
 class SignupPoint(BaseModel):
     day: date
     customers: int = 0
-    shopkeepers: int = 0
+    merchants: int = 0
 
 
 class PlatformInsights(BaseModel):
@@ -242,13 +242,13 @@ def platform_insights(db: Session, days: int, today: date | None = None) -> Plat
     signups = {start + timedelta(days=i): SignupPoint(day=start + timedelta(days=i)) for i in range(days)}
     for day, role, count in db.execute(
         select(_day(User.created_at), User.role, func.count())
-        .where(_day(User.created_at).between(start, end), User.role.in_([Role.CUSTOMER, Role.SHOPKEEPER]))
+        .where(_day(User.created_at).between(start, end), User.role.in_([Role.CUSTOMER, Role.MERCHANT]))
         .group_by(_day(User.created_at), User.role)
     ):
         if role == Role.CUSTOMER:
             signups[day].customers = count
         else:
-            signups[day].shopkeepers = count
+            signups[day].merchants = count
 
     customers = list(db.scalars(select(User).where(User.role == Role.CUSTOMER, User.is_active.is_(True))))
     cities = Counter((u.city or NOT_SAID[0]) for u in customers)

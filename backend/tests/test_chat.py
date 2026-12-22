@@ -65,8 +65,8 @@ def ai(monkeypatch):
 
 @pytest.fixture
 def world(make_user, login, client):
-    owners = {k: make_user(Role.SHOPKEEPER, f"{k}@example.com") for k in ("near", "far")}
-    gone = make_user(Role.SHOPKEEPER, "gone@example.com", is_active=False)
+    owners = {k: make_user(Role.MERCHANT, f"{k}@example.com") for k in ("near", "far")}
+    gone = make_user(Role.MERCHANT, "gone@example.com", is_active=False)
     customer = make_user(Role.CUSTOMER, "priya@example.com")
     make_user(Role.CUSTOMER, "other@example.com")
     today = date.today()
@@ -104,7 +104,7 @@ def world(make_user, login, client):
 
 # ---------- Who may use it ----------
 
-@pytest.mark.parametrize("role", [Role.SHOPKEEPER, Role.ADMIN])
+@pytest.mark.parametrize("role", [Role.MERCHANT, Role.ADMIN])
 def test_only_customers(role, ai, make_user, login, client):
     assert client.post(ASK, json={"text": "hi"}).status_code == 401
     make_user(role, "someone@example.com")

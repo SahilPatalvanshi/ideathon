@@ -10,7 +10,7 @@ ImageKind = Literal["shop_logo", "shop_cover", "offer"]
 
 
 class StoredImage(Base):
-    """A photo a shopkeeper uploaded (shop photo, shop cover, offer image), kept in Postgres itself.
+    """A photo a merchant uploaded (shop photo, shop cover, offer image), kept in Postgres itself.
 
     The bytes are a re-encoded JPEG with no metadata (see app/images.py). The row is served at
     /api/images/<id>.jpg, the URL saved in shops.logo_url / shops.cover_url / offers.image_url.

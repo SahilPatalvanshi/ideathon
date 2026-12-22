@@ -19,7 +19,7 @@ function reversePath(point: LatLng | null, status: LocationStatus): string | nul
   return `/customer/places/reverse?latitude=${point.latitude.toFixed(3)}&longitude=${point.longitude.toFixed(3)}`;
 }
 
-/** Place search results. `base` is the role's places API: customers and shopkeepers each have one. */
+/** Place search results. `base` is the role's places API: customers and merchants each have one. */
 export function SearchResults({
   query,
   onPick,

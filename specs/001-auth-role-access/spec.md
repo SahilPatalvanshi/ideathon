@@ -6,18 +6,18 @@
 
 **Status**: Implemented
 
-**Input**: User description: "Create a login and logout and role-based access system with 3 roles: admin, shopkeeper, customer. FastAPI backend, Next.js frontend, PostgreSQL created by a PowerShell script, no Django admin panel, great UI/UX, and some dummy users."
+**Input**: User description: "Create a login and logout and role-based access system with 3 roles: admin, merchant, customer. FastAPI backend, Next.js frontend, PostgreSQL created by a PowerShell script, no Django admin panel, great UI/UX, and some dummy users."
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Log in and land on my own dashboard (Priority: P1)
 
 A seeded or existing user enters their email and password and lands on the dashboard for their
-role: admins on `/admin`, shopkeepers on `/shopkeeper`, customers on `/customer`.
+role: admins on `/admin`, merchants on `/merchant`, customers on `/customer`.
 
 **Why this priority**: Nothing else in the app works without a session and a role.
 
-**Independent Test**: Log in as `admin@example.com`, `shopkeeper1@example.com` and
+**Independent Test**: Log in as `admin@example.com`, `merchant1@example.com` and
 `customer1@example.com`; each lands on a different dashboard.
 
 **Acceptance Scenarios**:
@@ -33,22 +33,22 @@ role: admins on `/admin`, shopkeepers on `/shopkeeper`, customers on `/customer`
 
 A user can open only the pages and API endpoints of their own role.
 
-**Why this priority**: Shopkeeper data and admin tools must never reach the wrong people.
+**Why this priority**: Merchant data and admin tools must never reach the wrong people.
 
 **Independent Test**: As a customer, open `/admin` and call `/api/admin/stats`.
 
 **Acceptance Scenarios**:
 
-1. **Given** a customer, **When** they open `/admin` or `/shopkeeper`, **Then** they see the "This page isn't for your account" page.
-2. **Given** a customer, **When** they call an admin or shopkeeper API, **Then** the API answers 403.
+1. **Given** a customer, **When** they open `/admin` or `/merchant`, **Then** they see the "This page isn't for your account" page.
+2. **Given** a customer, **When** they call an admin or merchant API, **Then** the API answers 403.
 3. **Given** no session, **When** anyone calls a protected API, **Then** it answers 401; protected pages redirect to `/login?next=…`.
 4. **Given** a signed-in user, **When** they open `/login` or `/signup`, **Then** they go to their own dashboard.
 
 ---
 
-### User Story 3 - Sign up as a customer or shopkeeper (Priority: P1)
+### User Story 3 - Sign up as a customer or merchant (Priority: P1)
 
-A new visitor creates an account, choosing "I'm shopping" (customer) or "I own a shop" (shopkeeper),
+A new visitor creates an account, choosing "I'm shopping" (customer) or "I own a shop" (merchant),
 and is signed in straight away.
 
 **Why this priority**: Both sides of the marketplace need a way in.
@@ -89,20 +89,20 @@ An admin sees platform stats and manages accounts without the Django admin panel
 2. **Given** the users page, **When** the admin filters by role or searches name, email or area, **Then** the list updates (10 per page).
 3. **Given** a user, **When** the admin deactivates them or changes their role, **Then** every session of that user ends at once.
 4. **Given** the admin's own row, **Then** they cannot deactivate or demote themselves.
-5. **Given** a shopkeeper who owns a shop, **When** the admin changes their role, **Then** it is refused with a clear message.
+5. **Given** a merchant who owns a shop, **When** the admin changes their role, **Then** it is refused with a clear message.
 6. **Given** the "New admin" dialog, **When** the admin submits valid details, **Then** a new admin account exists.
 
 ---
 
 ### User Story 6 - Role dashboards with real data (Priority: P2)
 
-- **Shopkeeper insights:** shop card (category, address, hours, phone, Instagram, Open in Google Maps), reel views, likes and saves, how many customers saved the shop, reels, and live and ended offers.
+- **Merchant insights:** shop card (category, address, hours, phone, Instagram, Open in Google Maps), reel views, likes and saves, how many customers saved the shop, reels, and live and ended offers.
 - **Customer home:** categories with shop counts, live offers (best discount first), latest reels with offer badges, saved counts.
 - **Profile (all roles):** edit name, phone and area.
 
 **Acceptance Scenarios**:
 
-1. **Given** a shopkeeper without a shop, **Then** the dashboard shows "Your shop isn't set up yet" instead of empty numbers.
+1. **Given** a merchant without a shop, **Then** the dashboard shows "Your shop isn't set up yet" instead of empty numbers.
 2. **Given** an expired offer attached to a reel, **Then** customers don't see its badge.
 
 ### Edge Cases
@@ -117,8 +117,8 @@ An admin sees platform stats and manages accounts without the Django admin panel
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST support exactly three roles: admin, shopkeeper, customer; each user has one.
-- **FR-002**: Users MUST be able to sign up as customer or shopkeeper with name, email, password, and optional phone and area. Admin signup MUST be impossible.
+- **FR-001**: The system MUST support exactly three roles: admin, merchant, customer; each user has one.
+- **FR-002**: Users MUST be able to sign up as customer or merchant with name, email, password, and optional phone and area. Admin signup MUST be impossible.
 - **FR-003**: Login MUST use email (case-insensitive) and password; passwords MUST be hashed (Argon2id).
 - **FR-004**: Sessions MUST use a 15-minute access token and a 7-day rotating refresh token in httpOnly cookies.
 - **FR-005**: Logout MUST revoke the refresh token on the server and clear both cookies.
@@ -127,7 +127,7 @@ An admin sees platform stats and manages accounts without the Django admin panel
 - **FR-008**: Admins MUST be able to list, filter, search, activate, deactivate and change the role of users, and create admins.
 - **FR-009**: Deactivating a user or changing their role MUST end their sessions immediately.
 - **FR-010**: A PowerShell script MUST create the database user and databases from the repo-root `.env`, and be safe to run again.
-- **FR-011**: A seed script MUST create dummy admins, shopkeepers (with shops, reels, offers) and customers (with saves), and be safe to run again.
+- **FR-011**: A seed script MUST create dummy admins, merchants (with shops, reels, offers) and customers (with saves), and be safe to run again.
 - **FR-012**: No password may be committed; `.env.example` MUST use `change-me`.
 
 ### Key Entities
@@ -135,7 +135,7 @@ An admin sees platform stats and manages accounts without the Django admin panel
 - **User**: email, name, phone, area, role, active flag, last login.
 - **Refresh token**: one per issued session token; can be revoked.
 - **Category**: name, slug, icon.
-- **Shop**: one per shopkeeper; name, description, hours, category, address, area, map position, phone, Instagram, Google Maps link.
+- **Shop**: one per merchant; name, description, hours, category, address, area, map position, phone, Instagram, Google Maps link.
 - **Offer**: belongs to a shop; title, discount %, start and end date.
 - **Reel**: belongs to a shop; video, caption, views, likes, optional attached offer.
 - **Save**: a customer saving exactly one shop, reel or offer.

@@ -45,7 +45,7 @@ const AUDIENCES: { icon: SectionIconName; title: string; cta: string; href: stri
     icon: "merchants",
     title: "For Merchants",
     cta: "List your shop free",
-    href: "/signup?role=shopkeeper",
+    href: "/signup?role=merchant",
     points: [
       "Manage shop details, products, offers and videos in one app and website, not many accounts",
       "Update once, and Customers see the latest prices, stock and offers",
@@ -237,7 +237,7 @@ export default function HomePage() {
               <Button size="lg" className="h-12 bg-[#ffe0c2] px-6 font-bold text-[#3b1f73] hover:bg-[#ffe0c2] hover:opacity-90" render={<Link href="/signup?role=customer" />} nativeButton={false}>
                 I&apos;m a Customer <ArrowRight aria-hidden="true" />
               </Button>
-              <Button size="lg" className="h-12 bg-[#ffe0c2] px-6 font-bold text-[#3b1f73] hover:bg-[#ffe0c2] hover:opacity-90" render={<Link href="/signup?role=shopkeeper" />} nativeButton={false}>
+              <Button size="lg" className="h-12 bg-[#ffe0c2] px-6 font-bold text-[#3b1f73] hover:bg-[#ffe0c2] hover:opacity-90" render={<Link href="/signup?role=merchant" />} nativeButton={false}>
                 I&apos;m a Merchant
               </Button>
             </div>
