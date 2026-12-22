@@ -50,6 +50,9 @@ works from any phone, on any network, with no certificates to set up.
   and `*.ngrok.io` for the dev server, so scripts and live reload work through the tunnel.
 - Login cookies work as is: the browser only talks to the Next.js address and `/api` is forwarded
   to FastAPI on this computer, so the backend does not need to be tunnelled.
+- **A new feature is missing or says "Not Found" through the tunnel:** the backend is still running old
+  code. On Windows its auto-reload can get stuck after "Reloading...". Restart the backend service (the
+  tunnel can keep running, so the address stays the same) and reload the page on the phone.
 - Anyone with the address can open the site while the tunnel runs. Stop the tunnel when done.
 - To test the installable app and offline page, run the production build instead
   (`npm run build`, `npm run start`) and tunnel that port, e.g. `ngrok http 3000` while
