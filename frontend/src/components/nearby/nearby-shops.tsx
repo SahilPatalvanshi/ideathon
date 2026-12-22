@@ -10,6 +10,8 @@ import {
   Map as MapIcon,
   MapPinOff,
   Navigation,
+  MessageCircleMore,
+  PanelRightClose,
   RefreshCw,
   SearchX,
   TicketPercent,
@@ -18,15 +20,18 @@ import {
 import dynamic from "next/dynamic";
 import { useCallback, useMemo, useState } from "react";
 import { CategoryIcon, ErrorState } from "@/components/dashboard-bits";
+import { openChat } from "@/components/chat/open-chat";
 import { SavedLists } from "@/components/saved/saved-lists";
 import { useUser } from "@/components/user-provider";
 import { AreaPicker } from "@/components/nearby/area-picker";
 import { ShopLogo, ShopPreview } from "@/components/nearby/shop-preview";
 import { locationMessage, useLocation } from "@/components/nearby/use-location";
+import { PillSelect } from "@/components/pill-select";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import {
+  catalogLine,
   DEFAULT_RADIUS,
   formatDistance,
   OFFER_FILTERS,
@@ -69,7 +74,7 @@ function ShopRow({ shop, selected, onSelect }: { shop: NearbyShop; selected: boo
             </span>
           </span>
         ) : (
-          <span className="mt-1 block text-[11px] text-muted-foreground">No live offers</span>
+          <span className="mt-1 block text-[11px] text-muted-foreground">{catalogLine(shop) ?? "No products listed yet"}</span>
         )}
       </span>
       {distance && <span className="shrink-0 text-sm font-semibold tabular-nums text-map">{distance}</span>}
@@ -96,6 +101,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
   const [recenterKey, setRecenterKey] = useState(0);
   const [panel, setPanel] = useState<"map" | "saved">("map");
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [sideOpen, setSideOpen] = useState(true); // the side panel on computers
 
   const categories = useApi<Category[]>("/categories");
   const located = (location.status === "gps" || location.status === "manual") && location.point !== null;
@@ -175,7 +181,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
   );
 
   const panelTabs = (
-    <div role="tablist" aria-label="Side panel" className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+    <div role="tablist" aria-label="Side panel" className="flex gap-1 rounded-full bg-muted p-1">
       {(
         [
           { key: "map", label: `On the map${data ? ` (${data.total})` : ""}`, icon: MapIcon },
@@ -192,7 +198,7 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
             setSheetOpen(true);
           }}
           className={cn(
-            "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+            "inline-flex min-h-9 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
             panel === t.key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
@@ -201,6 +207,20 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
         </button>
       ))}
     </div>
+  );
+
+  // On computers the assistant opens from here, next to the panel's own controls (spec 014).
+  const chatButton = (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="size-10 shrink-0 rounded-full bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary"
+      onClick={openChat}
+      aria-label="Ask the AasPass assistant"
+      title="Ask the AasPass assistant"
+    >
+      <MessageCircleMore className="size-5" aria-hidden="true" />
+    </Button>
   );
 
   const panelBody =
@@ -238,7 +258,12 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
       </div>
 
       {/* Filters float over the top of the map. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1000] grid gap-2 bg-gradient-to-b from-background/70 via-background/30 to-transparent p-3 pb-6 lg:right-[24.5rem]">
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 z-[1000] grid gap-2 bg-gradient-to-b from-background/70 via-background/30 to-transparent p-3 pb-6",
+          sideOpen ? "lg:right-[24.5rem]" : "lg:right-[10.5rem]",
+        )}
+      >
         <div role="group" aria-label="Map filters" className="flex flex-wrap items-center gap-2">
           <div className="pointer-events-auto min-w-0 max-w-full flex-1 basis-56 sm:flex-none">
             <AreaPicker
@@ -331,19 +356,68 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
       </div>
 
       {selected && (
-        <div className="pointer-events-none absolute inset-x-3 bottom-[4.75rem] z-[1001] sm:left-3 sm:right-auto sm:w-96 lg:bottom-3 lg:left-14">
+        <div data-shop-preview className="pointer-events-none absolute inset-x-3 bottom-[4.75rem] z-[1001] sm:left-3 sm:right-auto sm:w-96 lg:bottom-3 lg:left-14">
           <ShopPreview shop={selected} onClose={closePreview} />
         </div>
       )}
 
-      {/* Desktop: a side panel on the right. */}
-      <aside
-        aria-label="Shops and saved"
-        className="absolute bottom-3 right-3 top-3 z-[1000] hidden w-[23rem] flex-col gap-3 rounded-2xl border bg-card/95 p-3 shadow-xl backdrop-blur lg:flex"
-      >
-        {panelTabs}
-        <div className="min-h-0 flex-1 overflow-y-auto pr-1">{panelBody}</div>
-      </aside>
+      {/* Desktop: a side panel on the right that closes to two small buttons. */}
+      {sideOpen ? (
+        <aside
+          aria-label="Shops and saved"
+          className="absolute bottom-3 right-3 top-3 z-[1000] hidden w-[23rem] flex-col gap-3 rounded-2xl border bg-card/95 p-3 shadow-xl backdrop-blur lg:flex"
+        >
+          <div className="flex items-center gap-1.5">
+            <div className="min-w-0 flex-1">{panelTabs}</div>
+            {chatButton}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-10 shrink-0 rounded-full text-muted-foreground"
+              onClick={() => setSideOpen(false)}
+              aria-label="Close the side panel"
+              title="Close the side panel"
+            >
+              <PanelRightClose className="size-5" aria-hidden="true" />
+            </Button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">{panelBody}</div>
+        </aside>
+      ) : (
+        <div
+          role="group"
+          aria-label="Open the side panel"
+          className="absolute right-3 top-3 z-[1000] hidden items-center gap-1 rounded-full border bg-card/95 p-1 shadow-md backdrop-blur lg:flex"
+        >
+          <Button
+            variant="ghost"
+            className="h-9 rounded-full px-3 font-semibold"
+            onClick={() => {
+              setPanel("map");
+              setSideOpen(true);
+            }}
+            aria-label={`Open the shops on the map${data ? ` (${data.total})` : ""}`}
+            title="On the map"
+          >
+            <MapIcon aria-hidden="true" />
+            {data?.total}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-9 rounded-full"
+            onClick={() => {
+              setPanel("saved");
+              setSideOpen(true);
+            }}
+            aria-label="Open saved"
+            title="Saved"
+          >
+            <SavedIcon className="size-4 text-hot" aria-hidden="true" />
+          </Button>
+          {chatButton}
+        </div>
+      )}
 
       {/* Phones and tablets: a bottom sheet. */}
       <section
@@ -364,45 +438,10 @@ export function NearbyShops({ initialCategory = "" }: { initialCategory?: string
           {sheetOpen ? <ChevronDown className="sr-only" /> : <ChevronUp className="sr-only" />}
         </button>
         {panelTabs}
-        {sheetOpen && <div className="min-h-0 flex-1 overflow-y-auto">{panelBody}</div>}
+        {sheetOpen && <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">{panelBody}</div>}
       </section>
     </div>
   );
 }
 
 const CHIP_COLOURS = ["bg-cover-via", "bg-offer-ink", "bg-[#7b2ff7]", "bg-[#0f9d94]", "bg-[#e08a0f]", "bg-[#2563eb]"];
-
-/** A rounded select that floats on the map, with an icon and a hidden label. */
-function PillSelect({
-  id,
-  label,
-  value,
-  onChange,
-  icon: Icon,
-  children,
-}: {
-  id: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  icon: typeof Navigation;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="pointer-events-auto relative">
-      <label htmlFor={id} className="sr-only">
-        {label}
-      </label>
-      <Icon className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-primary" aria-hidden="true" />
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-11 max-w-[13rem] appearance-none truncate rounded-full border bg-card/95 pl-9 pr-8 text-sm font-semibold shadow-md outline-none backdrop-blur focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
-        {children}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-    </div>
-  );
-}

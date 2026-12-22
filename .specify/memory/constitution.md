@@ -40,8 +40,9 @@ and dark mode are both supported. Visual direction: indigo brand band + hot pink
 light lavender-grey page, white rounded cards, Poppins headings and Inter body (spec 005).
 
 ### VI. Simple and local first
-Build the MVP in [`docs/idea.md`](../../docs/idea.md) and nothing more: no payments, chat, reviews,
-orders or AI until the MVP works. Prefer plain, readable code over abstractions.
+Build the MVP in [`docs/idea.md`](../../docs/idea.md) and nothing more: no payments, reviews,
+orders or messages between people until the MVP works. The one AI feature is the customer's search
+assistant (spec 014); it answers only from our own data. Prefer plain, readable code over abstractions.
 
 ## Technology & Constraints
 
@@ -69,4 +70,4 @@ This constitution guides every spec, plan and review. Changing a principle needs
 the commit message explaining why, and a version bump below (MAJOR: a principle removed or
 reversed; MINOR: a principle added; PATCH: wording).
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17 (visual direction changed to indigo + pink for spec 005)
+**Version**: 1.2.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-21 (principle VI allows the customer's AI search assistant, spec 014)

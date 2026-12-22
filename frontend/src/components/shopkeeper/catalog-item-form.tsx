@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { ItemPreview } from "@/components/shopkeeper/item-preview";
+import { ItemPreview, previewDiscount } from "@/components/shopkeeper/item-preview";
+import { PhotoUploader } from "@/components/shopkeeper/photo-uploader";
 import { emptyTags, TagEditor, withPending } from "@/components/shopkeeper/tag-editor";
 import { ApiError, patch, post } from "@/lib/api";
 import type { CatalogItem, CatalogItemInput, CategoryKind, PriceType, TagLang, TagSet } from "@/lib/types";
@@ -53,7 +54,7 @@ function tagErrorsFrom(err: ApiError): Partial<Record<TagLang, string>> {
 }
 
 /**
- * Add or edit one product or service: name, price, description, photo link and any number of
+ * Add or edit one product or service: name, price (with an optional MRP), description, uploaded photos and any number of
  * free-form detail rows such as Size → "7, 8, 9" (spec 005 US2, FR-010 to FR-014). Laid out as a
  * full page in numbered sections with a live customer preview and a sticky save bar (spec 009 US9).
  */
@@ -76,8 +77,12 @@ export function CatalogItemForm({
   const [name, setName] = useState(item?.name ?? "");
   const [priceType, setPriceType] = useState<PriceType>(item?.price_type ?? "fixed");
   const [price, setPrice] = useState(item?.price != null ? String(item.price) : "");
+  const [mrp, setMrp] = useState(item?.mrp != null ? String(item.mrp) : "");
   const [description, setDescription] = useState(item?.description ?? "");
-  const [imageUrl, setImageUrl] = useState(item?.image_url ?? "");
+  const [imageUrls, setImageUrls] = useState<string[]>(() =>
+    item?.image_urls?.length ? item.image_urls : item?.image_url ? [item.image_url] : [],
+  );
+  const [uploading, setUploading] = useState(false);
   const [visible, setVisible] = useState(item?.is_visible ?? true);
   const [rows, setRows] = useState<EditRow[]>(() => (item?.details ?? []).map((r) => newRow(r.title, r.details)));
   const [tags, setTags] = useState<TagSet>(() => ({ ...emptyTags(), ...item?.tags }));
@@ -90,6 +95,8 @@ export function CatalogItemForm({
   const alertRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<HTMLOListElement>(null);
   const priceId = useId();
+  const mrpId = useId();
+  const discount = previewDiscount(priceType, price, mrp);
 
   const used = new Set(rows.map((r) => r.title.trim().toLowerCase()));
   const freeSuggestions = suggestions.filter((s) => !used.has(s.toLowerCase()));
@@ -150,6 +157,15 @@ export function CatalogItemForm({
       if (amount === null) found.price = "Enter a price, or choose 'Price on request'";
       else if (!Number.isFinite(amount) || amount < 0) found.price = "Enter a price of 0 or more";
     }
+    const usual = mrp.trim() === "" ? null : Number(mrp);
+    if (priceType !== "on_request" && usual !== null && amount !== null && !(Number.isFinite(usual) && usual > amount)) {
+      found.mrp = "The original price (MRP) must be more than the selling price";
+    }
+    if (uploading) {
+      setFormError("Wait for the photos to finish uploading.");
+      requestAnimationFrame(() => alertRef.current?.focus());
+      return;
+    }
     rows.forEach((r, i) => {
       const t = r.title.trim();
       const d = r.details.trim();
@@ -169,8 +185,10 @@ export function CatalogItemForm({
       name: name.trim(),
       price_type: priceType,
       price: priceType === "on_request" ? null : amount,
+      mrp: priceType === "on_request" ? null : usual,
       description: description.trim() || null,
-      image_url: imageUrl.trim() || null,
+      image_url: imageUrls[0] ?? null,
+      image_urls: imageUrls,
       details: rows.map((r) => ({ title: r.title.trim(), details: r.details.trim() })),
       is_visible: visible,
       tags: withPending(tags, pendingTags),
@@ -268,9 +286,10 @@ export function CatalogItemForm({
               ))}
             </div>
             {priceType !== "on_request" && (
-              <div className="grid max-w-60 gap-2">
+              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-2">
                 <Label htmlFor={priceId} className="text-sm font-semibold">
-                  {priceType === "from" ? "Starting price (₹)" : "Price (₹)"}
+                  {priceType === "from" ? "Starting selling price (₹)" : "Selling price (₹)"}
                 </Label>
                 <div className="relative">
                   <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true">₹</span>
@@ -292,26 +311,51 @@ export function CatalogItemForm({
                     <AlertCircle className="size-3.5" aria-hidden="true" /> {errors.price}
                   </p>
                 ) : (
-                  <p id={`${priceId}-hint`} className="text-xs text-muted-foreground">0 shows as Free.</p>
+                  <p id={`${priceId}-hint`} className="text-xs text-muted-foreground">What the customer pays. 0 shows as Free.</p>
                 )}
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor={mrpId} className="text-sm font-semibold">
+                  Original price / MRP (₹) <span className="font-normal text-muted-foreground">(optional)</span>
+                </Label>
+                <div className="relative">
+                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true">₹</span>
+                  <Input
+                    id={mrpId}
+                    type="number"
+                    inputMode="decimal"
+                    min={0}
+                    step="any"
+                    value={mrp}
+                    onChange={(e) => setMrp(e.target.value)}
+                    aria-invalid={errors.mrp ? true : undefined}
+                    aria-describedby={`${mrpId}-hint`}
+                    placeholder="e.g. 200"
+                    className="h-11 rounded-xl bg-card pl-8 text-base sm:text-sm"
+                  />
+                </div>
+                {errors.mrp ? (
+                  <p id={`${mrpId}-hint`} className="flex items-center gap-1.5 text-xs font-medium text-destructive">
+                    <AlertCircle className="size-3.5" aria-hidden="true" /> {errors.mrp}
+                  </p>
+                ) : discount ? (
+                  <p id={`${mrpId}-hint`} className="text-xs font-semibold text-success">
+                    Customers see <s className="font-normal text-muted-foreground">{discount.mrp}</s> · {discount.percent}% off
+                  </p>
+                ) : (
+                  <p id={`${mrpId}-hint`} className="text-xs text-muted-foreground">
+                    Selling for less? Enter the usual price, like 200 for an item you sell at 150. It shows struck out with the % off.
+                  </p>
+                )}
+              </div>
               </div>
             )}
           </fieldset>
 
           </Section>
 
-          <Section step={4} title="Photo" hint="Paste a link to a photo. A clear photo on a plain background works best.">
-          <Field
-            label="Photo link"
-            optional
-            type="url"
-            inputMode="url"
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-            error={errors.image_url}
-            maxLength={500}
-            placeholder="https://…"
-          />
+          <Section step={4} title="Photos" hint="Upload photos from your phone or computer. Clear photos on a plain background work best; show it from a few sides.">
+          <PhotoUploader value={imageUrls} onChange={setImageUrls} onBusyChange={setUploading} error={errors.image_urls ?? errors.image_url} />
 
           </Section>
 
@@ -416,7 +460,8 @@ export function CatalogItemForm({
             description={description}
             priceType={priceType}
             price={price}
-            imageUrl={imageUrl}
+            mrp={mrp}
+            imageUrls={imageUrls}
             visible={visible}
             details={rows}
             tags={tags}
@@ -435,7 +480,7 @@ export function CatalogItemForm({
           <Button type="button" variant="ghost" size="lg" onClick={onCancel} disabled={saving} className="ml-auto">
             Cancel
           </Button>
-          <Button type="submit" size="lg" disabled={saving} className="min-w-36 rounded-full">
+          <Button type="submit" size="lg" disabled={saving || uploading} className="min-w-36 rounded-full">
             {saving && <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}
             {item ? "Save changes" : `Add ${noun}`}
           </Button>

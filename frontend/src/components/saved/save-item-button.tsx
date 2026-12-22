@@ -7,15 +7,18 @@ import { ApiError, del, post } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { SavedIcon } from "@/components/saved-icon";
 
-/** Save or unsave a product or service (spec 011). Flips at once and rolls back if the server says no. */
+/** Save or unsave a product or service (spec 011), or something else with `path`. Flips at once and rolls back if the server says no. */
 export function SaveItemButton({
   itemId,
+  path = `/customer/items/${itemId}/save`,
   name,
   initial,
   onChange,
   className,
 }: {
-  itemId: number;
+  itemId?: number;
+  /** Where to POST and DELETE, for anything that isn't a product. */
+  path?: string;
   name: string;
   initial: boolean;
   onChange?: (saved: boolean) => void;
@@ -31,7 +34,7 @@ export function SaveItemButton({
     setSaved(next);
     setBusy(true);
     try {
-      await (next ? post(`/customer/items/${itemId}/save`) : del(`/customer/items/${itemId}/save`));
+      await (next ? post(path) : del(path));
       onChange?.(next);
       toast.success(next ? "Saved. Find it under Saved." : "Removed from Saved");
     } catch (err) {

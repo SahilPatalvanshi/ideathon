@@ -101,7 +101,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
 
   return (
     <div className={cn("flex min-h-0 flex-col gap-3", loading && "opacity-70")}>
-      <div role="tablist" aria-label="Saved" className="flex gap-1.5 overflow-x-auto pb-0.5">
+      <div role="tablist" aria-label="Saved" className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
         {tabs.map((t) => {
           const Icon = t.icon;
           const on = t.key === current.key;
@@ -115,6 +115,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
               className={cn(
                 "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                 on ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:text-foreground",
+                compact && "gap-1 px-2",
               )}
             >
               <Icon className="size-4" aria-hidden="true" />
@@ -125,7 +126,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
         })}
       </div>
 
-      <div role="tabpanel" aria-label={current.label} className="min-h-0 overflow-y-auto">
+      <div role="tabpanel" aria-label={current.label} className="min-h-0 overflow-y-auto overflow-x-hidden">
         {counts[current.key] === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-5 py-8 text-center">
             <span className="grid size-11 place-items-center rounded-full bg-hot-soft text-hot">
@@ -135,7 +136,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
             <p className="max-w-xs text-sm text-muted-foreground">{current.empty}</p>
           </div>
         ) : current.key === "shops" ? (
-          <ul className={cn("grid gap-2", !compact && "md:grid-cols-2")}>
+          <ul className={cn("grid grid-cols-1 gap-2", !compact && "md:grid-cols-2")}>
             {shops.map((s) => (
               <li key={s.id} className="flex items-center gap-3 rounded-xl border bg-card p-3">
                 <ShopLogo name={s.name} logoUrl={s.logo_url} icon={s.category?.icon} className="size-11" />
@@ -162,7 +163,7 @@ export function SavedLists({ compact = false, onShowShop }: { compact?: boolean;
             ))}
           </ul>
         ) : current.key === "items" ? (
-          <ul className={cn("grid gap-2", !compact && "md:grid-cols-2")}>
+          <ul className={cn("grid grid-cols-1 gap-2", !compact && "md:grid-cols-2")}>
             {items.map((i) => {
               const img = safeImage(i.image_url);
               return (

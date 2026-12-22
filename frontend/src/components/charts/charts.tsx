@@ -19,6 +19,9 @@ import { cn } from "@/lib/utils";
 const nf = new Intl.NumberFormat("en-IN");
 export const fmt = (n: number) => nf.format(n);
 const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0);
+const SINGULAR: Record<string, string> = { people: "person", views: "view", picks: "pick" };
+/** "1 person", "2 people". */
+const per = (n: number, unit: string) => (n === 1 ? (SINGULAR[unit] ?? unit) : unit);
 
 // ---------- Card with chart / table switch ----------
 
@@ -227,9 +230,12 @@ export function ColumnChart({ data, unit = "people" }: { data: Bucket[]; unit?: 
                 />
               }
             >
-              <span className="text-xs font-semibold tabular-nums">{fmt(b.count)}</span>
+              <span className={cn("text-xs font-semibold tabular-nums", b.count === max && "text-viz-2")}>{fmt(b.count)}</span>
               <span
-                className="block w-full max-w-14 rounded-t-[4px] bg-viz-1 transition-[filter,height] duration-500 group-hover:brightness-110 group-focus-visible:brightness-110"
+                className={cn(
+                  "block w-full max-w-14 rounded-t-lg bg-gradient-to-t transition-[filter,height] duration-500 group-hover:brightness-110 group-focus-visible:brightness-110",
+                  b.count === max ? "from-viz-1 to-viz-2" : "from-viz-1/45 to-viz-1/80",
+                )}
                 style={{ height: `${(b.count / max) * 80}%`, minHeight: b.count ? 4 : 0 }}
               />
             </TooltipTrigger>
@@ -278,6 +284,7 @@ export function LineChart({ points, series, height = 240 }: { points: LinePoint[
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
   const [active, setActive] = useState<number | null>(null);
+  const gradientBase = useId().replace(/[^a-zA-Z0-9]/g, "");
 
   useEffect(() => {
     const el = box.current;
@@ -373,12 +380,32 @@ export function LineChart({ points, series, height = 240 }: { points: LinePoint[
               )
             ) : null,
           )}
+          <defs>
+            {series.map((s) => (
+              <linearGradient key={s.key} id={`${gradientBase}-${s.key}`} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor={s.color} stopOpacity={0.28} />
+                <stop offset="100%" stopColor={s.color} stopOpacity={0} />
+              </linearGradient>
+            ))}
+          </defs>
+          {points.length > 1 &&
+            series.map((s) => (
+              <polygon
+                key={`area-${s.key}`}
+                fill={`url(#${gradientBase}-${s.key})`}
+                points={[
+                  `${x(0)},${y(0)}`,
+                  ...points.map((p, i) => `${x(i)},${y(p.values[s.key] ?? 0)}`),
+                  `${x(points.length - 1)},${y(0)}`,
+                ].join(" ")}
+              />
+            ))}
           {series.map((s) => (
             <polyline
               key={s.key}
               fill="none"
               stroke={s.color}
-              strokeWidth={2}
+              strokeWidth={2.5}
               strokeLinejoin="round"
               strokeLinecap="round"
               points={points.map((p, i) => `${x(i)},${y(p.values[s.key] ?? 0)}`).join(" ")}
@@ -421,6 +448,233 @@ export function LineChart({ points, series, height = 240 }: { points: LinePoint[
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+// ---------- Category colours (donut, share bar) ----------
+
+/** --viz-1 / --viz-2 first (theme-aware), then fixed hues that read in light and dark. */
+const PALETTE = ["var(--viz-1)", "var(--viz-2)", "#0f9f95", "#3b82f6", "#f59e0b", "#db2777", "#65a30d", "#0891b2"];
+const NOT_SAID_COLOR = "#a8a29e";
+
+function colorsFor(data: Bucket[]): string[] {
+  let n = 0;
+  return data.map((b) => (b.key === "not_said" ? NOT_SAID_COLOR : PALETTE[n++ % PALETTE.length]!));
+}
+
+// ---------- Donut (gender) ----------
+
+export function DonutChart({ data, unit = "people" }: { data: Bucket[]; unit?: string }) {
+  const [active, setActive] = useState<string | null>(null);
+  const total = data.reduce((s, b) => s + b.count, 0);
+  if (!total) return <EmptyChart />;
+  const colors = colorsFor(data);
+  const size = 168;
+  const stroke = 24;
+  const r = (size - stroke) / 2;
+  const circ = 2 * Math.PI * r;
+  const gap = data.filter((b) => b.count).length > 1 ? 3 : 0;
+  let offset = 0;
+  const focus = data.find((b) => b.key === active);
+
+  return (
+    <div className="@container">
+    <div className="flex flex-col items-center gap-5 @md:flex-row @md:justify-center @md:gap-8">
+      <div className="relative shrink-0" style={{ width: size, height: size }}>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden="true">
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--viz-grid)" strokeWidth={stroke} opacity={0.5} />
+          {data.map((b, i) => {
+            const len = (b.count / total) * circ;
+            const dash = Math.max(0, len - gap);
+            const seg = (
+              <circle
+                key={b.key}
+                cx={size / 2}
+                cy={size / 2}
+                r={r}
+                fill="none"
+                stroke={colors[i]}
+                strokeWidth={active === b.key ? stroke + 6 : stroke}
+                strokeDasharray={`${dash} ${circ - dash}`}
+                strokeDashoffset={-offset}
+                className="transition-[stroke-width,opacity] duration-200"
+                opacity={active && active !== b.key ? 0.35 : 1}
+                onPointerEnter={() => setActive(b.key)}
+                onPointerLeave={() => setActive(null)}
+              />
+            );
+            offset += len;
+            return b.count ? seg : null;
+          })}
+        </svg>
+        <div className="pointer-events-none absolute inset-0 grid place-content-center text-center">
+          <span className="font-heading text-3xl font-bold tabular-nums">{focus ? `${pct(focus.count, total)}%` : fmt(total)}</span>
+          <span className="max-w-24 truncate text-xs text-muted-foreground">{focus ? focus.label : unit}</span>
+        </div>
+      </div>
+      <ul className="grid w-full max-w-64 gap-1.5 text-sm">
+        {data.map((b, i) => (
+          <li
+            key={b.key}
+            tabIndex={0}
+            onPointerEnter={() => setActive(b.key)}
+            onPointerLeave={() => setActive(null)}
+            onFocus={() => setActive(b.key)}
+            onBlur={() => setActive(null)}
+            className={cn(
+              "flex items-center gap-2.5 rounded-lg px-2 py-1.5 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+              active === b.key && "bg-muted",
+            )}
+          >
+            <span className="size-3 shrink-0 rounded-full" style={{ background: colors[i] }} aria-hidden="true" />
+            <span className="min-w-0 flex-1 truncate font-medium">{b.label}</span>
+            <strong className="tabular-nums">{fmt(b.count)}</strong>
+            <span className="w-10 text-right tabular-nums text-muted-foreground">{pct(b.count, total)}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    </div>
+  );
+}
+
+// ---------- Ranked list (areas, top offers, top reels) ----------
+
+const MEDALS = [
+  "bg-gradient-to-br from-[#fcd34d] to-[#d97706] text-white",
+  "bg-gradient-to-br from-[#e2e8f0] to-[#94a3b8] text-white",
+  "bg-gradient-to-br from-[#fdba74] to-[#c2410c] text-white",
+];
+
+export function RankList({ data, unit = "people", limit = 8 }: { data: Bucket[]; unit?: string; limit?: number }) {
+  const total = data.reduce((s, b) => s + b.count, 0);
+  if (!total) return <EmptyChart />;
+  // "Not said" is listed last and unnumbered: it isn't a place or a post to rank.
+  const ranked = data.filter((b) => b.key !== "not_said").slice(0, limit);
+  const notSaid = data.find((b) => b.key === "not_said");
+  const max = Math.max(1, ...ranked.map((b) => b.count));
+  return (
+    <ol className="grid gap-1">
+      {ranked.map((b, i) => (
+        <li key={b.key} className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted/60">
+          <span
+            className={cn(
+              "grid size-8 shrink-0 place-items-center rounded-full font-heading text-sm font-bold tabular-nums",
+              MEDALS[i] ?? "bg-muted text-muted-foreground",
+            )}
+            aria-hidden="true"
+          >
+            {i + 1}
+          </span>
+          <div className="grid min-w-0 flex-1 gap-1.5">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="truncate text-sm font-semibold">
+                <span className="sr-only">Rank {i + 1}: </span>
+                {b.label}
+              </span>
+              <span className="shrink-0 text-sm tabular-nums">
+                <strong>{fmt(b.count)}</strong> <span className="text-xs text-muted-foreground">{per(b.count, unit)}</span>
+              </span>
+            </div>
+            <span className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+              <span
+                className="block h-full rounded-full bg-gradient-to-r from-viz-1 to-viz-2 transition-[width] duration-500"
+                style={{ width: `${(b.count / max) * 100}%` }}
+              />
+            </span>
+          </div>
+        </li>
+      ))}
+      {notSaid && notSaid.count > 0 && (
+        <li className="flex items-center justify-between gap-3 px-2 pt-2 text-xs text-muted-foreground">
+          <span>Not said</span>
+          <span className="tabular-nums">
+            {fmt(notSaid.count)} {per(notSaid.count, unit)} ({pct(notSaid.count, total)}%)
+          </span>
+        </li>
+      )}
+    </ol>
+  );
+}
+
+// ---------- Share bar (one 100% bar with cards below: languages) ----------
+
+export function ShareBar({ data, unit = "people" }: { data: Bucket[]; unit?: string }) {
+  const total = data.reduce((s, b) => s + b.count, 0);
+  if (!total) return <EmptyChart />;
+  const colors = colorsFor(data);
+  return (
+    <div className="grid gap-4">
+      <div className="flex h-5 w-full gap-1 overflow-hidden rounded-full" aria-hidden="true">
+        {data.map((b, i) =>
+          b.count ? (
+            <span
+              key={b.key}
+              className="h-full first:rounded-l-full last:rounded-r-full transition-[flex-grow] duration-500"
+              style={{ flexGrow: b.count, flexBasis: 0, background: colors[i] }}
+              title={`${b.label}: ${pct(b.count, total)}%`}
+            />
+          ) : null,
+        )}
+      </div>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {data.map((b, i) => (
+          <li key={b.key} className="grid gap-1 rounded-xl border bg-background/60 p-3">
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <span className="size-2.5 shrink-0 rounded-full" style={{ background: colors[i] }} aria-hidden="true" />
+              <span className="truncate">{b.label}</span>
+            </span>
+            <span className="font-heading text-2xl font-bold tabular-nums">{pct(b.count, total)}%</span>
+            <span className="text-xs text-muted-foreground tabular-nums">
+              {fmt(b.count)} {per(b.count, unit)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ---------- Tiles shaded by share (interests) ----------
+
+export function ShareTiles({ data, unit = "people" }: { data: Bucket[]; unit?: string }) {
+  const total = data.reduce((s, b) => s + b.count, 0);
+  if (!total) return <EmptyChart />;
+  const max = Math.max(1, ...data.map((b) => b.count));
+  const colors = colorsFor(data);
+  return (
+    <div className="@container">
+    <ul className="grid grid-cols-2 gap-2.5 @lg:grid-cols-3">
+      {data.map((b, i) => {
+        const color = colors[i]!;
+        const strong = i === 0;
+        return (
+          <li
+            key={b.key}
+            className={cn("grid min-h-24 content-between gap-2 rounded-2xl border p-3.5", strong && "col-span-2 @lg:row-span-2")}
+            style={{
+              background: `color-mix(in oklab, ${color} ${strong ? 24 : 15}%, transparent)`,
+              borderColor: `color-mix(in oklab, ${color} 35%, transparent)`,
+            }}
+          >
+            <span className={cn("flex items-center gap-2 font-semibold leading-snug", strong ? "text-base" : "text-sm")}>
+              <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden="true" />
+              {b.label}
+            </span>
+            <span className="flex items-end justify-between gap-2">
+              <span className={cn("font-heading font-bold tabular-nums", strong ? "text-4xl" : "text-2xl")}>{pct(b.count, total)}%</span>
+              <span className="whitespace-nowrap text-xs text-muted-foreground tabular-nums">
+                {fmt(b.count)} {per(b.count, unit)}
+              </span>
+            </span>
+            <span className="h-1.5 overflow-hidden rounded-full" style={{ background: `color-mix(in oklab, ${color} 18%, transparent)` }} aria-hidden="true">
+              <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${(b.count / max) * 100}%`, background: color }} />
+            </span>
+          </li>
+        );
+      })}
+    </ul>
     </div>
   );
 }

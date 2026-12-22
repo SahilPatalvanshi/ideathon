@@ -5,32 +5,23 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { CategoryIcon } from "@/components/dashboard-bits";
+import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useApi } from "@/hooks/use-api";
 import { useDebounced } from "@/hooks/use-debounced";
 import { formatDistance, lastLocation, safeImage } from "@/lib/geo";
 import { addRecentSearch, clearRecentSearches, readRecentSearches, SEARCH_EXAMPLES } from "@/lib/recent-searches";
-import type { Category, ItemSearchPage } from "@/lib/types";
+import { NO_FILTERS, searchPaths, searchQuery } from "@/lib/search-filters";
+import type { Category, ItemSearchPage, OfferSearchPage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const RESULTS_PATH = "/customer/search";
-const MAX_SUGGESTIONS = 6;
-
-/** API path for a search, nearest first when a location is already known (it is never asked for here). */
-function searchPath(q: string): string | null {
-  if (q.length < 2) return null;
-  const params = new URLSearchParams({ q });
-  const here = lastLocation();
-  if (here) {
-    params.set("latitude", String(here.latitude));
-    params.set("longitude", String(here.longitude));
-  }
-  return `/customer/search/items?${params}`;
-}
+const MAX_ITEMS = 5;
+const MAX_OFFERS = 3;
 
 /**
- * The search for products and services in the top bar, beside the logo (spec 012 US1). On phones a
+ * The search for products, services and live offers in the top bar, beside the logo (specs 012, 013). On phones a
  * button opens it over the bar. Before typing it offers recent searches, ideas and categories. Starts fresh on every page; on the results page it shows the search.
  */
 export function HeaderSearch() {
@@ -53,9 +44,20 @@ function SearchBox({ initial }: { initial: string }) {
 
   const typed = query.trim();
   const q = useDebounced(typed, 250);
-  const { data, error } = useApi<ItemSearchPage>(listOpen ? searchPath(q) : null);
-  const ready = data !== null && data.query === typed;
-  const items = ready ? data.items.slice(0, MAX_SUGGESTIONS) : [];
+  // Nearest first when a location is already known; it is never asked for here.
+  const paths = listOpen && q.length >= 2 ? searchPaths(q, "all", NO_FILTERS, lastLocation()) : null;
+  const { data, error } = useApi<ItemSearchPage>(paths?.items ?? null);
+  const offerSearch = useApi<OfferSearchPage>(paths?.offers ?? null);
+  // Both together, so rows don't move under the pointer; products still show if the offers fail.
+  const offerPage = offerSearch.data?.query === typed ? offerSearch.data : null;
+  const ready = data !== null && data.query === typed && (offerPage !== null || offerSearch.error !== null);
+  const items = ready ? data.items.slice(0, MAX_ITEMS) : [];
+  const offers = ready ? (offerPage?.items.slice(0, MAX_OFFERS) ?? []) : [];
+  // One list for the arrow keys: products first, then offers.
+  const links = [
+    ...items.map((i) => `/customer/items/${i.id}`),
+    ...offers.map((o) => `${RESULTS_PATH}?${searchQuery(typed, "offers", NO_FILTERS, o.id)}`),
+  ];
   const showList = listOpen && typed.length >= 2;
   const showExplore = listOpen && typed.length < 2;
   const categories = useApi<Category[]>(showExplore ? "/categories" : null);
@@ -97,21 +99,21 @@ function SearchBox({ initial }: { initial: string }) {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const chosen = showList ? items[active] : undefined;
+    const chosen = showList ? links[active] : undefined;
     if (typed.length < 2) return;
     addRecentSearch(typed);
-    go(chosen ? `/customer/items/${chosen.id}` : resultsFor(typed));
+    go(chosen ?? resultsFor(typed));
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
     if (e.key === "Escape") {
       e.preventDefault();
       close();
-    } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length > 0) {
+    } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && links.length > 0) {
       e.preventDefault();
       setListOpen(true);
       const step = e.key === "ArrowDown" ? 1 : -1;
-      setActive((a) => (a < 0 ? (step > 0 ? 0 : items.length - 1) : (a + step + items.length) % items.length));
+      setActive((a) => (a < 0 ? (step > 0 ? 0 : links.length - 1) : (a + step + links.length) % links.length));
     }
   }
 
@@ -123,7 +125,7 @@ function SearchBox({ initial }: { initial: string }) {
         size="icon"
         className={cn("size-11 rounded-full text-secondary-foreground md:hidden", phoneOpen && "invisible")}
         onClick={() => setPhoneOpen(true)}
-        aria-label="Search products and services"
+        aria-label="Search products, services and offers"
         aria-expanded={phoneOpen}
       >
         <Search className="size-5" aria-hidden="true" />
@@ -146,11 +148,11 @@ function SearchBox({ initial }: { initial: string }) {
             ref={input}
             type="search"
             role="combobox"
-            aria-label="Search products and services"
+            aria-label="Search products, services and offers"
             aria-expanded={showList}
             aria-controls={listId}
             aria-autocomplete="list"
-            aria-activedescendant={active >= 0 && items[active] ? `${listId}-${active}` : undefined}
+            aria-activedescendant={active >= 0 && links[active] ? `${listId}-${active}` : undefined}
             autoComplete="off"
             enterKeyHint="search"
             maxLength={60}
@@ -163,7 +165,7 @@ function SearchBox({ initial }: { initial: string }) {
             onFocus={open}
             onClick={open}
             onKeyDown={onKeyDown}
-            placeholder="Search products and services"
+            placeholder="Search products, services, offers"
             className="h-10 rounded-full bg-card pl-10 pr-11 text-base md:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
@@ -251,7 +253,8 @@ function SearchBox({ initial }: { initial: string }) {
 
       {showList && (
         <div className="absolute inset-x-0 top-full z-20 mt-2 max-h-[min(32rem,calc(100dvh-10rem))] overflow-y-auto rounded-2xl border bg-popover p-1.5 text-popover-foreground shadow-xl">
-          <ul id={listId} role="listbox" aria-label="Matching products and services">
+          <div id={listId} role="listbox" aria-label="Matching products, services and offers">
+          <ul role="group" aria-label="Products and services">
             {items.map((item, i) => {
               const img = safeImage(item.image_url);
               return (
@@ -286,6 +289,42 @@ function SearchBox({ initial }: { initial: string }) {
               );
             })}
           </ul>
+          {offers.length > 0 && (
+            <ul role="group" aria-label="Offers" className={cn(items.length > 0 && "mt-1 border-t pt-1")}>
+              <li role="presentation" className="px-2 pb-1 pt-1.5 text-xs font-semibold text-muted-foreground">Offers</li>
+              {offers.map((offer, n) => {
+                const i = items.length + n;
+                return (
+                  <li key={offer.id} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
+                    <Link
+                      href={links[i]!}
+                      tabIndex={-1}
+                      onClick={() => {
+                        addRecentSearch(typed);
+                        close();
+                      }}
+                      onPointerMove={() => setActive(i)}
+                      className={cn("flex items-center gap-3 rounded-xl p-2", i === active && "bg-accent")}
+                    >
+                      <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-secondary text-secondary-foreground">
+                        <OfferTypeIcon name={offer.type_icon} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{offer.title}</span>
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {[offer.shop_name, formatDistance(offer.distance_m) ?? offer.shop_area].filter(Boolean).join(" · ")}
+                        </span>
+                      </span>
+                      <span className="max-w-[40%] shrink-0 truncate rounded-md bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+                        {offer.headline}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          </div>
           <div role="status">
             {error ? (
               <p className="px-3 py-4 text-sm text-muted-foreground">{error.message}</p>
@@ -293,13 +332,13 @@ function SearchBox({ initial }: { initial: string }) {
               <p className="flex items-center gap-2 px-3 py-4 text-sm text-muted-foreground">
                 <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> Searching…
               </p>
-            ) : items.length === 0 ? (
+            ) : links.length === 0 ? (
               <p className="px-3 py-4 text-sm text-muted-foreground">
                 Nothing matches &ldquo;{typed}&rdquo;. Try another word, or the name in Hindi or Gujarati.
               </p>
             ) : null}
           </div>
-          {items.length > 0 && (
+          {links.length > 0 && (
             <Link
               href={resultsFor(typed)}
               onClick={() => {

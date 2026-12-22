@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  AtSign,
   Clapperboard,
   Clock,
   Eye,
@@ -29,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
+import { safeImage } from "@/lib/geo";
 import type { Shop, ShopkeeperDashboard as Dashboard } from "@/lib/types";
 import { SavedIcon } from "@/components/saved-icon";
 
@@ -37,8 +37,15 @@ function ShopCard({ shop }: { shop: Shop }) {
     <Card className="relative gap-0 overflow-hidden p-0">
       <div className="bg-market-glow relative border-b p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-cover-via to-cover-from text-white shadow-md shadow-indigo-900/25">
-            {shop.category ? <CategoryIcon name={shop.category.icon} className="size-8" /> : <Store className="size-8" aria-hidden="true" />}
+          <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-cover-via to-cover-from text-white shadow-md shadow-indigo-900/25">
+            {safeImage(shop.logo_url) ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={safeImage(shop.logo_url)!} alt={`${shop.name} photo`} className="size-full object-cover" />
+            ) : shop.category ? (
+              <CategoryIcon name={shop.category.icon} className="size-8" />
+            ) : (
+              <Store className="size-8" aria-hidden="true" />
+            )}
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -49,7 +56,7 @@ function ShopCard({ shop }: { shop: Shop }) {
           </div>
         </div>
       </div>
-      <dl className="grid gap-x-6 gap-y-4 p-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-x-6 gap-y-4 p-6 text-sm sm:grid-cols-2 lg:grid-cols-3">
         <div className="flex gap-2.5">
           <MapPin className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
           <div>
@@ -69,13 +76,6 @@ function ShopCard({ shop }: { shop: Shop }) {
           <div>
             <dt className="font-semibold">Phone</dt>
             <dd className="text-muted-foreground">{shop.phone ?? "Not set"}</dd>
-          </div>
-        </div>
-        <div className="flex gap-2.5">
-          <AtSign className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-          <div>
-            <dt className="font-semibold">Instagram</dt>
-            <dd className="text-muted-foreground">{shop.instagram_handle ? `@${shop.instagram_handle}` : "Not set"}</dd>
           </div>
         </div>
       </dl>

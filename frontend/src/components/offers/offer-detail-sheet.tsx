@@ -1,6 +1,6 @@
 "use client";
 
-import { AtSign, CalendarDays, Clock, Info, MapPin, Navigation, Phone, Store } from "lucide-react";
+import { CalendarDays, Clock, Info, MapPin, Navigation, Phone, Store } from "lucide-react";
 import { useEffect } from "react";
 import { endsLabel, ErrorState, formatDay } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
@@ -74,11 +74,6 @@ export function OfferDetailSheet({ offerId, onClose }: { offerId: number | null;
                     <a href={`tel:${offer.shop.phone}`} className="font-semibold text-primary underline-offset-4 hover:underline">
                       {offer.shop.phone}
                     </a>
-                  </Row>
-                )}
-                {offer.shop.instagram_handle && (
-                  <Row icon={AtSign} label="Instagram">
-                    @{offer.shop.instagram_handle}
                   </Row>
                 )}
               </dl>

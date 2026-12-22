@@ -44,6 +44,16 @@ class Settings(BaseSettings):
     tag_model: str = "shop-tags-v2"
     tag_timeout_seconds: float = 90
 
+    # The customers' AI chat assistant (spec 014). Models are tried in this order, Groq first.
+    # The name in .env is GROK_API_KEY, but it holds a key of groq.com.
+    grok_api_key: str = ""
+    gemini_api_key: str = ""
+    groq_models: str = "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b"
+    gemini_models: str = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+    # Ollama (at ollama_url) can answer too, once an admin turns it on (AI assistant page).
+    ollama_chat_models: str = "qwen2.5:3b"
+    chat_daily_limit: int = 60  # messages per customer
+
     def media_root(self) -> Path:
         root = self.media_dir if self.media_dir.is_absolute() else BACKEND_ROOT / self.media_dir
         return root.resolve()

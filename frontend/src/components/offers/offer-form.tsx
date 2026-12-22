@@ -9,6 +9,7 @@ import { Field, FormAlert } from "@/components/auth/form-bits";
 import { ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
 import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
+import { ImageUpload } from "@/components/shopkeeper/image-upload";
 import { useMyShop } from "@/components/shopkeeper/my-shop-provider";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -506,17 +507,13 @@ function OfferFormInner({ types, existing }: { types: OfferType[]; existing: Off
                   className="rounded-xl bg-card text-base sm:text-sm"
                 />
               </div>
-              <Field
-                label="Offer image link"
-                optional
-                type="url"
-                inputMode="url"
-                maxLength={500}
-                placeholder="https://…/photo.jpg"
+              <ImageUpload
+                label="Offer image"
+                kind="offer"
                 value={form.image_url}
-                onChange={(e) => set("image_url", e.target.value)}
+                onChange={(url) => set("image_url", url)}
                 error={errors.image_url}
-                hint="A photo link shown on your shop page. Leave empty to show the offer icon."
+                hint="Upload a photo of the product or offer. Without one, customers see the offer icon."
               />
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field

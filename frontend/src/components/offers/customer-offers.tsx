@@ -5,7 +5,7 @@ import { useState } from "react";
 import { EmptyState, ErrorState, PageHeader } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
 import { OfferDetailSheet } from "@/components/offers/offer-detail-sheet";
-import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
+import { OfferTypeChips } from "@/components/offers/offer-type-chips";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
@@ -33,44 +33,7 @@ export function CustomerOffers() {
       />
 
       <div className="-mx-4 mb-6 sm:mx-0">
-        <div
-          className="flex gap-2 overflow-x-auto px-4 pb-2 sm:flex-wrap sm:overflow-visible sm:px-0"
-          role="group"
-          aria-label="Filter by kind of offer"
-        >
-          {types.data
-            ? types.data.map((t) => {
-                const count = data?.counts[t.key] ?? 0;
-                const on = selected.includes(t.key);
-                return (
-                  <button
-                    key={t.key}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggle(t.key)}
-                    className={cn(
-                      "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-ring",
-                      on
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "bg-card hover:border-primary/40",
-                      !on && count === 0 && "text-muted-foreground",
-                    )}
-                  >
-                    <OfferTypeIcon name={t.icon} className={on ? "" : "text-brand"} />
-                    {t.name}
-                    <span
-                      className={cn(
-                        "rounded-full px-1.5 text-xs tabular-nums",
-                        on ? "bg-white/20" : "bg-muted text-muted-foreground",
-                      )}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })
-            : Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-10 w-36 shrink-0 rounded-full" />)}
-        </div>
+        <OfferTypeChips types={types.data} selected={selected} counts={data?.counts} onToggle={toggle} />
         {selected.length > 0 && (
           <div className="mt-2 flex items-center gap-2 px-4 text-sm text-muted-foreground sm:px-0" aria-live="polite">
             Showing {data?.items.length ?? "…"} offers: {selectedNames.join(", ")}

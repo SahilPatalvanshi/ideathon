@@ -15,7 +15,7 @@ import maplibregl, { type LngLatBoundsLike, type Map as MlMap, type Marker } fro
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import type { LatLng } from "@/lib/geo";
-import { mapStyleUrl } from "@/lib/map-style";
+import { applyNightColours, mapStyleUrl } from "@/lib/map-style";
 import type { MapBounds, NearbyShop } from "@/lib/types";
 
 /** Whole-country view, used only before we know where to look. */
@@ -45,8 +45,19 @@ function pinLabel(shop: NearbyShop): string {
   return "";
 }
 
-const STORE_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg>';
+/** Lucide shapes for the category icons the server names (catalog/categories.py); others get the store.
+ * Keep in step with mobile/src/components/map/map-html.ts. */
+const PIN_ICONS: Record<string, string> = {
+  utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
+  shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/>',
+  scissors: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+  car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  dumbbell: '<path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/>',
+  store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/>',
+};
+function categorySvg(icon: string | undefined): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(icon && PIN_ICONS[icon]) || PIN_ICONS.store}</svg>`;
+}
 const WALK_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m7 21 3-6"/><path d="m16 21-2-4-3-3 1-6"/><path d="M6 12l2-5 4-1 3 3 3 1"/></svg>';
 
@@ -61,9 +72,9 @@ function pinElement(shop: NearbyShop): HTMLButtonElement {
   el.dataset.shopId = String(shop.id);
   el.setAttribute(
     "aria-label",
-    [shop.name, label && label.toLowerCase(), walk && `about ${walk} walk`].filter(Boolean).join(", "),
+    [shop.name, shop.category?.name, label && label.toLowerCase(), walk && `about ${walk} walk`].filter(Boolean).join(", "),
   );
-  el.innerHTML = `<div class="shop-pin${label ? " shop-pin--offer" : ""}"><span class="shop-pin__body">${STORE_SVG}${
+  el.innerHTML = `<div class="shop-pin${label ? " shop-pin--offer" : ""}"><span class="shop-pin__body">${categorySvg(shop.category?.icon)}${
     label ? `<span class="shop-pin__label">${label}</span>` : ""
   }</span></div>${walk ? `<span class="shop-pin__walk">${WALK_SVG}${walk}</span>` : ""}`;
   return el;
@@ -109,18 +120,18 @@ function firstSymbolLayer(map: MlMap): string | undefined {
   return map.getStyle().layers.find((l) => l.type === "symbol")?.id;
 }
 
-/** Add the search radius to OpenFreeMap's light "liberty" style (Google-Maps-like, labels included). */
-function addRadiusLayers(map: MlMap) {
+/** Add the search radius to the street style, in a lighter blue at night. */
+function addRadiusLayers(map: MlMap, night: boolean) {
   if (map.getSource("radius")) return;
   const below = firstSymbolLayer(map);
   map.addSource("radius", { type: "geojson", data: EMPTY });
-  map.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": "#2563eb", "fill-opacity": 0.07 } }, below);
+  map.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": night ? "#60a5fa" : "#2563eb", "fill-opacity": 0.07 } }, below);
   map.addLayer(
     {
       id: "radius-line",
       type: "line",
       source: "radius",
-      paint: { "line-color": "#1d4ed8", "line-width": 1.6, "line-dasharray": [3, 3], "line-opacity": 0.8 },
+      paint: { "line-color": night ? "#7db4ff" : "#1d4ed8", "line-width": 1.6, "line-dasharray": [3, 3], "line-opacity": 0.8 },
     },
     below,
   );
@@ -189,7 +200,7 @@ export default function ShopsMap({
     }
     instance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
     instance.on("style.load", () => {
-      addRadiusLayers(instance);
+      addRadiusLayers(instance, applyNightColours(instance));
       setReady(true);
       setStyleTick((t) => t + 1);
     });

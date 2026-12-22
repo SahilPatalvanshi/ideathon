@@ -21,12 +21,14 @@ is in [`docs/idea.md`](../docs/idea.md).
 | [010](010-audience-insights/spec.md) | Customer profile details (gender, date of birth, interests, language, photo) and charts on shopkeeper and admin insights (gender, age group, area) | Insights, Customer profile | ✅ Done |
 | [011](011-city-map-saved/spec.md) | Full-screen map with area, category, distance and **In the city** filters on top; side panel with the shops on the map and Saved (shops, products, reels); save products; Saved page with Open in maps | 2. Location, 2. Save button | 🟡 Built; demo product photos paused (next steps in tasks.md, T009) |
 | [012](012-header-search-product/spec.md) | Search next to the logo on every customer page (website and app), product page with a Shop section that opens the shop's details | 2. Search bar | 🟡 Built and tested by hand; tsc, lint and build left (T011) |
-| 013 | Shop profile: shopkeeper creates and edits shop details (logo and cover images) | 1. Shop profile | Next |
-| 014 | Search by product, shop, category, area or offer; browse by category | 2. Search bar, Categories | Planned |
-| 015 | Compare offers side by side (discount, end date, shop, distance) | 2. Compare offers | Planned |
-| 016 | Saved page: shops, reels and offers | 2. Save button | Planned |
+| [013](013-search-offers-filters/spec.md) | Search finds live offers as well as products and services; tabs and filters (distance, category, price, kind of offer, discount, sort) on the website and in the app | 2. Search bar | ✅ Done |
+| [014](014-ai-chat-assistant/spec.md) | AI chat assistant for customers (website and app): finds products, offers, shops and reels with tool calling, saves for the customer, keeps old chats; Groq first, Gemini as backup | — | ✅ Done |
+| 015 | Shop profile: shopkeeper creates and edits shop details (logo and cover images) | 1. Shop profile | Next |
+| 016 | Search by shop name and area; browse by category | 2. Search bar, Categories | Planned |
+| 017 | Compare offers side by side (discount, end date, shop, distance) | 2. Compare offers | Planned |
+| 018 | Saved page: shops, reels and offers | 2. Save button | Planned |
 
-Not in the MVP (from the idea): reviews and ratings, chat, online orders and payments, AI
+Not in the MVP (from the idea): reviews and ratings, chat with shops, online orders and payments, AI
 recommendations, product catalogue with stock.
 
 ## Starting the next feature

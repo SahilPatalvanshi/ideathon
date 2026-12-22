@@ -2,11 +2,12 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AtSign, Clock, ExternalLink, MapPin, Navigation, Package, Pencil, Phone, Store } from "lucide-react";
+import { Clock, MapPin, Navigation, Package, Pencil, Phone, Store } from "lucide-react";
 import type { ReactNode } from "react";
 import { CategoryIcon } from "@/components/dashboard-bits";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { safeImage } from "@/lib/geo";
 import type { MyShop } from "@/lib/types";
 
 const LocationMap = dynamic(() => import("@/components/shopkeeper/location-map"), {
@@ -36,16 +37,32 @@ export function ShopDetails({ shop, onEdit }: { shop: MyShop; onEdit: () => void
   const mapsUrl =
     shop.google_maps_url ??
     (point ? `https://www.google.com/maps/search/?api=1&query=${point.latitude},${point.longitude}` : null);
-  const handle = shop.instagram_handle?.replace(/^@/, "");
+  const logo = safeImage(shop.logo_url);
+  const cover = safeImage(shop.cover_url);
 
   return (
     <div className="grid gap-6">
       <section className="overflow-hidden rounded-3xl border bg-card shadow-sm">
         <div className="bg-band relative px-5 pb-6 pt-8 sm:px-8">
-          <div className="absolute inset-0 bg-dot-grid text-white/[0.07]" aria-hidden="true" />
+          {cover ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cover} alt="" className="absolute inset-0 size-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10" aria-hidden="true" />
+            </>
+          ) : (
+            <div className="absolute inset-0 bg-dot-grid text-white/[0.07]" aria-hidden="true" />
+          )}
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end">
-            <span className="grid size-20 shrink-0 place-items-center rounded-3xl bg-white text-offer-ink shadow-lg">
-              {shop.category ? <CategoryIcon name={shop.category.icon} className="size-9" /> : <Store className="size-9" aria-hidden="true" />}
+            <span className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-3xl bg-white text-offer-ink shadow-lg">
+              {logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={logo} alt={`${shop.name} photo`} className="size-full object-cover" />
+              ) : shop.category ? (
+                <CategoryIcon name={shop.category.icon} className="size-9" />
+              ) : (
+                <Store className="size-9" aria-hidden="true" />
+              )}
             </span>
             <div className="min-w-0 flex-1 text-white">
               <p className="text-sm font-semibold text-band-accent">{shop.category?.name ?? "Shop"}</p>
@@ -81,15 +98,6 @@ export function ShopDetails({ shop, onEdit }: { shop: MyShop; onEdit: () => void
             <Row icon={<Clock className="size-5" />} label="Opening hours">{shop.opening_hours || missing}</Row>
             <Row icon={<Phone className="size-5" />} label="Phone">
               {shop.phone ? <a href={`tel:${shop.phone}`} className="text-primary underline-offset-4 hover:underline">{shop.phone}</a> : missing}
-            </Row>
-            <Row icon={<AtSign className="size-5" />} label="Instagram">
-              {handle ? (
-                <a href={`https://instagram.com/${handle}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline">
-                  @{handle} <ExternalLink className="size-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                missing
-              )}
             </Row>
             <Row icon={<Package className="size-5" />} label="Sells">{shop.category?.name ?? missing}</Row>
           </dl>

@@ -11,7 +11,7 @@ from app.catalog.saves import saved_item_ids
 from app.geo import haversine_m
 from app.models import CatalogItem, Shop, User
 from app.schemas import CategoryOut
-from app.schemas.catalog import DetailRow, ItemDetail, ItemShop, price_label
+from app.schemas.catalog import DetailRow, ItemDetail, ItemShop, mrp_info, photos_of, price_label
 
 router = APIRouter(prefix="/customer/items", tags=["items"])
 
@@ -40,12 +40,16 @@ def item_detail(
     distance = None
     if latitude is not None and longitude is not None and shop.latitude is not None and shop.longitude is not None:
         distance = round(haversine_m(latitude, longitude, shop.latitude, shop.longitude))
+    mrp_label, discount = mrp_info(item.price_type, item.price, item.mrp)
     return ItemDetail(
         id=item.id,
         name=item.name,
         price_label=price_label(item.price_type, item.price),
+        mrp_label=mrp_label,
+        discount_percent=discount,
         description=item.description,
         image_url=item.image_url,
+        image_urls=photos_of(item.image_url, item.image_urls),
         kind=shop.category.kind if shop.category else "product",
         details=[DetailRow.model_validate(row) for row in item.details or []],
         is_saved=item.id in saved_item_ids(db, user.id, [item.id]),

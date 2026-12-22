@@ -78,4 +78,4 @@ export const REPORT_REASONS: { value: ReportReason; label: string; hint: string 
   { value: "other", label: "Something else", hint: "Tell us what is wrong" },
 ];
 
-export const SEARCH_EXAMPLES = ["kurti", "joota", "chappal", "haircut", "कुर्ती", "ચંપલ", "mithai"];
+export const SEARCH_EXAMPLES = ["kurti", "joota", "chappal", "haircut", "combo", "कुर्ती", "ચંપલ", "mithai"];

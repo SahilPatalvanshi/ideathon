@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Bot,
   ChartColumn,
   Eye,
   Clapperboard,
@@ -22,6 +23,7 @@ import {
 } from "lucide-react";
 import { Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { Brand, BrandMark } from "@/components/brand";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { HeaderSearch } from "@/components/customer/header-search";
 import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { UserAvatar } from "@/components/user-avatar";
@@ -61,7 +63,8 @@ const NAV: Record<Role, NavItem[]> = {
     { label: "Users", href: "/admin/users", icon: Users },
     { label: "Offer insights", href: "/admin/offers", icon: Eye },
     { label: "Reports", href: "/admin/reports", icon: Flag },
-    { label: "Profile", href: "/admin/profile", icon: UserRound },
+    { label: "AI assistant", short: "AI", href: "/admin/ai", icon: Bot },
+    { label: "Profile", href: "/admin/profile", icon: UserRound, desktopOnly: true },
   ],
   shopkeeper: [
     { label: "Insights", href: "/shopkeeper", icon: ChartColumn },
@@ -377,7 +380,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
           </header>
           <main
             id="main"
-            className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-10 lg:pt-8 has-[[data-full-bleed]]:max-w-none has-[[data-full-bleed]]:p-0"
+            className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-10 lg:pt-8"
           >
             {children}
           </main>
@@ -386,6 +389,11 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       <Suspense fallback={<BottomNavLinks role={role} pathname="" />}>
         <BottomNav role={role} />
       </Suspense>
+      {role === "customer" && (
+        <Suspense fallback={null}>
+          <ChatLauncher />
+        </Suspense>
+      )}
     </UserProvider>
   );
 }

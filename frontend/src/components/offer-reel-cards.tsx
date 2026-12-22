@@ -8,7 +8,7 @@ import { OfferTypeIcon } from "@/components/offers/offer-type-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { safeImage } from "@/lib/geo";
+import { formatDistance, safeImage } from "@/lib/geo";
 import type { Offer, OfferStatus, Reel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -124,6 +124,9 @@ export function OfferCard({
               <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">{offer.shop_area}</span>
             </>
+          )}
+          {typeof offer.distance_m === "number" && (
+            <span className="shrink-0 font-medium text-map">· {formatDistance(offer.distance_m)}</span>
           )}
         </p>
       )}

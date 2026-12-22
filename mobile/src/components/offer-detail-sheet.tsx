@@ -1,4 +1,4 @@
-import { AtSign, CalendarDays, Clock, Info, MapPin, Navigation, Phone, Store, type LucideIcon } from "lucide-react-native";
+import { CalendarDays, Clock, Info, MapPin, Navigation, Phone, Store, type LucideIcon } from "lucide-react-native";
 import { useEffect, type ReactNode } from "react";
 import { Linking, View } from "react-native";
 import { useApi } from "@/hooks/use-api";
@@ -81,11 +81,6 @@ export function OfferDetailSheet({ offerId, onClose }: { offerId: number | null;
                 >
                   {offer.shop.phone}
                 </Txt>
-              </Row>
-            ) : null}
-            {offer.shop.instagram_handle ? (
-              <Row icon={AtSign} label="Instagram">
-                {`@${offer.shop.instagram_handle}`}
               </Row>
             ) : null}
           </Card>

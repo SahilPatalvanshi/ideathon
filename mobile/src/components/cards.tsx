@@ -3,7 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { ChevronDown, Clapperboard, Clock, Copy, Eye, Heart, MapPin, MessageCircle, Play, Store } from "lucide-react-native";
 import { useState } from "react";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
-import { daysLeft, endsLabel, formatDay, inr } from "@/lib/format";
+import { daysLeft, endsLabel, formatDay, formatDistance, inr } from "@/lib/format";
 import { useTheme } from "@/lib/theme";
 import type { Offer, Reel } from "@/lib/types";
 import { OfferTypeIcon, RemoteImage } from "./brand";
@@ -100,6 +100,11 @@ export function OfferCard({ offer, showShop = true, onOpen }: { offer: Offer; sh
             {offer.shop_name}
             {offer.shop_area ? ` · ${offer.shop_area}` : ""}
           </Txt>
+          {typeof offer.distance_m === "number" ? (
+            <Txt size={14} weight="600" color={colors.map}>
+              · {formatDistance(offer.distance_m)}
+            </Txt>
+          ) : null}
         </View>
       ) : null}
 

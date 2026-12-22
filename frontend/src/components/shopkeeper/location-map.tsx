@@ -11,7 +11,7 @@ import maplibregl, { type Map as MlMap, type Marker } from "maplibre-gl";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import type { LatLng } from "@/lib/geo";
-import { AHMEDABAD, AHMEDABAD_CENTER, mapStyleUrl } from "@/lib/map-style";
+import { AHMEDABAD, AHMEDABAD_CENTER, applyNightColours, mapStyleUrl } from "@/lib/map-style";
 
 export default function LocationMap({
   point,
@@ -65,6 +65,7 @@ export default function LocationMap({
       Promise.resolve().then(() => setFailed(true)); // no WebGL on this device
       return;
     }
+    instance.on("style.load", () => applyNightColours(instance));
     instance.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     const pin = new maplibregl.Marker({ color: getComputedStyle(document.documentElement).getPropertyValue("--offer-ink").trim() || "#c8420c", draggable: !readOnly });
     if (!readOnly) {

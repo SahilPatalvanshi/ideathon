@@ -195,7 +195,8 @@ how customers will see the item. A sticky bar at the bottom holds Cancel and Sav
 ## Assumptions
 
 - The supported city list starts with Gujarat's large cities plus Mumbai, Pune, Delhi and Bengaluru; more can be added in code.
-- The dark map uses OpenFreeMap's free "dark" style, like the light map uses "liberty".
+- The dark map uses OpenFreeMap's free "dark" style, like the light map uses "liberty", with lighter
+  colours of our own for land, roads, water and names, because the original is too dark to read.
 - Fonts are loaded with `next/font` (Bricolage Grotesque, Plus Jakarta Sans).
 - Reels stay as they are; "keep the Instagram feature" means no change to reels.
 - Product photo upload is not in this phase (photos come in spec 011); the photo field stays a link with preview.

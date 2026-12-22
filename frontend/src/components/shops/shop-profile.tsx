@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, AtSign, CalendarDays, Clapperboard, Clock, MapPin, Navigation, Phone, Store, TicketPercent } from "lucide-react";
+import { ArrowLeft, CalendarDays, Clapperboard, Clock, MapPin, Navigation, Phone, Store, TicketPercent } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -144,7 +144,6 @@ export function ShopProfilePage() {
           <div className="flex gap-2"><MapPin className="size-4 shrink-0 text-brand" aria-hidden="true" /><div><dt className="sr-only">Address</dt><dd>{shop.address}</dd></div></div>
           {shop.opening_hours && <div className="flex gap-2"><Clock className="size-4 shrink-0 text-brand" aria-hidden="true" /><div><dt className="sr-only">Opening hours</dt><dd>{shop.opening_hours}</dd></div></div>}
           {shop.phone && <div className="flex gap-2"><Phone className="size-4 shrink-0 text-brand" aria-hidden="true" /><div><dt className="sr-only">Phone</dt><dd><a className="font-semibold text-primary hover:underline" href={`tel:${shop.phone}`}>{shop.phone}</a></dd></div></div>}
-          {shop.instagram_handle && <div className="flex gap-2"><AtSign className="size-4 shrink-0 text-brand" aria-hidden="true" /><div><dt className="sr-only">Instagram</dt><dd><a className="font-semibold text-primary hover:underline" href={`https://instagram.com/${encodeURIComponent(shop.instagram_handle)}`} target="_blank" rel="noopener noreferrer">@{shop.instagram_handle}</a></dd></div></div>}
         </dl>
       </div>
 

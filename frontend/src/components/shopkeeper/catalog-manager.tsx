@@ -55,7 +55,11 @@ function ItemCard({
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-snug">{item.name}</h3>
-          <p className="mt-0.5 font-heading text-lg font-bold text-primary">{item.price_label}</p>
+          <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
+            <span className="font-heading text-lg font-bold text-primary">{item.price_label}</span>
+            {item.mrp_label && <s className="text-xs text-muted-foreground">{item.mrp_label}</s>}
+            {item.discount_percent && <span className="text-xs font-bold text-success">{item.discount_percent}% off</span>}
+          </p>
           <div className="mt-1 flex flex-wrap gap-1">
             {!item.is_visible && (
               <Badge variant="outline" className="gap-1">

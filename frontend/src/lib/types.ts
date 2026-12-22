@@ -127,23 +127,26 @@ export interface Shop {
   cover_url?: string | null;
 }
 
-export type OfferTypeKey =
-  | "percentage"
-  | "flat"
-  | "buy_x_get_y"
-  | "combo"
-  | "special_price"
-  | "free_gift"
-  | "free_delivery"
-  | "up_to"
-  | "festival"
-  | "quantity"
-  | "group"
-  | "food_experience"
-  | "voucher"
-  | "social"
-  | "lucky_draw"
-  | "custom";
+export const OFFER_TYPE_KEYS = [
+  "percentage",
+  "flat",
+  "buy_x_get_y",
+  "combo",
+  "special_price",
+  "free_gift",
+  "free_delivery",
+  "up_to",
+  "festival",
+  "quantity",
+  "group",
+  "food_experience",
+  "voucher",
+  "social",
+  "lucky_draw",
+  "custom",
+] as const;
+
+export type OfferTypeKey = (typeof OFFER_TYPE_KEYS)[number];
 
 export type OfferStatus = "scheduled" | "live" | "ended";
 
@@ -175,6 +178,8 @@ export interface Offer {
   /** Only for shopkeepers (own offers) and admins. */
   views?: number | null;
   viewers?: number | null;
+  /** Only in search results, when the location is known (spec 013). */
+  distance_m?: number | null;
 }
 
 export interface OfferDetail extends Offer {
@@ -446,6 +451,12 @@ export interface BestOffer {
   end_date: string;
 }
 
+export interface ItemPhoto {
+  id: number;
+  name: string;
+  image_url: string;
+}
+
 export interface NearbyShop {
   id: number;
   name: string;
@@ -460,6 +471,12 @@ export interface NearbyShop {
   active_offer_count: number;
   max_discount: number | null;
   best_offer: BestOffer | null;
+  /** Visible products or services. */
+  item_count: number;
+  /** Lowest price, ready to show ("From ₹199"); null when no item has a price. */
+  price_from: string | null;
+  /** Up to three product photos. */
+  item_photos: ItemPhoto[];
 }
 
 export interface MapBounds {
@@ -546,6 +563,8 @@ export interface ShopInput {
   phone: string | null;
   description: string | null;
   instagram_handle: string | null;
+  logo_url?: string | null;
+  cover_url?: string | null;
 }
 
 export type PriceType = "fixed" | "from" | "on_request";
@@ -561,8 +580,14 @@ export interface CatalogItem {
   price_type: PriceType;
   price: number | null;
   price_label: string;
+  /** The usual price (MRP) shown struck out when the shop sells for less, e.g. "₹200" and 25 (% off). */
+  mrp: number | null;
+  mrp_label: string | null;
+  discount_percent: number | null;
   description: string | null;
   image_url: string | null;
+  /** Every photo in order; the first is the cover (image_url). */
+  image_urls: string[];
   details: DetailRow[];
   is_visible: boolean;
   position: number;
@@ -577,8 +602,11 @@ export interface CatalogItemInput {
   name: string;
   price_type: PriceType;
   price: number | null;
+  mrp: number | null;
   description: string | null;
   image_url: string | null;
+  /** Every photo in order; the first is the cover (image_url). */
+  image_urls: string[];
   details: DetailRow[];
   is_visible: boolean;
   tags: TagSet;
@@ -613,13 +641,30 @@ export interface ItemSearchPage {
   items: ItemSearchResult[];
 }
 
+/** A live offer found by the search (spec 013). */
+export interface OfferSearchResult extends Offer {
+  distance_m: number | null;
+}
+
+export interface OfferSearchPage {
+  query: string;
+  located: boolean;
+  total: number;
+  /** Matches per kind of offer, before the kind filter. */
+  counts: Record<OfferTypeKey, number>;
+  items: OfferSearchResult[];
+}
+
 /** A product's or service's own page (spec 012). */
 export interface ItemDetail {
   id: number;
   name: string;
   price_label: string;
+  mrp_label: string | null;
+  discount_percent: number | null;
   description: string | null;
   image_url: string | null;
+  image_urls: string[];
   kind: CategoryKind;
   details: DetailRow[];
   is_saved: boolean;
@@ -645,4 +690,71 @@ export interface Place {
   city: string | null;
   latitude: number;
   longitude: number;
+}
+
+// ---------- AI assistant (spec 014) ----------
+
+export interface ChatCard {
+  kind: "item" | "offer" | "shop" | "reel";
+  id: number;
+  title: string;
+  /** Price, or the offer's headline. */
+  label: string | null;
+  /** Shop and area. */
+  detail: string | null;
+  /** Category icon name, for when there is no picture. */
+  icon: string | null;
+  image_url: string | null;
+  distance_m: number | null;
+  is_saved: boolean;
+  /** Words the customer asked for that the shop doesn't mention, e.g. "veg". */
+  not_mentioned: string[];
+}
+
+export interface ChatMessage {
+  id: number;
+  role: "user" | "assistant";
+  text: string;
+  cards: ChatCard[];
+  /** Cards that can't be shown any more, e.g. offers that ended. */
+  gone: number;
+  ask_location: boolean;
+  created_at: string;
+}
+
+export interface ChatSummary {
+  id: number;
+  title: string;
+  updated_at: string;
+}
+
+export interface ChatDetail extends ChatSummary {
+  messages: ChatMessage[];
+}
+
+export interface ChatAnswer {
+  chat: ChatSummary;
+  question: ChatMessage;
+  answer: ChatMessage;
+}
+
+/** The admin's choice of AI services for the chat assistant (spec 014). */
+export type AiProviderKey = "groq" | "gemini" | "ollama";
+
+export interface AiProvider {
+  provider: AiProviderKey;
+  enabled: boolean;
+  models: string[];
+  label: string;
+  /** Its key (or, for Ollama, its address) is in the server's .env. */
+  ready: boolean;
+  default_models: string[];
+  address: string | null;
+}
+
+export interface AiSettings {
+  providers: AiProvider[];
+  customised: boolean;
+  updated_at: string | null;
+  updated_by: string | null;
 }

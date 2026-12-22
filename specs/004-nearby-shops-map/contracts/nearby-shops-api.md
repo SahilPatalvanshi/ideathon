@@ -26,7 +26,9 @@ whose owner is deactivated, is `404 {"detail": "Shop not found"}`.
     "latitude": 23.03, "longitude": 72.51, "distance_m": 840,
     "logo_url": null, "active_offer_count": 2, "max_discount": 20,
     "best_offer": {"id": 4, "title": "Flat 20% off…", "headline": "20% OFF",
-                   "discount_percent": 20, "end_date": "2026-12-21"}
+                   "discount_percent": 20, "end_date": "2026-12-21"},
+    "item_count": 24, "price_from": "From ₹199",
+    "item_photos": [{"id": 9, "name": "Runner", "image_url": "/api/…"}]
   }]
 }
 ```

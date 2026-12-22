@@ -4,7 +4,7 @@ import { ArrowRight, Clock, MapPin, Navigation, TicketPercent, X } from "lucide-
 import Link from "next/link";
 import { CategoryIcon, endsLabel } from "@/components/dashboard-bits";
 import { Button } from "@/components/ui/button";
-import { formatDistance, safeImage } from "@/lib/geo";
+import { catalogLine, formatDistance, safeImage } from "@/lib/geo";
 import type { NearbyShop } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +35,36 @@ export function ShopLogo({
         <CategoryIcon name={icon ?? "store"} className="size-1/2" />
       )}
     </span>
+  );
+}
+
+/** For a shop without a live offer: what it sells, with a few product photos when it has them. */
+function ShopCatalogPeek({ shop }: { shop: NearbyShop }) {
+  const line = catalogLine(shop);
+  const photos = shop.item_photos.flatMap((p) => {
+    const src = safeImage(p.image_url);
+    return src ? [{ ...p, src }] : [];
+  });
+  return (
+    <div className="mt-3 rounded-xl bg-muted p-3">
+      <p className={cn("text-sm", line ? "font-semibold" : "text-muted-foreground")}>{line ?? "No products listed yet"}</p>
+      {photos.length > 0 && (
+        <ul className="mt-2 flex gap-2">
+          {photos.map((p) => (
+            <li key={p.id} className="size-18 overflow-hidden rounded-lg bg-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.src}
+                alt={p.name}
+                loading="lazy"
+                className="size-full object-cover"
+                onError={(e) => e.currentTarget.parentElement?.setAttribute("hidden", "")}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -105,7 +135,7 @@ export function ShopPreview({ shop, onClose }: { shop: NearbyShop; onClose: () =
           </p>
         </div>
       ) : (
-        <p className="mt-3 rounded-xl bg-muted px-3 py-2.5 text-sm text-muted-foreground">No live offers right now.</p>
+        <ShopCatalogPeek shop={shop} />
       )}
 
       <Button

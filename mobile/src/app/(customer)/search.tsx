@@ -1,17 +1,22 @@
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
-import { History, ImageOff, MapPin, Search, SearchX, Store, X } from "lucide-react-native";
-import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
-import { Pressable, StyleSheet, TextInput, View } from "react-native";
+import { ChevronDown, ChevronUp, History, ImageOff, MapPin, Search, SearchX, SlidersHorizontal, Store, X } from "lucide-react-native";
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode } from "react";
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { CategoryIcon, RemoteImage } from "@/components/brand";
+import { OfferCard } from "@/components/cards";
+import { OfferDetailSheet } from "@/components/offer-detail-sheet";
 import { Screen } from "@/components/screen";
-import { Button, EmptyState, ErrorState, IconButton, PageHeader, Skeleton, Txt } from "@/components/ui";
+import { SearchFilterPanel } from "@/components/search-filters";
+import { Button, Chip, EmptyState, ErrorState, IconButton, PageHeader, SectionTitle, Skeleton, Txt } from "@/components/ui";
 import { useApi, useDebounced } from "@/hooks/use-api";
 import { useLocation } from "@/hooks/use-location";
 import { SEARCH_EXAMPLES } from "@/lib/constants";
 import { formatDistance } from "@/lib/format";
 import { addRecentSearch, clearRecentSearches, readRecentSearches } from "@/lib/recent-searches";
+import { filterCount, filtersForTab, NO_FILTERS, searchPaths, type SearchFilters, type SearchTab } from "@/lib/search-filters";
 import { CATEGORY_TILES, FONTS, useTheme } from "@/lib/theme";
-import type { Category, ItemSearchPage, ItemSearchResult } from "@/lib/types";
+import type { Category, ItemSearchPage, ItemSearchResult, OfferSearchPage, OfferType } from "@/lib/types";
+
 
 function ResultCard({ item, query }: { item: ItemSearchResult; query: string }) {
   const { colors } = useTheme();
@@ -61,12 +66,34 @@ function ResultCard({ item, query }: { item: ItemSearchResult; query: string }) 
   );
 }
 
-/** Search products and services at nearby shops, in English, Hindi, Gujarati, Hinglish or Gujlish (spec 008). */
+/** On All, when one search fails and the other still has results to show. */
+function PartFailed({ what, onRetry }: { what: string; onRetry: () => void }) {
+  return (
+    <View accessibilityRole="alert" style={{ gap: 8, alignItems: "flex-start" }}>
+      <Txt size={14}>Couldn&apos;t load {what}.</Txt>
+      <Button title="Try again" variant="outline" onPress={onRetry} />
+    </View>
+  );
+}
+
+function ResultCount({ shown, total, query }: { shown: number; total: number; query: string }) {
+  return (
+    <Txt size={14} muted style={{ marginBottom: 12 }}>
+      {shown < total ? `First ${shown} of ${total} results` : `${total} ${total === 1 ? "result" : "results"}`} for “{query}”
+    </Txt>
+  );
+}
+
+/** Search products, services and live offers, with filters (specs 008, 012 and 013). */
 export default function SearchScreen() {
   const { colors, dark } = useTheme();
   const params = useLocalSearchParams<{ q?: string }>();
   const [query, setQuery] = useState(params.q ?? "");
   const q = useDebounced(query.trim(), 350);
+  const [tab, setTab] = useState<SearchTab>("all");
+  const [filters, setFilters] = useState<SearchFilters>(NO_FILTERS);
+  const [panel, setPanel] = useState(false);
+  const [openOffer, setOpenOffer] = useState<number | null>(null);
   const location = useLocation();
 
   // Opened from the search button: ready to type, unless coming back to results.
@@ -83,6 +110,12 @@ export default function SearchScreen() {
   function search(text: string) {
     empty.current = text === "";
     setQuery(text);
+    if (text === "") {
+      // A new search starts fresh.
+      setTab("all");
+      setFilters(NO_FILTERS);
+      setPanel(false);
+    }
   }
 
   // Shown before typing: this phone's last searches (re-read whenever the box is emptied).
@@ -100,23 +133,119 @@ export default function SearchScreen() {
   }, [exploring]);
   const categories = useApi<Category[]>("/categories");
 
-  let path: string | null = null;
-  if (q.length >= 2) {
-    const sp = new URLSearchParams({ q });
-    if (location.point) {
-      sp.set("latitude", String(location.point.latitude));
-      sp.set("longitude", String(location.point.longitude));
-    }
-    path = `/customer/search/items?${sp}`;
+  // Both searches run on every tab, so each tab can show its count.
+  const paths = exploring ? null : searchPaths(q, tab, filters, location.point);
+  const items = useApi<ItemSearchPage>(paths?.items ?? null);
+  const offers = useApi<OfferSearchPage>(paths?.offers ?? null);
+  const types = useApi<OfferType[]>(panel && tab === "offers" ? "/offer-types" : null);
+  // Right after a new search the hook still holds the last one's results.
+  const itemPage = items.data?.query === q ? items.data : null;
+  const offerPage = offers.data?.query === q ? offers.data : null;
+  const active = filterCount(filters);
+  const error = (tab === "offers" ? null : items.error) ?? (tab === "items" ? null : offers.error);
+  const itemCount = tab === "offers" || items.error ? 0 : (itemPage?.total ?? 0);
+  const offerCount = tab === "items" || offers.error ? 0 : (offerPage?.total ?? 0);
+  const waiting = (tab !== "offers" && !itemPage && !items.error) || (tab !== "items" && !offerPage && !offers.error);
+  const busy = (tab !== "offers" && items.loading) || (tab !== "items" && offers.loading);
+
+  function openTab(next: SearchTab) {
+    setTab(next);
+    setFilters((f) => filtersForTab(f, next));
   }
-  const { data, error, loading, reload } = useApi<ItemSearchPage>(path);
+
+  function openResult(id: number) {
+    void addRecentSearch(q);
+    setOpenOffer(id);
+  }
+
+  function retry() {
+    items.reload();
+    offers.reload();
+  }
+
+  let results: ReactNode;
+  // On All, one failed search must not hide what the other found; with nothing found it is an error.
+  if (error && !waiting && itemCount + offerCount === 0) {
+    results = (
+      <ErrorState
+        message={error.message}
+        onRetry={retry}
+      />
+    );
+  } else if (waiting) {
+    results = (
+      <View style={{ gap: 12 }}>
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} height={96} />
+        ))}
+      </View>
+    );
+  } else if (itemCount + offerCount === 0) {
+    const other = tab === "offers" ? (itemPage?.total ?? 0) : tab === "items" ? (offerPage?.total ?? 0) : 0;
+    results = (
+      <EmptyState
+        icon={SearchX}
+        title={tab === "offers" ? "No offers found" : tab === "items" ? "No products or services found" : "No results found"}
+        description={
+          active > 0
+            ? `Nothing matches "${q}" with these filters.`
+            : tab === "offers"
+              ? `No live offer mentions "${q}". Try an English word, a shop name or a kind of offer like "combo".`
+              : `Nothing matches "${q}". Try another word, or the name in Hindi or Gujarati.`
+        }
+        action={
+          active > 0 ? (
+            <Button title="Reset filters" variant="outline" onPress={() => setFilters(NO_FILTERS)} />
+          ) : other > 0 ? (
+            <Button
+              title={tab === "offers" ? `See ${other} in products & services` : `See ${other} ${other === 1 ? "offer" : "offers"}`}
+              variant="outline"
+              onPress={() => openTab(tab === "offers" ? "items" : "offers")}
+            />
+          ) : undefined
+        }
+      />
+    );
+  } else {
+    const all = tab === "all";
+    const shownItems = tab === "offers" || items.error ? [] : (itemPage?.items ?? []);
+    const shownOffers = tab === "items" || offers.error ? [] : (offerPage?.items ?? []);
+    results = (
+      <View style={{ gap: 26, opacity: busy ? 0.6 : 1 }}>
+        {all && items.error ? <PartFailed what="products and services" onRetry={retry} /> : null}
+        {shownItems.length > 0 ? (
+          <View>
+            {all ? <SectionTitle title="Products & services" /> : null}
+            <ResultCount shown={shownItems.length} total={itemCount} query={q} />
+            <View style={{ gap: 12 }}>
+              {shownItems.map((item) => (
+                <ResultCard key={item.id} item={item} query={q} />
+              ))}
+            </View>
+          </View>
+        ) : null}
+        {all && offers.error ? <PartFailed what="offers" onRetry={retry} /> : null}
+        {shownOffers.length > 0 ? (
+          <View>
+            {all ? <SectionTitle title="Offers" /> : null}
+            <ResultCount shown={shownOffers.length} total={offerCount} query={q} />
+            <View style={{ gap: 12 }}>
+              {shownOffers.map((offer) => (
+                <OfferCard key={offer.id} offer={offer} onOpen={() => openResult(offer.id)} />
+              ))}
+            </View>
+          </View>
+        ) : null}
+      </View>
+    );
+  }
 
   return (
     <Screen>
       <PageHeader
         eyebrow="Search"
         title="Find it nearby"
-        description="Type in any language: English, Hindi, Gujarati, Hinglish or Gujlish. Spelling mistakes are fine."
+        description="Products, services and live offers. Products can be searched in English, Hindi, Gujarati, Hinglish or Gujlish."
       />
 
       <View style={{ marginBottom: 12 }}>
@@ -133,7 +262,7 @@ export default function SearchScreen() {
           autoCorrect={false}
           placeholder="kurti, joota, बाल कटवाना, ચંપલ…"
           placeholderTextColor={colors.mutedForeground}
-          accessibilityLabel="Search products and services"
+          accessibilityLabel="Search products, services and offers"
           style={[
             styles.input,
             { backgroundColor: colors.card, borderColor: colors.input, color: colors.foreground, fontFamily: FONTS.body["400"] },
@@ -150,12 +279,12 @@ export default function SearchScreen() {
           {location.status === "locating"
             ? "Finding your location…"
             : location.point
-              ? `Nearest shops first${location.label ? `, from ${location.label}` : ""}`
-              : "Location is off, so results are not sorted by distance."}
+              ? `Distances are from ${location.label ?? "where you are"}`
+              : "Location is off, so the distance filter can't be used."}
         </Txt>
       </View>
 
-      {q.length < 2 ? (
+      {exploring ? (
         <View>
           {recent.length > 0 ? (
             <View style={{ marginBottom: 24 }}>
@@ -238,38 +367,48 @@ export default function SearchScreen() {
             </View>
           ) : null}
         </View>
-      ) : error ? (
-        <ErrorState message={error.message} onRetry={reload} />
-      ) : !data || (loading && data.query !== q) ? (
-        <View style={{ gap: 12 }}>
-          {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} height={96} />
-          ))}
-        </View>
-      ) : data.items.length === 0 ? (
-        <EmptyState
-          icon={SearchX}
-          title="No products or services found"
-          description={`Nothing nearby matches "${data.query}". Try another word, or the name in Hindi or Gujarati.`}
-        />
       ) : (
-        <View>
-          <Txt size={14} muted style={{ marginBottom: 12 }}>
-            {data.total} {data.total === 1 ? "result" : "results"} for “{data.query}”
-          </Txt>
-          <View style={{ gap: 12 }}>
-            {data.items.map((item) => (
-              <ResultCard key={item.id} item={item} query={data.query} />
-            ))}
-          </View>
-        </View>
+        <>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabs} contentContainerStyle={styles.tabsRow}>
+            <Chip label="All" on={tab === "all"} onPress={() => openTab("all")} />
+            <Chip label="Products & services" on={tab === "items"} count={itemPage?.total} onPress={() => openTab("items")} />
+            <Chip label="Offers" on={tab === "offers"} count={offerPage?.total} onPress={() => openTab("offers")} />
+          </ScrollView>
+          <Button
+            title={active > 0 ? `Filters (${active})` : "Filters"}
+            icon={SlidersHorizontal}
+            iconRight={panel ? ChevronUp : ChevronDown}
+            variant="outline"
+            style={styles.filterButton}
+            accessibilityLabel={`${panel ? "Hide" : "Show"} filters${active > 0 ? `, ${active} on` : ""}`}
+            onPress={() => setPanel((o) => !o)}
+          />
+          {panel ? (
+            <SearchFilterPanel
+              tab={tab}
+              filters={filters}
+              located={location.point !== null}
+              categories={categories.data}
+              types={types.data}
+              counts={offerPage?.counts}
+              active={active}
+              onChange={(part) => setFilters((f) => ({ ...f, ...part }))}
+              onReset={() => setFilters(NO_FILTERS)}
+            />
+          ) : null}
+          {results}
+        </>
       )}
+      <OfferDetailSheet offerId={openOffer} onClose={() => setOpenOffer(null)} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 4 },
+  tabs: { marginHorizontal: -16, marginBottom: 12, flexGrow: 0 },
+  tabsRow: { gap: 8, paddingHorizontal: 16 },
+  filterButton: { alignSelf: "flex-start", marginBottom: 14 },
   card: { flexDirection: "row", gap: 12, borderWidth: 1, borderRadius: 18, padding: 16 },
   thumb: { width: 64, height: 64, borderRadius: 12, overflow: "hidden" },
   input: { height: 52, borderWidth: 1, borderRadius: 18, paddingLeft: 48, paddingRight: 48, fontSize: 16 },

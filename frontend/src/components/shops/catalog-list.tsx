@@ -29,7 +29,11 @@ function CatalogCard({ item }: { item: CatalogItem }) {
               {item.name}
             </Link>
           </h3>
-          <p className="font-heading font-bold text-primary">{item.price_label}</p>
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span className="font-heading font-bold text-primary">{item.price_label}</span>
+            {item.mrp_label && <s className="text-xs text-muted-foreground">{item.mrp_label}</s>}
+            {item.discount_percent && <span className="text-xs font-bold text-success">{item.discount_percent}% off</span>}
+          </p>
         </div>
         {item.description && <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>}
         {item.details.length > 0 && (

@@ -3,7 +3,9 @@ import { router, useLocalSearchParams } from "expo-router";
 import { ChevronRight, MapPin, PackageX } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/app-header";
+import { ChatButton } from "@/components/chat-button";
 import { CategoryIcon, RemoteImage, ShopLogo } from "@/components/brand";
 import { SavedIcon } from "@/components/saved-icon";
 import { Screen } from "@/components/screen";
@@ -54,6 +56,7 @@ function ShopLink({ shop }: { shop: ItemDetail["shop"] }) {
 /** One product or service; below it, the shop that sells it (spec 012). */
 export default function ItemScreen() {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
   const here = useMemo(() => lastLocation(), []);
@@ -154,6 +157,7 @@ export default function ItemScreen() {
       <Screen refreshing={loading && Boolean(item)} onRefresh={reload}>
         {body}
       </Screen>
+      <ChatButton bottom={insets.bottom + 16} />
     </View>
   );
 }

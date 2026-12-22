@@ -175,6 +175,8 @@ export interface Offer {
   /** Only for shopkeepers (own offers) and admins. */
   views?: number | null;
   viewers?: number | null;
+  /** Only in search results, when the location is known (spec 013). */
+  distance_m?: number | null;
 }
 
 export interface OfferDetail extends Offer {
@@ -446,6 +448,12 @@ export interface BestOffer {
   end_date: string;
 }
 
+export interface ItemPhoto {
+  id: number;
+  name: string;
+  image_url: string;
+}
+
 export interface NearbyShop {
   id: number;
   name: string;
@@ -460,6 +468,12 @@ export interface NearbyShop {
   active_offer_count: number;
   max_discount: number | null;
   best_offer: BestOffer | null;
+  /** Visible products or services. */
+  item_count: number;
+  /** Lowest price, ready to show ("From ₹199"); null when no item has a price. */
+  price_from: string | null;
+  /** Up to three product photos. */
+  item_photos: ItemPhoto[];
 }
 
 export interface NearbyShopPage {
@@ -565,6 +579,20 @@ export interface ItemSearchPage {
   items: ItemSearchResult[];
 }
 
+/** A live offer found by the search (spec 013). */
+export interface OfferSearchResult extends Offer {
+  distance_m: number | null;
+}
+
+export interface OfferSearchPage {
+  query: string;
+  located: boolean;
+  total: number;
+  /** Matches per kind of offer, before the kind filter. */
+  counts: Record<OfferTypeKey, number>;
+  items: OfferSearchResult[];
+}
+
 /** A product's or service's own page (spec 012). */
 export interface ItemDetail {
   id: number;
@@ -597,4 +625,50 @@ export interface Place {
   city: string | null;
   latitude: number;
   longitude: number;
+}
+
+// ---------- AI assistant (spec 014) ----------
+
+export interface ChatCard {
+  kind: "item" | "offer" | "shop" | "reel";
+  id: number;
+  title: string;
+  /** Price, or the offer's headline. */
+  label: string | null;
+  /** Shop and area. */
+  detail: string | null;
+  /** Category icon name, for when there is no picture. */
+  icon: string | null;
+  image_url: string | null;
+  distance_m: number | null;
+  is_saved: boolean;
+  /** Words the customer asked for that the shop doesn't mention, e.g. "veg". */
+  not_mentioned: string[];
+}
+
+export interface ChatMessage {
+  id: number;
+  role: "user" | "assistant";
+  text: string;
+  cards: ChatCard[];
+  /** Cards that can't be shown any more, e.g. offers that ended. */
+  gone: number;
+  ask_location: boolean;
+  created_at: string;
+}
+
+export interface ChatSummary {
+  id: number;
+  title: string;
+  updated_at: string;
+}
+
+export interface ChatDetail extends ChatSummary {
+  messages: ChatMessage[];
+}
+
+export interface ChatAnswer {
+  chat: ChatSummary;
+  question: ChatMessage;
+  answer: ChatMessage;
 }

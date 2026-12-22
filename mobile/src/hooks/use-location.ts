@@ -41,6 +41,11 @@ export function lastLocation(): LatLng | null {
   return last;
 }
 
+/** Keep a position found outside `useLocation`, e.g. from the chat. */
+export function rememberLocation(point: LatLng): void {
+  last = point;
+}
+
 /**
  * Where to search from: the area the customer picked, else the phone's position, asked once.
  * `chooseArea` and `locateMe` switch between the two.

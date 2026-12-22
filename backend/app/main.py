@@ -6,8 +6,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import (
     admin,
+    ai_settings,
     auth,
+    chat,
     dashboards,
+    images,
     insights,
     items,
     my_shop,
@@ -52,14 +55,15 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=[settings.frontend_url, "http://localhost:8081", "http://127.0.0.1:8081"],
         allow_credentials=True,
-        allow_methods=["GET", "POST", "PATCH", "DELETE"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Content-Type"],
     )
 
     for router in (auth.router, admin.router, dashboards.router, offers.router, shops.router, places.router,
                    places.shopkeeper_router, my_shop.router, reels_shopkeeper.router, reels_customer.router,
                    reels_admin.router, reels_media.router, search.router, items.router, public.router, users.router,
-                   insights.router, saved.router):
+                   my_shop.photos_router, images.router,
+                   insights.router, saved.router, chat.router, ai_settings.router):
         app.include_router(router, prefix="/api")
 
     @app.get("/api/health", tags=["health"])

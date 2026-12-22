@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException, Query, Response, status
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import joinedload
 
+from app import images
 from app.api.deps import CustomerUser, DbSession, ShopkeeperUser
 from app.models import Offer, Reel, Shop, User
 from app.offers.serialize import clean_offer_input, offer_out, suggested_title, with_counts
@@ -154,7 +155,9 @@ def get_offer(offer_id: int, user: ShopkeeperUser, db: DbSession) -> OfferOut:
 def update_offer(offer_id: int, data: OfferIn, user: ShopkeeperUser, db: DbSession) -> OfferOut:
     offer = _own_offer(db, user, offer_id)
     data = clean_offer_input(data, require_dates=True)
+    old_image = offer.image_url
     _apply(offer, data)  # full replace: details of a previous type are dropped
+    images.delete_unused(db, user.id, [old_image], [offer.image_url])
     db.commit()
     db.refresh(offer)
     return offer_out(offer, date.today())
@@ -164,6 +167,7 @@ def update_offer(offer_id: int, data: OfferIn, user: ShopkeeperUser, db: DbSessi
 def delete_offer(offer_id: int, user: ShopkeeperUser, db: DbSession) -> Response:
     offer = _own_offer(db, user, offer_id)
     db.execute(update(Reel).where(Reel.offer_id == offer.id).values(offer_id=None))
+    images.delete_unused(db, user.id, [offer.image_url])
     db.delete(offer)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
@@ -171,7 +175,7 @@ def delete_offer(offer_id: int, user: ShopkeeperUser, db: DbSession) -> Response
 
 # ---------- customer ----------
 
-def _parse_types(types: str | None) -> list[OfferType]:
+def parse_types(types: str | None) -> list[OfferType]:
     if not types:
         return []
     parsed: list[OfferType] = []
@@ -228,7 +232,7 @@ def customer_offers(
 ) -> CustomerOfferPage:
     today = date.today()
     live = (Offer.start_date <= today, Offer.end_date >= today)
-    wanted = _parse_types(types)
+    wanted = parse_types(types)
 
     counts = dict.fromkeys((t.value for t in OfferType), 0)
     for offer_type, n in db.execute(select(Offer.offer_type, func.count()).where(*live).group_by(Offer.offer_type)):

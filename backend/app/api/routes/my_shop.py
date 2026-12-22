@@ -7,11 +7,14 @@ exactly like a missing one (404), so ids don't leak.
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, Response, status
+from fastapi import APIRouter, File, HTTPException, Query, Response, UploadFile, status
+from fastapi.responses import FileResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload
 
+from app import images
 from app.api.deps import DbSession, ShopkeeperUser
+from app.catalog import photos
 from app.catalog.items import item_out
 from app.catalog.search import match
 from app.catalog.tags import TagGeneratorError, generate_tags
@@ -23,14 +26,19 @@ from app.schemas.catalog import (
     CatalogItemIn,
     CatalogItemOut,
     CatalogItemUpdateIn,
+    CatalogPhotoOut,
     GenerateTagsIn,
     GenerateTagsOut,
     MyShop,
     ShopIn,
     ShopUpdateIn,
+    check_mrp,
 )
 
 router = APIRouter(prefix="/shopkeeper", tags=["my shop"])
+# Product photos are public, like the links shopkeepers could already paste: <img> tags, the
+# mobile app and shared product pages load them without extra headers.
+photos_router = APIRouter(prefix="/catalog-photos", tags=["my shop"])
 log = logging.getLogger(__name__)
 
 _no_shop = HTTPException(status.HTTP_404_NOT_FOUND, "You haven't set up your shop yet")
@@ -107,8 +115,10 @@ def update_my_shop(body: ShopUpdateIn, user: ShopkeeperUser, db: DbSession) -> M
         _check_location(changes["latitude"], changes["longitude"])
         if (changes["latitude"], changes["longitude"]) != (shop.latitude, shop.longitude):
             shop.google_maps_url = None  # an old Maps link would point at the old spot
+    old_photos = [shop.logo_url, shop.cover_url]
     for key, value in changes.items():
         setattr(shop, key, value)
+    images.delete_unused(db, user.id, old_photos, [shop.logo_url, shop.cover_url])
     db.commit()
     db.refresh(shop)
     return _out(db, shop)
@@ -178,6 +188,30 @@ def create_catalog_item(body: CatalogItemIn, user: ShopkeeperUser, db: DbSession
     return item_out(item)
 
 
+@router.post("/catalog/photos", response_model=CatalogPhotoOut, status_code=status.HTTP_201_CREATED)
+async def upload_catalog_photo(
+    file: Annotated[UploadFile, File(description="JPEG, PNG or WebP, at most 8 MB")],
+    user: ShopkeeperUser,
+    db: DbSession,
+) -> CatalogPhotoOut:
+    """Store one product photo and return its URL, to put in the item's image_urls on save."""
+    _shop_id_or_404(db, user)
+    try:
+        url = await photos.save_photo(file)
+    except photos.PhotoError as exc:
+        raise _invalid(["file"], str(exc)) from exc
+    return CatalogPhotoOut(url=url)
+
+
+@photos_router.get("/{name}")
+def catalog_photo(name: str) -> FileResponse:
+    path = photos.photo_path(name)
+    if path is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No photo")
+    # Names are random and never reused, so the file can be cached for good.
+    return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+
 @router.get("/catalog/{item_id}", response_model=CatalogItemOut)
 def get_catalog_item(item_id: int, user: ShopkeeperUser, db: DbSession) -> CatalogItemOut:
     """One of my items, for the edit page (spec 009 US9)."""
@@ -200,6 +234,19 @@ def update_catalog_item(
     elif price is None:
         raise _invalid(["price"], "Enter a price, or choose 'Price on request'")
     changes["price_type"], changes["price"] = price_type, price
+    mrp = changes["mrp"] if "mrp" in changes else item.mrp
+    try:
+        changes["mrp"] = check_mrp(price_type, price, mrp)
+    except ValueError as exc:
+        raise _invalid(["mrp"], str(exc)) from exc
+
+    old_photos = list(item.image_urls or [])
+    if "image_urls" in changes:
+        changes["image_urls"] = changes["image_urls"] or []
+    elif "image_url" in changes:  # an older client that only knows the single photo link
+        changes["image_urls"] = [changes["image_url"]] if changes["image_url"] else []
+    if "image_urls" in changes:
+        changes["image_url"] = changes["image_urls"][0] if changes["image_urls"] else None
     if changes.get("details") is None:
         changes.pop("details", None)
     if "is_visible" in changes and changes["is_visible"] is None:
@@ -211,12 +258,16 @@ def update_catalog_item(
         setattr(item, key, value)
     db.commit()
     db.refresh(item)
+    if "image_urls" in changes:
+        photos.delete_unused(old_photos, item.image_urls)
     return item_out(item)
 
 
 @router.delete("/catalog/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_catalog_item(item_id: int, user: ShopkeeperUser, db: DbSession) -> Response:
     item = _item_or_404(db, user, item_id)
+    old_photos = list(item.image_urls or [])
     db.delete(item)
     db.commit()
+    photos.delete_unused(old_photos)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

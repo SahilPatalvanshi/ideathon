@@ -4,15 +4,27 @@ import re
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    ValidationInfo,
+    field_validator,
+    model_validator,
+)
 
 from app.catalog.tags import MAX_PER_LANG, normalize, tag_problem
 from app.offers.money import rupees
-from app.schemas import CategoryOut, ORMModel, ShopOut, check_web_url
+from app.offers.types import OfferType
+from app.schemas import CategoryOut, OfferOut, ORMModel, ShopOut, check_web_url
 
 PriceType = Literal["fixed", "from", "on_request"]
 
 MAX_ROWS = 20
+MAX_PHOTOS = 8
+MRP_MESSAGE = "The original price (MRP) must be more than the selling price"
 _PHONE = re.compile(r"^(?:\+?91)?[6-9]\d{9}$")
 _HANDLE = re.compile(r"^[A-Za-z0-9._]{1,30}$")
 
@@ -167,14 +179,38 @@ class DetailRow(BaseModel):
         return self
 
 
+_Amount = Annotated[float, Field(ge=0, le=10_000_000)]
+_PhotoUrl = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
+
+
+def _clean_photos(urls: list[str] | None) -> list[str] | None:
+    """Drop blanks and repeats, and allow only http(s) links or our own photo URLs."""
+    if urls is None:
+        return None
+    return list(dict.fromkeys(check_web_url(u) for u in urls if u))  # type: ignore[misc]
+
+
+def check_mrp(price_type: str, price: float | None, mrp: float | None) -> float | None:
+    """The MRP to store: none for 'Price on request', otherwise more than the selling price."""
+    if price_type == "on_request" or price is None or not mrp:
+        return None
+    if mrp <= price:
+        raise ValueError(MRP_MESSAGE)
+    return mrp
+
+
 class CatalogItemIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     name: _text(2, 120)
     price_type: PriceType = "fixed"
-    price: Annotated[float, Field(ge=0, le=10_000_000)] | None = None
+    price: _Amount | None = None
+    # Optional usual price (MRP) when selling for less, e.g. MRP 200, price 150.
+    mrp: _Amount | None = None
     description: _opt(500) = None
     image_url: _opt(500) = None
+    # Every photo in order; the first is the cover. image_url is set from it.
+    image_urls: Annotated[list[_PhotoUrl], Field(max_length=MAX_PHOTOS)] | None = None
     details: Annotated[list[DetailRow], Field(max_length=MAX_ROWS)] = Field(default_factory=list)
     is_visible: bool = True
     tags: TagSet = Field(default_factory=TagSet)
@@ -189,25 +225,41 @@ class CatalogItemIn(BaseModel):
     def _url(cls, v: str | None) -> str | None:
         return check_web_url(_blank_to_none(v))
 
+    @field_validator("image_urls")
+    @classmethod
+    def _urls(cls, v: list[str] | None) -> list[str] | None:
+        return _clean_photos(v)
+
+    @field_validator("mrp")
+    @classmethod
+    def _mrp(cls, v: float | None, info: ValidationInfo) -> float | None:
+        # Checked here (not in _price) so the error points at the MRP field.
+        return check_mrp(info.data.get("price_type", "fixed"), info.data.get("price"), v)
+
     @model_validator(mode="after")
     def _price(self) -> "CatalogItemIn":
         if self.price_type == "on_request":
             self.price = None
         elif self.price is None:
             raise ValueError("Enter a price, or choose 'Price on request'")
+        if self.image_urls is None:
+            self.image_urls = [self.image_url] if self.image_url else []
+        self.image_url = self.image_urls[0] if self.image_urls else None
         return self
 
 
 class CatalogItemUpdateIn(BaseModel):
-    """Partial update. Price rules are checked on the merged item by the route."""
+    """Partial update. Price and photo rules are checked on the merged item by the route."""
 
     model_config = ConfigDict(extra="forbid")
 
     name: _text(2, 120) | None = None
     price_type: PriceType | None = None
-    price: Annotated[float, Field(ge=0, le=10_000_000)] | None = None
+    price: _Amount | None = None
+    mrp: _Amount | None = None
     description: _opt(500) = None
     image_url: _opt(500) = None
+    image_urls: Annotated[list[_PhotoUrl], Field(max_length=MAX_PHOTOS)] | None = None
     details: Annotated[list[DetailRow], Field(max_length=MAX_ROWS)] | None = None
     is_visible: bool | None = None
     tags: TagSet | None = None
@@ -217,6 +269,15 @@ class CatalogItemUpdateIn(BaseModel):
     def _url(cls, v: str | None) -> str | None:
         return check_web_url(_blank_to_none(v))
 
+    @field_validator("image_urls")
+    @classmethod
+    def _urls(cls, v: list[str] | None) -> list[str] | None:
+        return _clean_photos(v)
+
+
+class CatalogPhotoOut(BaseModel):
+    url: str
+
 
 class CatalogItemOut(ORMModel):
     id: int
@@ -224,8 +285,13 @@ class CatalogItemOut(ORMModel):
     price_type: PriceType
     price: float | None
     price_label: str
+    # The struck-out usual price, e.g. "₹200", and the saving, e.g. 25 (% off). None without an MRP.
+    mrp: float | None = None
+    mrp_label: str | None = None
+    discount_percent: int | None = None
     description: str | None
     image_url: str | None
+    image_urls: list[str] = Field(default_factory=list)
     details: list[DetailRow]
     is_visible: bool
     position: int
@@ -267,6 +333,19 @@ class ItemSearchPage(BaseModel):
     items: list[ItemSearchResult]
 
 
+class OfferSearchResult(OfferOut):
+    distance_m: int | None
+
+
+class OfferSearchPage(BaseModel):
+    query: str
+    located: bool
+    total: int
+    # Matches per kind of offer with every filter except the kind itself, for the filter chips.
+    counts: dict[OfferType, int]
+    items: list[OfferSearchResult]
+
+
 # ---------- Product page (spec 012) ----------
 
 class ItemShop(SearchShop):
@@ -281,8 +360,11 @@ class ItemDetail(BaseModel):
     id: int
     name: str
     price_label: str
+    mrp_label: str | None = None
+    discount_percent: int | None = None
     description: str | None
     image_url: str | None
+    image_urls: list[str] = Field(default_factory=list)
     kind: Literal["product", "service"]
     details: list[DetailRow]
     is_saved: bool
@@ -297,6 +379,18 @@ def price_label(price_type: str, price: float | None) -> str:
         return "Free"
     amount = _rupees(price)
     return f"From {amount}" if price_type == "from" else amount
+
+
+def mrp_info(price_type: str, price: float | None, mrp: float | None) -> tuple[str | None, int | None]:
+    """("₹200", 25) for MRP ₹200 selling at ₹150; (None, None) when there is no lower price."""
+    if price_type == "on_request" or price is None or not mrp or mrp <= price:
+        return None, None
+    return _rupees(mrp), max(1, int((mrp - price) * 100 / mrp))
+
+
+def photos_of(image_url: str | None, image_urls: list[str] | None) -> list[str]:
+    """Every photo of an item; items saved before multi-photo support have only image_url."""
+    return list(image_urls or []) or ([image_url] if image_url else [])
 
 
 def _rupees(value: float) -> str:

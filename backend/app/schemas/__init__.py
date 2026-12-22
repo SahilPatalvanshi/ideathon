@@ -269,7 +269,7 @@ class AdminOfferPage(BaseModel):
     totals: dict[str, int]
 
 
-_OWN_PHOTO = re.compile(r"/catalog/[a-z0-9-]+\.jpg")
+_OWN_PHOTO = re.compile(r"/catalog/[a-z0-9-]+\.jpg|/api/catalog-photos/[0-9a-f]{32}\.jpg|/api/images/[0-9a-f]{32}\.jpg")
 
 
 def check_web_url(value: str | None) -> str | None:
@@ -277,7 +277,7 @@ def check_web_url(value: str | None) -> str | None:
     if not value:
         return None
     if _OWN_PHOTO.fullmatch(value):
-        return value  # a demo product photo we serve ourselves (spec 011)
+        return value  # a demo product photo (spec 011) or one a shopkeeper uploaded
     if not value.lower().startswith(("https://", "http://")) or any(c.isspace() for c in value):
         raise ValueError("Enter a full web link starting with https://")
     return value
@@ -430,6 +430,12 @@ class BestOffer(BaseModel):
     end_date: date
 
 
+class ItemPhoto(BaseModel):
+    id: int
+    name: str
+    image_url: str
+
+
 class NearbyShop(BaseModel):
     id: int
     name: str
@@ -443,6 +449,10 @@ class NearbyShop(BaseModel):
     active_offer_count: int
     max_discount: int | None
     best_offer: BestOffer | None
+    # What the shop sells, so one without a live offer still says something useful.
+    item_count: int = 0
+    price_from: str | None = None  # e.g. "From ₹199"; null when no item has a price
+    item_photos: list[ItemPhoto] = []
 
 
 class MapBounds(BaseModel):

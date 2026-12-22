@@ -1,5 +1,7 @@
 /** Dates, distances, counts and prices, as the website shows them. Written by hand so phones and web agree. */
 
+import type { NearbyShop } from "./types";
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** 1234567 -> "12,34,567" (Indian grouping). */
@@ -93,4 +95,12 @@ export function initials(name: string | undefined): string {
 /** ~11 m precision: enough for distances. */
 export function roundCoord(value: number): number {
   return Math.round(value * 10_000) / 10_000;
+}
+
+/** What a shop sells, in one line: "24 products · From ₹199". Null when it lists nothing. */
+export function catalogLine(shop: Pick<NearbyShop, "category" | "item_count" | "price_from">): string | null {
+  if (!shop.item_count) return null;
+  const word = shop.category?.kind === "service" ? "service" : "product";
+  const count = `${shop.item_count} ${word}${shop.item_count === 1 ? "" : "s"}`;
+  return shop.price_from ? `${count} · ${shop.price_from}` : count;
 }

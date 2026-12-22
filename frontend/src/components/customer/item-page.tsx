@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowLeft, ChevronRight, MapPin, PackageX } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, MapPin, PackageX } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { CategoryIcon, EmptyState, ErrorState, SectionTitle } from "@/components/dashboard-bits";
 import { ShopLogo } from "@/components/nearby/shop-preview";
 import { SaveItemButton } from "@/components/saved/save-item-button";
@@ -13,6 +13,68 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { formatDistance, lastLocation, safeImage } from "@/lib/geo";
 import type { ItemDetail } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+/** Every photo of the item: a large one with arrows, and a row of thumbnails to pick from. */
+function Gallery({ item }: { item: ItemDetail }) {
+  const photos = useMemo(
+    () => (item.image_urls?.length ? item.image_urls : item.image_url ? [item.image_url] : []).map(safeImage).filter((u): u is string => !!u),
+    [item.image_urls, item.image_url],
+  );
+  const [index, setIndex] = useState(0);
+  const current = photos[Math.min(index, photos.length - 1)];
+  const many = photos.length > 1;
+  const go = (by: number) => setIndex((i) => (i + by + photos.length) % photos.length);
+
+  return (
+    <div className="grid min-w-0 content-start gap-3">
+      <div
+        className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-gradient-to-br from-secondary to-hot-soft text-secondary-foreground"
+      >
+        {current ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={current} alt={many ? `${item.name}, photo ${index + 1} of ${photos.length}` : item.name} className="size-full object-cover" />
+        ) : (
+          <CategoryIcon name={item.shop.category?.icon ?? ""} className="size-20 opacity-60" />
+        )}
+        {many && (
+          <>
+            <Button type="button" variant="secondary" size="icon" className="absolute left-3 top-1/2 size-10 -translate-y-1/2 rounded-full bg-background/85 shadow" onClick={() => go(-1)} aria-label="Previous photo">
+              <ChevronLeft aria-hidden="true" />
+            </Button>
+            <Button type="button" variant="secondary" size="icon" className="absolute right-3 top-1/2 size-10 -translate-y-1/2 rounded-full bg-background/85 shadow" onClick={() => go(1)} aria-label="Next photo">
+              <ChevronRight aria-hidden="true" />
+            </Button>
+            <span className="absolute bottom-3 right-3 rounded-full bg-black/65 px-2.5 py-1 text-xs font-semibold text-white" aria-hidden="true">
+              {index + 1} / {photos.length}
+            </span>
+          </>
+        )}
+      </div>
+      {many && (
+        <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="All photos">
+          {photos.map((url, i) => (
+            <li key={url} className="shrink-0">
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-current={i === index ? "true" : undefined}
+                className={cn(
+                  "block size-16 overflow-hidden rounded-xl border-2 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-20",
+                  i === index ? "border-primary" : "border-transparent opacity-70 hover:opacity-100",
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={url} alt="" className="size-full object-cover" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 function ShopLink({ shop }: { shop: ItemDetail["shop"] }) {
   const distance = formatDistance(shop.distance_m);
@@ -63,7 +125,6 @@ export function ItemPage() {
   }
   if (!item) return <Skeleton className="h-96 rounded-2xl" />;
 
-  const img = safeImage(item.image_url);
   return (
     <div>
       <Button
@@ -76,21 +137,27 @@ export function ItemPage() {
       </Button>
 
       <article className="grid gap-6 md:grid-cols-2 md:gap-10">
-        <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-gradient-to-br from-secondary to-hot-soft text-secondary-foreground">
-          {img ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={img} alt={item.name} className="size-full object-cover" />
-          ) : (
-            <CategoryIcon name={item.shop.category?.icon ?? ""} className="size-20 opacity-60" />
-          )}
-        </div>
+        <Gallery item={item} />
         <div className="min-w-0">
           <Badge variant="secondary">{item.kind === "service" ? "Service" : "Product"}</Badge>
           <div className="mt-2 flex items-start justify-between gap-3">
             <h1 className="min-w-0 break-words text-2xl font-bold tracking-tight sm:text-3xl">{item.name}</h1>
             <SaveItemButton itemId={item.id} name={item.name} initial={item.is_saved} className="size-11 border bg-card" />
           </div>
-          <p className="mt-2 font-heading text-3xl font-bold text-primary">{item.price_label}</p>
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-heading text-3xl font-bold text-primary">{item.price_label}</span>
+            {item.mrp_label && (
+              <>
+                <s className="text-lg text-muted-foreground">
+                  <span className="sr-only">Usual price </span>
+                  {item.mrp_label}
+                </s>
+                {item.discount_percent && (
+                  <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-sm font-bold text-success">{item.discount_percent}% off</span>
+                )}
+              </>
+            )}
+          </p>
           {item.description && <p className="mt-4 leading-relaxed text-muted-foreground">{item.description}</p>}
           {item.details.length > 0 && (
             <dl className="mt-6 divide-y rounded-2xl border bg-card px-4 text-sm">

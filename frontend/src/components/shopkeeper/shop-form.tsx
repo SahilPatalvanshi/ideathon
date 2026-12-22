@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
+import { ImageUpload } from "@/components/shopkeeper/image-upload";
 import { useApi } from "@/hooks/use-api";
 import { api, ApiError, patch, post } from "@/lib/api";
 import type { LatLng } from "@/lib/geo";
@@ -109,7 +110,9 @@ export function ShopForm({
   const [hours, setHours] = useState(shop?.opening_hours ?? "");
   const [phone, setPhone] = useState(shop?.phone ?? "");
   const [description, setDescription] = useState(shop?.description ?? "");
-  const [instagram, setInstagram] = useState(shop?.instagram_handle ?? "");
+  const instagram = shop?.instagram_handle ?? "";
+  const [logoUrl, setLogoUrl] = useState(shop?.logo_url ?? "");
+  const [coverUrl, setCoverUrl] = useState(shop?.cover_url ?? "");
   const [query, setQuery] = useState("");
   const [locating, setLocating] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -191,6 +194,8 @@ export function ShopForm({
       phone: blank(phone),
       description: blank(description),
       instagram_handle: blank(instagram),
+      logo_url: blank(logoUrl),
+      cover_url: blank(coverUrl),
     };
     setSaving(true);
     setFormError(null);
@@ -248,6 +253,30 @@ export function ShopForm({
 
       <section className="grid gap-5 rounded-2xl border bg-card p-4 sm:p-6">
         <div>
+          <h2 className="text-lg font-semibold">Shop photos</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Customers see these on your shop page, the map and in search.</p>
+        </div>
+        <ImageUpload
+          label="Shop profile photo"
+          hint="Your logo or a clear photo of your shop front. Shown as a square."
+          kind="shop_logo"
+          shape="square"
+          value={logoUrl}
+          onChange={setLogoUrl}
+          error={errors.logo_url}
+        />
+        <ImageUpload
+          label="Cover photo"
+          hint="A wide photo of your shop or products, shown at the top of your shop page."
+          kind="shop_cover"
+          value={coverUrl}
+          onChange={setCoverUrl}
+          error={errors.cover_url}
+        />
+      </section>
+
+      <section className="grid gap-5 rounded-2xl border bg-card p-4 sm:p-6">
+        <div>
           <h2 className="text-lg font-semibold">Where is it?</h2>
           <p className="mt-1 text-sm text-muted-foreground">Ahmedabad only for now. Search your area, then tap or drag the pin onto your shop.</p>
         </div>
@@ -295,7 +324,6 @@ export function ShopForm({
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Opening hours" optional value={hours} onChange={(e) => setHours(e.target.value)} error={errors.opening_hours} maxLength={120} placeholder="10:00 AM - 9:00 PM, closed Tuesday" />
           <Field label="Phone" optional type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} error={errors.phone} maxLength={20} autoComplete="tel" placeholder="98765 43210" />
-          <Field label="Instagram" optional value={instagram} onChange={(e) => setInstagram(e.target.value)} error={errors.instagram_handle} maxLength={31} placeholder="@yourshop" />
         </div>
       </section>
 

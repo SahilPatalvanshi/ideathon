@@ -18,6 +18,7 @@ from app.offers.serialize import offer_out
 from app.offers.types import discount_percent, headline_for
 from app.schemas import (
     BestOffer,
+    ItemPhoto,
     MapBounds,
     NearbyShop,
     NearbyShopPage,
@@ -27,10 +28,12 @@ from app.schemas import (
     ShopOut,
     ShopProfile,
 )
-from app.schemas.catalog import CustomerCatalog
+from app.schemas.catalog import CustomerCatalog, price_label
 from app.catalog.items import item_out
 from app.catalog.saves import saved_item_ids
 from app.core.cities import CITY_BOUNDS, check_city
+
+PREVIEW_PHOTOS = 3
 
 router = APIRouter(prefix="/customer/shops", tags=["shops"])
 
@@ -58,6 +61,37 @@ def _best_key(offer: Offer) -> tuple:
     """Highest discount first; offers without a percentage after; then soonest end, then id."""
     pct = discount_percent(offer.offer_type, offer.details)
     return (pct is None, -(pct or 0), offer.end_date, offer.id)
+
+
+def _catalog_facts(db: DbSession, shop_ids: list[int]) -> dict[int, dict]:
+    """Per shop: how many visible items, the lowest price, and the first few photos."""
+    if not shop_ids:
+        return {}
+    shown = CatalogItem.shop_id.in_(shop_ids), CatalogItem.is_visible
+    priced = (CatalogItem.price_type != "on_request") & (CatalogItem.price > 0)
+    facts = {
+        shop_id: {
+            "item_count": count,
+            "price_from": None if lowest is None else price_label("from", lowest),
+            "item_photos": [],
+        }
+        for shop_id, count, lowest in db.execute(
+            select(CatalogItem.shop_id, func.count(CatalogItem.id), func.min(CatalogItem.price).filter(priced))
+            .where(*shown).group_by(CatalogItem.shop_id)
+        )
+    }
+    order = (CatalogItem.position, CatalogItem.id)
+    ranked = (
+        select(
+            CatalogItem.shop_id, CatalogItem.id, CatalogItem.name, CatalogItem.image_url,
+            func.row_number().over(partition_by=CatalogItem.shop_id, order_by=order).label("n"),
+        )
+        .where(*shown, CatalogItem.image_url.is_not(None), CatalogItem.image_url != "")
+        .subquery()
+    )
+    for row in db.execute(select(ranked).where(ranked.c.n <= PREVIEW_PHOTOS).order_by(ranked.c.shop_id, ranked.c.n)):
+        facts[row.shop_id]["item_photos"].append(ItemPhoto(id=row.id, name=row.name, image_url=row.image_url))
+    return facts
 
 
 def _shop_or_404(db: DbSession, shop_id: int) -> Shop:
@@ -129,6 +163,7 @@ def nearby_shops(
         for offer in offers:
             live_by_shop.setdefault(offer.shop_id, []).append(offer)
 
+    facts = _catalog_facts(db, [s.id for s, _ in candidates])
     items: list[NearbyShop] = []
     for shop, distance in candidates:
         live = sorted(live_by_shop.get(shop.id, []), key=_best_key)
@@ -158,6 +193,7 @@ def nearby_shops(
                     discount_percent=best_pct,
                     end_date=best.end_date,
                 ) if best else None,
+                **facts.get(shop.id, {}),
             )
         )
 

@@ -89,6 +89,10 @@ The seed script can be run again at any time. It creates 80 invented demo shops 
 
 **Search tags (spec 008, optional):** the **Generate tags** button in the product form uses our fine-tuned tag model in [Ollama](https://ollama.com) on this computer. Install Ollama, put the GGUF file from Colab in `finetune/ollama/` and run `ollama create shop-tags-v2 -f Modelfile` in that folder (see [`finetune/RETRAIN-GUIDE.md`](../finetune/RETRAIN-GUIDE.md)). Change `OLLAMA_URL` / `TAG_MODEL` in `.env` only if yours differ. Without Ollama everything else works: shopkeepers type tags by hand, search works, and the seed uses the ready-made tags in `backend/scripts/demo_tags.json`.
 
+**AI chat assistant (spec 014, optional):** put a key from [Groq](https://console.groq.com/keys) in `GROK_API_KEY` and/or one from [Google AI Studio](https://aistudio.google.com/apikey) in `GEMINI_API_KEY` in `.env`, then restart the backend. Groq is tried first, Gemini when Groq is busy or out of quota. The free plans are small (our Groq key allows 100 requests a day per model, and one question uses 2 or 3), so expect "the assistant is busy" on a heavy day. `GROQ_MODELS`, `GEMINI_MODELS` and `CHAT_DAILY_LIMIT` can be changed there too. Without keys the chat says it isn't set up; everything else works. Customers' messages go to these services; names, emails and exact positions don't.
+
+An admin can choose the order on **Admin > AI assistant**: turn Groq, Gemini and Ollama on or off, move them up or down (the first one that is on answers, the rest are the fallback) and change their model names. It works from the next question, without a restart. To use **Ollama**, run it at `OLLAMA_URL`, pull a model that can call tools (`ollama pull qwen2.5:3b`, the default in `OLLAMA_CHAT_MODELS`) and turn it on there. Keys and addresses stay in `.env`. After pulling the code, run `alembic upgrade head` once for the new `ai_settings` table.
+
 ## 5. Run the frontend (Next.js)
 
 In a second terminal:
@@ -251,7 +255,8 @@ docs/
 | GET | `/api/categories` | public |
 | POST | `/api/shopkeeper/catalog/generate-tags` | shopkeeper |
 | GET | `/api/shopkeeper/catalog?q=` (search own items) | shopkeeper |
-| GET | `/api/customer/search/items?q=` | customer |
+| GET | `/api/customer/search/items?q=` (also `radius`, `category`, `min_price`, `max_price`, `sort`) | customer |
+| GET | `/api/customer/search/offers?q=` (also `radius`, `category`, `types`, `minimum_discount`, `sort`) | customer |
 | GET | `/api/customer/items/{id}` (product page) | customer |
 
 ---

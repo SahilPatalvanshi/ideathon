@@ -4,15 +4,18 @@ import { Eye, Heart, ShieldCheck, TicketPercent, Users } from "lucide-react";
 import { SavedIcon } from "@/components/saved-icon";
 import { useState } from "react";
 import {
-  BarList,
   bucketTable,
   ChartCard,
   ColumnChart,
   dayLabels,
+  DonutChart,
   EmptyChart,
   InsightStat,
   LineChart,
   RangePicker,
+  RankList,
+  ShareBar,
+  ShareTiles,
   type LineSeries,
 } from "@/components/charts/charts";
 import { ErrorState } from "@/components/dashboard-bits";
@@ -73,19 +76,19 @@ function BreakdownGrid({ data, areaTitle, areas, who }: { data: Breakdowns; area
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <ChartCard title="Gender" description={`${who} by gender.`} table={bucketTable(data.gender, "Gender")}>
-        <BarList data={data.gender} />
+        <DonutChart data={data.gender} />
       </ChartCard>
       <ChartCard title="Age group" description={`${who} by age, from their date of birth.`} table={bucketTable(data.age, "Age group")}>
         <ColumnChart data={data.age} />
       </ChartCard>
       <ChartCard title={areaTitle} description={`Where ${who.toLowerCase()} live.`} table={bucketTable(areas, areaTitle)}>
-        <BarList data={areas} />
+        <RankList data={areas} />
       </ChartCard>
       <ChartCard title="Interests" description="What they told us they like. One person can pick up to 5." table={bucketTable(data.interests, "Interest")}>
-        {data.interests.length ? <BarList data={data.interests} /> : <EmptyChart message="Nobody has picked interests yet." />}
+        {data.interests.length ? <ShareTiles data={data.interests} unit="picks" /> : <EmptyChart message="Nobody has picked interests yet." />}
       </ChartCard>
       <ChartCard title="Preferred language" description="Useful when you write offer text." table={bucketTable(data.language, "Language")} className="lg:col-span-2">
-        <BarList data={data.language} />
+        <ShareBar data={data.language} />
       </ChartCard>
     </div>
   );
@@ -146,10 +149,10 @@ export function ShopAudienceInsights() {
           <BreakdownGrid data={data.audience} areaTitle="Top areas" areas={data.audience.area} who="People reached" />
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartCard title="Top offers" description="Most opened in this period." table={bucketTable(top(data.top_offers), "Offer")}>
-              {data.top_offers.length ? <BarList data={top(data.top_offers)} unit="views" /> : <EmptyChart message="No offer views in this period." />}
+              {data.top_offers.length ? <RankList data={top(data.top_offers)} unit="views" /> : <EmptyChart message="No offer views in this period." />}
             </ChartCard>
             <ChartCard title="Top reels" description="Most watched in this period." table={bucketTable(top(data.top_reels), "Reel")}>
-              {data.top_reels.length ? <BarList data={top(data.top_reels)} unit="views" /> : <EmptyChart message="No reel views in this period." />}
+              {data.top_reels.length ? <RankList data={top(data.top_reels)} unit="views" /> : <EmptyChart message="No reel views in this period." />}
             </ChartCard>
           </div>
         </div>

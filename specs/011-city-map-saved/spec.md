@@ -12,7 +12,7 @@ copyright-free photos for the products."
 ### US1 - Full-screen map with filters on top (P1)
 The Nearby page is a full-screen map. Floating over its top edge: the current area (tap to change or
 use my location), category chips, distance (500 m … 10 km, or **In the city: Ahmedabad**) and offers.
-A side panel (right on desktop, bottom sheet on phones) lists the shops on the map, nearest first.
+A side panel (right on desktop, bottom sheet on phones) lists the shops on the map, nearest first. On a computer it can be closed to see more of the map and opened again.
 
 **Acceptance**: 1) Choosing *In the city* shows every shop inside the customer's city and fits the map
 to the city, with no radius circle; distances still show when the location is known. 2) A city with

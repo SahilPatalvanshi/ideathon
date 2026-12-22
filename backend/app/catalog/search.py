@@ -5,10 +5,12 @@ the query, or when the query is close to a stretch of it (word_similarity >= MIN
 "kurtii", "cotten kurti" and "कुरती" still find a "Cotton kurti" tagged "कुर्ती".
 """
 
-from sqlalchemy import ColumnElement, case, func, or_
+from sqlalchemy import ColumnElement, String, and_, case, cast, func, or_
+from sqlalchemy.dialects.postgresql import JSONPATH
 
 from app.catalog.tags import normalize
-from app.models import CatalogItem
+from app.models import CatalogItem, Category, Offer, Shop
+from app.offers.types import OFFER_TYPES
 
 MIN_SIMILARITY = 0.55
 
@@ -26,3 +28,27 @@ def match(query: str) -> tuple[ColumnElement[bool], ColumnElement[float]]:
     )
     where = or_(CatalogItem.search_text.contains(q, autoescape=True), closeness >= MIN_SIMILARITY)
     return where, score
+
+
+def offer_match(query: str) -> tuple[ColumnElement[bool], ColumnElement[float]]:
+    """(where clause, score) for offers (spec 013). The query must join Shop and outer-join Category.
+
+    Only the offer's own words count: title, description, the text values of its details (item, festival,
+    gift...), badge, kind of offer, shop name and category.
+    """
+    q = normalize(query)
+    title = func.lower(Offer.title)
+    kind = case({t: d.name for t, d in OFFER_TYPES.items()}, value=Offer.offer_type, else_="")
+    # Values only: matching the keys as well would make "price" or "item" find almost every offer.
+    values = cast(func.jsonb_path_query_array(Offer.details, cast('$.* ? (@.type() == "string")', JSONPATH)), String)
+    text = func.lower(
+        func.concat_ws(" ", Offer.title, Offer.description, values, Offer.badge_text, kind, Shop.name, Category.name)
+    )
+    closeness = func.word_similarity(q, text)
+    every_word = and_(*(text.contains(word, autoescape=True) for word in q.split()))
+    score = (
+        func.greatest(closeness, func.similarity(q, title))
+        + case((title.contains(q, autoescape=True), 1.0), else_=0.0)
+        + case((every_word, 0.5), else_=0.0)
+    )
+    return or_(every_word, closeness >= MIN_SIMILARITY), score

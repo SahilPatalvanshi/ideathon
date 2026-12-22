@@ -1,10 +1,12 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
-import { AtSign, CalendarDays, Clapperboard, Clock, ImageOff, MapPin, Navigation, Package, Phone, Store, TicketPercent } from "lucide-react-native";
+import { CalendarDays, Clapperboard, Clock, ImageOff, MapPin, Navigation, Package, Phone, Store, TicketPercent } from "lucide-react-native";
 import { SavedIcon } from "@/components/saved-icon";
 import { useMemo, useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/app-header";
+import { ChatButton } from "@/components/chat-button";
 import { OfferTypeIcon, RemoteImage, ShopLogo } from "@/components/brand";
 import { ReelCard } from "@/components/cards";
 import { OfferDetailSheet } from "@/components/offer-detail-sheet";
@@ -132,6 +134,7 @@ function CatalogList({ shopId, kind }: { shopId: string; kind: "product" | "serv
 
 export default function ShopScreen() {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
   const here = useMemo(() => lastLocation(), []);
@@ -251,20 +254,6 @@ export default function ShopScreen() {
                 </Txt>
               </View>
             ) : null}
-            {shop.instagram_handle ? (
-              <View style={styles.detail}>
-                <AtSign size={16} color={colors.brand} />
-                <Txt
-                  size={14}
-                  weight="600"
-                  color={colors.primary}
-                  accessibilityRole="link"
-                  onPress={() => Linking.openURL(`https://instagram.com/${encodeURIComponent(shop.instagram_handle!)}`)}
-                >
-                  @{shop.instagram_handle}
-                </Txt>
-              </View>
-            ) : null}
           </Card>
         </View>
 
@@ -321,6 +310,7 @@ export default function ShopScreen() {
       <Screen refreshing={profile.loading && Boolean(shop)} onRefresh={profile.reload}>
         {body}
       </Screen>
+      <ChatButton bottom={insets.bottom + 16} />
       <OfferDetailSheet offerId={openOffer} onClose={() => setOpenOffer(null)} />
     </View>
   );

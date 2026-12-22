@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 import { AppHeader } from "@/components/app-header";
 import { CategoryIcon } from "@/components/brand";
+import { ImageUpload } from "@/components/image-upload";
 import { goBack } from "@/components/merchant";
 import { Screen } from "@/components/screen";
 import { Button, Card, ErrorState, Field, FieldError, FormAlert, PageHeader, Skeleton, Txt } from "@/components/ui";
@@ -27,6 +28,8 @@ interface Form {
   phone: string;
   description: string;
   instagram_handle: string;
+  logo_url: string;
+  cover_url: string;
 }
 
 const EMPTY: Form = {
@@ -40,6 +43,8 @@ const EMPTY: Form = {
   phone: "",
   description: "",
   instagram_handle: "",
+  logo_url: "",
+  cover_url: "",
 };
 
 function fromShop(s: MyShop): Form {
@@ -54,6 +59,8 @@ function fromShop(s: MyShop): Form {
     phone: s.phone ?? "",
     description: s.description ?? "",
     instagram_handle: s.instagram_handle ?? "",
+    logo_url: s.logo_url ?? "",
+    cover_url: s.cover_url ?? "",
   };
 }
 
@@ -169,6 +176,8 @@ function ShopForm({ shop }: { shop: MyShop | null }) {
       phone: form.phone.trim() || null,
       description: form.description.trim() || null,
       instagram_handle: form.instagram_handle.trim() || null,
+      logo_url: form.logo_url || null,
+      cover_url: form.cover_url || null,
     };
     setSaving(true);
     try {
@@ -261,8 +270,24 @@ function ShopForm({ shop }: { shop: MyShop | null }) {
         <Field label="Address" value={form.address} onChangeText={set("address")} multiline placeholder="Shop no., building, road" error={errors.address} style={{ minHeight: 72, textAlignVertical: "top" }} />
         <Field label="Opening hours" optional value={form.opening_hours} onChangeText={set("opening_hours")} placeholder="e.g. 10 am – 9 pm, closed Tuesday" error={errors.opening_hours} />
         <Field label="Phone" optional value={form.phone} onChangeText={set("phone")} keyboardType="phone-pad" placeholder="98765 43210" error={errors.phone} />
-        <Field label="Instagram" optional value={form.instagram_handle} onChangeText={set("instagram_handle")} autoCapitalize="none" placeholder="@yourshop" error={errors.instagram_handle} />
         <Field label="About the shop" optional value={form.description} onChangeText={set("description")} multiline placeholder="What makes your shop special" error={errors.description} style={{ minHeight: 90, textAlignVertical: "top" }} />
+        <ImageUpload
+          label="Shop profile photo"
+          hint="Your logo or a clear photo of your shop front."
+          kind="shop_logo"
+          shape="square"
+          value={form.logo_url}
+          onChange={set("logo_url")}
+          error={errors.logo_url}
+        />
+        <ImageUpload
+          label="Cover photo"
+          hint="A wide photo shown at the top of your shop page."
+          kind="shop_cover"
+          value={form.cover_url}
+          onChange={set("cover_url")}
+          error={errors.cover_url}
+        />
         <Button title={saving ? "Saving…" : shop ? "Save changes" : "Create my shop"} icon={Save} size="lg" loading={saving} onPress={save} />
       </View>
     </Screen>

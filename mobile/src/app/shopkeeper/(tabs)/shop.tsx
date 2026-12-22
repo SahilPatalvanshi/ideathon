@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { AtSign, Clock, MapPin, Package, Pencil, Phone, Plus, Store, type LucideIcon } from "lucide-react-native";
+import { Clock, MapPin, Package, Pencil, Phone, Plus, Store, type LucideIcon } from "lucide-react-native";
 import { useCallback } from "react";
 import { View } from "react-native";
 import { ShopLogo } from "@/components/brand";
@@ -61,7 +61,6 @@ export default function MyShopScreen() {
           <Info icon={MapPin} text={data.address} />
           {data.opening_hours ? <Info icon={Clock} text={data.opening_hours} /> : null}
           {data.phone ? <Info icon={Phone} text={data.phone} /> : null}
-          {data.instagram_handle ? <Info icon={AtSign} text={`@${data.instagram_handle}`} /> : null}
           <Info icon={Package} text={`${data.item_count} products or services in the catalog`} />
         </Card>
         <Button title="Edit shop details" icon={Pencil} onPress={() => router.push("/shopkeeper/setup")} />

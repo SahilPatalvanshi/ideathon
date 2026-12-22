@@ -9,6 +9,8 @@ from app.core.config import Settings, get_settings
 os.environ["APP_DB_NAME"] = Settings().test_db_name  # type: ignore[call-arg]
 # Reel videos made by tests go to a throwaway folder, never the real backend/media.
 os.environ["MEDIA_DIR"] = tempfile.mkdtemp(prefix="shopnear-media-")
+# Tests never talk to the real AI services (spec 014); test_chat.py fakes them.
+os.environ["GROK_API_KEY"] = os.environ["GEMINI_API_KEY"] = ""
 get_settings.cache_clear()
 
 import pytest  # noqa: E402

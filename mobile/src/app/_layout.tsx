@@ -98,6 +98,7 @@ function Root() {
           <Stack.Screen name="(customer)" />
           <Stack.Screen name="shops/[id]" />
           <Stack.Screen name="items/[id]" />
+          <Stack.Screen name="chat" />
         </Stack.Protected>
         {/* Shopkeepers (merchants): their shop, offers, catalog, reels and insights. */}
         <Stack.Protected guard={role === "shopkeeper"}>

@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.db import SessionLocal
 from app.geo import bounding_box, haversine_m
-from app.models import Category, Offer, Reel, Role, Shop
+from app.models import CatalogItem, Category, Offer, Reel, Role, Shop
 from app.offers.types import OfferType as T
 from app.offers.types import discount_percent
 
@@ -245,3 +245,30 @@ def test_offer_image_url_must_be_a_web_link(make_user, login, client):
     assert bad.status_code == 422
     good = client.post("/api/shopkeeper/offers", json={**body, "image_url": "https://img.example/a.jpg"})
     assert good.status_code == 201 and good.json()["image_url"] == "https://img.example/a.jpg"
+
+
+def test_nearby_says_what_a_shop_sells(world):
+    """Count, lowest price and up to three photos, from visible items only, in the shop's order."""
+    with SessionLocal() as db:
+        d = world["d"]
+        db.add_all([
+            CatalogItem(shop_id=d, name="Boot", price=1299, position=2, image_url="/api/media/boot.jpg"),
+            CatalogItem(shop_id=d, name="Slipper", price=199.5, position=1, image_url="/api/media/slipper.jpg"),
+            CatalogItem(shop_id=d, name="Sandal", price=450, position=3, image_url="/api/media/sandal.jpg"),
+            CatalogItem(shop_id=d, name="Sneaker", price=900, position=4, image_url="/api/media/sneaker.jpg"),
+            CatalogItem(shop_id=d, name="Lace", price=0, position=5),
+            CatalogItem(shop_id=d, name="Custom pair", price=None, price_type="on_request", position=0),
+            CatalogItem(shop_id=d, name="Hidden", price=5, is_visible=False, image_url="/api/media/hidden.jpg"),
+            CatalogItem(shop_id=world["b"], name="Tailoring", price=None, price_type="on_request"),
+        ])
+        db.commit()
+    res = world["client"].get("/api/customer/shops/nearby", params={**HERE, "radius": 5000})
+    shops = {s["name"]: s for s in res.json()["items"]}
+    plain = shops["Plain Shoes"]
+    assert plain["best_offer"] is None
+    assert plain["item_count"] == 6
+    assert plain["price_from"] == "From ₹199.50"
+    assert [p["name"] for p in plain["item_photos"]] == ["Slipper", "Boot", "Sandal"]
+    assert (shops["Mid Clothes"]["item_count"], shops["Mid Clothes"]["price_from"]) == (1, None)
+    near = shops["Near Shoes"]
+    assert (near["item_count"], near["price_from"], near["item_photos"]) == (0, None, [])

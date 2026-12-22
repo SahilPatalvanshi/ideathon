@@ -1,43 +1,97 @@
-"""Customer search for products and services at nearby shops (spec 008, contracts/api.md).
+"""Customer search for products, services and offers at nearby shops (specs 008 and 013).
 
-Matches names, descriptions and the multilingual tags with typos allowed (app/catalog/search.py).
-Only visible items of shops whose owner is active are shown. Ordered by match, then distance.
+Products match by name, description and their multilingual tags, offers by their own words, both with
+typos allowed (app/catalog/search.py). Only visible items and live offers of shops whose owner is
+active are shown. Ordered by match, then distance, unless another sort is asked for.
 A location only sorts the results (nearest first); it never hides a match, unless the caller asks
 for a radius. Hiding far shops made a tagged item "disappear" for customers more than 10 km away.
 """
 
-from typing import Annotated
+from datetime import date
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, status
-from sqlalchemy import select
+from sqlalchemy import Select, literal, select, true
+from sqlalchemy.orm import Session, contains_eager
 
 from app.api.deps import CustomerUser, DbSession
+from app.api.routes.offers import parse_types
 from app.catalog.saves import saved_item_ids
-from app.catalog.search import match
+from app.catalog.search import match, offer_match
 from app.geo import bounding_box, haversine_m
-from app.models import CatalogItem, Category, Shop, User
-from app.schemas.catalog import ItemSearchPage, ItemSearchResult, SearchShop, price_label
+from app.models import CatalogItem, Category, Offer, Shop, User
+from app.offers.serialize import offer_out
+from app.offers.types import OfferType
+from app.schemas.catalog import (
+    ItemSearchPage,
+    ItemSearchResult,
+    OfferSearchPage,
+    OfferSearchResult,
+    SearchShop,
+    price_label,
+)
 
 router = APIRouter(prefix="/customer/search", tags=["search"])
 
-MAX_RESULTS = 30
+MAX_RESULTS = 100
 CANDIDATES = 300  # best matches looked at before distance ordering
+FAR = 10**9  # sorts shops without a known distance last
+
+SearchText = Annotated[str, Query(min_length=2, max_length=60, description="What to find, in any language")]
+Latitude = Annotated[float | None, Query(ge=-90, le=90)]
+Longitude = Annotated[float | None, Query(ge=-180, le=180)]
+Radius = Annotated[int | None, Query(ge=500, le=50_000, description="Optional: only shops this close (metres)")]
+CategorySlug = Annotated[str | None, Query(max_length=60, description="Category slug")]
+Price = Annotated[float | None, Query(ge=0, le=10_000_000)]
+
+
+def _check(q: str, latitude: float | None, longitude: float | None) -> bool:
+    """Validate the shared parameters; True when a location was sent."""
+    if (latitude is None) != (longitude is None):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Send latitude and longitude together")
+    if len(q.strip()) < 2:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Type at least 2 letters")
+    return latitude is not None
+
+
+def _narrow(
+    query: Select, latitude: float | None, longitude: float | None, radius: int | None, category: str | None
+) -> Select:
+    """Category, and a cheap box around the radius (the exact distance is checked per row)."""
+    if category:
+        query = query.where(Category.slug == category)
+    if latitude is not None and longitude is not None and radius:
+        min_lat, max_lat, min_lng, max_lng = bounding_box(latitude, longitude, radius)
+        query = query.where(Shop.latitude.between(min_lat, max_lat), Shop.longitude.between(min_lng, max_lng))
+    return query
+
+
+def _distance(shop: Shop, latitude: float | None, longitude: float | None) -> int | None:
+    if latitude is None or longitude is None or shop.latitude is None or shop.longitude is None:
+        return None
+    return round(haversine_m(latitude, longitude, shop.latitude, shop.longitude))
+
+
+def _near(distance: int | None) -> int:
+    return FAR if distance is None else distance
 
 
 @router.get("/items", response_model=ItemSearchPage)
 def search_items(
     user: CustomerUser,
     db: DbSession,
-    q: Annotated[str, Query(min_length=2, max_length=60, description="What to find, in any language")],
-    latitude: Annotated[float | None, Query(ge=-90, le=90)] = None,
-    longitude: Annotated[float | None, Query(ge=-180, le=180)] = None,
-    radius: Annotated[int | None, Query(ge=500, le=50_000, description="Optional: only shops this close (metres)")] = None,
+    q: SearchText,
+    latitude: Latitude = None,
+    longitude: Longitude = None,
+    radius: Radius = None,
+    category: CategorySlug = None,
+    min_price: Price = None,
+    max_price: Price = None,
+    sort: Literal["match", "distance", "price_low", "price_high"] = "match",
 ) -> ItemSearchPage:
-    if (latitude is None) != (longitude is None):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Send latitude and longitude together")
-    if len(q.strip()) < 2:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Type at least 2 letters")
-    located = latitude is not None and longitude is not None
+    located = _check(q, latitude, longitude)
+    if min_price is not None and max_price is not None and min_price > max_price:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "The lowest price can't be more than the highest")
 
     where, score = match(q)
     query = (
@@ -47,21 +101,29 @@ def search_items(
         .outerjoin(Category, Category.id == Shop.category_id)
         .where(where, CatalogItem.is_visible.is_(True), User.is_active.is_(True))
     )
-    if located and radius:
-        min_lat, max_lat, min_lng, max_lng = bounding_box(latitude, longitude, radius)  # type: ignore[arg-type]
-        query = query.where(Shop.latitude.between(min_lat, max_lat), Shop.longitude.between(min_lng, max_lng))
+    query = _narrow(query, latitude, longitude, radius, category)
+    if min_price is not None or max_price is not None:
+        query = query.where(CatalogItem.price_type != "on_request")
+    if min_price is not None:
+        query = query.where(CatalogItem.price >= min_price)
+    if max_price is not None:
+        query = query.where(CatalogItem.price <= max_price)
     query = query.order_by(score.desc(), CatalogItem.id).limit(CANDIDATES)
 
-    found: list[tuple[float, int | None, ItemSearchResult]] = []
+    found: list[tuple[tuple, ItemSearchResult]] = []
     for item, shop, kind, item_score in db.execute(query):
-        distance: int | None = None
-        if located and shop.latitude is not None and shop.longitude is not None:
-            distance = round(haversine_m(latitude, longitude, shop.latitude, shop.longitude))  # type: ignore[arg-type]
-            if radius and distance > radius:
-                continue
+        distance = _distance(shop, latitude, longitude)
+        if radius and distance is not None and distance > radius:
+            continue
+        # Better match first; among equally good matches, the nearer shop first.
+        key: tuple = (-round(float(item_score), 1), _near(distance), item.name.lower())
+        if sort == "distance":
+            key = (_near(distance), *key)
+        elif sort in ("price_low", "price_high"):
+            price = None if item.price_type == "on_request" else item.price
+            key = (price is None, (price or 0) * (1 if sort == "price_low" else -1), *key)
         found.append((
-            round(float(item_score), 1),
-            distance,
+            key,
             ItemSearchResult(
                 id=item.id,
                 name=item.name,
@@ -74,10 +136,74 @@ def search_items(
             ),
         ))
 
-    # Better match first; among equally good matches, the nearer shop first.
-    found.sort(key=lambda f: (-f[0], f[1] if f[1] is not None else 10**9, f[2].name.lower()))
-    items = [r for _, _, r in found[:MAX_RESULTS]]
+    found.sort(key=lambda f: f[0])
+    items = [r for _, r in found[:MAX_RESULTS]]
     saved = saved_item_ids(db, user.id, [i.id for i in items])
     for i in items:
         i.is_saved = i.id in saved
-    return ItemSearchPage(query=q.strip(), located=located, total=len(items), items=items)
+    return ItemSearchPage(query=q.strip(), located=located, total=len(found), items=items)
+
+
+@router.get("/offers", response_model=OfferSearchPage)
+def search_offers(
+    _: CustomerUser,
+    db: DbSession,
+    q: SearchText,
+    latitude: Latitude = None,
+    longitude: Longitude = None,
+    radius: Radius = None,
+    category: CategorySlug = None,
+    types: Annotated[str | None, Query(description="Comma-separated offer type keys", max_length=400)] = None,
+    minimum_discount: Annotated[int | None, Query(ge=1, le=100)] = None,
+    sort: Literal["match", "distance", "discount", "ending"] = "match",
+) -> OfferSearchPage:
+    located = _check(q, latitude, longitude)
+    wanted = parse_types(types)
+    return find_offers(db, q, latitude, longitude, radius, category, wanted, minimum_discount, sort, located)
+
+
+def find_offers(
+    db: Session, q: str | None, latitude: float | None, longitude: float | None, radius: int | None,
+    category: str | None, wanted: list[OfferType], minimum_discount: int | None, sort: str, located: bool,
+) -> OfferSearchPage:
+    """Live offers of active shops that match; every one of them when `q` is None (the chat assistant, spec 014)."""
+    today = date.today()
+
+    where, score = offer_match(q) if q else (true(), literal(0.0))
+    query = (
+        select(Offer, score.label("score"))
+        .join(Offer.shop)
+        .join(User, User.id == Shop.owner_id)
+        .outerjoin(Category, Category.id == Shop.category_id)
+        .where(where, Offer.start_date <= today, Offer.end_date >= today, User.is_active.is_(True))
+        .options(contains_eager(Offer.shop))
+    )
+    query = _narrow(query, latitude, longitude, radius, category)
+    query = query.order_by(score.desc(), Offer.id).limit(CANDIDATES)
+
+    counts = dict.fromkeys(OfferType, 0)
+    found: list[tuple[tuple, OfferSearchResult]] = []
+    for offer, offer_score in db.execute(query):
+        distance = _distance(offer.shop, latitude, longitude)
+        if radius and distance is not None and distance > radius:
+            continue
+        out = offer_out(offer, today)
+        discount = out.discount_percent
+        if minimum_discount and (discount is None or discount < minimum_discount):
+            continue
+        counts[offer.offer_type] += 1
+        if wanted and offer.offer_type not in wanted:
+            continue
+        key: tuple = (-round(float(offer_score), 1), _near(distance), offer.end_date, offer.id)
+        if sort == "distance":
+            key = (_near(distance), *key)
+        elif sort == "discount":
+            key = (discount is None, -(discount or 0), *key)
+        elif sort == "ending":
+            key = (offer.end_date, *key)
+        found.append((key, OfferSearchResult(**out.model_dump(), distance_m=distance)))
+
+    found.sort(key=lambda f: f[0])
+    return OfferSearchPage(
+        query=(q or "").strip(), located=located, total=len(found), counts=counts, items=[r for _, r in found[:MAX_RESULTS]]
+    )

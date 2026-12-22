@@ -1,6 +1,6 @@
 /** Ideas for the search panel, and the customer's own last searches, kept on this device only (spec 012). */
 
-export const SEARCH_EXAMPLES = ["kurti", "joota", "chappal", "haircut", "कुर्ती", "ચંપલ", "mithai"];
+export const SEARCH_EXAMPLES = ["kurti", "joota", "chappal", "haircut", "combo", "कुर्ती", "ચંપલ", "mithai"];
 
 const KEY = "aaspass-recent-searches";
 const MAX_RECENT = 6;

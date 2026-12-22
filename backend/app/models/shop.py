@@ -140,6 +140,7 @@ class CatalogItem(Base):
     __table_args__ = (
         CheckConstraint("price_type = 'on_request' OR price IS NOT NULL", name="price_needed"),
         CheckConstraint("price IS NULL OR price >= 0", name="price_not_negative"),
+        CheckConstraint("mrp IS NULL OR (price IS NOT NULL AND mrp > price)", name="mrp_above_price"),
         Index(
             "ix_catalog_items_search_trgm", "search_text",
             postgresql_using="gin", postgresql_ops={"search_text": "gin_trgm_ops"},
@@ -153,8 +154,13 @@ class CatalogItem(Base):
         Enum("fixed", "from", "on_request", name="price_type"), default="fixed", server_default="fixed"
     )
     price: Mapped[float | None] = mapped_column(Numeric(10, 2, asdecimal=False))
+    # The usual price (MRP) when the shop sells for less, e.g. MRP 200, selling at 150. Shown struck out.
+    mrp: Mapped[float | None] = mapped_column(Numeric(10, 2, asdecimal=False))
     description: Mapped[str | None] = mapped_column(Text)
+    # The cover photo: always image_urls[0], kept for cards, search and older clients.
     image_url: Mapped[str | None] = mapped_column(String(500))
+    # Every photo in order (uploaded to our server or a web link); the first is the cover.
+    image_urls: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default="[]")
     # Ordered list of {"title": ..., "details": ...}, e.g. Size → "7, 8, 9".
     details: Mapped[list[dict[str, str]]] = mapped_column(JSONB, default=list, server_default="[]")
     is_visible: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")

@@ -49,7 +49,10 @@ function Guard({ children }: { children: ReactNode }) {
     <MyShopContext.Provider
       value={{ shop, loading: result.loading, reload: result.reload, setShop: setSaved }}
     >
-      {waiting ? <Skeleton className="h-96 rounded-2xl" /> : children}
+      {waiting && <Skeleton className="h-96 rounded-2xl" />}
+      {/* Always render the page (only hidden while waiting): a guard that drops {children} on the
+          server keeps Next.js from validating the page for instant navigation (dev "Insight"). */}
+      <div hidden={waiting}>{children}</div>
     </MyShopContext.Provider>
   );
 }

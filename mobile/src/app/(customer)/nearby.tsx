@@ -15,7 +15,7 @@ import {
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import { AreaPicker } from "@/components/area-picker";
-import { ShopLogo } from "@/components/brand";
+import { RemoteImage, ShopLogo } from "@/components/brand";
 import type { MapState } from "@/components/map/map-html";
 import { ShopsMap } from "@/components/map/shops-map";
 import { SelectField } from "@/components/sheet";
@@ -23,7 +23,7 @@ import { Button, ErrorState, IconButton, Skeleton, Txt } from "@/components/ui";
 import { useApi } from "@/hooks/use-api";
 import { locationMessage, useLocation } from "@/hooks/use-location";
 import { DEFAULT_RADIUS, OFFER_FILTERS, RADIUS_OPTIONS, type OfferFilter } from "@/lib/constants";
-import { endsLabel, formatDistance } from "@/lib/format";
+import { catalogLine, endsLabel, formatDistance } from "@/lib/format";
 import { useTheme } from "@/lib/theme";
 import type { Category, NearbyShop, NearbyShopPage } from "@/lib/types";
 
@@ -61,7 +61,7 @@ function ShopRow({ shop, selected, onSelect }: { shop: NearbyShop; selected: boo
           </View>
         ) : (
           <Txt size={11} muted style={{ marginTop: 4 }}>
-            No live offers
+            {catalogLine(shop) ?? "No products listed yet"}
           </Txt>
         )}
       </View>
@@ -71,6 +71,28 @@ function ShopRow({ shop, selected, onSelect }: { shop: NearbyShop; selected: boo
         </Txt>
       ) : null}
     </Pressable>
+  );
+}
+
+/** For a shop without a live offer: what it sells, with a few product photos when it has them. */
+function ShopCatalogPeek({ shop }: { shop: NearbyShop }) {
+  const { colors } = useTheme();
+  const line = catalogLine(shop);
+  return (
+    <View style={[styles.best, { backgroundColor: colors.muted, borderColor: "transparent" }]}>
+      <Txt size={14} weight={line ? "600" : undefined} muted={!line}>
+        {line ?? "No products listed yet"}
+      </Txt>
+      {shop.item_photos.length ? (
+        <View style={styles.photos}>
+          {shop.item_photos.map((p) => (
+            <View key={p.id} accessible accessibilityRole="image" accessibilityLabel={p.name}>
+              <RemoteImage url={p.image_url} style={styles.photo} />
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </View>
   );
 }
 
@@ -146,11 +168,7 @@ function ShopPreview({ shop, onClose }: { shop: NearbyShop; onClose: () => void 
           </View>
         </View>
       ) : (
-        <View style={[styles.best, { backgroundColor: colors.muted, borderColor: "transparent" }]}>
-          <Txt size={14} muted>
-            No live offers right now.
-          </Txt>
-        </View>
+        <ShopCatalogPeek shop={shop} />
       )}
 
       <Button title="View shop profile" iconRight={ArrowRight} size="lg" style={{ marginTop: 12 }} onPress={() => router.push(`/shops/${shop.id}`)} />
@@ -223,6 +241,8 @@ export default function NearbyScreen() {
         distance_m: s.distance_m,
         max_discount: s.max_discount,
         active_offer_count: s.active_offer_count,
+        icon: s.category?.icon ?? null,
+        category: s.category?.name ?? null,
       })),
       selectedId,
       dark,
@@ -413,6 +433,8 @@ const styles = StyleSheet.create({
   preview: { borderWidth: 1, borderRadius: 18, padding: 16, ...shadowStyle() },
   previewClose: { position: "absolute", right: 6, top: 6, zIndex: 1 },
   best: { marginTop: 12, borderWidth: 1, borderRadius: 14, padding: 12 },
+  photos: { flexDirection: "row", gap: 8, marginTop: 8 },
+  photo: { width: 72, height: 72, borderRadius: 10 },
   discount: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
   shopRow: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 14, padding: 12 },
   offerPill: { marginTop: 4, alignSelf: "flex-start", borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, maxWidth: "100%" },

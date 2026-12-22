@@ -1,5 +1,7 @@
 /** Map filters, distance formatting and the saved customer location (spec 004). */
 
+import type { NearbyShop } from "@/lib/types";
+
 export interface LatLng {
   latitude: number;
   longitude: number;
@@ -67,4 +69,12 @@ export function lastLocation(): LatLng | null {
 export function safeImage(url: string | null | undefined): string | null {
   if (!url) return null;
   return /^https?:\/\//i.test(url) || (url.startsWith("/") && !url.startsWith("//")) ? url : null;
+}
+
+/** What a shop sells, in one line: "24 products · From ₹199". Null when it lists nothing. */
+export function catalogLine(shop: Pick<NearbyShop, "category" | "item_count" | "price_from">): string | null {
+  if (!shop.item_count) return null;
+  const word = shop.category?.kind === "service" ? "service" : "product";
+  const count = `${shop.item_count} ${word}${shop.item_count === 1 ? "" : "s"}`;
+  return shop.price_from ? `${count} · ${shop.price_from}` : count;
 }

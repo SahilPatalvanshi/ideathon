@@ -61,7 +61,7 @@ export function AppHeader({ back }: { back?: () => void }) {
         {user?.role === "customer" ? (
           <IconButton
             icon={Search}
-            label="Search products and services"
+            label="Search products, services and offers"
             onPress={() => router.navigate("/search")}
             color={colors.secondaryForeground}
           />

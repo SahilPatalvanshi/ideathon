@@ -13,6 +13,9 @@ export interface MapShop {
   distance_m: number | null;
   max_discount: number | null;
   active_offer_count: number;
+  /** The category's icon name and label, from the server. */
+  icon: string | null;
+  category: string | null;
 }
 
 export interface MapState {
@@ -38,7 +41,7 @@ export const MAP_HTML = `<!DOCTYPE html>
 <script src="${MAPLIBRE}/maplibre-gl.js"></script>
 <style>
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #f2efe9; font-family: -apple-system, system-ui, sans-serif; }
-  body.dark, body.dark #map { background: #1d1b22; }
+  body.dark, body.dark #map { background: #1f2435; }
   .maplibregl-ctrl-group { border-radius: 10px !important; box-shadow: 0 2px 8px rgb(0 0 0 / 0.18) !important; }
   .maplibregl-ctrl-group button { width: 36px !important; height: 36px !important; }
   .maplibregl-ctrl-attrib a { color: #1d4ed8; }
@@ -69,7 +72,18 @@ export const MAP_HTML = `<!DOCTYPE html>
   var LIGHT = "https://tiles.openfreemap.org/styles/liberty";
   var DARK = "https://tiles.openfreemap.org/styles/dark";
   var WALK_M_PER_MIN = 80, WALK_LABEL_MAX_M = 2000;
-  var STORE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg>';
+  // Category icons named by the server. Keep in step with frontend/src/components/nearby/shops-map.tsx.
+  var PIN_ICONS = {
+    utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
+    shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+    car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    dumbbell: '<path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/>',
+    store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/>'
+  };
+  function categorySvg(icon) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + (PIN_ICONS[icon] || PIN_ICONS.store) + "</svg>";
+  }
   var WALK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="m7 21 3-6"/><path d="m16 21-2-4-3-3 1-6"/><path d="M6 12l2-5 4-1 3 3 3 1"/></svg>';
   var EMPTY = { type: "FeatureCollection", features: [] };
 
@@ -96,8 +110,8 @@ export const MAP_HTML = `<!DOCTYPE html>
     el.type = "button";
     var near = s.distance_m !== null && s.distance_m <= WALK_LABEL_MAX_M;
     el.className = near ? "shop-pin-anchor shop-pin-anchor--near" : "shop-pin-anchor";
-    el.setAttribute("aria-label", [s.name, label && label.toLowerCase(), walk && ("about " + walk + " walk")].filter(Boolean).join(", "));
-    el.innerHTML = '<div class="shop-pin' + (label ? " shop-pin--offer" : "") + '"><span class="shop-pin__body">' + STORE_SVG +
+    el.setAttribute("aria-label", [s.name, s.category, label && label.toLowerCase(), walk && ("about " + walk + " walk")].filter(Boolean).join(", "));
+    el.innerHTML = '<div class="shop-pin' + (label ? " shop-pin--offer" : "") + '"><span class="shop-pin__body">' + categorySvg(s.icon) +
       (label ? '<span>' + label + "</span>" : "") + "</span></div>" + (walk ? '<span class="shop-pin__walk">' + WALK_SVG + walk + "</span>" : "");
     el.addEventListener("click", function (e) { e.stopPropagation(); send({ type: "select", id: s.id }); });
     return el;
@@ -120,12 +134,65 @@ export const MAP_HTML = `<!DOCTYPE html>
   var map = null, ready = false, state = null, shownDark = null;
   var pins = {}, shopsKey = null, userMarker = null, userKey = null, fitKey = null, pointKey, lastSelected = null;
 
-  function addRadius() {
+  // Lighter colours for the nearly black dark style. Keep in step with frontend/src/lib/map-style.ts.
+  var NIGHT = [
+    ["background", "background-color", "#1f2435"],
+    ["landuse_residential", "fill-color", "#272d41"],
+    ["landuse_residential", "fill-opacity", 0.7],
+    ["landcover_wood", "fill-pattern", undefined],
+    ["landcover_wood", "fill-color", "#1f4038"],
+    ["landuse_park", "fill-color", "#1f4038"],
+    ["water", "fill-color", "#17406b"],
+    ["waterway", "line-color", "#17406b"],
+    ["water_name", "text-color", "#9cc4f0"],
+    ["water_name", "text-halo-color", "#12263d"],
+    ["building", "fill-color", "#2e354c"],
+    ["building", "fill-outline-color", "#3d4662"],
+    ["aeroway-area", "fill-color", "#363e57"],
+    ["aeroway-taxiway", "line-color", "#465070"],
+    ["aeroway-runway-casing", "line-color", "#2b3146"],
+    ["aeroway-runway", "line-color", "#4a5475"],
+    ["road_area_pier", "fill-color", "#272d41"],
+    ["road_pier", "line-color", "#272d41"],
+    ["highway_path", "line-color", "#46506d"],
+    ["highway_minor", "line-color", "#414a66"],
+    ["highway_major_casing", "line-color", "#1a1e2c"],
+    ["highway_major_inner", "line-color", "#66719a"],
+    ["highway_major_subtle", "line-color", "#58628a"],
+    ["highway_motorway_casing", "line-color", "#1a1e2c"],
+    ["highway_motorway_inner", "line-color", "#b0935a"],
+    ["highway_motorway_subtle", "line-color", "#8d7750"],
+    ["railway", "line-color", "#58607a"],
+    ["railway_dashline", "line-color", "#272d41"],
+    ["railway_minor", "line-color", "#58607a"],
+    ["railway_minor_dashline", "line-color", "#272d41"],
+    ["railway_transit", "line-color", "#58607a"],
+    ["railway_transit_dashline", "line-color", "#272d41"],
+    ["boundary_state", "line-color", "#6b7596"],
+    ["boundary_country_z0-4", "line-color", "#7d88ab"],
+    ["boundary_country_z5-", "line-color", "#7d88ab"],
+    ["highway_name_other", "text-color", "#c3cbdf"],
+    ["highway_name_other", "text-halo-color", "#171b28"],
+    ["highway_name_motorway", "text-color", "#f0dfb8"]
+  ];
+  function applyNight() {
+    if (!map.getLayer("highway_major_inner")) return false; // only the dark style has it
+    NIGHT.forEach(function (c) { if (map.getLayer(c[0])) map.setPaintProperty(c[0], c[1], c[2]); });
+    map.getStyle().layers.forEach(function (l) {
+      if (l.id.indexOf("place_") !== 0) return;
+      map.setPaintProperty(l.id, "text-color", l.id.indexOf("place_city") === 0 ? "#ffffff" : "#d5dbea");
+      map.setPaintProperty(l.id, "text-halo-color", "#171b28");
+      map.setPaintProperty(l.id, "text-halo-width", 1.4);
+    });
+    return true;
+  }
+
+  function addRadius(night) {
     if (map.getSource("radius")) return;
     var below = (map.getStyle().layers.find(function (l) { return l.type === "symbol"; }) || {}).id;
     map.addSource("radius", { type: "geojson", data: EMPTY });
-    map.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": "#2563eb", "fill-opacity": 0.07 } }, below);
-    map.addLayer({ id: "radius-line", type: "line", source: "radius", paint: { "line-color": "#1d4ed8", "line-width": 1.6, "line-dasharray": [3, 3], "line-opacity": 0.8 } }, below);
+    map.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": night ? "#60a5fa" : "#2563eb", "fill-opacity": 0.07 } }, below);
+    map.addLayer({ id: "radius-line", type: "line", source: "radius", paint: { "line-color": night ? "#7db4ff" : "#1d4ed8", "line-width": 1.6, "line-dasharray": [3, 3], "line-opacity": 0.8 } }, below);
   }
 
   function init(s) {
@@ -142,7 +209,7 @@ export const MAP_HTML = `<!DOCTYPE html>
     } catch (e) { send({ type: "failed" }); return; }
     shownDark = s.dark;
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-left");
-    map.on("style.load", function () { addRadius(); ready = true; apply(); });
+    map.on("style.load", function () { addRadius(applyNight()); ready = true; apply(); });
     map.on("click", function (e) {
       var t = e.originalEvent && e.originalEvent.target;
       if (t && t.closest && t.closest(".shop-pin-anchor")) return;

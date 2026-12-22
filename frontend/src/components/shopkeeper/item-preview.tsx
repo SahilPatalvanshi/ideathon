@@ -17,10 +17,22 @@ export function previewPrice(priceType: PriceType, price: string): string {
   return priceType === "from" ? `From ${text}` : text;
 }
 
+/**
+ * The struck-out MRP and the saving, e.g. { mrp: "₹200", percent: 25 } for MRP 200 selling at 150.
+ * Null when there is no MRP, or it isn't more than the price. Same rule as the backend's mrp_info.
+ */
+export function previewDiscount(priceType: PriceType, price: string, mrp: string): { mrp: string; percent: number } | null {
+  const amount = price.trim() === "" ? null : Number(price);
+  const usual = mrp.trim() === "" ? null : Number(mrp);
+  if (priceType === "on_request" || amount === null || usual === null) return null;
+  if (!Number.isFinite(amount) || !Number.isFinite(usual) || usual <= amount) return null;
+  return { mrp: `₹${inr.format(usual)}`, percent: Math.max(1, Math.floor(((usual - amount) * 100) / usual)) };
+}
+
 function Photo({ url, name }: { url: string; name: string }) {
   // Remember which link failed, so a new link gets a fresh try without an effect.
   const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
-  const ok = /^https?:\/\/\S+$/.test(url) && brokenUrl !== url;
+  const ok = (/^https?:\/\/\S+$/.test(url) || (url.startsWith("/") && !url.startsWith("//"))) && brokenUrl !== url;
   if (!ok) {
     return (
       <div className="grid aspect-[4/3] w-full place-items-center bg-gradient-to-br from-hot-soft via-accent to-secondary text-muted-foreground">
@@ -43,7 +55,8 @@ export function ItemPreview({
   description,
   priceType,
   price,
-  imageUrl,
+  mrp,
+  imageUrls,
   visible,
   details,
   tags,
@@ -54,7 +67,8 @@ export function ItemPreview({
   description: string;
   priceType: PriceType;
   price: string;
-  imageUrl: string;
+  mrp: string;
+  imageUrls: string[];
   visible: boolean;
   details: { title: string; details: string }[];
   tags: TagSet;
@@ -63,19 +77,36 @@ export function ItemPreview({
 }) {
   const rows = details.filter((r) => r.title.trim() && r.details.trim()).slice(0, 4);
   const tagTotal = tagCount(tags);
+  const discount = previewDiscount(priceType, price, mrp);
+  const extraPhotos = imageUrls.length - 1;
   return (
     <div className="grid gap-3">
       <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
         <Eye className="size-4" aria-hidden="true" /> Customer preview
       </p>
       <article className={cn("overflow-hidden rounded-3xl border bg-card shadow-sm transition-opacity", !visible && "opacity-60")}>
-        <Photo url={imageUrl.trim()} name={name} />
+        <div className="relative">
+          <Photo url={imageUrls[0] ?? ""} name={name} />
+          {extraPhotos > 0 && (
+            <span className="absolute bottom-2 right-2 rounded-full bg-black/65 px-2.5 py-1 text-xs font-semibold text-white">
+              +{extraPhotos} more photo{extraPhotos === 1 ? "" : "s"}
+            </span>
+          )}
+        </div>
         <div className="grid gap-2 p-4">
           <p className="text-xs font-semibold text-muted-foreground">{shopName}</p>
           <h3 className={cn("break-words font-heading text-lg font-bold leading-snug", !name.trim() && "text-muted-foreground")}>
             {name.trim() || `Your ${noun} name`}
           </h3>
-          <p className="font-heading text-xl font-extrabold text-primary">{previewPrice(priceType, price)}</p>
+          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="font-heading text-xl font-extrabold text-primary">{previewPrice(priceType, price)}</span>
+            {discount && (
+              <>
+                <s className="text-sm text-muted-foreground">{discount.mrp}</s>
+                <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-success">{discount.percent}% off</span>
+              </>
+            )}
+          </p>
           {description.trim() && <p className="line-clamp-3 text-sm text-muted-foreground">{description}</p>}
           {rows.length > 0 && (
             <dl className="mt-1 grid gap-1 rounded-2xl bg-muted/70 p-3 text-sm">

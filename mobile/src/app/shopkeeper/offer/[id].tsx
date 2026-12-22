@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import { AppHeader } from "@/components/app-header";
 import { OfferTypeIcon } from "@/components/brand";
+import { ImageUpload } from "@/components/image-upload";
 import { confirmAction, goBack, ListRow, OfferStatusBadge, SwitchRow } from "@/components/merchant";
 import { Screen } from "@/components/screen";
 import { useToast } from "@/components/toast";
@@ -24,12 +25,13 @@ interface FormState {
   description: string;
   terms: string;
   badge_text: string;
+  image_url: string;
   start_date: string;
   end_date: string;
 }
 
 function blankForm(type: OfferTypeKey | null = null): FormState {
-  return { offer_type: type, details: {}, title: "", description: "", terms: "", badge_text: "", start_date: addDays(0), end_date: addDays(14) };
+  return { offer_type: type, details: {}, title: "", description: "", terms: "", badge_text: "", image_url: "", start_date: addDays(0), end_date: addDays(14) };
 }
 
 function fromOffer(o: Offer): FormState {
@@ -42,6 +44,7 @@ function fromOffer(o: Offer): FormState {
     description: o.description ?? "",
     terms: o.terms ?? "",
     badge_text: o.badge_text ?? "",
+    image_url: o.image_url ?? "",
     start_date: o.start_date.slice(0, 10),
     end_date: o.end_date.slice(0, 10),
   };
@@ -76,6 +79,7 @@ function toBody(form: FormState, type: OfferType | undefined) {
     description: form.description.trim() || null,
     terms: form.terms.trim() || null,
     badge_text: form.offer_type === "custom" ? form.badge_text.trim() || null : null,
+    image_url: form.image_url || null,
     start_date: isIsoDay(form.start_date) ? form.start_date.trim() : null,
     end_date: isIsoDay(form.end_date) ? form.end_date.trim() : null,
   };
@@ -255,6 +259,14 @@ function OfferForm({ types, offer }: { types: OfferType[]; offer: Offer | null }
         </View>
         <Field label="Description" optional multiline value={form.description} onChangeText={set("description")} error={errors.description} style={{ minHeight: 80, textAlignVertical: "top" }} />
         <Field label="Terms" optional multiline value={form.terms} onChangeText={set("terms")} placeholder="e.g. Not valid with other offers" error={errors.terms} style={{ minHeight: 70, textAlignVertical: "top" }} />
+        <ImageUpload
+          label="Offer image"
+          hint="A photo of the product or offer. Without one, customers see the offer icon."
+          kind="offer"
+          value={form.image_url}
+          onChange={set("image_url")}
+          error={errors.image_url}
+        />
 
         <Button title={busy === "save" ? "Saving…" : offer ? "Save changes" : "Post offer"} icon={Save} size="lg" loading={busy === "save"} disabled={busy !== null} onPress={save} />
         {offer ? <Button title="Delete offer" icon={Trash2} variant="outline" loading={busy === "delete"} disabled={busy !== null} onPress={remove} /> : null}

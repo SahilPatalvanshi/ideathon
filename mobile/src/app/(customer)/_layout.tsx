@@ -1,7 +1,10 @@
+import { usePathname } from "expo-router";
 import { Tabs } from "expo-router/js-tabs";
 import { Clapperboard, House, MapPinned, TicketPercent, type LucideIcon } from "lucide-react-native";
 import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/app-header";
+import { ChatButton } from "@/components/chat-button";
 import { FONTS, useTheme } from "@/lib/theme";
 
 const TABS: { name: string; title: string; icon: LucideIcon }[] = [
@@ -14,6 +17,8 @@ const TABS: { name: string; title: string; icon: LucideIcon }[] = [
 /** The customer section: brand header on top, the website's phone bottom bar below. */
 export default function CustomerLayout() {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const pathname = usePathname();
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <AppHeader />
@@ -38,6 +43,12 @@ export default function CustomerLayout() {
         <Tabs.Screen name="search" options={{ href: null, title: "Search" }} />
         <Tabs.Screen name="profile" options={{ href: null, title: "Profile" }} />
       </Tabs>
+      {pathname === "/reels" ? (
+        // Under the sound button: the like, comment and save buttons fill the bottom right corner.
+        <ChatButton top={insets.top + 182} right={6} />
+      ) : (
+        <ChatButton bottom={insets.bottom + 66} />
+      )}
     </View>
   );
 }
