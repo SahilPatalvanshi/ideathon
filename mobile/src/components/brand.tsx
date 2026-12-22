@@ -27,37 +27,27 @@ import {
   type LucideIcon,
 } from "lucide-react-native";
 import { Image } from "expo-image";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { View, type StyleProp, type ViewStyle } from "react-native";
-import Svg, { Circle, Defs, G, LinearGradient as SvgGradient, Path, Rect, Stop } from "react-native-svg";
+import Svg, { Circle, G, Path } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
 import { mediaSource } from "@/lib/api";
 import { initials } from "@/lib/format";
 import { useTheme } from "@/lib/theme";
 import { Txt } from "./ui";
 
-/** The AasPass mark, same as the website: a white "A" like a shop's roof on a tile of the theme colour, lit up inside. */
+/** The AasPass mark: a pin in a coin of the theme colour, with a notification dot. */
 export function BrandMark({ size = 36 }: { size?: number }) {
   const { colors } = useTheme();
-  const id = useId();
   return (
-    <Svg width={size} height={size} viewBox="0 0 100 100">
-      <Defs>
-        <SvgGradient id={`${id}tile`} x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor={colors.markTile[0]} />
-          <Stop offset="1" stopColor={colors.markTile[1]} />
-        </SvgGradient>
-        <SvgGradient id={`${id}glow`} x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={colors.markGlow[0]} />
-          <Stop offset="1" stopColor={colors.markGlow[1]} />
-        </SvgGradient>
-      </Defs>
-      <Rect width={100} height={100} rx={26} fill={`url(#${id}tile)`} />
-      <G transform="translate(17 15) scale(.66)">
-        <Path d="M50 11.8 91.9 88.3V96.3H8.1V88.3Z" fill={`url(#${id}glow)`} />
-        <Path d="M8.1 88.3 50 11.8 91.9 88.3" fill="none" stroke="#fff" strokeWidth={16.1} strokeLinecap="round" strokeLinejoin="round" />
-        <Circle cx={50} cy={73} r={13} fill="#fff" />
+    <Svg width={size} height={size} viewBox="0 0 44 44">
+      <Circle cx={22} cy={23} r={19} fill={colors.coin} />
+      <Circle cx={22} cy={23} r={19} fill="#fff" fillOpacity={0.14} stroke="#fff" strokeOpacity={0.45} strokeWidth={1.5} />
+      <G transform="translate(11 10) scale(.92)">
+        <Path fill="#fff" d="M12 29C5 20 2 16 2 11a10 10 0 0120 0c0 5-3 9-10 18z" />
+        <Circle cx={12} cy={11} r={4} fill={colors.coinDot} />
       </G>
+      <Circle cx={35} cy={8} r={5.5} fill="#ff3b5c" strokeWidth={2.2} stroke={colors.nav} />
     </Svg>
   );
 }

@@ -8,6 +8,7 @@
     "scheme": "aaspass",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "icon": "./assets/expo.icon",
       "infoPlist": {
         "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": true }
       }
