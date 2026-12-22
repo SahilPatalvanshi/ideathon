@@ -4,8 +4,8 @@
 
 - **Decision**: `imageio-ffmpeg` Python package; `get_ffmpeg_exe()` returns a bundled static ffmpeg.
   Probe with `ffmpeg -i` (parse `Duration:` and `Video:` lines), compress with
-  `libx264 -preset veryfast -crf 28`, scale to fit 720×1280 keeping aspect, `aac 96k`,
-  `-movflags +faststart`; cover = one frame at 1 s (or 0 s for short clips) scaled to 480 px wide JPEG.
+  `libx264 -preset medium -crf 23`, scale to fit 720×1280 keeping aspect, `aac 96k`,
+  `-movflags +faststart`; cover = one frame at 1 s (or 0 s for short clips) scaled to 720 px wide JPEG.
 - **Rationale**: no separate install on any team laptop (`uv sync` brings it), works offline, same on Windows/Mac/Linux.
 - **Alternatives**: system ffmpeg via winget (extra setup step on every machine); Cloudinary (user said no); browser-side compression (slow on phones, untrusted).
 

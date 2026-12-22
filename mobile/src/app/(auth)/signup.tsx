@@ -44,7 +44,7 @@ export default function SignupScreen() {
   function validate(): Record<string, string> {
     const errors: Record<string, string> = {};
     if (form.full_name.trim().length < 2) errors.full_name = "Enter your full name";
-    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) errors.email = "Enter a valid email, like name@example.com";
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) errors.email = "Enter a valid email address";
     if (!form.city) errors.city = "Choose your city";
     if (form.phone && !/^[+\d][\d\s-]{6,19}$/.test(form.phone.trim())) errors.phone = "Enter a valid phone number";
     if (!passwordChecks(form.password).every((c) => c.ok)) errors.password = "Use at least 8 characters with a letter and a number";
@@ -130,7 +130,7 @@ export default function SignupScreen() {
           label="Email"
           value={form.email}
           onChangeText={set("email")}
-          placeholder="you@example.com"
+          placeholder="Your email address"
           keyboardType="email-address"
           autoCapitalize="none"
           autoComplete="email"

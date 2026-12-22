@@ -28,6 +28,7 @@ is in [`docs/idea.md`](../docs/idea.md).
 | 017 | Search by shop name and area; browse by category | 2. Search bar, Categories | Planned |
 | 018 | Compare offers side by side (discount, end date, shop, distance) | 2. Compare offers | Planned |
 | 019 | Saved page: shops, reels and offers | 2. Save button | Planned |
+| [020](020-forest-salon-search/spec.md) | Forest Salon's Hair colours is found by salon, haircut and related words (search tags for this one item) | 2. Search bar | ✅ Done |
 
 Not in the MVP (from the idea): chat with shops, online orders and payments, AI
 recommendations, product catalogue with stock.

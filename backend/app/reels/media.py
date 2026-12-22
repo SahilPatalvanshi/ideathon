@@ -144,7 +144,7 @@ SCALE = "scale='min(720,iw)':'min(1280,ih)':force_original_aspect_ratio=decrease
 
 def make_thumbnail(video: Path, target: Path, duration: float) -> None:
     at = "1" if duration >= 2 else "0"
-    _run(["-ss", at, "-i", str(video), "-frames:v", "1", "-vf", "scale=480:-2", "-q:v", "4", str(target)])
+    _run(["-ss", at, "-i", str(video), "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "3", str(target)])
 
 
 def compress(source: Path, base_name: str, folder: Path | None = None) -> tuple[str, str, float]:
@@ -158,7 +158,7 @@ def compress(source: Path, base_name: str, folder: Path | None = None) -> tuple[
         audio = ["-c:a", "aac", "-b:a", "96k", "-ac", "2"] if info.has_audio else ["-an"]
         _run([
             "-i", str(source), "-t", str(MAX_SECONDS),
-            "-vf", SCALE, "-c:v", "libx264", "-preset", "veryfast", "-crf", "28",
+            "-vf", SCALE, "-c:v", "libx264", "-preset", "medium", "-crf", "23",
             "-pix_fmt", "yuv420p", "-r", "30", *audio, "-movflags", "+faststart", str(partial),
         ])
         partial.replace(video)
