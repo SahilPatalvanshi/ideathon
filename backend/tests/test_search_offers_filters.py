@@ -5,6 +5,7 @@ from datetime import date, timedelta
 import pytest
 from fastapi.testclient import TestClient
 
+from app.catalog.search import has_every_word
 from app.db import SessionLocal
 from app.models import CatalogItem, Offer, Role, Shop, User
 from app.offers.types import OfferType
@@ -197,3 +198,12 @@ def test_saving_an_offer_shows_wherever_the_offer_does(customer, stocked):
 
     assert customer.delete(f"{path}/save").json() == {"saved": False}
     assert flags() == [set()] * 5
+
+
+@pytest.mark.parametrize(("query", "text", "found"), [
+    ("women haircut", "Women's haircut", True), ("womens haircuts", "women's haircut", True),
+    ("women's haircut", "men's haircut", False), ("haircut for women", "Women’s haircut, wash", True),
+    ("हेयरकट", "men's haircut हेयरकट", True), ("kurtii", "cotton kurti", False), ("for", "for women", False),
+])
+def test_has_every_word(query, text, found):
+    assert has_every_word(query, text) is found

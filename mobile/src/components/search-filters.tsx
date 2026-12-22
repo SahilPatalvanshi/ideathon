@@ -5,12 +5,18 @@ import { OfferTypeIcon } from "@/components/brand";
 import { SelectField } from "@/components/sheet";
 import { Button, Chip, Field } from "@/components/ui";
 import { RADIUS_OPTIONS } from "@/lib/constants";
+import { formatDistance } from "@/lib/format";
 import { cleanPrice, DISCOUNT_OPTIONS, type SearchFilters, type SearchTab, sortOptions } from "@/lib/search-filters";
 import { useTheme } from "@/lib/theme";
 import type { Category, OfferType, OfferTypeKey } from "@/lib/types";
 
 const RADII = [{ value: "", label: "Any distance" }, ...RADIUS_OPTIONS.map((r) => ({ value: String(r.value), label: `Within ${r.label}` }))];
 const DISCOUNTS = [{ value: "", label: "Any discount" }, ...DISCOUNT_OPTIONS.map((d) => ({ value: d as string, label: `${d}% or more off` }))];
+
+/** The list, plus the chosen value when it is not in it (a distance or discount from the chat). */
+function withValue(options: { value: string; label: string }[], value: string, label: string) {
+  return options.some((o) => o.value === value) ? options : [...options, { value, label }];
+}
 
 /** One price box; applied when the customer leaves it or presses Done. */
 function PriceField({ label, value, onApply }: { label: string; value: string; onApply: (value: string) => void }) {
@@ -80,7 +86,7 @@ export function SearchFilterPanel({
         <SelectField
           label="Distance"
           value={located ? filters.radius : ""}
-          options={RADII}
+          options={withValue(RADII, filters.radius, `Within ${formatDistance(Number(filters.radius))}`)}
           disabled={!located}
           onChange={(radius) => onChange({ radius })}
         />
@@ -101,7 +107,7 @@ export function SearchFilterPanel({
 
       <View style={styles.line}>
         {tab === "offers" ? (
-          <SelectField label="Discount" value={filters.discount} options={DISCOUNTS} onChange={(discount) => onChange({ discount })} />
+          <SelectField label="Discount" value={filters.discount} options={withValue(DISCOUNTS, filters.discount, `${filters.discount}% or more off`)} onChange={(discount) => onChange({ discount })} />
         ) : null}
         <SelectField
           label="Sort by"
@@ -126,6 +132,11 @@ export function SearchFilterPanel({
         </ScrollView>
       ) : null}
 
+      {/* Set by the chat's "See all"; here they can only be taken off. */}
+      {filters.place ? <Button title={`Near ${filters.place.label}`} iconRight={X} variant="outline" accessibilityLabel={`Stop searching near ${filters.place.label}`} onPress={() => onChange({ place: null })} /> : null}
+      {tab === "items" && filters.exact ? (
+        <Button title="Exact matches" iconRight={X} variant="outline" accessibilityLabel="Exact matches only. Show similar results too" onPress={() => onChange({ exact: false })} />
+      ) : null}
       {active > 0 ? <Button title="Reset filters" icon={X} variant="ghost" onPress={onReset} /> : null}
     </View>
   );

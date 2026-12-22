@@ -7,13 +7,14 @@ import { OfferCard } from "@/components/cards";
 import { OfferDetailSheet } from "@/components/offer-detail-sheet";
 import { Screen } from "@/components/screen";
 import { SearchFilterPanel } from "@/components/search-filters";
+import { Rating } from "@/components/rating";
 import { Button, Chip, EmptyState, ErrorState, IconButton, PageHeader, SectionTitle, Skeleton, Txt } from "@/components/ui";
 import { useApi, useDebounced } from "@/hooks/use-api";
 import { useLocation } from "@/hooks/use-location";
 import { SEARCH_EXAMPLES } from "@/lib/constants";
 import { formatDistance } from "@/lib/format";
 import { addRecentSearch, clearRecentSearches, readRecentSearches } from "@/lib/recent-searches";
-import { filterCount, filtersForTab, NO_FILTERS, searchPaths, type SearchFilters, type SearchTab } from "@/lib/search-filters";
+import { filterCount, filtersForTab, NO_FILTERS, readFilters, searchPaths, type SearchFilters, type SearchTab } from "@/lib/search-filters";
 import { CATEGORY_TILES, FONTS, useTheme } from "@/lib/theme";
 import type { Category, ItemSearchPage, ItemSearchResult, OfferSearchPage, OfferType } from "@/lib/types";
 
@@ -52,6 +53,7 @@ function ResultCard({ item, query }: { item: ItemSearchResult; query: string }) 
               {item.shop.name}
             </Txt>
           </View>
+          {item.shop_rating_count > 0 ? <Rating value={item.shop_rating} count={item.shop_rating_count} size={12} /> : null}
           {where ? (
             <View style={styles.row}>
               <MapPin size={14} color={colors.mutedForeground} />
@@ -86,19 +88,26 @@ function ResultCount({ shown, total, query }: { shown: number; total: number; qu
 
 /** Search products, services and live offers, with filters (specs 008, 012 and 013). */
 export default function SearchScreen() {
+  const params = useLocalSearchParams<SearchParams>();
+  // This tab stays open in the background; "See all" in the chat starts it over with its own search.
+  return <SearchView key={params.from ?? ""} params={params} />;
+}
+
+type SearchParams = { q?: string; tab?: string; filters?: string; from?: string };
+
+function SearchView({ params }: { params: SearchParams }) {
   const { colors, dark } = useTheme();
-  const params = useLocalSearchParams<{ q?: string }>();
   const [query, setQuery] = useState(params.q ?? "");
   const q = useDebounced(query.trim(), 350);
-  const [tab, setTab] = useState<SearchTab>("all");
-  const [filters, setFilters] = useState<SearchFilters>(NO_FILTERS);
+  const [tab, setTab] = useState<SearchTab>(params.tab === "items" || params.tab === "offers" ? params.tab : "all");
+  const [filters, setFilters] = useState<SearchFilters>(() => readFilters(params.filters));
   const [panel, setPanel] = useState(false);
   const [openOffer, setOpenOffer] = useState<number | null>(null);
   const location = useLocation();
 
   // Opened from the search button: ready to type, unless coming back to results.
   const input = useRef<ComponentRef<typeof TextInput>>(null);
-  const empty = useRef(true);
+  const empty = useRef(!params.q);
   useFocusEffect(
     useCallback(() => {
       if (!empty.current) return;
@@ -276,7 +285,9 @@ export default function SearchScreen() {
       <View style={[styles.row, { marginBottom: 22 }]}>
         <MapPin size={14} color={colors.mutedForeground} />
         <Txt size={12} muted>
-          {location.status === "locating"
+          {filters.place
+            ? `Distances are from ${filters.place.label}`
+            : location.status === "locating"
             ? "Finding your location…"
             : location.point
               ? `Distances are from ${location.label ?? "where you are"}`
@@ -387,7 +398,7 @@ export default function SearchScreen() {
             <SearchFilterPanel
               tab={tab}
               filters={filters}
-              located={location.point !== null}
+              located={filters.place !== null || location.point !== null}
               categories={categories.data}
               types={types.data}
               counts={offerPage?.counts}

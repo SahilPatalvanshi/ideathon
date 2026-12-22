@@ -605,6 +605,9 @@ export interface ItemSearchResult {
   kind: CategoryKind;
   shop: { id: number; name: string; area: string | null };
   distance_m: number | null;
+  /** The shop's average stars; null until someone rates it. */
+  shop_rating: number | null;
+  shop_rating_count: number;
 }
 
 export interface ItemSearchPage {
@@ -680,8 +683,30 @@ export interface ChatCard {
   image_url: string | null;
   distance_m: number | null;
   is_saved: boolean;
+  /** The shop's average stars; null until someone rates it. */
+  rating: number | null;
+  rating_count: number;
   /** Words the customer asked for that the shop doesn't mention, e.g. "veg". */
   not_mentioned: string[];
+}
+
+/** The search behind an answer that found more than its cards show, for the "See all" button. */
+export interface ChatMore {
+  kind: "items" | "offers" | "all_offers";
+  /** Null in old chats: it may have changed since. */
+  total: number | null;
+  q: string;
+  radius: number | null;
+  category: string | null;
+  min_price: number | null;
+  max_price: number | null;
+  minimum_discount: number | null;
+  sort: string;
+  exact: boolean;
+  /** An area the customer named, searched from instead of their location. */
+  place: string | null;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export interface ChatMessage {
@@ -692,6 +717,7 @@ export interface ChatMessage {
   /** Cards that can't be shown any more, e.g. offers that ended. */
   gone: number;
   ask_location: boolean;
+  more: ChatMore | null;
   created_at: string;
 }
 

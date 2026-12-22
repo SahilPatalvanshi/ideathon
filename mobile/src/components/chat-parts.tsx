@@ -1,13 +1,15 @@
 import { router } from "expo-router";
-import { Clapperboard, MapPin, MessagesSquare, TicketPercent, Trash2 } from "lucide-react-native";
+import { ArrowRight, Clapperboard, MapPin, MessagesSquare, TicketPercent, Trash2 } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useApi } from "@/hooks/use-api";
 import { ApiError, del } from "@/lib/api";
 import { formatDistance } from "@/lib/format";
 import { useTheme } from "@/lib/theme";
-import type { ChatCard, ChatSummary } from "@/lib/types";
+import { filtersFromChat } from "@/lib/search-filters";
+import type { ChatCard, ChatMore, ChatSummary } from "@/lib/types";
 import { CategoryIcon, RemoteImage } from "./brand";
+import { Rating } from "./rating";
 import { SaveButton } from "./save-button";
 import { useToast } from "./toast";
 import { Button, EmptyState, ErrorState, IconButton, Skeleton, Txt } from "./ui";
@@ -32,7 +34,7 @@ function Card({ card, onOffer }: { card: ChatCard; onOffer: (id: number) => void
       <Pressable
         onPress={() => openCard(card, onOffer)}
         accessibilityRole="button"
-        accessibilityLabel={[card.title, card.label, where].filter(Boolean).join(", ")}
+        accessibilityLabel={[card.title, card.label, card.rating_count > 0 && `rated ${card.rating} out of 5 by ${card.rating_count}`, where].filter(Boolean).join(", ")}
         style={({ pressed }) => [styles.cardMain, { opacity: pressed ? 0.7 : 1 }]}
       >
         <RemoteImage
@@ -65,6 +67,7 @@ function Card({ card, onOffer }: { card: ChatCard; onOffer: (id: number) => void
               </Txt>
             </View>
           ) : null}
+          {card.rating_count > 0 ? <Rating value={card.rating} count={card.rating_count} size={12} /> : null}
           {card.not_mentioned.length > 0 ? (
             <Txt size={12} weight="500">
               Shop doesn&apos;t mention “{card.not_mentioned.join(", ")}”
@@ -86,6 +89,21 @@ export function ChatCards({ cards, onOffer }: { cards: ChatCard[]; onOffer: (id:
       ))}
     </View>
   );
+}
+
+/** Everything the answer's search found, on the search screen with the same filters. */
+export function SeeAll({ more }: { more: ChatMore }) {
+  function open() {
+    if (more.kind === "all_offers") {
+      router.navigate("/offers");
+      return;
+    }
+    const { tab, filters } = filtersFromChat(more);
+    // `from` is new every time, so the search screen starts over with these filters.
+    router.navigate({ pathname: "/search", params: { q: more.q, tab, filters: JSON.stringify(filters), from: String(Date.now()) } });
+  }
+  const title = more.kind === "all_offers" ? "See all offers" : more.total === null ? "See all results" : `See all ${more.total} results`;
+  return <Button title={title} iconRight={ArrowRight} variant="outline" onPress={open} />;
 }
 
 /** "21 Dec, 10:06 PM"; written by hand because not every phone's JavaScript has all date formats. */

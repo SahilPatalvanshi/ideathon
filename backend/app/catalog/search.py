@@ -5,6 +5,8 @@ the query, or when the query is close to a stretch of it (word_similarity >= MIN
 "kurtii", "cotten kurti" and "कुरती" still find a "Cotton kurti" tagged "कुर्ती".
 """
 
+import re
+
 from sqlalchemy import ColumnElement, String, and_, case, cast, func, or_
 from sqlalchemy.dialects.postgresql import JSONPATH
 
@@ -28,6 +30,22 @@ def match(query: str) -> tuple[ColumnElement[bool], ColumnElement[float]]:
     )
     where = or_(CatalogItem.search_text.contains(q, autoescape=True), closeness >= MIN_SIMILARITY)
     return where, score
+
+
+_BREAKS = re.compile(r"[\s,.;:/&()+-]+")
+_FILLERS = {"a", "an", "and", "for", "in", "of", "the", "with"}
+
+
+def _words(text: str) -> set[str]:
+    """Words without apostrophes and the plural s, so "women", "womens" and "women's" are the same."""
+    words = (w.replace("'", "").replace("’", "") for w in _BREAKS.split(normalize(text)))
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words if w}
+
+
+def has_every_word(query: str, search_text: str) -> bool:
+    """Whether the item says every word of the query. `match` alone takes "men's haircut" for "women's haircut"."""
+    wanted = _words(query) - _FILLERS
+    return bool(wanted) and wanted <= _words(search_text)
 
 
 def offer_match(query: str) -> tuple[ColumnElement[bool], ColumnElement[float]]:

@@ -20,6 +20,12 @@ def ratings_for(db: Session, shop_ids: list[int]) -> dict[int, dict]:
     return {shop_id: {"rating": round(float(average), 1), "rating_count": count} for shop_id, average, count in rows}
 
 
+def rating_order(rating: float | None, count: int) -> tuple[bool, float]:
+    """Sort key, best rated first and unrated last. A few ratings count for less: one 5.0 doesn't beat
+    a 4.6 from eighteen people (as if every shop also had two ratings of 4)."""
+    return (rating is None, -((rating or 0) * count + 4 * 2) / (count + 2))
+
+
 def shop_reviews(db: Session, shop_id: int, viewer_id: int) -> ShopReviews:
     def out(r: ShopReview) -> ReviewOut:
         return ReviewOut(id=r.id, stars=r.stars, body=r.body, author_name=r.user.full_name,

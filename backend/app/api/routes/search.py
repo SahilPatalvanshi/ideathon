@@ -17,11 +17,12 @@ from sqlalchemy.orm import Session, contains_eager
 from app.api.deps import CustomerUser, DbSession
 from app.api.routes.offers import parse_types
 from app.catalog.saves import mark_saved_offers, saved_item_ids
-from app.catalog.search import match, offer_match
+from app.catalog.search import has_every_word, match, offer_match
 from app.geo import bounding_box, haversine_m
 from app.models import CatalogItem, Category, Offer, Shop, User
 from app.offers.serialize import offer_out
 from app.offers.types import OfferType
+from app.reviews import rating_order, ratings_for
 from app.schemas.catalog import (
     ItemSearchPage,
     ItemSearchResult,
@@ -87,7 +88,8 @@ def search_items(
     category: CategorySlug = None,
     min_price: Price = None,
     max_price: Price = None,
-    sort: Literal["match", "distance", "price_low", "price_high"] = "match",
+    sort: Literal["match", "distance", "price_low", "price_high", "rating"] = "match",
+    exact: Annotated[bool, Query(description="Only items with every word of the search, when there are any")] = False,
 ) -> ItemSearchPage:
     located = _check(q, latitude, longitude)
     if min_price is not None and max_price is not None and min_price > max_price:
@@ -111,10 +113,16 @@ def search_items(
     query = query.order_by(score.desc(), CatalogItem.id).limit(CANDIDATES)
 
     found: list[tuple[tuple, ItemSearchResult]] = []
-    for item, shop, kind, item_score in db.execute(query):
-        distance = _distance(shop, latitude, longitude)
-        if radius and distance is not None and distance > radius:
-            continue
+    rows = [
+        (*row, distance) for row in db.execute(query)
+        if (distance := _distance(row[1], latitude, longitude)) is None or not radius or distance <= radius
+    ]
+    if exact:
+        full = [r for r in rows if has_every_word(q, r[0].search_text)]
+        exact, rows = bool(full), full or rows
+    ratings = ratings_for(db, list({r[1].id for r in rows}))
+    for item, shop, kind, item_score, distance in rows:
+        rating = ratings.get(shop.id, {"rating": None, "rating_count": 0})
         # Better match first; among equally good matches, the nearer shop first.
         key: tuple = (-round(float(item_score), 1), _near(distance), item.name.lower())
         if sort == "distance":
@@ -122,6 +130,8 @@ def search_items(
         elif sort in ("price_low", "price_high"):
             price = None if item.price_type == "on_request" else item.price
             key = (price is None, (price or 0) * (1 if sort == "price_low" else -1), *key)
+        elif sort == "rating":
+            key = (*rating_order(rating["rating"], rating["rating_count"]), *key)
         found.append((
             key,
             ItemSearchResult(
@@ -133,6 +143,8 @@ def search_items(
                 kind=kind or "product",
                 shop=SearchShop(id=shop.id, name=shop.name, area=shop.area),
                 distance_m=distance,
+                shop_rating=rating["rating"],
+                shop_rating_count=rating["rating_count"],
             ),
         ))
 
@@ -141,7 +153,7 @@ def search_items(
     saved = saved_item_ids(db, user.id, [i.id for i in items])
     for i in items:
         i.is_saved = i.id in saved
-    return ItemSearchPage(query=q.strip(), located=located, total=len(found), items=items)
+    return ItemSearchPage(query=q.strip(), located=located, exact=exact, total=len(found), items=items)
 
 
 @router.get("/offers", response_model=OfferSearchPage)

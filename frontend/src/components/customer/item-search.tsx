@@ -37,7 +37,7 @@ export function ItemSearch() {
   const openOffer = Number(params.get("offer")) || null;
 
   const location = useLocation();
-  const located = location.point !== null;
+  const located = filters.place !== null || location.point !== null;
   const searching = q.length >= 2;
 
   // Search at once; when the location arrives the same search re-runs, with distances.
@@ -148,7 +148,9 @@ export function ItemSearch() {
 
           <p className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
             <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-            {location.status === "locating"
+            {filters.place
+              ? `Distances are from ${filters.place.label}`
+              : location.status === "locating"
               ? "Finding your location…"
               : located
                 ? `Distances are from ${location.label ?? "where you are"}`

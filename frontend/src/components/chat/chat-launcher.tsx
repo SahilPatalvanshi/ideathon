@@ -4,7 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { ArrowLeft, ArrowUp, History, Loader2, LocateFixed, MessageCircleMore, SquarePen, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ChatCards } from "@/components/chat/chat-cards";
+import { ChatCards, SeeAll } from "@/components/chat/chat-cards";
 import { ChatHistory } from "@/components/chat/chat-history";
 import { OPEN_CHAT_EVENT } from "@/components/chat/open-chat";
 import { MAX_QUESTION, useChat } from "@/components/chat/use-chat";
@@ -74,6 +74,7 @@ function Answer({
         {message.text}
       </p>
       {message.cards.length > 0 && <ChatCards cards={message.cards} onOffer={onOffer} onLeave={onLeave} />}
+      {message.more && <SeeAll more={message.more} onLeave={onLeave} />}
       {message.gone > 0 && (
         <p className="text-xs text-muted-foreground">
           {message.gone} {message.gone === 1 ? "result is" : "results are"} no longer available.

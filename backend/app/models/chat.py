@@ -32,5 +32,7 @@ class ChatMessage(Base):
     # What the answer showed: [{"kind": "item", "id": 12}, ...]. Looked up again on every read, so an
     # ended offer never comes back from an old chat (constitution III).
     refs: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list, server_default="[]")
+    # The search behind the answer when it found more than the cards show (chat.tools.More), else null.
+    more: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
     ask_location: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import CustomerUser, DbSession
 from app.chat import agent, llm
 from app.chat.cards import ChatCard, Point, Ref, build_cards
+from app.chat.tools import More
 from app.core.config import get_settings
 from app.models import Chat, ChatMessage, User
 
@@ -38,6 +39,7 @@ class ChatMessageOut(BaseModel):
     # Cards of an old answer that can't be shown any more, e.g. offers that ended.
     gone: int = 0
     ask_location: bool = False
+    more: More | None = None  # for the "See all" button
     created_at: datetime
 
 
@@ -79,13 +81,14 @@ def _point(latitude: float | None, longitude: float | None) -> Point | None:
     return None if latitude is None or longitude is None else (latitude, longitude)
 
 
-def _out(message: ChatMessage, cards: dict[Ref, ChatCard]) -> ChatMessageOut:
+def _out(message: ChatMessage, cards: dict[Ref, ChatCard], *, fresh: bool = False) -> ChatMessageOut:
     refs = _refs(message)
     missing = [r.get("not_mentioned", []) for r in message.refs]
     shown = [cards[r].model_copy(update={"not_mentioned": m}) for r, m in zip(refs, missing, strict=True) if r in cards]
     return ChatMessageOut(
         id=message.id, role=message.role, text=message.text, cards=shown,  # type: ignore[arg-type]
         gone=len(refs) - len(shown), ask_location=message.ask_location, created_at=message.created_at,
+        more=More(**message.more | ({} if fresh else {"total": None})) if message.more else None,
     )
 
 
@@ -169,6 +172,7 @@ def ask(data: AskIn, user: CustomerUser, db: DbSession) -> AskOut:
     db.flush()  # the question gets the lower id
     answered = ChatMessage(
         chat_id=chat.id, role="assistant", text=reply.text, ask_location=reply.ask_location, created_at=now,
+        more=reply.more.model_dump(exclude_none=True) if reply.more else None,
         refs=[
             {"kind": ref[0], "id": ref[1]} | ({"not_mentioned": reply.not_mentioned[ref]} if ref in reply.not_mentioned else {})
             for ref in reply.refs
@@ -179,5 +183,5 @@ def ask(data: AskIn, user: CustomerUser, db: DbSession) -> AskOut:
     return AskOut(
         chat=ChatOut(id=chat.id, title=chat.title, updated_at=chat.updated_at),
         question=_out(question, {}),
-        answer=_out(answered, build_cards(db, user.id, reply.refs, here)),
+        answer=_out(answered, build_cards(db, user.id, reply.refs, here), fresh=True),
     )

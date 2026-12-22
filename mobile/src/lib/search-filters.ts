@@ -3,10 +3,10 @@
  */
 
 import type { LatLng } from "@/hooks/use-location";
-import type { OfferTypeKey } from "@/lib/types";
+import type { ChatMore, OfferTypeKey } from "@/lib/types";
 
 export type SearchTab = "all" | "items" | "offers";
-export type SearchSort = "match" | "distance" | "price_low" | "price_high" | "discount" | "ending";
+export type SearchSort = "match" | "distance" | "price_low" | "price_high" | "rating" | "discount" | "ending";
 
 export interface SearchFilters {
   /** Metres, or "" for any distance. */
@@ -20,10 +20,14 @@ export interface SearchFilters {
   types: OfferTypeKey[];
   discount: string;
   sort: SearchSort;
+  /** Only items with every word of the search. Set by the chat's "See all" button. */
+  exact: boolean;
+  /** An area to search from instead of the customer's location. Set by the chat's "See all" button. */
+  place: (LatLng & { label: string }) | null;
 }
 
 export const NO_FILTERS: SearchFilters = {
-  radius: "", category: "", minPrice: "", maxPrice: "", types: [], discount: "", sort: "match",
+  radius: "", category: "", minPrice: "", maxPrice: "", types: [], discount: "", sort: "match", exact: false, place: null,
 };
 
 export const DISCOUNT_OPTIONS = ["10", "20", "30", "50"] as const;
@@ -33,13 +37,14 @@ const SORT_LABELS: Record<SearchSort, string> = {
   distance: "Nearest first",
   price_low: "Price: low to high",
   price_high: "Price: high to low",
+  rating: "Best rated shops",
   discount: "Biggest discount",
   ending: "Ending soon",
 };
 
 const TAB_SORTS: Record<SearchTab, SearchSort[]> = {
   all: ["match", "distance"],
-  items: ["match", "distance", "price_low", "price_high"],
+  items: ["match", "distance", "price_low", "price_high", "rating"],
   offers: ["match", "distance", "discount", "ending"],
 };
 
@@ -61,17 +66,40 @@ export function filtersForTab(f: SearchFilters, tab: SearchTab): SearchFilters {
     maxPrice: tab === "items" ? f.maxPrice : "",
     types: tab === "offers" ? f.types : [],
     discount: tab === "offers" ? f.discount : "",
+    exact: tab === "items" && f.exact,
     sort: TAB_SORTS[tab].includes(f.sort) ? f.sort : "match",
   };
 }
 
+/** The tab and filters that show everything a chat answer found. */
+export function filtersFromChat(more: ChatMore): { tab: SearchTab; filters: SearchFilters } {
+  const tab: SearchTab = more.kind === "items" ? "items" : "offers";
+  const text = (n: number | null) => (n === null ? "" : String(Math.round(n)));
+  const filters: SearchFilters = {
+    ...NO_FILTERS,
+    radius: text(more.radius),
+    category: more.category ?? "",
+    minPrice: text(more.min_price),
+    maxPrice: text(more.max_price),
+    discount: text(more.minimum_discount),
+    sort: more.sort as SearchSort,
+    exact: more.exact,
+    place:
+      more.place !== null && more.latitude !== null && more.longitude !== null
+        ? { label: more.place, latitude: more.latitude, longitude: more.longitude }
+        : null,
+  };
+  return { tab, filters: filtersForTab(filters, tab) };
+}
+
 /** How many filters are on (sorting is not a filter). */
 export function filterCount(f: SearchFilters): number {
-  return [f.radius, f.category, f.minPrice || f.maxPrice, f.types.length, f.discount].filter(Boolean).length;
+  return [f.radius, f.category, f.minPrice || f.maxPrice, f.types.length, f.discount, f.exact, f.place].filter(Boolean).length;
 }
 
 function shared(q: string, f: SearchFilters, point: LatLng | null): URLSearchParams {
   const p = new URLSearchParams({ q });
+  point = f.place ?? point;
   if (point) {
     p.set("latitude", String(point.latitude));
     p.set("longitude", String(point.longitude));
@@ -83,6 +111,15 @@ function shared(q: string, f: SearchFilters, point: LatLng | null): URLSearchPar
   return p;
 }
 
+/** Filters passed to the search screen by the chat; none when there are none or they can't be read. */
+export function readFilters(json: string | undefined): SearchFilters {
+  try {
+    return { ...NO_FILTERS, ...(JSON.parse(json ?? "{}") as Partial<SearchFilters>) };
+  } catch {
+    return NO_FILTERS;
+  }
+}
+
 /** The API paths of both searches, so every tab can show its count. */
 export function searchPaths(q: string, tab: SearchTab, filters: SearchFilters, point: LatLng | null) {
   // A tab that is not open only follows the filters it shares with the open one.
@@ -90,6 +127,7 @@ export function searchPaths(q: string, tab: SearchTab, filters: SearchFilters, p
   const items = shared(q, forItems, point);
   if (forItems.minPrice) items.set("min_price", forItems.minPrice);
   if (forItems.maxPrice) items.set("max_price", forItems.maxPrice);
+  if (forItems.exact) items.set("exact", "true");
 
   const forOffers = filtersForTab(filters, tab === "offers" ? "offers" : "all");
   const offers = shared(q, forOffers, point);

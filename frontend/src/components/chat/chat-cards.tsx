@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Clapperboard, MapPin, TicketPercent } from "lucide-react";
+import { ArrowRight, Clapperboard, MapPin, TicketPercent } from "lucide-react";
 import type { ReactNode } from "react";
 import { CategoryIcon } from "@/components/dashboard-bits";
 import { SaveItemButton } from "@/components/saved/save-item-button";
+import { Rating } from "@/components/shops/rating";
+import { buttonVariants } from "@/components/ui/button";
 import { formatDistance, safeImage } from "@/lib/geo";
-import type { ChatCard } from "@/lib/types";
+import { filtersFromChat, searchQuery } from "@/lib/search-filters";
+import type { ChatCard, ChatMore } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const HREF: Record<Exclude<ChatCard["kind"], "offer">, (id: number) => string> = {
@@ -46,6 +49,7 @@ function Card({ card, onOffer, onLeave }: { card: ChatCard; onOffer: (id: number
           <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">{[distance && `${distance} away`, card.detail].filter(Boolean).join(" · ")}</span>
         </span>
+        {card.rating_count > 0 && <Rating value={card.rating} count={card.rating_count} className="mt-0.5 text-xs" />}
         {card.not_mentioned.length > 0 && (
           <span className="mt-1 block text-xs font-medium text-amber-800 dark:text-amber-300">
             Shop doesn&apos;t mention &ldquo;{card.not_mentioned.join(", ")}&rdquo;
@@ -77,6 +81,18 @@ function Card({ card, onOffer, onLeave }: { card: ChatCard; onOffer: (id: number
         className="absolute right-1 top-1 size-11"
       />
     </li>
+  );
+}
+
+/** Everything the answer's search found, on the search page with the same filters. */
+export function SeeAll({ more, onLeave }: { more: ChatMore; onLeave: () => void }) {
+  const { tab, filters } = filtersFromChat(more);
+  const href = more.kind === "all_offers" ? "/customer/offers" : `/customer/search?${searchQuery(more.q, tab, filters)}`;
+  return (
+    <Link href={href} onClick={onLeave} className={cn(buttonVariants({ variant: "outline" }), "h-11 w-full rounded-2xl")}>
+      {more.kind === "all_offers" ? "See all offers" : more.total === null ? "See all results" : `See all ${more.total} results`}
+      <ArrowRight aria-hidden="true" />
+    </Link>
   );
 }
 

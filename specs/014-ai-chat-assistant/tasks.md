@@ -16,6 +16,9 @@
 - [x] T014 Backend tests: admin only, checks, order and on/off used by the chat
 - [x] T015 Website: admin "AI assistant" page
 - [ ] T016 Try Ollama with a real model
+- [x] T020 Search close by first and wider when needed; full matches before similar ones
+- [x] T021 "See all" button on the website and in the app, with the same filters on the search page
+- [x] T022 Shop rating on cards and search results, sort by rating
 
 Next phase (not started):
 - [ ] T017 Plain searches without AI (`quick.py`), answer sentences in 4 languages

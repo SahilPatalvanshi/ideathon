@@ -4,7 +4,7 @@ import { ArrowDownUp, LayoutGrid, Navigation, Percent, X } from "lucide-react";
 import { useState } from "react";
 import { PillSelect } from "@/components/pill-select";
 import { Button } from "@/components/ui/button";
-import { RADIUS_OPTIONS } from "@/lib/geo";
+import { formatDistance, RADIUS_OPTIONS } from "@/lib/geo";
 import { cleanPrice, DISCOUNT_OPTIONS, type SearchFilters, type SearchSort, type SearchTab, sortOptions } from "@/lib/search-filters";
 import type { Category } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -101,6 +101,9 @@ export function SearchFilterBar({
             Within {r.label}
           </option>
         ))}
+        {filters.radius && !RADIUS_OPTIONS.some((r) => String(r.value) === filters.radius) && (
+          <option value={filters.radius}>Within {formatDistance(Number(filters.radius))}</option>
+        )}
       </PillSelect>
       <PillSelect
         id="search-category"
@@ -135,6 +138,9 @@ export function SearchFilterBar({
               {d}% or more off
             </option>
           ))}
+          {filters.discount && !DISCOUNT_OPTIONS.some((d) => d === filters.discount) && (
+            <option value={filters.discount}>{filters.discount}% or more off</option>
+          )}
         </PillSelect>
       )}
       <PillSelect
@@ -151,6 +157,17 @@ export function SearchFilterBar({
           </option>
         ))}
       </PillSelect>
+      {/* Set by the chat's "See all"; here they can only be taken off. */}
+      {filters.place && (
+        <Button variant="outline" className={cn("h-11 min-w-0 rounded-full", on)} aria-label={`Stop searching near ${filters.place.label}`} onClick={() => onChange({ place: null })}>
+          <span className="truncate">Near {filters.place.label}</span> <X aria-hidden="true" />
+        </Button>
+      )}
+      {tab === "items" && filters.exact && (
+        <Button variant="outline" className={cn("h-11 rounded-full", on)} aria-label="Exact matches only. Show similar results too" onClick={() => onChange({ exact: false })}>
+          Exact matches <X aria-hidden="true" />
+        </Button>
+      )}
       {active > 0 && (
         <Button variant="ghost" className="h-11 rounded-full" onClick={onReset}>
           <X aria-hidden="true" /> Reset filters

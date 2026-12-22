@@ -21,6 +21,18 @@ under 200 within 3km*. Give the bot access to all the tools (tool calling). Only
 - Until the admin saves something, the order from `.env` is used: Groq, then Gemini, then Ollama.
 - Keys and the Ollama address stay in `.env`; the page only shows whether a key is set.
 
+## Update 2026-12-22: close by first, "See all" and ratings
+**Input**: "Search near the customer; with 1000 products the chat can't show them all. Show the top 5 and a
+See all button. Add the rating too." It started with "all the women haircut, low to high": six cheaper men's
+haircuts filled the list, so only two of six women's were shown.
+- Without a distance from the customer, a search tries 3, 5 and 10 km and then the whole city, and stops at 5 results.
+  A distance or area they name is kept. Without a location the whole city is searched and **Use my location** is shown.
+- Items with every word of the search win over similar ones, also when sorted by price, distance or rating.
+- At most 5 cards. When the search found more, **See all N results** opens the search page with the same search,
+  distance, category, prices, order and area. After an offers search without words it opens the offers page, unfiltered.
+- Cards show the shop's rating (spec 015). "Best rated" sorts by it; a few ratings count for less than many.
+  The search page can sort by it too.
+
 ## Next phase (planned, not built): fast answers with few tokens
 **Input**: "Which model is best for the chat bot? I want no unnecessary tokens and fast replies from the local model."
 - The downloaded `shop-tags` models can't call tools, so `qwen2.5:3b` is pulled for the chat.
@@ -86,6 +98,11 @@ A list of past chats, newest first; open one to go on, or delete it.
 - **FR-014**: Steps 1 and 2 MUST use the same tools and rules as the assistant, so cards and limits are the same.
 - **FR-015**: Only questions without the customer's saved list are kept for 10 minutes, keyed by the text and the
   area (rounded to about 1 km), never by who asked. Saving or unsaving is never answered from memory.
+
+- **FR-016**: The server widens the distance, not the AI, and tells it how far it went and how many it found.
+- **FR-017**: An answer keeps the search for its See all button, never the customer's own location. The number is
+  only shown on a new answer, since it may change.
+- **FR-018**: Ratings come from `shop_reviews` and are named as the shop's, never as the product's.
 
 ## Success Criteria
 - **SC-001**: The example question gives a correct answer in under 10 seconds on a normal day.

@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.geo import haversine_m
 from app.models import CatalogItem, Offer, Reel, Save, Shop, User
 from app.offers.serialize import offer_out
+from app.reviews import ratings_for
 from app.reels.serialize import visible_to_customers
 from app.schemas.catalog import price_label
 
@@ -34,6 +35,8 @@ class ChatCard(BaseModel):
     is_saved: bool = False
     shop_id: int
     shop_name: str
+    rating: float | None = None  # of the shop, also on its products and offers
+    rating_count: int = 0
     # Words the customer asked for that the shop doesn't mention, e.g. "veg": shown on the card.
     not_mentioned: list[str] = []
 
@@ -98,4 +101,5 @@ def build_cards(db: Session, user_id: int, refs: Iterable[Ref], here: Point | No
             add("reel", reel.id, reel.shop, title=reel.caption or f"Reel by {reel.shop.name}",
                 detail=_join(reel.shop.name, reel.shop.area),
                 image_url=f"/api/reels/{reel.id}/thumbnail" if reel.thumbnail_file else None)
-    return cards
+    ratings = ratings_for(db, list({c.shop_id for c in cards.values()}))
+    return {ref: card.model_copy(update=ratings.get(card.shop_id, {})) for ref, card in cards.items()}

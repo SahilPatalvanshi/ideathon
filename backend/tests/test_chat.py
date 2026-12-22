@@ -15,7 +15,7 @@ from app.chat.tools import tool_specs
 from app.core.config import get_settings
 from app.db import SessionLocal
 from app.main import app
-from app.models import CatalogItem, Category, Chat, ChatMessage, Offer, Role, Save, Shop
+from app.models import CatalogItem, Category, Chat, ChatMessage, Offer, Role, Save, Shop, ShopReview
 from app.offers.types import OfferType
 
 HERE = {"latitude": 23.0300, "longitude": 72.5100}
@@ -183,8 +183,8 @@ def test_a_named_area_is_used_instead_of_the_location(ai, world, monkeypatch):
     answer = world["client"].post(ASK, json={"text": "thali near Satellite"}).json()["answer"]
     assert asked == ["Satellite, Ahmedabad"]
     assert answer["ask_location"] is False
-    # The mark was forgotten, so the card comes from the name in the answer.
-    assert [c["title"] for c in answer["cards"]] == ["Mini thali"]
+    # The mark was forgotten, so the card comes from the name in the answer; the other full match joins it.
+    assert [c["title"] for c in answer["cards"]] == ["Mini thali", "Royal thali"]
 
 
 def test_offers_and_shops_are_live_and_active(ai, world):
@@ -406,3 +406,97 @@ def test_the_ai_is_told_which_script_to_answer_in(ai, world, text, rule):
     ai.script = [say("Ok")]
     assert world["client"].post(ASK, json={"text": text}).status_code == 201
     assert rule in ai.sent[-1][1][-1]["content"]
+
+
+# ---------- Close by first, "See all" and ratings ----------
+
+def _haircuts(world) -> dict[str, int]:
+    """Six cheap men's haircuts and six dearer women's ones, all at the near shop."""
+    with SessionLocal() as db:
+        rows = [CatalogItem(shop_id=world["near_shop"], name=f"{who}'s haircut", price=price + n)
+                for who, price in (("Men", 100), ("Women", 400)) for n in range(6)]
+        db.add_all(rows)
+        db.commit()
+        return {f"{r.name} {r.price:.0f}": r.id for r in rows}
+
+
+def test_womens_haircuts_are_not_crowded_out_by_cheaper_mens(ai, world):
+    ids = _haircuts(world)
+    marks = " ".join(f"[[item:{ids[f'''Women's haircut {400 + n}''']}]]" for n in range(6))
+    ai.script = [call("search_products", query="women haircut", sort="price_low"), say(f"6 mile {marks}")]
+    body = world["client"].post(ASK, json={"text": "all women haircut low to high", **HERE}).json()
+    result = ai.tool_result()
+    assert (result["total"], result["searched"]) == (6, "within 3 km of the customer")
+    assert [i["name"] for i in result["items"]] == ["Women's haircut"] * 6
+    assert len(body["answer"]["cards"]) == 5
+    more = body["answer"]["more"]
+    assert (more["kind"], more["total"], more["q"], more["radius"], more["sort"], more["exact"]) == (
+        "items", 6, "women haircut", 3000, "price_low", True)
+    assert more["latitude"] is None  # the customer's own location is never kept
+
+    # The search page gives the same six with the button's filters.
+    page = world["client"].get("/api/customer/search/items", params={
+        "q": more["q"], "radius": 3000, "sort": "price_low", "exact": True, **HERE}).json()
+    assert (page["total"], page["exact"]) == (6, True)
+    # An old chat keeps the button, without a number that may be wrong by now.
+    old = world["client"].get(f"/api/customer/chats/{body['chat']['id']}").json()["messages"][1]
+    assert (old["more"]["q"], old["more"]["total"]) == ("women haircut", None)
+
+
+def test_search_goes_further_out_only_when_needed(ai, world):
+    ai.script = [call("search_products", query="thali"), call("search_products", query="thali", within_km=3),
+                 call("search_products", query="thali", whole_city=True), call("search_products", query="kathiyawadi thali"),
+                 say("Ok")]
+    body = world["client"].post(ASK, json={"text": "thali", **HERE}).json()
+    wide, near, city, far = (ai.tool_result(n) for n in range(1, 5))
+    assert (wide["total"], wide["searched"]) == (3, "within 10 km of the customer")
+    assert (near["total"], near["searched"]) == (2, "within 3 km of the customer")
+    assert city["searched"] == "the whole city"
+    # Similar ones close by don't hide the full match further away.
+    assert [i["name"] for i in far["items"]] == ["Kathiyawadi thali"]
+    assert body["answer"]["more"] is None  # no cards, no button
+
+
+def test_without_a_location_everything_is_searched_and_it_is_asked_for(ai, world):
+    first = _haircuts(world)["Women's haircut 400"]  # six fit, one more than the cards shown
+    ai.script = [call("search_products", query="women haircut"), say(f"Yeh lo [[item:{first}]]")]
+    answer = world["client"].post(ASK, json={"text": "women haircut"}).json()["answer"]
+    assert ai.tool_result()["searched"] == "the whole city"
+    assert answer["ask_location"] is True
+    assert (answer["more"]["total"], answer["more"]["radius"]) == (6, None)
+
+
+def test_see_all_near_a_named_area_keeps_that_area(ai, world, monkeypatch):
+    monkeypatch.setattr(places, "search", lambda text, limit=6: [places.Place("Satellite", "Satellite", "Ahmedabad", 23.03, 72.51)])
+    first = _haircuts(world)["Women's haircut 400"]
+    ai.script = [call("search_products", query="women haircut", near="Satellite"), say(f"Yeh lo [[item:{first}]]")]
+    more = world["client"].post(ASK, json={"text": "women haircut near Satellite"}).json()["answer"]["more"]
+    assert (more["place"], more["latitude"], more["longitude"]) == ("Satellite", 23.03, 72.51)
+
+
+def test_ratings_on_cards_and_in_the_order(ai, world, make_user):
+    raters = [make_user(Role.CUSTOMER, f"rater{n}@example.com").id for n in range(6)]
+    with SessionLocal() as db:
+        # One 5 for the near shop; five 5s and a 4 for the far one, which counts for more.
+        db.add(ShopReview(shop_id=world["near_shop"], user_id=raters[0], stars=5))
+        db.add_all(ShopReview(shop_id=world["far_shop"], user_id=r, stars=4 if r == raters[0] else 5) for r in raters)
+        db.commit()
+    ai.script = [call("search_products", query="thali", sort="rating"), call("nearby_shops", sort="rating"), call("search_offers"),
+                 say(f"Best: [[item:{world['far']}]] [[shop:{world['near_shop']}]] [[offer:{world['live']}]]")]
+    cards = world["client"].post(ASK, json={"text": "best thali", **HERE}).json()["answer"]["cards"]
+    assert [(i["name"], i["rating"]) for i in ai.tool_result(1)["items"]][0] == ("Kathiyawadi thali", 4.8)
+    assert [s["rating"] for s in ai.tool_result(2)["shops"]] == [4.8, 5.0]
+    assert ai.tool_result(3)["offers"][0]["rating"] == 5.0
+    assert [(c["rating"], c["rating_count"]) for c in cards] == [(4.8, 6), (5.0, 1), (5.0, 1)]
+
+
+def test_results_the_ai_forgot_to_mark_are_shown_too(ai, world):
+    ids = _haircuts(world)
+    ai.script = [call("search_products", query="women haircut", sort="price_low"),
+                 say(f"6 mile, sabse sasta 400 [[item:{ids["Women's haircut 402"]}]]"),
+                 call("search_products", query="womenn haircut"), say(f"Yeh lo [[item:{ids["Women's haircut 402"]}]]")]
+    first = world["client"].post(ASK, json={"text": "all women haircut", **HERE}).json()["answer"]
+    assert [c["label"] for c in first["cards"]] == [f"₹{n}" for n in range(400, 405)]
+    # Only similar results: the AI's choice stands.
+    second = world["client"].post(ASK, json={"text": "womenn haircut", **HERE}).json()["answer"]
+    assert [c["id"] for c in second["cards"]] == [ids["Women's haircut 402"]]

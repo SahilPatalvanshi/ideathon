@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUp, History, LocateFixed, SquarePen } from "lucide-reac
 import { useRef, useState, type ComponentRef } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ChatCards, ChatHistory } from "@/components/chat-parts";
+import { ChatCards, ChatHistory, SeeAll } from "@/components/chat-parts";
 import { OfferDetailSheet } from "@/components/offer-detail-sheet";
 import { Button, FormAlert, IconButton, Skeleton, Txt } from "@/components/ui";
 import { locate, MAX_QUESTION, useChat } from "@/hooks/use-chat";
@@ -132,6 +132,7 @@ function Chat({ userId }: { userId: number }) {
                     <Txt selectable>{m.text}</Txt>
                   </View>
                   {m.cards.length > 0 ? <ChatCards cards={m.cards} onOffer={setOfferId} /> : null}
+                  {m.more ? <SeeAll more={m.more} /> : null}
                   {m.gone > 0 ? (
                     <Txt size={12} muted>
                       {m.gone} {m.gone === 1 ? "result is" : "results are"} no longer available.

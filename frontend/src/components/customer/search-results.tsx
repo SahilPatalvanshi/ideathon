@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { EmptyState, ErrorState, SectionTitle } from "@/components/dashboard-bits";
 import { OfferCard } from "@/components/offer-reel-cards";
 import { SaveItemButton } from "@/components/saved/save-item-button";
+import { Rating } from "@/components/shops/rating";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDistance, safeImage } from "@/lib/geo";
@@ -36,6 +37,7 @@ function ResultCard({ item }: { item: ItemSearchResult }) {
           <span className="inline-flex items-center gap-1 font-medium text-foreground">
             <Store className="size-3.5" aria-hidden="true" /> {item.shop.name}
           </span>
+          {item.shop_rating_count > 0 && <Rating value={item.shop_rating} count={item.shop_rating_count} />}
           {(item.shop.area || distance) && (
             <span className="inline-flex items-center gap-1">
               <MapPin className="size-3.5" aria-hidden="true" />

@@ -337,11 +337,15 @@ class ItemSearchResult(BaseModel):
     shop: SearchShop
     distance_m: int | None
     is_saved: bool = False
+    # Of the shop, not of the item; null until someone rates the shop.
+    shop_rating: float | None = None
+    shop_rating_count: int = 0
 
 
 class ItemSearchPage(BaseModel):
     query: str
     located: bool
+    exact: bool = False  # every item has all the words of the query (only when that was asked for)
     total: int
     items: list[ItemSearchResult]
 
